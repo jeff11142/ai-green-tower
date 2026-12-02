@@ -1,0 +1,6 @@
+# 中間產物（網頁用的是 .gltf.json）
+*.glb
+# Blender 自動備份
+*.blend1
+# 1k 原始貼圖可從 Poly Haven 重新下載；網頁與建模腳本只用 textures/512
+textures/*.jpg

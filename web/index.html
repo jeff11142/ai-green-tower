@@ -1,0 +1,649 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 綠建築辦公大樓</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+/* Layout: full-bleed 3D canvas; elevator-style floor panel on the right, floor card bottom-left, title top-left */
+:root {
+  --bg: #e9efe9;
+  --panel: rgba(248, 251, 248, 0.88);
+  --panel-solid: #f8fbf8;
+  --line: rgba(23, 41, 30, 0.12);
+  --fg: #16241b;
+  --muted: #56685c;
+  --accent: #2c7a4b;
+  --accent-ink: #ffffff;
+  --ai: #0f9fb0;
+  --shadow: 0 8px 30px rgba(20, 40, 28, 0.14);
+  --f-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --f-body: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1511; --panel: rgba(17, 26, 21, 0.86); --panel-solid: #111a15; --line: rgba(220, 240, 226, 0.12);
+    --fg: #e4eee7; --muted: #9db0a3; --accent: #69c58c; --accent-ink: #0b1a10; --ai: #4fd3e3;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.45); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1511; --panel: rgba(17, 26, 21, 0.86); --panel-solid: #111a15; --line: rgba(220, 240, 226, 0.12);
+  --fg: #e4eee7; --muted: #9db0a3; --accent: #69c58c; --accent-ink: #0b1a10; --ai: #4fd3e3;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.45); color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+.panel { background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 14px; }
+
+#title { position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px));
+  padding: 12px 16px; display: grid; gap: 2px; max-width: calc(100% - 32px - 96px); }
+#title h1 { margin: 0; font-family: var(--f-display); font-size: 1.3rem; letter-spacing: 0.04em; text-wrap: balance; }
+#title p { margin: 0; color: var(--muted); font-size: 0.8rem; }
+
+#lift { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%);
+  padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+#lift .cap { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.12em; text-align: center; padding: 2px 0 4px; }
+.fl { appearance: none; border: 1px solid transparent; background: transparent; color: var(--fg); cursor: pointer;
+  display: grid; grid-template-columns: 2.4em auto; align-items: baseline; gap: 6px; padding: 6px 10px; border-radius: 9px;
+  font: 500 0.9rem var(--f-body); text-align: left; }
+.fl b { font-family: var(--f-mono); font-weight: 500; }
+.fl small { color: var(--muted); font-family: var(--f-mono); font-size: 0.68rem; }
+.fl:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.fl[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.fl[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+.fl:focus-visible, .btn:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
+.fl.ext { grid-template-columns: 1fr; text-align: center; margin-top: 4px; border-color: var(--line); }
+
+#card { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(360px, calc(100% - 32px - 120px)); padding: 16px; display: grid; gap: 10px; }
+#card .code { font-family: var(--f-mono); font-size: 0.75rem; color: var(--ai); letter-spacing: 0.1em; }
+#card h2 { margin: 0; font-family: var(--f-display); font-size: 1.35rem; text-wrap: balance; }
+#card p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+#card dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.acts-cap { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 4px; }
+#c-acts { list-style: none; margin: 0; padding: 0 8px 0 0; display: grid; gap: 4px; max-height: 9.5em; overflow-y: auto; }
+#c-acts li { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 0.84rem; }
+#c-acts li span:last-child { font-family: var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+#c-acts li::before { content: none; }
+#tip .who { color: var(--ai); margin-right: 6px; }
+#card dl div { border-top: 1px solid var(--line); padding-top: 6px; }
+#card dt { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+#card dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.btn { appearance: none; border: 0; border-radius: 9px; padding: 9px 14px; cursor: pointer; font: 500 0.88rem var(--f-body);
+  background: var(--accent); color: var(--accent-ink); justify-self: start; }
+
+#hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 7px 14px; font-size: 0.78rem; color: var(--muted); border-radius: 999px; white-space: nowrap; }
+#tip { position: fixed; pointer-events: none; padding: 6px 10px; font-size: 0.8rem; border-radius: 8px;
+  background: var(--panel-solid); color: var(--fg); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; }
+#tip b { color: var(--accent); font-family: var(--f-mono); margin-right: 6px; }
+
+#loading { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 5; }
+#loading div { display: grid; gap: 10px; justify-items: center; color: var(--muted); font-size: 0.85rem; }
+#bar { width: 180px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+
+@media (max-width: 720px) {
+  #hint { display: none; }
+  #title h1 { font-size: 1.05rem; }
+  #lift { top: auto; transform: none; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 6px; gap: 2px; }
+  .fl { padding: 4px 8px; font-size: 0.8rem; }
+  .fl small { display: none; }
+  .fl { grid-template-columns: 1fr; }
+  #card { width: calc(100% - 32px - 92px); padding: 12px; gap: 6px; }
+  #card p { display: none; }
+  #c-acts { max-height: 4.6em; }
+  #card h2 { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="stage"></div>
+
+<header id="title" class="panel">
+  <h1>AI 綠建築辦公大樓</h1>
+  <p>地上 8 層・高 35 m・退縮綠化露台</p>
+</header>
+
+<nav id="lift" class="panel" aria-label="樓層">
+  <div class="cap">樓層</div>
+  <div id="floors" style="display:flex;flex-direction:column;gap:2px"></div>
+  <button class="fl ext" id="btn-ext" type="button" aria-pressed="true">外觀</button>
+</nav>
+
+<section id="card" class="panel" aria-live="polite">
+  <div class="code" id="c-code">EXTERIOR</div>
+  <h2 id="c-name">建築外觀</h2>
+  <p id="c-desc">退縮式量體讓每層都有露台，外緣花台與垂掛植栽包覆整棟大樓。透過玻璃可以看到各層員工在工作，點擊任一樓層，就會把那一層單獨拉出來看細節。</p>
+  <dl>
+    <div><dt id="c-k1">建築高度</dt><dd id="c-v1">35.0 m</dd></div>
+    <div><dt id="c-k2">樓層數</dt><dd id="c-v2">8F + RF</dd></div>
+    <div><dt id="c-k3">在場員工</dt><dd id="c-v3">—</dd></div>
+  </dl>
+  <div id="acts-wrap" hidden>
+    <div class="acts-cap">現在正在做的事</div>
+    <ul id="c-acts"></ul>
+  </div>
+  <button class="btn" id="btn-back" type="button" hidden>回到外觀</button>
+</section>
+
+<div id="hint" class="panel">滾輪縮放・拖曳旋轉・右鍵平移・點擊樓層進入</div>
+<div id="tip" hidden></div>
+<div id="loading"><div><span id="load-text">正在載入建築模型…</span><div id="bar"><i></i></div></div></div>
+
+<script>
+// if the 3D engine never starts (blocked network, preview window without scripts), say so instead of spinning forever
+setTimeout(function () {
+  var l = document.getElementById('loading');
+  if (l && !l.hidden) {
+    document.getElementById('load-text').textContent = '載入太久了。請用 Chrome 或 Edge 直接開啟這個檔案（不要用預覽視窗），再重新整理一次。';
+  }
+}, 25000);
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+// Blender floor data (metres). Rect = glass envelope [x0, y0, x1, y1] in Blender XY.
+const FLOORS = [
+  { id: 'Roof', code: 'RF', name: '屋頂花園', el: 35, area: 507, rect: [-18, -7.5, 8, 12],
+    desc: '綠屋頂草坪、木棧道與涼亭交誼區，北側整排太陽能板供應大樓部分用電。' },
+  { id: 'F8', code: '8F', name: '空中交誼廳', el: 31, area: 387, rect: [-17.2, -5.5, 6, 11.2],
+    desc: '吧台、沙發區與大型盆栽，三面落地窗外就是層層退縮的綠化露台。' },
+  { id: 'F7', code: '7F', name: '辦公樓層', el: 27, area: 459, rect: [-17.2, -7, 8, 11.2],
+    desc: '四人一組的辦公島與玻璃會議室，東南側露台種有樹木和長椅。' },
+  { id: 'F6', code: '6F', name: '辦公樓層', el: 23, area: 536, rect: [-17.2, -8.5, 10, 11.2],
+    desc: '四人一組的辦公島與玻璃會議室，退縮露台向東南兩側展開。' },
+  { id: 'F5', code: '5F', name: '辦公樓層', el: 19, area: 619, rect: [-17.2, -10, 12, 11.2],
+    desc: '開放式辦公區，東側退縮露台設有樹木與休憩長椅。' },
+  { id: 'F4', code: '4F', name: '辦公樓層', el: 15, area: 661, rect: [-17.2, -10, 14, 11.2],
+    desc: '開放式辦公區與玻璃會議室，從這層開始向東逐層退縮出露台。' },
+  { id: 'F3', code: '3F', name: 'AI 實驗室', el: 11, area: 704, rect: [-17.2, -10, 16, 11.2],
+    desc: '兩排發光伺服器機櫃、全息投影會議桌，以及核心筒上的大型 LED 牆。' },
+  { id: 'F2', code: '2F', name: '開放辦公區', el: 7, area: 704, rect: [-17.2, -10, 16, 11.2],
+    desc: '整層開放辦公島與會議室，西側有木質樓梯直通一樓大廳。' },
+  { id: 'F1', code: '1F', name: '挑高大廳', el: 0, area: 656, rect: [-16, -9.5, 16, 11],
+    desc: '7 米挑高大廳：核心筒上的垂直綠牆、AI 全息接待台、咖啡區與室內大樹。' },
+];
+const ORDER = Object.fromEntries(FLOORS.map((f, i) => [f.id, FLOORS.length - i]));
+const byId = Object.fromEntries(FLOORS.map(f => [f.id, f]));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- renderer / scene
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(stage.clientWidth, stage.clientHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+{
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
+  const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#7fb2e0'); gr.addColorStop(0.55, '#cfe3ef'); gr.addColorStop(1, '#eef2e6');
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  scene.background = t;
+}
+scene.fog = new THREE.Fog(0xdde9ee, 160, 420);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(38, stage.clientWidth / stage.clientHeight, 0.3, 1500);
+const HOME = { pos: new THREE.Vector3(78, 48, 92), target: new THREE.Vector3(0, 15, 0) };
+camera.position.copy(HOME.pos);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(HOME.target);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 18; controls.maxDistance = 260;
+controls.zoomSpeed = 1.1;
+
+scene.add(new THREE.HemisphereLight(0xdcecff, 0x4f5f3c, 0.9));
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.4);
+sun.position.set(60, 95, 45);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 10, far: 260 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+scene.add(sun);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(stage.clientWidth, stage.clientHeight), 0.35, 0.4, 2.2);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- highlight box
+const hl = new THREE.Group();
+const hlBox = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshBasicMaterial({ color: 0x46d08a, transparent: true, opacity: 0.16, depthWrite: false }));
+const hlEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
+  new THREE.LineBasicMaterial({ color: 0x3fe0a0 }));
+hl.add(hlBox, hlEdge); hl.visible = false; scene.add(hl);
+
+// ---------- plinth shown under an isolated floor
+const plinth = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(60,120,80,0.55)'); gr.addColorStop(0.6, 'rgba(60,120,80,0.18)'); gr.addColorStop(1, 'rgba(60,120,80,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.CircleGeometry(1, 64),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false }));
+  m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); return m;
+})();
+
+// ---------- people (instanced, animated)
+const PARTS = ['torso', 'head', 'hair', 'thighL', 'thighR', 'shinL', 'shinR', 'armL', 'armR'];
+const SHIRTS = ['#2f4858', '#33658a', '#86bbd8', '#e8e5da', '#6b8f71', '#9b4f4f', '#3d3d3d', '#c9d6df', '#5c4d7d', '#d9a441', '#ffffff', '#7a9e9f'];
+const PANTS = ['#2b2d42', '#3a3f47', '#4a4e69', '#6c5b49', '#22333b', '#5a5a5a'];
+const SKIN = ['#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#ffdbac', '#eac086'];
+const HAIR = ['#1b1b1b', '#2e2220', '#5a3e32', '#8c6a4f', '#b8b0a8', '#121212'];
+const people = { list: [], meshes: {}, n: 0 };
+const _m = new THREE.Matrix4(), _l = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3();
+const _s = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _Y = new THREE.Vector3(0, 1, 0);
+const _yawQ = new THREE.Quaternion();
+
+function buildPeople(data) {
+  const n = data.length; people.n = n;
+  const geo = {
+    torso: new THREE.CapsuleGeometry(0.16, 1, 4, 12),
+    head: new THREE.SphereGeometry(0.105, 14, 10),
+    hair: new THREE.SphereGeometry(0.112, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.52),
+    limb: new THREE.CapsuleGeometry(0.055, 1, 3, 8),
+  };
+  for (const p of PARTS) {
+    const g = p === 'torso' ? geo.torso : p === 'head' ? geo.head : p === 'hair' ? geo.hair : geo.limb;
+    const mesh = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 0.7 }), n);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh.userData.part = p;
+    people.meshes[p] = mesh; scene.add(mesh);
+  }
+  const col = new THREE.Color();
+  data.forEach((d, i) => {
+    const P = {
+      ...d, ph: Math.random() * Math.PI * 2, off: Math.random() * 100,
+      base: new THREE.Matrix4(),
+    };
+    if (d.path) {
+      P.pts = d.path.map(([x, z]) => new THREE.Vector2(x, z));
+      P.segs = []; let L = 0;
+      for (let k = 1; k < P.pts.length; k++) { const l = P.pts[k].distanceTo(P.pts[k - 1]); P.segs.push(l); L += l; }
+      P.len = L;
+    } else {
+      _yawQ.setFromAxisAngle(_Y, d.yaw);
+      P.base.compose(new THREE.Vector3(...d.p), _yawQ, new THREE.Vector3(1, 1, 1));
+    }
+    const shirt = SHIRTS[(Math.random() * SHIRTS.length) | 0], pants = PANTS[(Math.random() * PANTS.length) | 0];
+    const skin = SKIN[(Math.random() * SKIN.length) | 0], hair = HAIR[(Math.random() * HAIR.length) | 0];
+    const set = (p, c) => people.meshes[p].setColorAt(i, col.set(c));
+    set('torso', shirt); set('armL', shirt); set('armR', shirt);
+    set('thighL', pants); set('thighR', pants); set('shinL', pants); set('shinR', pants);
+    set('head', skin); set('hair', hair);
+    P.tall = 0.94 + Math.random() * 0.12;
+    people.list.push(P);
+  });
+  for (const p of PARTS) people.meshes[p].instanceColor.needsUpdate = true;
+}
+
+// joint positions in the person's local frame (+z forward, +y up)
+const J = {}; for (const k of ['hip', 'neck', 'head', 'shL', 'shR', 'haL', 'haR', 'hpL', 'hpR', 'knL', 'knR', 'ftL', 'ftR']) J[k] = new THREE.Vector3();
+function pose(P, t) {
+  const ph = P.ph, s = P.seat ?? 0.52;
+  if (P.pose === 'type' || P.pose === 'talk') {
+    const hy = s + 0.05;
+    J.hip.set(0, hy, -0.06); J.hpL.set(0.1, hy, -0.04); J.hpR.set(-0.1, hy, -0.04);
+    const fy = Math.max(0.06, hy + 0.02 - 0.47);
+    J.knL.set(0.11, hy + 0.03, 0.36); J.knR.set(-0.11, hy + 0.03, 0.36);
+    J.ftL.set(0.11, fy, 0.42); J.ftR.set(-0.11, fy, 0.42);
+    const lean = P.pose === 'type' ? 0.05 : Math.sin(t * 0.6 + ph) * 0.04;
+    J.neck.set(0, hy + 0.56, lean); J.head.set(0, hy + 0.71, lean + 0.02 + Math.sin(t * 0.9 + ph) * 0.01);
+    J.shL.set(0.19, hy + 0.5, lean - 0.02); J.shR.set(-0.19, hy + 0.5, lean - 0.02);
+    if (P.pose === 'type') {
+      J.haL.set(0.15, 0.78 + Math.max(0, Math.sin(t * 17 + ph)) * 0.018, 0.4);
+      J.haR.set(-0.15, 0.78 + Math.max(0, Math.sin(t * 17 + ph + 1.7)) * 0.018, 0.4);
+    } else {
+      const g = Math.sin(t * 0.8 + ph);
+      J.haL.set(0.15, hy + 0.12, 0.26);
+      if (g > 0.55) J.haR.set(-0.22, hy + 0.38 + (g - 0.55) * 0.3, 0.36); else J.haR.set(-0.15, hy + 0.12, 0.26);
+    }
+    return;
+  }
+  // standing family
+  let sw = 0, bob = 0;
+  if (P.pose === 'walk') { sw = Math.sin(t * 6.2 * (P.speed ?? 1) + ph); bob = Math.abs(Math.cos(t * 6.2 * (P.speed ?? 1) + ph)) * 0.025; }
+  const hy = 0.93 + bob;
+  J.hip.set(0, hy, 0); J.hpL.set(0.1, hy - 0.02, 0); J.hpR.set(-0.1, hy - 0.02, 0);
+  J.ftL.set(0.1, 0.06 + Math.max(0, sw) * 0.07, 0.26 * sw); J.ftR.set(-0.1, 0.06 + Math.max(0, -sw) * 0.07, -0.26 * sw);
+  J.knL.set(0.1, 0.5 + bob, 0.04 + 0.16 * sw + Math.abs(sw) * 0.04); J.knR.set(-0.1, 0.5 + bob, 0.04 - 0.16 * sw + Math.abs(sw) * 0.04);
+  const br = Math.sin(t * 1.3 + ph) * 0.006;
+  J.neck.set(0, hy + 0.52 + br, 0.01); J.head.set(0, hy + 0.67 + br, 0.03);
+  J.shL.set(0.2, hy + 0.46, 0); J.shR.set(-0.2, hy + 0.46, 0);
+  if (P.pose === 'walk') {
+    J.haL.set(0.23, hy - 0.1, -0.2 * sw); J.haR.set(-0.23, hy - 0.1, 0.2 * sw);
+  } else if (P.pose === 'present') {
+    const g = Math.sin(t * 1.4 + ph);
+    J.haL.set(0.24, hy - 0.08, 0.04);
+    J.haR.set(-0.32, hy + 0.38 + g * 0.1, 0.38 + g * 0.05);
+  } else {
+    const g = Math.sin(t * 0.7 + ph) * 0.03;
+    J.haL.set(0.23, hy - 0.1, 0.03 + g); J.haR.set(-0.23, hy - 0.1, 0.03 - g);
+  }
+}
+function limb(base, a, b, rad, i, mesh) {
+  _v.subVectors(b, a); const len = _v.length();
+  _q.setFromUnitVectors(_Y, _v.normalize());
+  _a.addVectors(a, b).multiplyScalar(0.5);
+  _l.compose(_a, _q, _s.set(1, len / (1 + 2 * rad), 1));
+  mesh.setMatrixAt(i, _m.multiplyMatrices(base, _l));
+}
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+function updatePeople(t) {
+  if (!people.n) return;
+  const M = people.meshes;
+  people.list.forEach((P, i) => {
+    const vis = groups[P.f] ? groups[P.f].visible : true;
+    if (!vis) { for (const p of PARTS) M[p].setMatrixAt(i, ZERO); return; }
+    if (P.pts) {
+      let s = ((t + P.off) * 0.9 * (P.speed ?? 1)) % (2 * P.len); let dir = 1;
+      if (s > P.len) { s = 2 * P.len - s; dir = -1; }
+      let k = 0; while (k < P.segs.length - 1 && s > P.segs[k]) { s -= P.segs[k]; k++; }
+      const A = P.pts[k], B = P.pts[k + 1], f = Math.min(1, s / P.segs[k]);
+      const x = A.x + (B.x - A.x) * f, z = A.y + (B.y - A.y) * f;
+      const yaw = Math.atan2((B.x - A.x) * dir, (B.y - A.y) * dir);
+      _yawQ.setFromAxisAngle(_Y, yaw);
+      P.base.compose(_b.set(x, P.y, z), _yawQ, _s.set(1, 1, 1));
+      P.cur = _b.clone();
+    }
+    pose(P, t);
+    const base = _m.copy(P.base).multiply(_l.makeScale(P.tall, P.tall, P.tall)).clone();
+    limb(base, J.hip, J.neck, 0.16, i, M.torso);
+    _l.makeTranslation(J.head.x, J.head.y, J.head.z); M.head.setMatrixAt(i, _m.multiplyMatrices(base, _l));
+    _l.makeTranslation(J.head.x, J.head.y + 0.012, J.head.z - 0.008); M.hair.setMatrixAt(i, _m.multiplyMatrices(base, _l));
+    limb(base, J.hpL, J.knL, 0.055, i, M.thighL); limb(base, J.hpR, J.knR, 0.055, i, M.thighR);
+    limb(base, J.knL, J.ftL, 0.055, i, M.shinL); limb(base, J.knR, J.ftR, 0.055, i, M.shinR);
+    limb(base, J.shL, J.haL, 0.055, i, M.armL); limb(base, J.shR, J.haR, 0.055, i, M.armR);
+  });
+  for (const p of PARTS) M[p].instanceMatrix.needsUpdate = true;
+}
+
+// ---------- model
+const groups = {}; const boxes = {}; const pickables = []; const glassMats = new Set();
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const barEl = document.querySelector('#bar i');
+// offline build embeds the model and people data in <script type="application/json"> tags
+const embGltf = document.getElementById('emb-gltf');
+const embPeople = document.getElementById('emb-people');
+const peopleReady = embPeople ? Promise.resolve(JSON.parse(embPeople.textContent))
+  : fetch('people.json').then(r => r.json()).catch(() => []);
+const onLoad = async (gltf) => {
+  const root = gltf.scene; scene.add(root);
+  const pdata = await peopleReady;
+  buildPeople(pdata);
+  for (const f of FLOORS) {
+    const acts = {}; let n = 0;
+    for (const p of pdata) if (p.f === f.id) { n++; acts[p.act] = (acts[p.act] || 0) + 1; }
+    f.count = n; f.acts = Object.entries(acts).sort((a, b) => b[1] - a[1]);
+  }
+  totalPeople = pdata.length;
+  root.traverse((o) => {
+    if (FLOORS.some(f => f.id === o.name) || o.name === 'Site') groups[o.name] = o;
+    if (!o.isMesh) return;
+    const m = o.material;
+    m.envMapIntensity = 0.35;
+    if (m.emissiveIntensity > 1) m.emissiveIntensity = m.name === 'screen' ? 1.1 : 2.4;
+    if (m.transparent) {
+      m.depthWrite = false; o.castShadow = false;
+      if (o.name.includes('glass')) { glassMats.add(m); m.envMapIntensity = 0.7; m.color.multiplyScalar(0.55); }
+      o.renderOrder = 2;
+    } else { o.castShadow = true; }
+    o.receiveShadow = true;
+  });
+  for (const f of FLOORS) {
+    const g = groups[f.id]; if (!g) continue;
+    g.traverse(o => { if (o.isMesh) { o.userData.floor = f.id; pickables.push(o); } });
+    const glass = g.children.find(c => c.name.endsWith('_glass'));
+    boxes[f.id] = new THREE.Box3().setFromObject(glass || g);
+  }
+  document.getElementById('loading').hidden = true;
+  applyHash();
+};
+const onProgress = (e) => { if (e.total) barEl.style.width = (100 * e.loaded / e.total).toFixed(0) + '%'; };
+const onFail = (err) => { document.getElementById('load-text').textContent = '模型載入失敗，請重新整理頁面再試一次。'; console.error(err); };
+// compressed model first; fall back to the uncompressed copy if the decoder is unavailable
+if (embGltf) {
+  barEl.style.width = '100%';
+  loader.parse(embGltf.textContent, '', onLoad, onFail);
+} else {
+  loader.load('tower.gltf.json', onLoad, onProgress, (err) => {
+    console.warn('compressed model failed, loading uncompressed copy', err);
+    barEl.style.width = '0';
+    loader.load('tower_raw.gltf.json', onLoad, onProgress, onFail);
+  });
+}
+
+// ---------- UI
+const floorsEl = document.getElementById('floors');
+for (const f of FLOORS) {
+  const b = document.createElement('button');
+  b.className = 'fl'; b.type = 'button'; b.dataset.id = f.id; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<b>${f.code}</b><small>EL+${f.el.toFixed(1)}</small>`;
+  b.title = `${f.code} ${f.name}`;
+  b.addEventListener('click', () => go(f.id));
+  floorsEl.appendChild(b);
+}
+document.getElementById('btn-ext').addEventListener('click', () => go(null));
+document.getElementById('btn-back').addEventListener('click', () => go(null));
+
+const card = {
+  code: document.getElementById('c-code'), name: document.getElementById('c-name'), desc: document.getElementById('c-desc'),
+  k1: document.getElementById('c-k1'), v1: document.getElementById('c-v1'), k2: document.getElementById('c-k2'), v2: document.getElementById('c-v2'),
+  back: document.getElementById('btn-back'),
+};
+const EXT_TEXT = { code: 'EXTERIOR', name: '建築外觀', desc: card.desc.textContent };
+
+let current = null;
+let totalPeople = 0;
+// portrait phones see a much narrower slice horizontally: back the camera off so the building fits
+function fitScale() { return camera.aspect < 1 ? Math.min(2.4, 0.95 / camera.aspect) : 1; }
+const actsWrap = document.getElementById('acts-wrap'), actsEl = document.getElementById('c-acts');
+const v3 = document.getElementById('c-v3');
+function renderActs(list) {
+  actsEl.replaceChildren(...list.map(([a, n]) => {
+    const li = document.createElement('li');
+    const s1 = document.createElement('span'); s1.textContent = a;
+    const s2 = document.createElement('span'); s2.textContent = `${n} 人`;
+    li.append(s1, s2); return li;
+  }));
+  actsWrap.hidden = list.length === 0;
+}
+function go(id) {
+  const hash = id ? '#' + id.toLowerCase() : '';
+  if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
+  setFloor(id);
+}
+function applyHash() {
+  const h = location.hash.slice(1).toLowerCase();
+  const f = FLOORS.find(x => x.id.toLowerCase() === h);
+  setFloor(f ? f.id : null, true);
+}
+addEventListener('hashchange', applyHash);
+
+function setFloor(id, instant = false) {
+  current = id;
+  for (const b of floorsEl.children) b.setAttribute('aria-pressed', String(b.dataset.id === id));
+  document.getElementById('btn-ext').setAttribute('aria-pressed', String(!id));
+  // isolate: only the chosen floor stays; exterior shows everything
+  for (const f of FLOORS) if (groups[f.id]) groups[f.id].visible = !id || f.id === id;
+  if (groups.Site) groups.Site.visible = !id;
+  for (const m of glassMats) m.opacity = id ? 0.1 : 0.28;
+  scene.fog.near = (id ? 400 : 160) * fitScale(); scene.fog.far = 420 * fitScale();
+  hl.visible = false;
+  if (!id) {
+    plinth.visible = false;
+    card.code.textContent = EXT_TEXT.code; card.name.textContent = EXT_TEXT.name; card.desc.textContent = EXT_TEXT.desc;
+    card.k1.textContent = '建築高度'; card.v1.textContent = '35.0 m'; card.k2.textContent = '樓層數'; card.v2.textContent = '8F + RF';
+    v3.textContent = totalPeople ? `${totalPeople} 人` : '—';
+    const all = {}; for (const f of FLOORS) for (const [a, n] of f.acts || []) all[a] = (all[a] || 0) + n;
+    renderActs(Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 5));
+    card.back.hidden = true;
+    controls.minDistance = 18; controls.maxDistance = 320;
+    const home = HOME.target.clone().add(HOME.pos.clone().sub(HOME.target).multiplyScalar(fitScale()));
+    flyTo(home, HOME.target, instant);
+    return;
+  }
+  const f = byId[id];
+  card.code.textContent = `${f.code} · EL +${f.el.toFixed(2)} m`;
+  card.name.textContent = f.name; card.desc.textContent = f.desc;
+  card.k1.textContent = '樓層標高'; card.v1.textContent = `+${f.el.toFixed(2)} m`;
+  card.k2.textContent = '室內面積'; card.v2.textContent = `${f.area} m²`;
+  v3.textContent = `${f.count ?? 0} 人`;
+  renderActs(f.acts || []);
+  card.back.hidden = false;
+  controls.minDistance = 3; controls.maxDistance = 140;
+  const [x0, y0, x1, y1] = f.rect;
+  // Blender (x, y, z) -> three (x, z, -y)
+  const tgt = new THREE.Vector3((x0 + x1) / 2, f.el + 1.2, -(y0 + y1) / 2);
+  plinth.position.set(tgt.x, f.el - 3.0, tgt.z);
+  plinth.scale.setScalar(Math.max(x1 - x0, y1 - y0) * 0.95);
+  plinth.visible = true;
+  const d = (Math.max(x1 - x0, y1 - y0) * 0.7 + 4) * fitScale();
+  const pos = tgt.clone().add(new THREE.Vector3(0.5 * d, 0.78 * d, 0.72 * d));
+  flyTo(pos, tgt, instant);
+}
+
+// ---------- camera tween
+let tween = null;
+function flyTo(pos, target, instant) {
+  if (instant || reduceMotion) { camera.position.copy(pos); controls.target.copy(target); tween = null; return; }
+  tween = { t: 0, dur: 1.3, p0: camera.position.clone(), t0: controls.target.clone(), p1: pos.clone(), t1: target.clone() };
+}
+function stepTween(dt) {
+  if (!tween) return;
+  tween.t = Math.min(1, tween.t + dt / tween.dur);
+  const k = tween.t < 0.5 ? 4 * tween.t ** 3 : 1 - (-2 * tween.t + 2) ** 3 / 2;
+  camera.position.lerpVectors(tween.p0, tween.p1, k);
+  controls.target.lerpVectors(tween.t0, tween.t1, k);
+  if (tween.t >= 1) tween = null;
+}
+
+// ---------- picking
+const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+const tip = document.getElementById('tip');
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hits = ray.intersectObjects(pickables.filter(o => o.parent.visible), false);
+  let floor = null, fd = Infinity;
+  for (const h of hits) {
+    if (h.object.material.transparent) { if (!floor && !current) { floor = h.object.userData.floor; } continue; }
+    if (!floor) floor = h.object.userData.floor;
+    fd = h.distance; break;
+  }
+  // people are inside glass: compare with the first opaque hit
+  let person = null;
+  if (people.n) {
+    for (const p of PARTS) people.meshes[p].boundingSphere = null; // instances move every frame
+    const ph = ray.intersectObjects([people.meshes.torso, people.meshes.head, people.meshes.armL, people.meshes.armR], false);
+    if (ph.length && ph[0].distance < fd + 0.05) {
+      const P = people.list[ph[0].instanceId];
+      if (P && groups[P.f]?.visible) person = P;
+    }
+  }
+  return { floor, person };
+}
+function showHighlight(id) {
+  const b = boxes[id]; if (!b || id === current) { hl.visible = false; return; }
+  const s = new THREE.Vector3(); b.getSize(s); const c = new THREE.Vector3(); b.getCenter(c);
+  hl.position.copy(c); hl.scale.set(s.x + 0.6, Math.max(s.y, 1) + 0.3, s.z + 0.6); hl.visible = true;
+}
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch' || e.buttons) { tip.hidden = true; return; }
+  const { floor: id, person } = pick(e);
+  const place = () => {
+    tip.hidden = false;
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+    tip.style.top = (e.clientY + 16) + 'px';
+  };
+  if (person) {
+    const f = byId[person.f];
+    tip.innerHTML = `<span class="who">${f.code} 員工</span>`;
+    tip.append(document.createTextNode(person.act));
+    place();
+    if (person.f !== current) showHighlight(person.f); else hl.visible = false;
+    renderer.domElement.style.cursor = person.f !== current ? 'pointer' : '';
+  } else if (id && id !== current) {
+    const f = byId[id];
+    tip.innerHTML = `<b>${f.code}</b>${f.name}・${f.count ?? 0} 人・點擊進入`;
+    place();
+    showHighlight(id);
+    renderer.domElement.style.cursor = 'pointer';
+  } else {
+    tip.hidden = true; hl.visible = false; renderer.domElement.style.cursor = '';
+  }
+});
+renderer.domElement.addEventListener('pointerleave', () => { tip.hidden = true; hl.visible = false; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+  if (moved > 6) return;
+  const { floor, person } = pick(e);
+  const id = person ? person.f : floor;
+  if (id && id !== current) { tip.hidden = true; go(id); }
+});
+controls.addEventListener('start', () => { tween = null; });
+
+// ---------- loop
+// keep the model centred in the space left free between the floor card and the lift panel
+function frame() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  camera.aspect = w / h;
+  const cardW = document.getElementById('card').offsetWidth, liftW = document.getElementById('lift').offsetWidth;
+  const off = w > 720 ? -(cardW - liftW) / 2 : 0;
+  camera.setViewOffset(w, h, off, 0, w, h);
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h); composer.setSize(w, h);
+}
+addEventListener('resize', frame);
+frame();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.3);
+  stepTween(dt);
+  controls.update();
+  updatePeople(reduceMotion ? 0 : clock.elapsedTime);
+  composer.render();
+});
+</script>
