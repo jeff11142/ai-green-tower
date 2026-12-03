@@ -1,0 +1,96 @@
+# ACCEPTANCE — 各 Phase 驗收標準與 Gate 狀態
+
+| Gate | 狀態 | 批准者／日期 |
+|---|---|---|
+| Gate A：建築格局驗收 | **等待使用者確認**（2026-12-03 提交） | — |
+| Gate B：美術品質驗收 | 未開始 | — |
+| Gate C：網頁視覺及互動驗收 | 未開始 | — |
+| Gate D：完整功能驗收 | 未開始 | — |
+
+AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
+
+---
+
+## Gate A 驗收清單
+
+### A. 規格書 §50 要求提供的項目
+
+| # | 項目 | 證據 | 自評 |
+|---|---|---|---|
+| 1 | 所有正式平面圖 | `drawings/plans/A-101`～`A-106`（SVG＋PNG）、`drawings/building/A-001`～`A-003` | 已提供 |
+| 2 | 建築尺寸計算 | `validation/BUILDING_SIZE_CALC.md` | 已提供 |
+| 3 | 交通核心剖面 | `drawings/core/A-005`、`A-006`、`drawings/building/A-003`；`renders/phase2/GB_section_stair.png`、`GB_section_core.png` | 已提供 |
+| 4 | Graybox | `blender/master/ai_green_tower_v3_graybox.blend`；`renders/phase2/GB_ext_*`、`GB_cut_*`、`GB_plan_FL-RES-001.png` | 已提供 |
+| 5 | 住宅面積報告 | `validation/RESIDENTIAL_AREA_REPORT.md`（A 21.56 坪、B 21.93 坪） | PASS |
+| 6 | 核心對齊報告 | `validation/CORE_ALIGNMENT_REPORT.md`、`drawings/core/A-007` 疊合比對圖 | PASS |
+| 7 | 人員動線圖 | `drawings/analysis/*-C`（動線）、`*-F`（家具占位）、`*-D`（門扇）、`*-W`（淨寬）、`*-X`（碰撞）、`*-N`（導航除錯） | 已提供 |
+| 8 | 路徑可達性報告 | `validation/PATH_REACHABILITY_REPORT.md`、`renders/phase2/nav/*_nav_debug.png` | PASS |
+
+### B. Step 14 驗證項目
+
+| 驗證 | 結果 |
+|---|---|
+| 樓梯上下層連續（每層抵達高度＝樓高） | PASS |
+| 雙電梯上下層對齊 | PASS |
+| 樓板開口 | PASS |
+| 電梯等候區 | PASS |
+| 公共走廊 | PASS |
+| 所有房間入口 | PASS |
+| 家具占位 | PASS |
+| 門扇開啟 | PASS |
+| 兩戶住宅室內面積 | PASS |
+| 露台通行 | PASS |
+| 無獨立室內柱體 | PASS |
+| 所有必要靜態路徑可達 | PASS |
+
+總計 648 項靜態檢查，全部 PASS。明細見 `validation/PHASE2_VALIDATION_REPORT.md`。
+
+### C. 未通過項目
+
+無。
+
+### D. 尚未測試項目（NOT TESTED）
+
+- 多人動態行為、電梯 Runtime、排隊避讓、門扇互動（Phase 6）
+- 網頁端 Smart Cutaway 不影響碰撞（Phase 5／6）
+- 動態樓層 Runtime 增減（Phase 7）。藍圖層已能計算情境 S0–S10 的樓層組合。
+- 跨 Provider Agent、跨裝置（Phase 7）
+
+### E. 已知問題與限制
+
+1. 柵格 5 cm 採保守判定，量測淨寬可能比實際少最多約 5 cm（偏安全）。
+2. 大型家具（床、沙發、跑步機）的錨點用接近距離規則（D-08），屬建模假設。
+3. 本機沒有 Recast、shapely、pytest、Playwright，導航用自寫演算法。
+4. 規格書假設 Mac M4，實際是 Windows／RTX 4070。
+5. Graybox 不含結構計算。外牆與核心承重的合理性在 Phase 4 以結構表現呈現。
+6. `renders/phase2/F*_circulation_analysis.png` 是 v2 舊檔，與 V3 無關，保留作為歷史。
+
+### F. 需要使用者決定
+
+1. 辦公層樓高 4.5 m（V3.1）或 4.0 m（v2 時的指示）→ D-02
+2. 18 × 14 m 主體、兩戶不鏡像的配置 → D-03、D-04
+3. 梯井用玻璃欄杆取代全高牆 → D-05
+4. Phase 2 graybox、渲染、圖集納入 Git → D-14
+
+### G. 建議修正
+
+暫無阻擋性問題。若使用者對房間比例或家具配置有意見，在 Gate A 期間修改 `blueprint_v3.py`，再重跑全套驗證。
+
+### H. 下一階段（Gate A 通過後才做）
+
+Phase 3 Golden Floor 只做兩個空間，用於 Gate B 驗收：
+
+- 一層標準辦公層
+- 一戶 20 坪住宅（A 戶）
+
+內容：
+
+- 硬裝、PBR、高品質家具、寫實植栽（沿用 v2 植栽庫）、燈光
+- 白天與夜間、第一人稱、材質近拍渲染
+- GLB 匯出測試
+
+---
+
+## 其他 Gate 驗收標準
+
+見規格書 §50–§51、§45（Golden Floor 美術驗收）、§46（測試結果標準）。在對應 Phase 開始時展開為清單。

@@ -1,0 +1,8479 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "layouts": {
+  "LOBBY": {
+   "walls": [
+    {
+     "id": "CORE.STAIR.E",
+     "kind": "core",
+     "rect": [
+      -5.35,
+      -0.69,
+      -5.15,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.STAIR",
+       "type": "door",
+       "center": 0.6,
+       "clear": 1.2,
+       "rough": [
+        -0.05,
+        1.25
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "STAIR",
+       "to": "HALL"
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.STAIR.S",
+     "kind": "core",
+     "rect": [
+      -8.75,
+      -0.69,
+      -5.15,
+      -0.49
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.W",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      -3.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.E",
+     "kind": "core",
+     "rect": [
+      3.0,
+      3.55,
+      3.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.S",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.LIFT.A",
+       "type": "lift_door",
+       "center": -1.6,
+       "clear": 1.2,
+       "rough": [
+        -2.25,
+        -0.95
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      },
+      {
+       "id": "D.LIFT.B",
+       "type": "lift_door",
+       "center": 1.6,
+       "clear": 1.2,
+       "rough": [
+        0.95,
+        2.25
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.MID",
+     "kind": "core",
+     "rect": [
+      -0.2,
+      3.75,
+      0.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.MEP.S",
+     "kind": "core",
+     "rect": [
+      -5.15,
+      3.55,
+      -3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.MEP",
+       "type": "service_door",
+       "center": -4.25,
+       "clear": 0.8,
+       "rough": [
+        -4.7,
+        -3.8
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.FRONT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -7.0,
+      9.0,
+      -6.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.F1",
+       "type": "window",
+       "rough": [
+        -8.5,
+        -1.75
+       ],
+       "sill": 0.0,
+       "head": 5.0
+      },
+      {
+       "id": "D.MAIN",
+       "type": "entrance",
+       "center": 0.0,
+       "clear": 3.0,
+       "rough": [
+        -1.55,
+        1.55
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 3.0,
+       "frm": "OUTSIDE",
+       "to": "LOBBY"
+      },
+      {
+       "id": "W.F2",
+       "type": "window",
+       "rough": [
+        1.75,
+        8.5
+       ],
+       "sill": 0.0,
+       "head": 5.0
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_FRONT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.BACK",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      6.75,
+      9.0,
+      7.0
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.B1",
+       "type": "window",
+       "rough": [
+        3.6,
+        8.5
+       ],
+       "sill": 0.9,
+       "head": 2.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_BACK",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.LEFT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -6.75,
+      -8.75,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.L1",
+       "type": "window",
+       "rough": [
+        -6.4,
+        -1.2
+       ],
+       "sill": 0.0,
+       "head": 5.0
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_LEFT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.RIGHT",
+     "kind": "ext",
+     "rect": [
+      8.75,
+      -6.75,
+      9.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.R1",
+       "type": "window",
+       "rough": [
+        -6.4,
+        1.0
+       ],
+       "sill": 0.0,
+       "head": 5.0
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_RIGHT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.WC.S",
+     "kind": "partition",
+     "rect": [
+      3.2,
+      3.89,
+      8.75,
+      4.01
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.WC1",
+       "type": "door",
+       "center": 4.5,
+       "clear": 0.9,
+       "rough": [
+        4.0,
+        5.0
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "CORR_E",
+       "to": "WC1"
+      },
+      {
+       "id": "D.WC2",
+       "type": "door",
+       "center": 7.5,
+       "clear": 0.9,
+       "rough": [
+        7.0,
+        8.0
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "CORR_E",
+       "to": "WC2"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.WC.MID",
+     "kind": "partition",
+     "rect": [
+      5.94,
+      4.01,
+      6.06,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "F.DISPLAY",
+     "kind": "feature",
+     "rect": [
+      4.6,
+      1.15,
+      8.75,
+      1.35
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": 3.2,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "STAIR",
+     "name": "樓梯間",
+     "rects": [
+      [
+       -8.75,
+       -0.49,
+       -5.35,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 24.62,
+     "area_ping": 7.45,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_A",
+     "name": "電梯A",
+     "rects": [
+      [
+       -3.0,
+       3.75,
+       -0.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_B",
+     "name": "電梯B",
+     "rects": [
+      [
+       0.2,
+       3.75,
+       3.0,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "MEP",
+     "name": "設備管道間",
+     "rects": [
+      [
+       -5.15,
+       3.75,
+       -3.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 5.85,
+     "area_ping": 1.77,
+     "target_ping": null
+    },
+    {
+     "id": "LOBBY",
+     "name": "挑高接待大廳（含主要通道）",
+     "rects": [
+      [
+       -1.5,
+       -6.75,
+       3.2,
+       0.55
+      ],
+      [
+       -5.15,
+       -0.5,
+       3.2,
+       0.55
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 43.08,
+     "area_ping": 13.03,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_LOBBY",
+     "name": "電梯廳",
+     "rects": [
+      [
+       -3.2,
+       0.55,
+       3.2,
+       3.55
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 19.2,
+     "area_ping": 5.81,
+     "target_ping": null
+    },
+    {
+     "id": "RECEPTION",
+     "name": "接待櫃檯／Agent 報到區",
+     "rects": [
+      [
+       -6.0,
+       -3.7,
+       -1.5,
+       -0.69
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 13.55,
+     "area_ping": 4.1,
+     "target_ping": null
+    },
+    {
+     "id": "WAITING",
+     "name": "訪客等候區",
+     "rects": [
+      [
+       -8.75,
+       -6.75,
+       -3.6,
+       -3.7
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 15.71,
+     "area_ping": 4.75,
+     "target_ping": null
+    },
+    {
+     "id": "TEMP_WORK",
+     "name": "未分配專案臨時工作區",
+     "rects": [
+      [
+       -8.75,
+       -3.7,
+       -6.0,
+       -0.69
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 8.28,
+     "area_ping": 2.5,
+     "target_ping": null
+    },
+    {
+     "id": "PERMISSION",
+     "name": "Permission Request 授權處理區",
+     "rects": [
+      [
+       3.2,
+       -6.75,
+       8.75,
+       1.15
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 43.84,
+     "area_ping": 13.26,
+     "target_ping": null
+    },
+    {
+     "id": "CORR_E",
+     "name": "東側公共走廊",
+     "rects": [
+      [
+       3.2,
+       1.35,
+       8.75,
+       3.89
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 14.1,
+     "area_ping": 4.26,
+     "target_ping": null
+    },
+    {
+     "id": "WC1",
+     "name": "公共衛浴 1（無障礙）",
+     "rects": [
+      [
+       3.2,
+       4.01,
+       5.94,
+       6.75
+      ]
+     ],
+     "use": "wc",
+     "unit": null,
+     "area_m2": 7.51,
+     "area_ping": 2.27,
+     "target_ping": null
+    },
+    {
+     "id": "WC2",
+     "name": "公共衛浴 2",
+     "rects": [
+      [
+       6.06,
+       4.01,
+       8.75,
+       6.75
+      ]
+     ],
+     "use": "wc",
+     "unit": null,
+     "area_m2": 7.37,
+     "area_ping": 2.23,
+     "target_ping": null
+    }
+   ],
+   "furniture": [
+    {
+     "id": "RCP.DESK",
+     "type": "RECEPTION_DESK",
+     "rect": [
+      -5.6,
+      -2.6,
+      -2.6,
+      -1.95
+     ],
+     "h": 1.1,
+     "room": "RECEPTION",
+     "label": "精品接待櫃檯",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.RCP.STAFF1",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -4.9,
+        -1.3
+       ],
+       "rot": 270,
+       "room": "RECEPTION",
+       "interaction": "work",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.RCP.STAFF2",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -3.3,
+        -1.3
+       ],
+       "rot": 270,
+       "room": "RECEPTION",
+       "interaction": "work",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.RCP.GUEST1",
+       "type": "ANCHOR_CHARACTER_SPAWN",
+       "pos": [
+        -4.1,
+        -3.1
+       ],
+       "rot": 90,
+       "room": "RECEPTION",
+       "interaction": "check_in",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RCP.KIOSK1",
+     "type": "CHECKIN_KIOSK",
+     "rect": [
+      -2.4,
+      -3.4,
+      -1.95,
+      -3.0
+     ],
+     "h": 1.5,
+     "room": "RECEPTION",
+     "label": "Agent 報到機",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WAIT.SOFA",
+     "type": "SOFA",
+     "rect": [
+      -8.55,
+      -6.55,
+      -6.15,
+      -5.65
+     ],
+     "h": 0.8,
+     "room": "WAITING",
+     "label": "等候沙發",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.WAIT.S1",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -7.95,
+        -5.8
+       ],
+       "rot": 90,
+       "room": "WAITING",
+       "interaction": "sit",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.WAIT.S2",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -6.75,
+        -5.8
+       ],
+       "rot": 90,
+       "room": "WAITING",
+       "interaction": "sit",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WAIT.TABLE",
+     "type": "COFFEE_TABLE",
+     "rect": [
+      -7.9,
+      -5.0,
+      -6.8,
+      -4.5
+     ],
+     "h": 0.4,
+     "room": "WAITING",
+     "label": "茶几",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WAIT.CHAIR1",
+     "type": "ARMCHAIR",
+     "rect": [
+      -5.2,
+      -6.2,
+      -4.4,
+      -5.4
+     ],
+     "h": 0.8,
+     "room": "WAITING",
+     "label": "單椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "TMP.DESK1",
+     "type": "DESK",
+     "rect": [
+      -8.75,
+      -3.5,
+      -8.05,
+      -2.1
+     ],
+     "h": 0.75,
+     "room": "TEMP_WORK",
+     "label": "臨時工作桌 1",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        -7.25,
+        -3.5,
+        -6.05,
+        -2.1
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.TMP.D1",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        -7.7,
+        -2.8
+       ],
+       "rot": 180,
+       "room": "TEMP_WORK",
+       "interaction": "work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "TMP.DESK2",
+     "type": "DESK",
+     "rect": [
+      -8.75,
+      -1.95,
+      -8.05,
+      -0.75
+     ],
+     "h": 0.75,
+     "room": "TEMP_WORK",
+     "label": "臨時工作桌 2",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        -7.25,
+        -1.95,
+        -6.05,
+        -0.75
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.TMP.D2",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        -7.7,
+        -1.35
+       ],
+       "rot": 180,
+       "room": "TEMP_WORK",
+       "interaction": "work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "TMP.CHAIR1",
+     "type": "CHAIR",
+     "rect": [
+      -8.05,
+      -3.1,
+      -7.4,
+      -2.5
+     ],
+     "h": 0.9,
+     "room": "TEMP_WORK",
+     "label": "CHAIR",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "TMP.CHAIR2",
+     "type": "CHAIR",
+     "rect": [
+      -8.05,
+      -1.65,
+      -7.4,
+      -1.05
+     ],
+     "h": 0.9,
+     "room": "TEMP_WORK",
+     "label": "CHAIR",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PRM.COUNTER",
+     "type": "SERVICE_COUNTER",
+     "rect": [
+      7.4,
+      -5.6,
+      8.75,
+      -2.6
+     ],
+     "h": 1.05,
+     "room": "PERMISSION",
+     "label": "授權處理櫃台",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.PRM.DESK",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        6.95,
+        -4.1
+       ],
+       "rot": 0,
+       "room": "PERMISSION",
+       "interaction": "permission_wait",
+       "required_clearance": 1.0,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PRM.BENCH1",
+     "type": "SOFA",
+     "rect": [
+      4.0,
+      -6.55,
+      6.4,
+      -5.75
+     ],
+     "h": 0.8,
+     "room": "PERMISSION",
+     "label": "授權等待座位",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.PRM.S1",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        4.6,
+        -5.9
+       ],
+       "rot": 90,
+       "room": "PERMISSION",
+       "interaction": "permission_wait",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.PRM.S2",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        5.8,
+        -5.9
+       ],
+       "rot": 90,
+       "room": "PERMISSION",
+       "interaction": "permission_wait",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PRM.SCREEN",
+     "type": "DISPLAY",
+     "rect": [
+      4.6,
+      0.95,
+      8.4,
+      1.15
+     ],
+     "h": 2.6,
+     "room": "PERMISSION",
+     "label": "展示牆螢幕",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WC1.FIX",
+     "type": "WC_FIXTURES",
+     "rect": [
+      3.4,
+      5.9,
+      5.8,
+      6.75
+     ],
+     "h": 0.9,
+     "room": "WC1",
+     "label": "洗手台＋馬桶",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WC2.FIX",
+     "type": "WC_FIXTURES",
+     "rect": [
+      6.2,
+      5.9,
+      8.6,
+      6.75
+     ],
+     "h": 0.9,
+     "room": "WC2",
+     "label": "洗手台＋馬桶",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.F1.1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -8.65,
+      -1.65,
+      -7.75,
+      -0.75
+     ],
+     "h": 2.2,
+     "room": "TEMP_WORK",
+     "label": "植栽占位（大型室內觀葉）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "大型室內觀葉",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.F1.2",
+     "type": "PLANT_PROXY",
+     "rect": [
+      2.05,
+      -6.7,
+      3.15,
+      -5.6
+     ],
+     "h": 3.2,
+     "room": "LOBBY",
+     "label": "植栽占位（琴葉榕）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "琴葉榕",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.F1.3",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -2.9,
+      -6.7,
+      -1.8,
+      -5.6
+     ],
+     "h": 3.2,
+     "room": "LOBBY",
+     "label": "植栽占位（天堂鳥）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "天堂鳥",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.F1.4",
+     "type": "PLANT_PROXY",
+     "rect": [
+      7.7,
+      -0.05,
+      8.6,
+      0.85
+     ],
+     "h": 2.5,
+     "room": "PERMISSION",
+     "label": "植栽占位（橄欖樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "橄欖樹",
+     "plant_zone": "planter"
+    }
+   ],
+   "checks": [
+    {
+     "id": "C.LOBBY_DEPTH_A",
+     "name": "電梯A等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      -2.1,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LOBBY_DEPTH_B",
+     "name": "電梯B等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      1.1,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.STAIR_DOOR",
+     "name": "樓梯間入口淨寬",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 0.6,
+     "span": [
+      -5.25,
+      -5.25
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_A_DOOR",
+     "name": "電梯A門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": -1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_B_DOOR",
+     "name": "電梯B門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "L.MAIN_PATH",
+     "name": "一樓主要通道（入口→電梯廳）",
+     "kind": "lobby_main",
+     "need": 3.0,
+     "axis": "x",
+     "fixed": 0.0,
+     "span": [
+      -6.6,
+      0.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "L.MAIN_PATH2",
+     "name": "一樓主要通道（電梯廳段）",
+     "kind": "lobby_main",
+     "need": 3.0,
+     "axis": "x",
+     "fixed": 0.0,
+     "span": [
+      0.6,
+      3.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "L.ENTRANCE",
+     "name": "建築主要入口淨寬",
+     "kind": "entrance",
+     "need": 2.4,
+     "axis": "x",
+     "fixed": 0.0,
+     "span": [
+      -6.875,
+      -6.875
+     ],
+     "note": ""
+    },
+    {
+     "id": "L.CORR_E",
+     "name": "東側公共走廊",
+     "kind": "public_corridor",
+     "need": 2.4,
+     "axis": "y",
+     "fixed": 2.6,
+     "span": [
+      3.4,
+      8.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "L.WC1",
+     "name": "公共衛浴 1 入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "x",
+     "fixed": 4.5,
+     "span": [
+      3.95,
+      3.95
+     ],
+     "note": ""
+    },
+    {
+     "id": "L.WC2",
+     "name": "公共衛浴 2 入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "x",
+     "fixed": 7.5,
+     "span": [
+      3.95,
+      3.95
+     ],
+     "note": ""
+    }
+   ],
+   "paths": [
+    [
+     "入口→接待櫃檯",
+     "ENTRY",
+     "ANC.RCP.GUEST1"
+    ],
+    [
+     "入口→電梯A",
+     "ENTRY",
+     "ELEVATOR_A_EXIT"
+    ],
+    [
+     "入口→電梯B",
+     "ENTRY",
+     "ELEVATOR_B_EXIT"
+    ],
+    [
+     "入口→樓梯",
+     "ENTRY",
+     "STAIR_EXIT"
+    ],
+    [
+     "接待區→授權處理區",
+     "ANC.RCP.GUEST1",
+     "ANC.PRM.DESK"
+    ],
+    [
+     "等候區→公共衛浴",
+     "ANC.WAIT.S1",
+     "WC1"
+    ],
+    [
+     "等候區→公共衛浴2",
+     "ANC.WAIT.S1",
+     "WC2"
+    ],
+    [
+     "電梯→臨時工作區",
+     "ELEVATOR_A_EXIT",
+     "ANC.TMP.D1"
+    ]
+   ],
+   "points": {
+    "ENTRY": [
+     0.0,
+     -6.3
+    ]
+   },
+   "terraces": [],
+   "canopy": [
+    -3.0,
+    -9.2,
+    3.0,
+    -7.0
+   ],
+   "humans": [
+    {
+     "pos": [
+      -2.75,
+      3.1
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      -5.0,
+      -3.2
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      -4.1,
+      -1.35
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      5.2,
+      -4.6
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      -6.3,
+      -4.6
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    }
+   ]
+  },
+  "REC": {
+   "walls": [
+    {
+     "id": "CORE.STAIR.E",
+     "kind": "core",
+     "rect": [
+      -5.35,
+      -0.69,
+      -5.15,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.STAIR",
+       "type": "door",
+       "center": 0.6,
+       "clear": 1.2,
+       "rough": [
+        -0.05,
+        1.25
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "STAIR",
+       "to": "HALL"
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.STAIR.S",
+     "kind": "core",
+     "rect": [
+      -8.75,
+      -0.69,
+      -5.15,
+      -0.49
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.W",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      -3.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.E",
+     "kind": "core",
+     "rect": [
+      3.0,
+      3.55,
+      3.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.S",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.LIFT.A",
+       "type": "lift_door",
+       "center": -1.6,
+       "clear": 1.2,
+       "rough": [
+        -2.25,
+        -0.95
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      },
+      {
+       "id": "D.LIFT.B",
+       "type": "lift_door",
+       "center": 1.6,
+       "clear": 1.2,
+       "rough": [
+        0.95,
+        2.25
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.MID",
+     "kind": "core",
+     "rect": [
+      -0.2,
+      3.75,
+      0.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.MEP.S",
+     "kind": "core",
+     "rect": [
+      -5.15,
+      3.55,
+      -3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.MEP",
+       "type": "service_door",
+       "center": -4.25,
+       "clear": 0.8,
+       "rough": [
+        -4.7,
+        -3.8
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.FRONT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -7.0,
+      9.0,
+      -6.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.F1",
+       "type": "window",
+       "rough": [
+        -8.5,
+        1.5
+       ],
+       "sill": 0.0,
+       "head": 3.6
+      },
+      {
+       "id": "D.TERRACE",
+       "type": "door",
+       "center": 2.35,
+       "clear": 1.6,
+       "rough": [
+        1.5,
+        3.2
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.6,
+       "frm": "LOUNGE",
+       "to": "TERRACE"
+      },
+      {
+       "id": "W.F2",
+       "type": "window",
+       "rough": [
+        3.4,
+        8.5
+       ],
+       "sill": 0.0,
+       "head": 3.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_FRONT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.BACK",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      6.75,
+      9.0,
+      7.0
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.B1",
+       "type": "window",
+       "rough": [
+        6.0,
+        8.5
+       ],
+       "sill": 1.4,
+       "head": 2.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_BACK",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.LEFT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -6.75,
+      -8.75,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.L1",
+       "type": "window",
+       "rough": [
+        -6.4,
+        -1.0
+       ],
+       "sill": 0.45,
+       "head": 3.2
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_LEFT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.RIGHT",
+     "kind": "ext",
+     "rect": [
+      8.75,
+      -6.75,
+      9.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.R1",
+       "type": "window",
+       "rough": [
+        -6.4,
+        -0.6
+       ],
+       "sill": 0.0,
+       "head": 3.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_RIGHT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.SVC.S",
+     "kind": "partition",
+     "rect": [
+      3.2,
+      3.89,
+      8.75,
+      4.01
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.WC",
+       "type": "door",
+       "center": 4.4,
+       "clear": 0.9,
+       "rough": [
+        3.9,
+        4.9
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "CORR_E",
+       "to": "WC"
+      },
+      {
+       "id": "D.CHANGE",
+       "type": "door",
+       "center": 7.2,
+       "clear": 0.9,
+       "rough": [
+        6.7,
+        7.7
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "CORR_E",
+       "to": "CHANGE"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.SVC.MID",
+     "kind": "partition",
+     "rect": [
+      5.54,
+      4.01,
+      5.66,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "G.GYM.W",
+     "kind": "glass",
+     "rect": [
+      3.14,
+      -6.75,
+      3.26,
+      -0.34
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.GYM",
+       "type": "door",
+       "center": -1.35,
+       "clear": 1.2,
+       "rough": [
+        -2.0,
+        -0.7
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "LOUNGE",
+       "to": "GYM"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "G.GYM.N",
+     "kind": "glass",
+     "rect": [
+      3.26,
+      -0.46,
+      8.75,
+      -0.34
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "STAIR",
+     "name": "樓梯間",
+     "rects": [
+      [
+       -8.75,
+       -0.49,
+       -5.35,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 24.62,
+     "area_ping": 7.45,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_A",
+     "name": "電梯A",
+     "rects": [
+      [
+       -3.0,
+       3.75,
+       -0.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_B",
+     "name": "電梯B",
+     "rects": [
+      [
+       0.2,
+       3.75,
+       3.0,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "MEP",
+     "name": "設備管道間",
+     "rects": [
+      [
+       -5.15,
+       3.75,
+       -3.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 5.85,
+     "area_ping": 1.77,
+     "target_ping": null
+    },
+    {
+     "id": "WC",
+     "name": "公共衛浴（無障礙）",
+     "rects": [
+      [
+       3.2,
+       4.01,
+       5.54,
+       6.75
+      ]
+     ],
+     "use": "wc",
+     "unit": null,
+     "area_m2": 6.41,
+     "area_ping": 1.94,
+     "target_ping": null
+    },
+    {
+     "id": "CHANGE",
+     "name": "更衣室",
+     "rects": [
+      [
+       5.66,
+       4.01,
+       8.75,
+       6.75
+      ]
+     ],
+     "use": "service",
+     "unit": null,
+     "area_m2": 8.47,
+     "area_ping": 2.56,
+     "target_ping": null
+    },
+    {
+     "id": "CORR_E",
+     "name": "東側公共走廊",
+     "rects": [
+      [
+       3.2,
+       1.35,
+       8.75,
+       3.89
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 14.1,
+     "area_ping": 4.26,
+     "target_ping": null
+    },
+    {
+     "id": "HALL",
+     "name": "公共電梯廳／走廊",
+     "rects": [
+      [
+       -5.15,
+       -0.5,
+       3.2,
+       3.55
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 33.82,
+     "area_ping": 10.23,
+     "target_ping": null
+    },
+    {
+     "id": "BILLIARD",
+     "name": "撞球區",
+     "rects": [
+      [
+       -8.75,
+       -6.75,
+       -2.9,
+       -2.3
+      ]
+     ],
+     "use": "recreation",
+     "unit": null,
+     "area_m2": 26.03,
+     "area_ping": 7.87,
+     "target_ping": null
+    },
+    {
+     "id": "CAFE",
+     "name": "咖啡吧／飲水區",
+     "rects": [
+      [
+       -8.75,
+       -2.3,
+       -5.15,
+       -0.69
+      ]
+     ],
+     "use": "recreation",
+     "unit": null,
+     "area_m2": 5.8,
+     "area_ping": 1.75,
+     "target_ping": null
+    },
+    {
+     "id": "LOUNGE",
+     "name": "沙發休憩／電視／電玩／輕食區",
+     "rects": [
+      [
+       -2.9,
+       -6.75,
+       3.14,
+       -0.5
+      ]
+     ],
+     "use": "recreation",
+     "unit": null,
+     "area_m2": 37.75,
+     "area_ping": 11.42,
+     "target_ping": null
+    },
+    {
+     "id": "GYM",
+     "name": "小型健身區",
+     "rects": [
+      [
+       3.26,
+       -6.75,
+       8.75,
+       -0.46
+      ]
+     ],
+     "use": "recreation",
+     "unit": null,
+     "area_m2": 34.53,
+     "area_ping": 10.45,
+     "target_ping": null
+    },
+    {
+     "id": "READING",
+     "name": "閱讀區",
+     "rects": [
+      [
+       3.2,
+       -0.34,
+       8.75,
+       1.35
+      ]
+     ],
+     "use": "recreation",
+     "unit": null,
+     "area_m2": 9.38,
+     "area_ping": 2.84,
+     "target_ping": null
+    },
+    {
+     "id": "TERRACE",
+     "name": "景觀露台",
+     "rects": [
+      [
+       -8.6,
+       -9.4,
+       8.6,
+       -7.0
+      ]
+     ],
+     "use": "terrace",
+     "unit": null,
+     "area_m2": 41.28,
+     "area_ping": 12.49,
+     "target_ping": null
+    }
+   ],
+   "furniture": [
+    {
+     "id": "BIL.TABLE",
+     "type": "BILLIARD_TABLE",
+     "rect": [
+      -7.07,
+      -5.185,
+      -4.53,
+      -3.915
+     ],
+     "h": 0.8,
+     "room": "BILLIARD",
+     "label": "撞球桌 2.54×1.27",
+     "clearance": [
+      {
+       "name": "cue_zone",
+       "rect": [
+        -8.57,
+        -6.685,
+        -3.03,
+        -2.415
+       ],
+       "need": 1.5
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.BIL.1",
+       "type": "ANCHOR_BILLIARD_TABLE",
+       "pos": [
+        -5.8,
+        -2.95
+       ],
+       "rot": 270,
+       "room": "BILLIARD",
+       "interaction": "play_billiards",
+       "required_clearance": 1.5,
+       "capacity": 2
+      },
+      {
+       "id": "ANC.BIL.2",
+       "type": "ANCHOR_BILLIARD_TABLE",
+       "pos": [
+        -5.8,
+        -6.15
+       ],
+       "rot": 90,
+       "room": "BILLIARD",
+       "interaction": "play_billiards",
+       "required_clearance": 1.5,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "CAFE.COUNTER",
+     "type": "COFFEE_COUNTER",
+     "rect": [
+      -8.6,
+      -1.29,
+      -5.55,
+      -0.69
+     ],
+     "h": 0.95,
+     "room": "CAFE",
+     "label": "咖啡吧台＋飲水機",
+     "clearance": [
+      {
+       "name": "queue",
+       "rect": [
+        -8.6,
+        -2.3,
+        -5.55,
+        -1.29
+       ],
+       "need": 1.0
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.CAFE.COFFEE",
+       "type": "ANCHOR_COFFEE_MACHINE",
+       "pos": [
+        -7.6,
+        -1.75
+       ],
+       "rot": 90,
+       "room": "CAFE",
+       "interaction": "make_coffee",
+       "required_clearance": 1.0,
+       "capacity": 2
+      },
+      {
+       "id": "ANC.CAFE.WATER",
+       "type": "ANCHOR_COFFEE_MACHINE",
+       "pos": [
+        -6.1,
+        -1.75
+       ],
+       "rot": 90,
+       "room": "CAFE",
+       "interaction": "drink_water",
+       "required_clearance": 1.0,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.SOFA",
+     "type": "SOFA",
+     "rect": [
+      -1.3,
+      -3.4,
+      1.3,
+      -2.5
+     ],
+     "h": 0.8,
+     "room": "LOUNGE",
+     "label": "電視沙發",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.LNG.S1",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -0.65,
+        -2.75
+       ],
+       "rot": 270,
+       "room": "LOUNGE",
+       "interaction": "watch_tv",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.LNG.S2",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        0.65,
+        -2.75
+       ],
+       "rot": 270,
+       "room": "LOUNGE",
+       "interaction": "play_games",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.TABLE",
+     "type": "COFFEE_TABLE",
+     "rect": [
+      -0.6,
+      -4.4,
+      0.6,
+      -3.9
+     ],
+     "h": 0.4,
+     "room": "LOUNGE",
+     "label": "茶几",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.TV",
+     "type": "TV_UNIT",
+     "rect": [
+      -1.4,
+      -6.75,
+      1.4,
+      -6.35
+     ],
+     "h": 0.6,
+     "room": "LOUNGE",
+     "label": "電視櫃＋電視＋遊戲主機",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.LNG.TV",
+       "type": "ANCHOR_TV",
+       "pos": [
+        0.0,
+        -6.0
+       ],
+       "rot": 90,
+       "room": "LOUNGE",
+       "interaction": "watch_tv",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.LNG.CONSOLE",
+       "type": "ANCHOR_GAME_CONSOLE",
+       "pos": [
+        0.9,
+        -6.0
+       ],
+       "rot": 90,
+       "room": "LOUNGE",
+       "interaction": "play_games",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.ARCADE1",
+     "type": "ARCADE",
+     "rect": [
+      -2.75,
+      -1.6,
+      -2.05,
+      -0.85
+     ],
+     "h": 1.8,
+     "room": "LOUNGE",
+     "label": "街機",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.ARCADE1",
+       "type": "ANCHOR_GAME_CONSOLE",
+       "pos": [
+        -2.4,
+        -2.0
+       ],
+       "rot": 90,
+       "room": "LOUNGE",
+       "interaction": "play_arcade",
+       "required_clearance": 0.8,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.BISTRO1",
+     "type": "BISTRO_TABLE",
+     "rect": [
+      -2.6,
+      -5.5,
+      -1.8,
+      -4.7
+     ],
+     "h": 0.75,
+     "room": "LOUNGE",
+     "label": "輕食桌",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.BISTRO1",
+       "type": "ANCHOR_DINING_TABLE",
+       "pos": [
+        -2.2,
+        -4.3
+       ],
+       "rot": 270,
+       "room": "LOUNGE",
+       "interaction": "eat",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "GYM.TREAD",
+     "type": "TREADMILL",
+     "rect": [
+      7.75,
+      -6.55,
+      8.6,
+      -4.55
+     ],
+     "h": 1.4,
+     "room": "GYM",
+     "label": "跑步機",
+     "clearance": [
+      {
+       "name": "rear_safety",
+       "rect": [
+        7.75,
+        -4.55,
+        8.6,
+        -3.55
+       ],
+       "need": 1.0
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.GYM.TREAD",
+       "type": "ANCHOR_GYM_EQUIPMENT",
+       "pos": [
+        8.17,
+        -5.6
+       ],
+       "rot": 270,
+       "room": "GYM",
+       "interaction": "run",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "GYM.BIKE",
+     "type": "SPIN_BIKE",
+     "rect": [
+      5.9,
+      -6.45,
+      6.5,
+      -5.25
+     ],
+     "h": 1.1,
+     "room": "GYM",
+     "label": "飛輪",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.GYM.BIKE",
+       "type": "ANCHOR_GYM_EQUIPMENT",
+       "pos": [
+        6.2,
+        -5.85
+       ],
+       "rot": 90,
+       "room": "GYM",
+       "interaction": "cycle",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "GYM.RACK",
+     "type": "DUMBBELL_RACK",
+     "rect": [
+      8.15,
+      -2.8,
+      8.75,
+      -1.3
+     ],
+     "h": 0.9,
+     "room": "GYM",
+     "label": "啞鈴架",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.GYM.WEIGHTS",
+       "type": "ANCHOR_GYM_EQUIPMENT",
+       "pos": [
+        7.3,
+        -2.05
+       ],
+       "rot": 0,
+       "room": "GYM",
+       "interaction": "lift_weights",
+       "required_clearance": 1.2,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "GYM.BENCH",
+     "type": "WEIGHT_BENCH",
+     "rect": [
+      4.3,
+      -3.2,
+      5.5,
+      -2.8
+     ],
+     "h": 0.45,
+     "room": "GYM",
+     "label": "重量訓練椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "READ.SHELF",
+     "type": "BOOKSHELF",
+     "rect": [
+      8.35,
+      -0.3,
+      8.75,
+      1.3
+     ],
+     "h": 2.0,
+     "room": "READING",
+     "label": "書架（東牆）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "READ.CHAIR1",
+     "type": "ARMCHAIR",
+     "rect": [
+      5.0,
+      -0.25,
+      5.8,
+      0.55
+     ],
+     "h": 0.8,
+     "room": "READING",
+     "label": "閱讀椅（面向北側走廊）",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.READ.1",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        5.4,
+        0.15
+       ],
+       "rot": 90,
+       "room": "READING",
+       "interaction": "read",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "READ.TABLE",
+     "type": "SIDE_TABLE",
+     "rect": [
+      6.05,
+      -0.15,
+      6.55,
+      0.35
+     ],
+     "h": 0.5,
+     "room": "READING",
+     "label": "邊桌",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "READ.CHAIR2",
+     "type": "ARMCHAIR",
+     "rect": [
+      6.8,
+      -0.25,
+      7.6,
+      0.55
+     ],
+     "h": 0.8,
+     "room": "READING",
+     "label": "閱讀椅（面向北側走廊）",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.READ.2",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        7.2,
+        0.15
+       ],
+       "rot": 90,
+       "room": "READING",
+       "interaction": "read",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WC.FIX",
+     "type": "WC_FIXTURES",
+     "rect": [
+      3.4,
+      5.9,
+      5.4,
+      6.75
+     ],
+     "h": 0.9,
+     "room": "WC",
+     "label": "洗手台＋馬桶",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "CHANGE.LOCKER",
+     "type": "LOCKERS",
+     "rect": [
+      5.8,
+      6.25,
+      8.6,
+      6.75
+     ],
+     "h": 2.0,
+     "room": "CHANGE",
+     "label": "置物櫃＋淋浴",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.F2.1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -2.85,
+      -6.7,
+      -1.95,
+      -5.8
+     ],
+     "h": 2.0,
+     "room": "LOUNGE",
+     "label": "植栽占位（龜背芋）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "龜背芋",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.F2.2",
+     "type": "PLANT_PROXY",
+     "rect": [
+      2.25,
+      -3.8,
+      3.05,
+      -3.0
+     ],
+     "h": 2.2,
+     "room": "LOUNGE",
+     "label": "植栽占位（棕櫚）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "棕櫚",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.F2.3",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -5.05,
+      -2.25,
+      -4.35,
+      -1.55
+     ],
+     "h": 0.9,
+     "room": "CAFE",
+     "label": "植栽占位（蕨類）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "蕨類",
+     "plant_zone": "planter"
+    }
+   ],
+   "checks": [
+    {
+     "id": "C.LOBBY_DEPTH_A",
+     "name": "電梯A等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      -2.1,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LOBBY_DEPTH_B",
+     "name": "電梯B等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      1.1,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.STAIR_DOOR",
+     "name": "樓梯間入口淨寬",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 0.6,
+     "span": [
+      -5.25,
+      -5.25
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_A_DOOR",
+     "name": "電梯A門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": -1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_B_DOOR",
+     "name": "電梯B門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "R.HALL",
+     "name": "公共主走廊（電梯廳前）",
+     "kind": "public_corridor",
+     "need": 2.4,
+     "axis": "y",
+     "fixed": 1.0,
+     "span": [
+      -4.8,
+      2.9
+     ],
+     "note": ""
+    },
+    {
+     "id": "R.CORR_E",
+     "name": "東側公共走廊",
+     "kind": "public_corridor",
+     "need": 2.4,
+     "axis": "y",
+     "fixed": 2.6,
+     "span": [
+      3.4,
+      8.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "R.GYM_DOOR",
+     "name": "健身區入口",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": -1.35,
+     "span": [
+      3.2,
+      3.2
+     ],
+     "note": ""
+    },
+    {
+     "id": "R.BILLIARD_N",
+     "name": "撞球桌周圍操作空間（北）",
+     "kind": "billiard",
+     "need": 1.5,
+     "axis": "y",
+     "fixed": -3.2,
+     "span": [
+      -6.9,
+      -4.7
+     ],
+     "note": ""
+    },
+    {
+     "id": "R.BILLIARD_E",
+     "name": "撞球桌周圍操作空間（東）",
+     "kind": "billiard",
+     "need": 1.5,
+     "axis": "x",
+     "fixed": -4.0,
+     "span": [
+      -5.0,
+      -4.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "R.CAFE_QUEUE",
+     "name": "咖啡吧排隊區",
+     "kind": "secondary",
+     "need": 1.0,
+     "axis": "y",
+     "fixed": -1.8,
+     "span": [
+      -8.4,
+      -5.8
+     ],
+     "note": ""
+    }
+   ],
+   "paths": [
+    [
+     "電梯→咖啡吧",
+     "ELEVATOR_A_EXIT",
+     "ANC.CAFE.COFFEE"
+    ],
+    [
+     "電梯→休憩區",
+     "ELEVATOR_A_EXIT",
+     "ANC.LNG.S1"
+    ],
+    [
+     "電梯→電玩區",
+     "ELEVATOR_B_EXIT",
+     "ANC.ARCADE1"
+    ],
+    [
+     "電梯→撞球區",
+     "ELEVATOR_A_EXIT",
+     "ANC.BIL.1"
+    ],
+    [
+     "電梯→健身區",
+     "ELEVATOR_B_EXIT",
+     "ANC.GYM.WEIGHTS"
+    ],
+    [
+     "電梯→跑步機",
+     "ELEVATOR_B_EXIT",
+     "ANC.GYM.TREAD"
+    ],
+    [
+     "電梯→公共衛浴",
+     "ELEVATOR_B_EXIT",
+     "WC"
+    ],
+    [
+     "電梯→更衣室",
+     "ELEVATOR_B_EXIT",
+     "CHANGE"
+    ],
+    [
+     "電梯→閱讀區",
+     "ELEVATOR_B_EXIT",
+     "ANC.READ.2"
+    ],
+    [
+     "電梯→露台",
+     "ELEVATOR_A_EXIT",
+     "TERRACE"
+    ],
+    [
+     "樓梯→咖啡吧",
+     "STAIR_EXIT",
+     "ANC.CAFE.WATER"
+    ]
+   ],
+   "points": {},
+   "terraces": [
+    {
+     "id": "TERRACE",
+     "name": "景觀露台",
+     "rect": [
+      -8.6,
+      -9.4,
+      8.6,
+      -7.0
+     ],
+     "rail_h": 1.1,
+     "door": "D.TERRACE"
+    }
+   ],
+   "humans": [
+    {
+     "pos": [
+      2.75,
+      3.1
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      1.9,
+      -1.6
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      6.6,
+      -4.0
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    }
+   ]
+  },
+  "OFFICE": {
+   "walls": [
+    {
+     "id": "CORE.STAIR.E",
+     "kind": "core",
+     "rect": [
+      -5.35,
+      -0.69,
+      -5.15,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.STAIR",
+       "type": "door",
+       "center": 0.6,
+       "clear": 1.2,
+       "rough": [
+        -0.05,
+        1.25
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "STAIR",
+       "to": "HALL"
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.STAIR.S",
+     "kind": "core",
+     "rect": [
+      -8.75,
+      -0.69,
+      -5.15,
+      -0.49
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.W",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      -3.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.E",
+     "kind": "core",
+     "rect": [
+      3.0,
+      3.55,
+      3.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.S",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.LIFT.A",
+       "type": "lift_door",
+       "center": -1.6,
+       "clear": 1.2,
+       "rough": [
+        -2.25,
+        -0.95
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      },
+      {
+       "id": "D.LIFT.B",
+       "type": "lift_door",
+       "center": 1.6,
+       "clear": 1.2,
+       "rough": [
+        0.95,
+        2.25
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.MID",
+     "kind": "core",
+     "rect": [
+      -0.2,
+      3.75,
+      0.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.MEP.S",
+     "kind": "core",
+     "rect": [
+      -5.15,
+      3.55,
+      -3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.MEP",
+       "type": "service_door",
+       "center": -4.25,
+       "clear": 0.8,
+       "rough": [
+        -4.7,
+        -3.8
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.FRONT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -7.0,
+      9.0,
+      -6.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.F1",
+       "type": "window",
+       "rough": [
+        -8.5,
+        -4.8
+       ],
+       "sill": 0.0,
+       "head": 3.0
+      },
+      {
+       "id": "W.F2",
+       "type": "window",
+       "rough": [
+        -4.4,
+        6.9
+       ],
+       "sill": 0.0,
+       "head": 3.0
+      },
+      {
+       "id": "D.TERRACE",
+       "type": "door",
+       "center": 7.8,
+       "clear": 1.2,
+       "rough": [
+        7.15,
+        8.45
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.6,
+       "frm": "OPEN",
+       "to": "TERRACE"
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_FRONT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.BACK",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      6.75,
+      9.0,
+      7.0
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.B1",
+       "type": "window",
+       "rough": [
+        6.0,
+        8.5
+       ],
+       "sill": 1.2,
+       "head": 2.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_BACK",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.LEFT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -6.75,
+      -8.75,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.L1",
+       "type": "window",
+       "rough": [
+        -6.4,
+        -3.2
+       ],
+       "sill": 0.45,
+       "head": 2.9
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_LEFT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.RIGHT",
+     "kind": "ext",
+     "rect": [
+      8.75,
+      -6.75,
+      9.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.R1",
+       "type": "window",
+       "rough": [
+        -6.4,
+        0.9
+       ],
+       "sill": 0.0,
+       "head": 3.0
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_RIGHT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.SVC.S",
+     "kind": "partition",
+     "rect": [
+      3.2,
+      3.89,
+      8.75,
+      4.01
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.WC",
+       "type": "door",
+       "center": 4.4,
+       "clear": 0.9,
+       "rough": [
+        3.9,
+        4.9
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "CORR_E",
+       "to": "WC"
+      },
+      {
+       "id": "D.PANTRY",
+       "type": "opening",
+       "center": 7.2,
+       "clear": 1.4,
+       "rough": [
+        6.45,
+        7.95
+       ],
+       "swing": "none",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "CORR_E",
+       "to": "PANTRY"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.SVC.MID",
+     "kind": "partition",
+     "rect": [
+      5.54,
+      4.01,
+      5.66,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "G.MEET.E",
+     "kind": "glass",
+     "rect": [
+      -4.66,
+      -6.75,
+      -4.54,
+      -2.54
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.MEET",
+       "type": "door",
+       "center": -3.3,
+       "clear": 1.0,
+       "rough": [
+        -3.85,
+        -2.75
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "OPEN",
+       "to": "MEETING"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.MEET.N",
+     "kind": "partition",
+     "rect": [
+      -8.75,
+      -2.66,
+      -4.54,
+      -2.54
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "P.FOCUS.E",
+     "kind": "partition",
+     "rect": [
+      -5.27,
+      -2.54,
+      -5.15,
+      -0.69
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.FOCUS",
+       "type": "door",
+       "center": -1.6,
+       "clear": 0.9,
+       "rough": [
+        -2.1,
+        -1.1
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "OPEN",
+       "to": "FOCUS"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "STAIR",
+     "name": "樓梯間",
+     "rects": [
+      [
+       -8.75,
+       -0.49,
+       -5.35,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 24.62,
+     "area_ping": 7.45,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_A",
+     "name": "電梯A",
+     "rects": [
+      [
+       -3.0,
+       3.75,
+       -0.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_B",
+     "name": "電梯B",
+     "rects": [
+      [
+       0.2,
+       3.75,
+       3.0,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "MEP",
+     "name": "設備管道間",
+     "rects": [
+      [
+       -5.15,
+       3.75,
+       -3.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 5.85,
+     "area_ping": 1.77,
+     "target_ping": null
+    },
+    {
+     "id": "WC",
+     "name": "公共衛浴（無障礙）",
+     "rects": [
+      [
+       3.2,
+       4.01,
+       5.54,
+       6.75
+      ]
+     ],
+     "use": "wc",
+     "unit": null,
+     "area_m2": 6.41,
+     "area_ping": 1.94,
+     "target_ping": null
+    },
+    {
+     "id": "PANTRY",
+     "name": "茶水間",
+     "rects": [
+      [
+       5.66,
+       4.01,
+       8.75,
+       6.75
+      ]
+     ],
+     "use": "service",
+     "unit": null,
+     "area_m2": 8.47,
+     "area_ping": 2.56,
+     "target_ping": null
+    },
+    {
+     "id": "CORR_E",
+     "name": "東側公共走廊",
+     "rects": [
+      [
+       3.2,
+       1.35,
+       8.75,
+       3.89
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 14.1,
+     "area_ping": 4.26,
+     "target_ping": null
+    },
+    {
+     "id": "HALL",
+     "name": "公共電梯廳／主走廊",
+     "rects": [
+      [
+       -5.15,
+       -0.5,
+       3.2,
+       3.55
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 33.82,
+     "area_ping": 10.23,
+     "target_ping": null
+    },
+    {
+     "id": "MEETING",
+     "name": "玻璃會議室（6人）",
+     "rects": [
+      [
+       -8.75,
+       -6.75,
+       -4.66,
+       -2.66
+      ]
+     ],
+     "use": "meeting",
+     "unit": null,
+     "area_m2": 16.73,
+     "area_ping": 5.06,
+     "target_ping": null
+    },
+    {
+     "id": "FOCUS",
+     "name": "專注工作室",
+     "rects": [
+      [
+       -8.75,
+       -2.54,
+       -5.27,
+       -0.69
+      ]
+     ],
+     "use": "focus",
+     "unit": null,
+     "area_m2": 6.44,
+     "area_ping": 1.95,
+     "target_ping": null
+    },
+    {
+     "id": "OPEN",
+     "name": "開放辦公區（6 組員座位＋2 訪客座位）",
+     "rects": [
+      [
+       -4.54,
+       -6.75,
+       8.75,
+       -0.5
+      ]
+     ],
+     "use": "office",
+     "unit": null,
+     "area_m2": 83.06,
+     "area_ping": 25.13,
+     "target_ping": null
+    },
+    {
+     "id": "COLLAB",
+     "name": "小型開放協作區",
+     "rects": [
+      [
+       3.2,
+       -0.5,
+       8.75,
+       1.35
+      ]
+     ],
+     "use": "office",
+     "unit": null,
+     "area_m2": 10.27,
+     "area_ping": 3.11,
+     "target_ping": null
+    },
+    {
+     "id": "LOUNGE",
+     "name": "休憩區",
+     "rects": [
+      [
+       -3.2,
+       -6.75,
+       -0.4,
+       -4.4
+      ]
+     ],
+     "use": "office",
+     "unit": null,
+     "area_m2": 6.58,
+     "area_ping": 1.99,
+     "target_ping": null
+    },
+    {
+     "id": "TERRACE",
+     "name": "景觀露台",
+     "rects": [
+      [
+       2.0,
+       -9.4,
+       8.6,
+       -7.0
+      ]
+     ],
+     "use": "terrace",
+     "unit": null,
+     "area_m2": 15.84,
+     "area_ping": 4.79,
+     "target_ping": null
+    }
+   ],
+   "furniture": [
+    {
+     "id": "DSK.N1",
+     "type": "DESK",
+     "rect": [
+      1.5,
+      -3.4,
+      2.9,
+      -2.7
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "組長座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        1.5,
+        -1.9,
+        2.9,
+        -0.7
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.N1",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        2.2,
+        -2.3
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "lead_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.N1.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        2.2,
+        -1.55
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.N1.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      1.9,
+      -2.6,
+      2.5,
+      -2.0
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.S1",
+     "type": "DESK",
+     "rect": [
+      1.5,
+      -4.1,
+      2.9,
+      -3.4
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "組長座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        1.5,
+        -6.1,
+        2.9,
+        -4.9
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.S1",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        2.2,
+        -4.5
+       ],
+       "rot": 90,
+       "room": "OPEN",
+       "interaction": "lead_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.S1.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        2.2,
+        -5.25
+       ],
+       "rot": 90,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.S1.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      1.9,
+      -4.8,
+      2.5,
+      -4.2
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.N2",
+     "type": "DESK",
+     "rect": [
+      2.9,
+      -3.4,
+      4.3,
+      -2.7
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "組員座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        2.9,
+        -1.9,
+        4.3,
+        -0.7
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.N2",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        3.6,
+        -2.3
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "agent_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.N2.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        3.6,
+        -1.55
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.N2.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      3.3,
+      -2.6,
+      3.9,
+      -2.0
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.S2",
+     "type": "DESK",
+     "rect": [
+      2.9,
+      -4.1,
+      4.3,
+      -3.4
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "組員座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        2.9,
+        -6.1,
+        4.3,
+        -4.9
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.S2",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        3.6,
+        -4.5
+       ],
+       "rot": 90,
+       "room": "OPEN",
+       "interaction": "agent_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.S2.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        3.6,
+        -5.25
+       ],
+       "rot": 90,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.S2.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      3.3,
+      -4.8,
+      3.9,
+      -4.2
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.N3",
+     "type": "DESK",
+     "rect": [
+      4.3,
+      -3.4,
+      5.7,
+      -2.7
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "組員座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        4.3,
+        -1.9,
+        5.7,
+        -0.7
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.N3",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        5.0,
+        -2.3
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "agent_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.N3.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        5.0,
+        -1.55
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.N3.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      4.7,
+      -2.6,
+      5.3,
+      -2.0
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.S3",
+     "type": "DESK",
+     "rect": [
+      4.3,
+      -4.1,
+      5.7,
+      -3.4
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "組員座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        4.3,
+        -6.1,
+        5.7,
+        -4.9
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.S3",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        5.0,
+        -4.5
+       ],
+       "rot": 90,
+       "room": "OPEN",
+       "interaction": "agent_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.S3.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        5.0,
+        -5.25
+       ],
+       "rot": 90,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.S3.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      4.7,
+      -4.8,
+      5.3,
+      -4.2
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.V1",
+     "type": "DESK",
+     "rect": [
+      -2.9,
+      -3.4,
+      -1.5,
+      -2.7
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "跨專案訪客座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        -2.9,
+        -1.9,
+        -1.5,
+        -0.7
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.V1",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        -2.2,
+        -2.3
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "visitor_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.V1.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -2.2,
+        -1.55
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.V1.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      -2.5,
+      -2.6,
+      -1.9,
+      -2.0
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.V2",
+     "type": "DESK",
+     "rect": [
+      -1.5,
+      -3.4,
+      -0.1,
+      -2.7
+     ],
+     "h": 0.75,
+     "room": "OPEN",
+     "label": "跨專案訪客座位",
+     "clearance": [
+      {
+       "name": "chair_back",
+       "rect": [
+        -1.5,
+        -1.9,
+        -0.1,
+        -0.7
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.DSK.V2",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        -0.8,
+        -2.3
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "visitor_work",
+       "required_clearance": 1.2,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.DSK.V2.STAND",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -0.8,
+        -1.55
+       ],
+       "rot": 270,
+       "room": "OPEN",
+       "interaction": "stand_up",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "DSK.V2.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      -1.1,
+      -2.6,
+      -0.5,
+      -2.0
+     ],
+     "h": 0.95,
+     "room": "OPEN",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "MEET.TABLE",
+     "type": "MEETING_TABLE",
+     "rect": [
+      -7.7,
+      -5.2,
+      -5.7,
+      -4.2
+     ],
+     "h": 0.75,
+     "room": "MEETING",
+     "label": "6 人會議桌",
+     "clearance": [
+      {
+       "name": "chairs",
+       "rect": [
+        -7.7,
+        -5.95,
+        -5.7,
+        -3.45
+       ],
+       "need": 0.0
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.MEET.0",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -7.35,
+        -5.6
+       ],
+       "rot": 90,
+       "room": "MEETING",
+       "interaction": "meeting",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.MEET.1",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -6.7,
+        -5.6
+       ],
+       "rot": 90,
+       "room": "MEETING",
+       "interaction": "meeting",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.MEET.2",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -6.05,
+        -5.6
+       ],
+       "rot": 90,
+       "room": "MEETING",
+       "interaction": "meeting",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.MEET.3",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -7.35,
+        -3.8
+       ],
+       "rot": 270,
+       "room": "MEETING",
+       "interaction": "meeting",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.MEET.4",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -6.7,
+        -3.8
+       ],
+       "rot": 270,
+       "room": "MEETING",
+       "interaction": "meeting",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.MEET.5",
+       "type": "ANCHOR_CHAIR",
+       "pos": [
+        -6.05,
+        -3.8
+       ],
+       "rot": 270,
+       "room": "MEETING",
+       "interaction": "meeting",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "MEET.SCREEN",
+     "type": "DISPLAY",
+     "rect": [
+      -8.75,
+      -5.4,
+      -8.6,
+      -4.0
+     ],
+     "h": 1.6,
+     "room": "MEETING",
+     "label": "會議螢幕",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "FOCUS.DESK",
+     "type": "DESK",
+     "rect": [
+      -8.75,
+      -2.4,
+      -7.35,
+      -1.7
+     ],
+     "h": 0.75,
+     "room": "FOCUS",
+     "label": "專注工作桌",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.FOCUS",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        -7.0,
+        -2.05
+       ],
+       "rot": 180,
+       "room": "FOCUS",
+       "interaction": "focus_work",
+       "required_clearance": 1.0,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.SOFA",
+     "type": "SOFA",
+     "rect": [
+      -2.9,
+      -6.6,
+      -0.7,
+      -5.75
+     ],
+     "h": 0.8,
+     "room": "LOUNGE",
+     "label": "休憩沙發",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.LNG.1",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -2.3,
+        -5.9
+       ],
+       "rot": 90,
+       "room": "LOUNGE",
+       "interaction": "rest",
+       "required_clearance": 0.6,
+       "capacity": 1
+      },
+      {
+       "id": "ANC.LNG.2",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -1.3,
+        -5.9
+       ],
+       "rot": 90,
+       "room": "LOUNGE",
+       "interaction": "rest",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "LNG.TABLE",
+     "type": "COFFEE_TABLE",
+     "rect": [
+      -2.3,
+      -5.2,
+      -1.3,
+      -4.75
+     ],
+     "h": 0.4,
+     "room": "LOUNGE",
+     "label": "茶几",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "COL.TABLE",
+     "type": "HIGH_TABLE",
+     "rect": [
+      5.0,
+      0.0,
+      7.0,
+      0.8
+     ],
+     "h": 1.05,
+     "room": "COLLAB",
+     "label": "協作高桌＋白板",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.COL.1",
+       "type": "ANCHOR_DESK",
+       "pos": [
+        6.0,
+        -0.3
+       ],
+       "rot": 90,
+       "room": "COLLAB",
+       "interaction": "collaborate",
+       "required_clearance": 0.8,
+       "capacity": 4
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "COL.BOARD",
+     "type": "WHITEBOARD",
+     "rect": [
+      3.4,
+      -0.45,
+      4.6,
+      -0.35
+     ],
+     "h": 1.9,
+     "room": "COLLAB",
+     "label": "白板",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PANTRY.COUNTER",
+     "type": "KITCHEN_COUNTER",
+     "rect": [
+      5.8,
+      6.15,
+      8.75,
+      6.75
+     ],
+     "h": 0.9,
+     "room": "PANTRY",
+     "label": "茶水間流理台",
+     "clearance": [
+      {
+       "name": "work_aisle",
+       "rect": [
+        5.8,
+        4.95,
+        8.75,
+        6.15
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.PANTRY",
+       "type": "ANCHOR_COFFEE_MACHINE",
+       "pos": [
+        7.0,
+        5.6
+       ],
+       "rot": 90,
+       "room": "PANTRY",
+       "interaction": "make_coffee",
+       "required_clearance": 1.0,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "WC.FIX",
+     "type": "WC_FIXTURES",
+     "rect": [
+      3.4,
+      5.9,
+      5.4,
+      6.75
+     ],
+     "h": 0.9,
+     "room": "WC",
+     "label": "洗手台＋馬桶",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PRINT",
+     "type": "PRINTER",
+     "rect": [
+      7.9,
+      -1.7,
+      8.75,
+      -0.9
+     ],
+     "h": 1.1,
+     "room": "OPEN",
+     "label": "事務機",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.OF.1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -4.3,
+      -6.55,
+      -3.7,
+      -5.95
+     ],
+     "h": 1.2,
+     "room": "OPEN",
+     "label": "植栽占位（虎尾蘭）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "虎尾蘭",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.OF.2",
+     "type": "PLANT_PROXY",
+     "rect": [
+      6.0,
+      -6.7,
+      6.8,
+      -5.9
+     ],
+     "h": 1.8,
+     "room": "OPEN",
+     "label": "植栽占位（橡膠樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "橡膠樹",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "PLT.OF.3",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -0.65,
+      -6.65,
+      -0.05,
+      -6.05
+     ],
+     "h": 1.4,
+     "room": "LOUNGE",
+     "label": "植栽占位（金錢樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "金錢樹",
+     "plant_zone": "planter"
+    }
+   ],
+   "checks": [
+    {
+     "id": "C.LOBBY_DEPTH_A",
+     "name": "電梯A等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      -2.1,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LOBBY_DEPTH_B",
+     "name": "電梯B等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      1.1,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.STAIR_DOOR",
+     "name": "樓梯間入口淨寬",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 0.6,
+     "span": [
+      -5.25,
+      -5.25
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_A_DOOR",
+     "name": "電梯A門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": -1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_B_DOOR",
+     "name": "電梯B門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.HALL",
+     "name": "公共主走廊（電梯廳前）",
+     "kind": "public_corridor",
+     "need": 2.4,
+     "axis": "y",
+     "fixed": 1.0,
+     "span": [
+      -4.8,
+      2.9
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.CORR_E",
+     "name": "東側公共走廊",
+     "kind": "public_corridor",
+     "need": 2.4,
+     "axis": "y",
+     "fixed": 2.6,
+     "span": [
+      3.4,
+      8.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.AISLE_W",
+     "name": "會議室前次要走道",
+     "kind": "secondary",
+     "need": 1.5,
+     "axis": "x",
+     "fixed": -3.9,
+     "span": [
+      -3.35,
+      -2.75
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.AISLE_V",
+     "name": "訪客座位與團隊座位間次要走道",
+     "kind": "secondary",
+     "need": 1.5,
+     "axis": "x",
+     "fixed": 0.7,
+     "span": [
+      -3.35,
+      -2.75
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.AISLE_E",
+     "name": "團隊座位東側次要走道",
+     "kind": "secondary",
+     "need": 1.5,
+     "axis": "x",
+     "fixed": 6.5,
+     "span": [
+      -4.05,
+      -2.75
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.CHAIR_N",
+     "name": "辦公椅後方通行（北列）",
+     "kind": "chair_back",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": -1.3,
+     "span": [
+      1.6,
+      5.6
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.CHAIR_S",
+     "name": "辦公椅後方通行（南列）",
+     "kind": "chair_back",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": -5.5,
+     "span": [
+      1.6,
+      5.6
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.MEET_DOOR",
+     "name": "會議室入口",
+     "kind": "door_meeting",
+     "need": 1.0,
+     "axis": "y",
+     "fixed": -3.3,
+     "span": [
+      -4.6,
+      -4.6
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.FOCUS_DOOR",
+     "name": "專注室入口",
+     "kind": "door_meeting",
+     "need": 0.9,
+     "axis": "y",
+     "fixed": -1.6,
+     "span": [
+      -5.21,
+      -5.21
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.WC_DOOR",
+     "name": "衛浴入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "x",
+     "fixed": 4.4,
+     "span": [
+      3.95,
+      3.95
+     ],
+     "note": ""
+    },
+    {
+     "id": "O.PANTRY",
+     "name": "茶水間操作通道",
+     "kind": "kitchen",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 5.5,
+     "span": [
+      6.0,
+      8.5
+     ],
+     "note": ""
+    }
+   ],
+   "paths": [
+    [
+     "電梯→DSK.N1",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.N1"
+    ],
+    [
+     "電梯→DSK.N2",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.N2"
+    ],
+    [
+     "電梯→DSK.N3",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.N3"
+    ],
+    [
+     "電梯→DSK.S1",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.S1"
+    ],
+    [
+     "電梯→DSK.S2",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.S2"
+    ],
+    [
+     "電梯→DSK.S3",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.S3"
+    ],
+    [
+     "電梯→DSK.V1",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.V1"
+    ],
+    [
+     "電梯→DSK.V2",
+     "ELEVATOR_A_EXIT",
+     "ANC.DSK.V2"
+    ],
+    [
+     "DSK.N1→會議室",
+     "ANC.DSK.N1",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.N1→專注室",
+     "ANC.DSK.N1",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.N1→茶水間",
+     "ANC.DSK.N1",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.N1→衛浴",
+     "ANC.DSK.N1",
+     "WC"
+    ],
+    [
+     "DSK.N1→露台",
+     "ANC.DSK.N1",
+     "TERRACE"
+    ],
+    [
+     "DSK.N1→樓梯",
+     "ANC.DSK.N1",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.N2→會議室",
+     "ANC.DSK.N2",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.N2→專注室",
+     "ANC.DSK.N2",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.N2→茶水間",
+     "ANC.DSK.N2",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.N2→衛浴",
+     "ANC.DSK.N2",
+     "WC"
+    ],
+    [
+     "DSK.N2→露台",
+     "ANC.DSK.N2",
+     "TERRACE"
+    ],
+    [
+     "DSK.N2→樓梯",
+     "ANC.DSK.N2",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.N3→會議室",
+     "ANC.DSK.N3",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.N3→專注室",
+     "ANC.DSK.N3",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.N3→茶水間",
+     "ANC.DSK.N3",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.N3→衛浴",
+     "ANC.DSK.N3",
+     "WC"
+    ],
+    [
+     "DSK.N3→露台",
+     "ANC.DSK.N3",
+     "TERRACE"
+    ],
+    [
+     "DSK.N3→樓梯",
+     "ANC.DSK.N3",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.S1→會議室",
+     "ANC.DSK.S1",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.S1→專注室",
+     "ANC.DSK.S1",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.S1→茶水間",
+     "ANC.DSK.S1",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.S1→衛浴",
+     "ANC.DSK.S1",
+     "WC"
+    ],
+    [
+     "DSK.S1→露台",
+     "ANC.DSK.S1",
+     "TERRACE"
+    ],
+    [
+     "DSK.S1→樓梯",
+     "ANC.DSK.S1",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.S2→會議室",
+     "ANC.DSK.S2",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.S2→專注室",
+     "ANC.DSK.S2",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.S2→茶水間",
+     "ANC.DSK.S2",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.S2→衛浴",
+     "ANC.DSK.S2",
+     "WC"
+    ],
+    [
+     "DSK.S2→露台",
+     "ANC.DSK.S2",
+     "TERRACE"
+    ],
+    [
+     "DSK.S2→樓梯",
+     "ANC.DSK.S2",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.S3→會議室",
+     "ANC.DSK.S3",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.S3→專注室",
+     "ANC.DSK.S3",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.S3→茶水間",
+     "ANC.DSK.S3",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.S3→衛浴",
+     "ANC.DSK.S3",
+     "WC"
+    ],
+    [
+     "DSK.S3→露台",
+     "ANC.DSK.S3",
+     "TERRACE"
+    ],
+    [
+     "DSK.S3→樓梯",
+     "ANC.DSK.S3",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.V1→會議室",
+     "ANC.DSK.V1",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.V1→專注室",
+     "ANC.DSK.V1",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.V1→茶水間",
+     "ANC.DSK.V1",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.V1→衛浴",
+     "ANC.DSK.V1",
+     "WC"
+    ],
+    [
+     "DSK.V1→露台",
+     "ANC.DSK.V1",
+     "TERRACE"
+    ],
+    [
+     "DSK.V1→樓梯",
+     "ANC.DSK.V1",
+     "STAIR_EXIT"
+    ],
+    [
+     "DSK.V2→會議室",
+     "ANC.DSK.V2",
+     "ANC.MEET.0"
+    ],
+    [
+     "DSK.V2→專注室",
+     "ANC.DSK.V2",
+     "ANC.FOCUS"
+    ],
+    [
+     "DSK.V2→茶水間",
+     "ANC.DSK.V2",
+     "ANC.PANTRY"
+    ],
+    [
+     "DSK.V2→衛浴",
+     "ANC.DSK.V2",
+     "WC"
+    ],
+    [
+     "DSK.V2→露台",
+     "ANC.DSK.V2",
+     "TERRACE"
+    ],
+    [
+     "DSK.V2→樓梯",
+     "ANC.DSK.V2",
+     "STAIR_EXIT"
+    ],
+    [
+     "電梯B→協作區",
+     "ELEVATOR_B_EXIT",
+     "ANC.COL.1"
+    ],
+    [
+     "電梯→休憩區",
+     "ELEVATOR_B_EXIT",
+     "ANC.LNG.1"
+    ]
+   ],
+   "points": {},
+   "terraces": [
+    {
+     "id": "TERRACE",
+     "name": "景觀露台",
+     "rect": [
+      2.0,
+      -9.4,
+      8.6,
+      -7.0
+     ],
+     "rail_h": 1.1,
+     "door": "D.TERRACE"
+    }
+   ],
+   "desks": {
+    "lead": [
+     "DSK.N1",
+     "DSK.S1"
+    ],
+    "agent": [
+     "DSK.N2",
+     "DSK.N3",
+     "DSK.S2",
+     "DSK.S3"
+    ],
+    "visitor": [
+     "DSK.V1",
+     "DSK.V2"
+    ]
+   },
+   "humans": [
+    {
+     "pos": [
+      -2.75,
+      3.1
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      -6.4,
+      -3.1
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      6.0,
+      1.0
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      4.2,
+      5.0
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    }
+   ]
+  },
+  "RES": {
+   "walls": [
+    {
+     "id": "CORE.STAIR.E",
+     "kind": "core",
+     "rect": [
+      -5.35,
+      -0.69,
+      -5.15,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.STAIR",
+       "type": "door",
+       "center": 0.6,
+       "clear": 1.2,
+       "rough": [
+        -0.05,
+        1.25
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "STAIR",
+       "to": "HALL"
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.STAIR.S",
+     "kind": "core",
+     "rect": [
+      -8.75,
+      -0.69,
+      -5.15,
+      -0.49
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.W",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      -3.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.E",
+     "kind": "core",
+     "rect": [
+      3.0,
+      3.55,
+      3.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.S",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.LIFT.A",
+       "type": "lift_door",
+       "center": -1.6,
+       "clear": 1.2,
+       "rough": [
+        -2.25,
+        -0.95
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      },
+      {
+       "id": "D.LIFT.B",
+       "type": "lift_door",
+       "center": 1.6,
+       "clear": 1.2,
+       "rough": [
+        0.95,
+        2.25
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.MID",
+     "kind": "core",
+     "rect": [
+      -0.2,
+      3.75,
+      0.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.MEP.S",
+     "kind": "core",
+     "rect": [
+      -5.15,
+      3.55,
+      -3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.MEP",
+       "type": "service_door",
+       "center": -4.25,
+       "clear": 0.8,
+       "rough": [
+        -4.7,
+        -3.8
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.FRONT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -7.0,
+      9.0,
+      -6.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.A.BED",
+       "type": "window",
+       "rough": [
+        -8.4,
+        -4.4
+       ],
+       "sill": 0.45,
+       "head": 2.9
+      },
+      {
+       "id": "D.A.TERRACE",
+       "type": "door",
+       "center": -1.8,
+       "clear": 1.6,
+       "rough": [
+        -2.65,
+        -0.95
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.6,
+       "frm": "A.LIVING",
+       "to": "A.TERRACE"
+      },
+      {
+       "id": "W.A.LIV",
+       "type": "window",
+       "rough": [
+        -0.6,
+        2.8
+       ],
+       "sill": 0.0,
+       "head": 2.9
+      },
+      {
+       "id": "W.B.LIV",
+       "type": "window",
+       "rough": [
+        3.6,
+        8.5
+       ],
+       "sill": 0.0,
+       "head": 2.9
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_FRONT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.BACK",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      6.75,
+      9.0,
+      7.0
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "W.B.BED",
+       "type": "window",
+       "rough": [
+        3.6,
+        8.4
+       ],
+       "sill": 0.9,
+       "head": 2.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_BACK",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.LEFT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -6.75,
+      -8.75,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.A.BED2",
+       "type": "window",
+       "rough": [
+        -6.4,
+        -4.2
+       ],
+       "sill": 0.9,
+       "head": 2.6
+      },
+      {
+       "id": "W.A.BATH",
+       "type": "window",
+       "rough": [
+        -2.6,
+        -1.6
+       ],
+       "sill": 1.6,
+       "head": 2.4
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_LEFT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.RIGHT",
+     "kind": "ext",
+     "rect": [
+      8.75,
+      -6.75,
+      9.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "W.B.LIV2",
+       "type": "window",
+       "rough": [
+        -6.4,
+        -5.8
+       ],
+       "sill": 0.0,
+       "head": 2.9
+      },
+      {
+       "id": "D.B.TERRACE",
+       "type": "door",
+       "center": -4.6,
+       "clear": 1.6,
+       "rough": [
+        -5.45,
+        -3.75
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.6,
+       "frm": "B.LIVING",
+       "to": "B.TERRACE"
+      },
+      {
+       "id": "W.B.KIT",
+       "type": "window",
+       "rough": [
+        -3.0,
+        -1.6
+       ],
+       "sill": 1.0,
+       "head": 2.4
+      },
+      {
+       "id": "W.B.BED2",
+       "type": "window",
+       "rough": [
+        4.2,
+        6.2
+       ],
+       "sill": 0.9,
+       "head": 2.6
+      }
+     ],
+     "h": null,
+     "group": "WALL_EXTERIOR_RIGHT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "DM.HALL.S",
+     "kind": "demise",
+     "rect": [
+      -5.15,
+      -0.6,
+      3.1,
+      -0.4
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.A.ENTRY",
+       "type": "door",
+       "center": -3.4,
+       "clear": 1.0,
+       "rough": [
+        -3.95,
+        -2.85
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "HALL",
+       "to": "A.ENTRY"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "DM.AB",
+     "kind": "demise",
+     "rect": [
+      3.1,
+      -6.75,
+      3.3,
+      3.55
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.B.ENTRY",
+       "type": "door",
+       "center": 0.3,
+       "clear": 1.0,
+       "rough": [
+        -0.25,
+        0.85
+       ],
+       "swing": "+",
+       "hinge": "b",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "HALL",
+       "to": "B.ENTRY"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "A.P.BED.E",
+     "kind": "partition",
+     "rect": [
+      -4.06,
+      -6.75,
+      -3.94,
+      -3.24
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.A.BED",
+       "type": "door",
+       "center": -4.05,
+       "clear": 0.9,
+       "rough": [
+        -4.55,
+        -3.55
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "A.LIVING",
+       "to": "A.BED"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "A.P.BED.N",
+     "kind": "partition",
+     "rect": [
+      -8.75,
+      -3.36,
+      -4.06,
+      -3.24
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "A.P.BATH.E",
+     "kind": "partition",
+     "rect": [
+      -4.86,
+      -3.24,
+      -4.74,
+      -0.6
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.A.BATH",
+       "type": "door",
+       "center": -2.15,
+       "clear": 0.9,
+       "rough": [
+        -2.65,
+        -1.65
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "A.ENTRY",
+       "to": "A.BATH"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "A.G.SHOWER",
+     "kind": "glass",
+     "rect": [
+      -7.55,
+      -1.89,
+      -7.47,
+      -0.69
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": 2.1,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "B.P.BATH.S",
+     "kind": "partition",
+     "rect": [
+      3.3,
+      0.85,
+      7.02,
+      0.97
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "B.P.BATH.E",
+     "kind": "partition",
+     "rect": [
+      6.9,
+      0.97,
+      7.02,
+      3.53
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.B.BATH",
+       "type": "door",
+       "center": 2.3,
+       "clear": 0.9,
+       "rough": [
+        1.8,
+        2.8
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "B.HALLWAY",
+       "to": "B.BATH"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "B.P.BED.S",
+     "kind": "partition",
+     "rect": [
+      3.2,
+      3.53,
+      8.75,
+      3.65
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.B.BED",
+       "type": "door",
+       "center": 7.9,
+       "clear": 0.9,
+       "rough": [
+        7.4,
+        8.4
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "B.HALLWAY",
+       "to": "B.BED"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "B.G.SHOWER",
+     "kind": "glass",
+     "rect": [
+      4.5,
+      2.29,
+      4.58,
+      3.53
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": 2.1,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "STAIR",
+     "name": "樓梯間",
+     "rects": [
+      [
+       -8.75,
+       -0.49,
+       -5.35,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 24.62,
+     "area_ping": 7.45,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_A",
+     "name": "電梯A",
+     "rects": [
+      [
+       -3.0,
+       3.75,
+       -0.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_B",
+     "name": "電梯B",
+     "rects": [
+      [
+       0.2,
+       3.75,
+       3.0,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "MEP",
+     "name": "設備管道間",
+     "rects": [
+      [
+       -5.15,
+       3.75,
+       -3.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 5.85,
+     "area_ping": 1.77,
+     "target_ping": null
+    },
+    {
+     "id": "HALL",
+     "name": "住宅公共走廊／電梯廳",
+     "rects": [
+      [
+       -5.15,
+       -0.4,
+       3.1,
+       3.55
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 32.59,
+     "area_ping": 9.86,
+     "target_ping": null
+    },
+    {
+     "id": "A.ENTRY",
+     "name": "A戶 玄關＋收納＋室內通道",
+     "rects": [
+      [
+       -4.74,
+       -3.24,
+       -2.4,
+       -0.6
+      ]
+     ],
+     "use": "residence",
+     "unit": "A",
+     "area_m2": 6.18,
+     "area_ping": 1.87,
+     "target_ping": null
+    },
+    {
+     "id": "A.LIVING",
+     "name": "A戶 客廳",
+     "rects": [
+      [
+       -3.94,
+       -6.75,
+       3.1,
+       -3.24
+      ]
+     ],
+     "use": "residence",
+     "unit": "A",
+     "area_m2": 24.71,
+     "area_ping": 7.47,
+     "target_ping": 5.5
+    },
+    {
+     "id": "A.KITCHEN",
+     "name": "A戶 開放式廚房＋餐區",
+     "rects": [
+      [
+       -2.4,
+       -3.24,
+       3.1,
+       -0.6
+      ]
+     ],
+     "use": "residence",
+     "unit": "A",
+     "area_m2": 14.52,
+     "area_ping": 4.39,
+     "target_ping": 3.0
+    },
+    {
+     "id": "A.BED",
+     "name": "A戶 臥室",
+     "rects": [
+      [
+       -8.75,
+       -6.75,
+       -4.06,
+       -3.36
+      ]
+     ],
+     "use": "residence",
+     "unit": "A",
+     "area_m2": 15.9,
+     "area_ping": 4.81,
+     "target_ping": 5.0
+    },
+    {
+     "id": "A.BATH",
+     "name": "A戶 乾濕分離衛浴",
+     "rects": [
+      [
+       -8.75,
+       -3.24,
+       -5.15,
+       -0.69
+      ],
+      [
+       -5.15,
+       -3.24,
+       -4.86,
+       -0.6
+      ]
+     ],
+     "use": "residence",
+     "unit": "A",
+     "area_m2": 9.95,
+     "area_ping": 3.01,
+     "target_ping": 3.0
+    },
+    {
+     "id": "B.LIVING",
+     "name": "B戶 客廳",
+     "rects": [
+      [
+       3.3,
+       -6.75,
+       8.75,
+       -3.15
+      ]
+     ],
+     "use": "residence",
+     "unit": "B",
+     "area_m2": 19.62,
+     "area_ping": 5.94,
+     "target_ping": 5.5
+    },
+    {
+     "id": "B.KITCHEN",
+     "name": "B戶 開放式廚房＋餐區",
+     "rects": [
+      [
+       3.3,
+       -3.15,
+       8.75,
+       -1.05
+      ]
+     ],
+     "use": "residence",
+     "unit": "B",
+     "area_m2": 11.44,
+     "area_ping": 3.46,
+     "target_ping": 3.0
+    },
+    {
+     "id": "B.ENTRY",
+     "name": "B戶 玄關＋收納",
+     "rects": [
+      [
+       3.3,
+       -1.05,
+       8.75,
+       0.85
+      ]
+     ],
+     "use": "residence",
+     "unit": "B",
+     "area_m2": 10.36,
+     "area_ping": 3.13,
+     "target_ping": 1.5
+    },
+    {
+     "id": "B.HALLWAY",
+     "name": "B戶 室內通道",
+     "rects": [
+      [
+       7.02,
+       0.85,
+       8.75,
+       3.53
+      ]
+     ],
+     "use": "residence",
+     "unit": "B",
+     "area_m2": 4.64,
+     "area_ping": 1.4,
+     "target_ping": null
+    },
+    {
+     "id": "B.BATH",
+     "name": "B戶 乾濕分離衛浴",
+     "rects": [
+      [
+       3.3,
+       0.97,
+       6.9,
+       3.53
+      ]
+     ],
+     "use": "residence",
+     "unit": "B",
+     "area_m2": 9.22,
+     "area_ping": 2.79,
+     "target_ping": 3.0
+    },
+    {
+     "id": "B.BED",
+     "name": "B戶 臥室",
+     "rects": [
+      [
+       3.2,
+       3.65,
+       8.75,
+       6.75
+      ]
+     ],
+     "use": "residence",
+     "unit": "B",
+     "area_m2": 17.2,
+     "area_ping": 5.2,
+     "target_ping": 5.0
+    },
+    {
+     "id": "A.TERRACE",
+     "name": "A戶 私人大露台",
+     "rects": [
+      [
+       -8.4,
+       -9.4,
+       -0.1,
+       -7.0
+      ]
+     ],
+     "use": "terrace",
+     "unit": "A",
+     "area_m2": 19.92,
+     "area_ping": 6.03,
+     "target_ping": 6.0
+    },
+    {
+     "id": "B.TERRACE",
+     "name": "B戶 私人大露台",
+     "rects": [
+      [
+       9.0,
+       -6.6,
+       11.4,
+       1.7
+      ]
+     ],
+     "use": "terrace",
+     "unit": "B",
+     "area_m2": 19.92,
+     "area_ping": 6.03,
+     "target_ping": 6.0
+    }
+   ],
+   "furniture": [
+    {
+     "id": "A.SHOE",
+     "type": "SHOE_CABINET",
+     "rect": [
+      -4.74,
+      -1.5,
+      -4.34,
+      -0.6
+     ],
+     "h": 1.1,
+     "room": "A.ENTRY",
+     "label": "鞋櫃＋收納（距衛浴門 0.2 m）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BED.BED",
+     "type": "BED_DOUBLE",
+     "rect": [
+      -8.75,
+      -5.85,
+      -6.75,
+      -4.25
+     ],
+     "h": 0.55,
+     "room": "A.BED",
+     "label": "雙人床 1.6×2.0",
+     "clearance": [
+      {
+       "name": "bed_side_S",
+       "rect": [
+        -8.3,
+        -6.75,
+        -6.75,
+        -5.85
+       ],
+       "need": 0.8
+      },
+      {
+       "name": "bed_side_N",
+       "rect": [
+        -8.3,
+        -4.25,
+        -6.75,
+        -3.4
+       ],
+       "need": 0.8
+      },
+      {
+       "name": "bed_end",
+       "rect": [
+        -6.75,
+        -5.85,
+        -5.75,
+        -4.25
+       ],
+       "need": 1.0
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.A.BED",
+       "type": "ANCHOR_BED",
+       "pos": [
+        -7.75,
+        -5.05
+       ],
+       "rot": 0,
+       "room": "A.BED",
+       "interaction": "sleep",
+       "required_clearance": 0.8,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BED.NS1",
+     "type": "NIGHTSTAND",
+     "rect": [
+      -8.75,
+      -6.35,
+      -8.3,
+      -5.9
+     ],
+     "h": 0.5,
+     "room": "A.BED",
+     "label": "床頭櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BED.NS2",
+     "type": "NIGHTSTAND",
+     "rect": [
+      -8.75,
+      -4.2,
+      -8.3,
+      -3.75
+     ],
+     "h": 0.5,
+     "room": "A.BED",
+     "label": "床頭櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BED.WARD",
+     "type": "WARDROBE",
+     "rect": [
+      -5.6,
+      -6.75,
+      -4.1,
+      -6.15
+     ],
+     "h": 2.2,
+     "room": "A.BED",
+     "label": "衣櫃（南牆）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BED.DESK",
+     "type": "DESK",
+     "rect": [
+      -6.3,
+      -3.86,
+      -5.1,
+      -3.36
+     ],
+     "h": 0.75,
+     "room": "A.BED",
+     "label": "書桌／梳妝台",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BATH.SHOWER",
+     "type": "SHOWER",
+     "rect": [
+      -8.75,
+      -1.89,
+      -7.55,
+      -0.69
+     ],
+     "h": 0.05,
+     "room": "A.BATH",
+     "label": "淋浴間",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": false
+    },
+    {
+     "id": "A.BATH.WC",
+     "type": "TOILET",
+     "rect": [
+      -7.25,
+      -1.39,
+      -6.85,
+      -0.69
+     ],
+     "h": 0.8,
+     "room": "A.BATH",
+     "label": "馬桶",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BATH.VANITY",
+     "type": "VANITY",
+     "rect": [
+      -6.5,
+      -1.19,
+      -5.3,
+      -0.69
+     ],
+     "h": 0.85,
+     "room": "A.BATH",
+     "label": "洗手台＋鏡櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.BATH.TUB",
+     "type": "BATHTUB",
+     "rect": [
+      -8.75,
+      -3.24,
+      -7.05,
+      -2.49
+     ],
+     "h": 0.55,
+     "room": "A.BATH",
+     "label": "浴缸",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.KIT.COUNTER",
+     "type": "KITCHEN_COUNTER",
+     "rect": [
+      -1.6,
+      -1.2,
+      2.2,
+      -0.6
+     ],
+     "h": 0.9,
+     "room": "A.KITCHEN",
+     "label": "流理台＋電磁爐",
+     "clearance": [
+      {
+       "name": "work_aisle",
+       "rect": [
+        -1.6,
+        -2.4,
+        2.2,
+        -1.2
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.KIT.FRIDGE",
+     "type": "FRIDGE",
+     "rect": [
+      2.3,
+      -1.3,
+      3.1,
+      -0.6
+     ],
+     "h": 1.9,
+     "room": "A.KITCHEN",
+     "label": "冰箱",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.KIT.TABLE",
+     "type": "DINING_TABLE",
+     "rect": [
+      0.5,
+      -3.3,
+      1.7,
+      -2.5
+     ],
+     "h": 0.75,
+     "room": "A.KITCHEN",
+     "label": "餐桌",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.A.DINE",
+       "type": "ANCHOR_DINING_TABLE",
+       "pos": [
+        1.1,
+        -3.6
+       ],
+       "rot": 90,
+       "room": "A.KITCHEN",
+       "interaction": "eat",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.LIV.SOFA",
+     "type": "SOFA",
+     "rect": [
+      -0.4,
+      -6.2,
+      0.5,
+      -3.9
+     ],
+     "h": 0.8,
+     "room": "A.LIVING",
+     "label": "沙發",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.A.SOFA",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        0.3,
+        -5.05
+       ],
+       "rot": 0,
+       "room": "A.LIVING",
+       "interaction": "sit",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.LIV.TABLE",
+     "type": "COFFEE_TABLE",
+     "rect": [
+      1.0,
+      -5.5,
+      1.6,
+      -4.4
+     ],
+     "h": 0.4,
+     "room": "A.LIVING",
+     "label": "茶几",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "A.LIV.TV",
+     "type": "TV_UNIT",
+     "rect": [
+      2.7,
+      -6.0,
+      3.1,
+      -3.9
+     ],
+     "h": 0.6,
+     "room": "A.LIVING",
+     "label": "電視牆／電視櫃",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.A.TV",
+       "type": "ANCHOR_TV",
+       "pos": [
+        2.5,
+        -4.95
+       ],
+       "rot": 180,
+       "room": "A.LIVING",
+       "interaction": "watch_tv",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.A.1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -3.85,
+      -6.65,
+      -3.25,
+      -6.05
+     ],
+     "h": 1.6,
+     "room": "A.LIVING",
+     "label": "植栽占位（小型橄欖樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "小型橄欖樹",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "B.SHOE",
+     "type": "SHOE_CABINET",
+     "rect": [
+      4.4,
+      0.35,
+      5.7,
+      0.85
+     ],
+     "h": 1.1,
+     "room": "B.ENTRY",
+     "label": "鞋櫃＋收納（避開入口門扇）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.CLOSET",
+     "type": "STORAGE",
+     "rect": [
+      7.9,
+      -1.05,
+      8.75,
+      0.85
+     ],
+     "h": 2.2,
+     "room": "B.ENTRY",
+     "label": "儲藏櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.KIT.COUNTER",
+     "type": "KITCHEN_COUNTER",
+     "rect": [
+      3.3,
+      -3.1,
+      3.9,
+      -1.8
+     ],
+     "h": 0.9,
+     "room": "B.KITCHEN",
+     "label": "流理台＋電磁爐",
+     "clearance": [
+      {
+       "name": "work_aisle",
+       "rect": [
+        4.0,
+        -3.1,
+        5.2,
+        -1.05
+       ],
+       "need": 1.2
+      }
+     ],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.KIT.FRIDGE",
+     "type": "FRIDGE",
+     "rect": [
+      3.3,
+      -1.75,
+      4.0,
+      -1.08
+     ],
+     "h": 1.9,
+     "room": "B.KITCHEN",
+     "label": "冰箱",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.KIT.TABLE",
+     "type": "DINING_TABLE",
+     "rect": [
+      5.6,
+      -2.7,
+      6.8,
+      -1.9
+     ],
+     "h": 0.75,
+     "room": "B.KITCHEN",
+     "label": "餐桌／中島",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.B.DINE",
+       "type": "ANCHOR_DINING_TABLE",
+       "pos": [
+        6.2,
+        -1.6
+       ],
+       "rot": 270,
+       "room": "B.KITCHEN",
+       "interaction": "eat",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.LIV.SOFA",
+     "type": "SOFA",
+     "rect": [
+      4.6,
+      -6.6,
+      6.9,
+      -5.7
+     ],
+     "h": 0.8,
+     "room": "B.LIVING",
+     "label": "沙發",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.B.SOFA",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        5.75,
+        -5.85
+       ],
+       "rot": 90,
+       "room": "B.LIVING",
+       "interaction": "sit",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.LIV.TABLE",
+     "type": "COFFEE_TABLE",
+     "rect": [
+      5.2,
+      -5.1,
+      6.3,
+      -4.6
+     ],
+     "h": 0.4,
+     "room": "B.LIVING",
+     "label": "茶几",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.LIV.TV",
+     "type": "TV_UNIT",
+     "rect": [
+      4.4,
+      -3.55,
+      7.0,
+      -3.15
+     ],
+     "h": 0.6,
+     "room": "B.LIVING",
+     "label": "電視牆／電視櫃",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.B.TV",
+       "type": "ANCHOR_TV",
+       "pos": [
+        5.7,
+        -3.75
+       ],
+       "rot": 270,
+       "room": "B.LIVING",
+       "interaction": "watch_tv",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BATH.SHOWER",
+     "type": "SHOWER",
+     "rect": [
+      3.3,
+      2.33,
+      4.5,
+      3.53
+     ],
+     "h": 0.05,
+     "room": "B.BATH",
+     "label": "淋浴間",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": false
+    },
+    {
+     "id": "B.BATH.WC",
+     "type": "TOILET",
+     "rect": [
+      5.0,
+      2.83,
+      5.4,
+      3.53
+     ],
+     "h": 0.8,
+     "room": "B.BATH",
+     "label": "馬桶",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BATH.VANITY",
+     "type": "VANITY",
+     "rect": [
+      5.6,
+      3.03,
+      6.8,
+      3.53
+     ],
+     "h": 0.85,
+     "room": "B.BATH",
+     "label": "洗手台＋鏡櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BATH.TUB",
+     "type": "BATHTUB",
+     "rect": [
+      3.3,
+      0.97,
+      5.0,
+      1.72
+     ],
+     "h": 0.55,
+     "room": "B.BATH",
+     "label": "浴缸",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BED.BED",
+     "type": "BED_DOUBLE",
+     "rect": [
+      5.2,
+      4.75,
+      6.8,
+      6.75
+     ],
+     "h": 0.55,
+     "room": "B.BED",
+     "label": "雙人床 1.6×2.0",
+     "clearance": [
+      {
+       "name": "bed_side_W",
+       "rect": [
+        3.8,
+        4.75,
+        5.2,
+        6.3
+       ],
+       "need": 0.8
+      },
+      {
+       "name": "bed_side_E",
+       "rect": [
+        6.8,
+        4.75,
+        8.25,
+        6.3
+       ],
+       "need": 0.8
+      },
+      {
+       "name": "bed_end",
+       "rect": [
+        5.2,
+        3.65,
+        6.8,
+        4.75
+       ],
+       "need": 1.0
+      }
+     ],
+     "anchors": [
+      {
+       "id": "ANC.B.BED",
+       "type": "ANCHOR_BED",
+       "pos": [
+        6.0,
+        5.75
+       ],
+       "rot": 270,
+       "room": "B.BED",
+       "interaction": "sleep",
+       "required_clearance": 0.8,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BED.NS1",
+     "type": "NIGHTSTAND",
+     "rect": [
+      4.75,
+      6.3,
+      5.2,
+      6.75
+     ],
+     "h": 0.5,
+     "room": "B.BED",
+     "label": "床頭櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BED.NS2",
+     "type": "NIGHTSTAND",
+     "rect": [
+      6.8,
+      6.3,
+      7.25,
+      6.75
+     ],
+     "h": 0.5,
+     "room": "B.BED",
+     "label": "床頭櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BED.WARD",
+     "type": "WARDROBE",
+     "rect": [
+      3.2,
+      4.0,
+      3.8,
+      6.6
+     ],
+     "h": 2.2,
+     "room": "B.BED",
+     "label": "衣櫃",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "B.BED.DESK",
+     "type": "DESK",
+     "rect": [
+      8.25,
+      4.9,
+      8.75,
+      6.1
+     ],
+     "h": 0.75,
+     "room": "B.BED",
+     "label": "書桌／梳妝台",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.B.1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      8.0,
+      -6.6,
+      8.6,
+      -6.0
+     ],
+     "h": 1.6,
+     "room": "B.LIVING",
+     "label": "植栽占位（室內觀葉植物）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "室內觀葉植物",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "A.TER.CHAIRS",
+     "type": "OUTDOOR_SET",
+     "rect": [
+      -8.25,
+      -9.2,
+      -6.95,
+      -7.3
+     ],
+     "h": 0.75,
+     "room": "A.TERRACE",
+     "label": "戶外座椅＋茶几",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.A.TERRACE",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -6.6,
+        -8.25
+       ],
+       "rot": 180,
+       "room": "A.TERRACE",
+       "interaction": "rest",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.A.T1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -0.95,
+      -9.25,
+      -0.25,
+      -8.55
+     ],
+     "h": 1.2,
+     "room": "A.TERRACE",
+     "label": "植栽占位（露台灌木）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "露台灌木",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "B.TER.CHAIRS",
+     "type": "OUTDOOR_SET",
+     "rect": [
+      9.3,
+      0.15,
+      10.9,
+      1.5
+     ],
+     "h": 0.75,
+     "room": "B.TERRACE",
+     "label": "戶外座椅＋茶几",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.B.TERRACE",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        10.1,
+        -0.2
+       ],
+       "rot": 90,
+       "room": "B.TERRACE",
+       "interaction": "rest",
+       "required_clearance": 0.6,
+       "capacity": 1
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PLT.B.T1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      10.55,
+      -6.45,
+      11.25,
+      -5.75
+     ],
+     "h": 1.2,
+     "room": "B.TERRACE",
+     "label": "植栽占位（露台灌木）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "露台灌木",
+     "plant_zone": "planter"
+    }
+   ],
+   "checks": [
+    {
+     "id": "C.LOBBY_DEPTH_A",
+     "name": "電梯A等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      -2.1,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LOBBY_DEPTH_B",
+     "name": "電梯B等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      1.1,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.STAIR_DOOR",
+     "name": "樓梯間入口淨寬",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 0.6,
+     "span": [
+      -5.25,
+      -5.25
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_A_DOOR",
+     "name": "電梯A門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": -1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_B_DOOR",
+     "name": "電梯B門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "H.HALL",
+     "name": "住宅公共走廊（電梯廳前）",
+     "kind": "res_corridor",
+     "need": 2.4,
+     "axis": "y",
+     "fixed": 1.0,
+     "span": [
+      -4.9,
+      2.9
+     ],
+     "note": ""
+    },
+    {
+     "id": "H.A_DOOR",
+     "name": "A戶住宅入口",
+     "kind": "door_res",
+     "need": 1.0,
+     "axis": "x",
+     "fixed": -3.4,
+     "span": [
+      -0.5,
+      -0.5
+     ],
+     "note": ""
+    },
+    {
+     "id": "H.B_DOOR",
+     "name": "B戶住宅入口",
+     "kind": "door_res",
+     "need": 1.0,
+     "axis": "y",
+     "fixed": 0.3,
+     "span": [
+      3.2,
+      3.2
+     ],
+     "note": ""
+    },
+    {
+     "id": "H.B_DOOR_APPROACH",
+     "name": "B戶入口前走廊側淨寬",
+     "kind": "door_res",
+     "need": 1.0,
+     "axis": "y",
+     "fixed": 0.3,
+     "span": [
+      2.4,
+      3.0
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.PATH",
+     "name": "A戶主要室內通道（玄關→客廳）",
+     "kind": "res_main",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": -3.4,
+     "span": [
+      -3.0,
+      -1.8
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BATH_DOOR",
+     "name": "A戶衛浴入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "y",
+     "fixed": -2.15,
+     "span": [
+      -4.8,
+      -4.8
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BATH_APPROACH",
+     "name": "A戶衛浴門前（玄關側）淨寬",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "y",
+     "fixed": -2.15,
+     "span": [
+      -4.6,
+      -4.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BED_DOOR",
+     "name": "A戶臥室入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "y",
+     "fixed": -4.05,
+     "span": [
+      -4.0,
+      -4.0
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BED_SIDE_S",
+     "name": "A戶床側通行（南）",
+     "kind": "bed_side",
+     "need": 0.8,
+     "axis": "y",
+     "fixed": -6.3,
+     "span": [
+      -8.2,
+      -6.8
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BED_SIDE_N",
+     "name": "A戶床側通行（北）",
+     "kind": "bed_side",
+     "need": 0.8,
+     "axis": "y",
+     "fixed": -3.8,
+     "span": [
+      -8.2,
+      -6.8
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BED_END",
+     "name": "A戶床尾通行",
+     "kind": "bed_end",
+     "need": 1.0,
+     "axis": "x",
+     "fixed": -6.2,
+     "span": [
+      -5.6,
+      -4.5
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.BED_ENTRY",
+     "name": "A戶臥室門內通道（書桌與床尾區之間）",
+     "kind": "res_main",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": -4.05,
+     "span": [
+      -5.0,
+      -4.2
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.KITCHEN",
+     "name": "A戶廚房操作通道",
+     "kind": "kitchen",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": -1.8,
+     "span": [
+      -1.5,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.PATH",
+     "name": "B戶主要室內通道（玄關→臥室）",
+     "kind": "res_main",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 7.9,
+     "span": [
+      1.0,
+      3.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.BATH_DOOR",
+     "name": "B戶衛浴入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "y",
+     "fixed": 2.3,
+     "span": [
+      6.96,
+      6.96
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.BED_DOOR",
+     "name": "B戶臥室入口",
+     "kind": "door_bath",
+     "need": 0.9,
+     "axis": "x",
+     "fixed": 7.9,
+     "span": [
+      3.59,
+      3.59
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.BED_SIDE_W",
+     "name": "B戶床側通行（西）",
+     "kind": "bed_side",
+     "need": 0.8,
+     "axis": "x",
+     "fixed": 4.5,
+     "span": [
+      4.9,
+      6.2
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.BED_SIDE_E",
+     "name": "B戶床側通行（東）",
+     "kind": "bed_side",
+     "need": 0.8,
+     "axis": "x",
+     "fixed": 7.5,
+     "span": [
+      4.9,
+      6.2
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.BED_END",
+     "name": "B戶床尾通行",
+     "kind": "bed_end",
+     "need": 1.0,
+     "axis": "y",
+     "fixed": 4.2,
+     "span": [
+      5.3,
+      6.7
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.KITCHEN",
+     "name": "B戶廚房操作通道",
+     "kind": "kitchen",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 4.5,
+     "span": [
+      -3.0,
+      -1.9
+     ],
+     "note": ""
+    },
+    {
+     "id": "A.TERRACE",
+     "name": "A戶露台通行",
+     "kind": "terrace",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": -8.2,
+     "span": [
+      -6.6,
+      -0.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "B.TERRACE",
+     "name": "B戶露台通行",
+     "kind": "terrace",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 10.2,
+     "span": [
+      -6.2,
+      -0.2
+     ],
+     "note": ""
+    }
+   ],
+   "paths": [
+    [
+     "電梯→A戶",
+     "ELEVATOR_A_EXIT",
+     "A.ENTRY"
+    ],
+    [
+     "電梯→B戶",
+     "ELEVATOR_B_EXIT",
+     "B.ENTRY"
+    ],
+    [
+     "樓梯→A戶",
+     "STAIR_EXIT",
+     "A.ENTRY"
+    ],
+    [
+     "樓梯→B戶",
+     "STAIR_EXIT",
+     "B.ENTRY"
+    ],
+    [
+     "A 玄關→客廳",
+     "A.ENTRY",
+     "A.LIVING"
+    ],
+    [
+     "A 客廳→臥室",
+     "A.LIVING",
+     "A.BED"
+    ],
+    [
+     "A 客廳→衛浴",
+     "A.LIVING",
+     "A.BATH"
+    ],
+    [
+     "A 臥室→衛浴",
+     "A.BED",
+     "A.BATH"
+    ],
+    [
+     "A 客廳→廚房",
+     "A.LIVING",
+     "A.KITCHEN"
+    ],
+    [
+     "A 客廳→露台",
+     "A.LIVING",
+     "A.TERRACE"
+    ],
+    [
+     "A 客廳→床邊",
+     "A.LIVING",
+     "ANC.A.BED"
+    ],
+    [
+     "A 客廳→沙發",
+     "A.ENTRY",
+     "ANC.A.SOFA"
+    ],
+    [
+     "A 露台→戶外座椅",
+     "A.LIVING",
+     "ANC.A.TERRACE"
+    ],
+    [
+     "A 住宅→公共走廊",
+     "A.ENTRY",
+     "HALL"
+    ],
+    [
+     "B 玄關→客廳",
+     "B.ENTRY",
+     "B.LIVING"
+    ],
+    [
+     "B 客廳→臥室",
+     "B.LIVING",
+     "B.BED"
+    ],
+    [
+     "B 客廳→衛浴",
+     "B.LIVING",
+     "B.BATH"
+    ],
+    [
+     "B 臥室→衛浴",
+     "B.BED",
+     "B.BATH"
+    ],
+    [
+     "B 客廳→廚房",
+     "B.LIVING",
+     "B.KITCHEN"
+    ],
+    [
+     "B 客廳→露台",
+     "B.LIVING",
+     "B.TERRACE"
+    ],
+    [
+     "B 客廳→床邊",
+     "B.LIVING",
+     "ANC.B.BED"
+    ],
+    [
+     "B 玄關→沙發",
+     "B.ENTRY",
+     "ANC.B.SOFA"
+    ],
+    [
+     "B 露台→戶外座椅",
+     "B.LIVING",
+     "ANC.B.TERRACE"
+    ],
+    [
+     "B 住宅→公共走廊",
+     "B.ENTRY",
+     "HALL"
+    ]
+   ],
+   "points": {},
+   "terraces": [
+    {
+     "id": "A.TERRACE",
+     "name": "A戶 私人大露台",
+     "rect": [
+      -8.4,
+      -9.4,
+      -0.1,
+      -7.0
+     ],
+     "rail_h": 1.1,
+     "door": "D.A.TERRACE",
+     "unit": "A"
+    },
+    {
+     "id": "B.TERRACE",
+     "name": "B戶 私人大露台",
+     "rect": [
+      9.0,
+      -6.6,
+      11.4,
+      1.7
+     ],
+     "rail_h": 1.1,
+     "door": "D.B.TERRACE",
+     "unit": "B"
+    }
+   ],
+   "negative_paths": [
+    [
+     "A 露台↛B 露台",
+     "ANC.A.TERRACE",
+     "ANC.B.TERRACE",
+     "units_separate"
+    ]
+   ],
+   "humans": [
+    {
+     "pos": [
+      2.75,
+      3.1
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      -2.5,
+      -5.5
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      6.1,
+      -0.2
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    }
+   ]
+  },
+  "ROOF": {
+   "walls": [
+    {
+     "id": "CORE.STAIR.E",
+     "kind": "core",
+     "rect": [
+      -5.35,
+      -0.69,
+      -5.15,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.STAIR",
+       "type": "door",
+       "center": 0.6,
+       "clear": 1.2,
+       "rough": [
+        -0.05,
+        1.25
+       ],
+       "swing": "+",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": "STAIR",
+       "to": "HALL"
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.STAIR.S",
+     "kind": "core",
+     "rect": [
+      -8.75,
+      -0.69,
+      -5.15,
+      -0.49
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.W",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      -3.0,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.E",
+     "kind": "core",
+     "rect": [
+      3.0,
+      3.55,
+      3.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.S",
+     "kind": "core",
+     "rect": [
+      -3.2,
+      3.55,
+      3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.LIFT.A",
+       "type": "lift_door",
+       "center": -1.6,
+       "clear": 1.2,
+       "rough": [
+        -2.25,
+        -0.95
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      },
+      {
+       "id": "D.LIFT.B",
+       "type": "lift_door",
+       "center": 1.6,
+       "clear": 1.2,
+       "rough": [
+        0.95,
+        2.25
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.3,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.LIFT.MID",
+     "kind": "core",
+     "rect": [
+      -0.2,
+      3.75,
+      0.2,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "CORE.MEP.S",
+     "kind": "core",
+     "rect": [
+      -5.15,
+      3.55,
+      -3.2,
+      3.75
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.MEP",
+       "type": "service_door",
+       "center": -4.25,
+       "clear": 0.8,
+       "rough": [
+        -4.7,
+        -3.8
+       ],
+       "swing": "-",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.25,
+       "frm": null,
+       "to": null
+      }
+     ],
+     "h": null,
+     "group": "WALL_CORE",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.LEFT",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      -0.69,
+      -8.75,
+      6.75
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": null,
+     "group": "WALL_EXTERIOR_LEFT",
+     "cutaway": "auto"
+    },
+    {
+     "id": "EXT.BACK",
+     "kind": "ext",
+     "rect": [
+      -9.0,
+      6.75,
+      3.2,
+      7.0
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": null,
+     "group": "WALL_EXTERIOR_BACK",
+     "cutaway": "auto"
+    },
+    {
+     "id": "PH.S",
+     "kind": "glass",
+     "rect": [
+      -5.15,
+      -0.6,
+      3.1,
+      -0.4
+     ],
+     "axis": "x",
+     "openings": [
+      {
+       "id": "D.PH.S",
+       "type": "door",
+       "center": 0.0,
+       "clear": 1.6,
+       "rough": [
+        -0.85,
+        0.85
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 2,
+       "head": 2.6,
+       "frm": "HALL",
+       "to": "RING"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "PH.E",
+     "kind": "glass",
+     "rect": [
+      3.1,
+      -0.6,
+      3.3,
+      3.55
+     ],
+     "axis": "y",
+     "openings": [
+      {
+       "id": "D.PH.E",
+       "type": "door",
+       "center": 1.4,
+       "clear": 1.2,
+       "rough": [
+        0.75,
+        2.05
+       ],
+       "swing": "slide",
+       "hinge": "a",
+       "leaves": 1,
+       "head": 2.6,
+       "frm": "HALL",
+       "to": "EAST_GARDEN"
+      }
+     ],
+     "h": null,
+     "group": "WALL_INTERIOR_PARTITIONS",
+     "cutaway": "auto"
+    },
+    {
+     "id": "RAIL.0",
+     "kind": "rail",
+     "rect": [
+      -9.0,
+      -7.0,
+      9.0,
+      -6.85
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": 1.2,
+     "group": "ARCH_BALCONIES",
+     "cutaway": "auto"
+    },
+    {
+     "id": "RAIL.1",
+     "kind": "rail",
+     "rect": [
+      8.85,
+      -7.0,
+      9.0,
+      7.0
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": 1.2,
+     "group": "ARCH_BALCONIES",
+     "cutaway": "auto"
+    },
+    {
+     "id": "RAIL.2",
+     "kind": "rail",
+     "rect": [
+      3.2,
+      6.85,
+      9.0,
+      7.0
+     ],
+     "axis": "x",
+     "openings": [],
+     "h": 1.2,
+     "group": "ARCH_BALCONIES",
+     "cutaway": "auto"
+    },
+    {
+     "id": "RAIL.3",
+     "kind": "rail",
+     "rect": [
+      -9.0,
+      -7.0,
+      -8.85,
+      -0.69
+     ],
+     "axis": "y",
+     "openings": [],
+     "h": 1.2,
+     "group": "ARCH_BALCONIES",
+     "cutaway": "auto"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "STAIR",
+     "name": "樓梯間",
+     "rects": [
+      [
+       -8.75,
+       -0.49,
+       -5.35,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 24.62,
+     "area_ping": 7.45,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_A",
+     "name": "電梯A",
+     "rects": [
+      [
+       -3.0,
+       3.75,
+       -0.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "LIFT_B",
+     "name": "電梯B",
+     "rects": [
+      [
+       0.2,
+       3.75,
+       3.0,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 8.4,
+     "area_ping": 2.54,
+     "target_ping": null
+    },
+    {
+     "id": "MEP",
+     "name": "設備管道間",
+     "rects": [
+      [
+       -5.15,
+       3.75,
+       -3.2,
+       6.75
+      ]
+     ],
+     "use": "core",
+     "unit": null,
+     "area_m2": 5.85,
+     "area_ping": 1.77,
+     "target_ping": null
+    },
+    {
+     "id": "HALL",
+     "name": "屋頂電梯廳（玻璃梯廳）",
+     "rects": [
+      [
+       -5.15,
+       -0.4,
+       3.1,
+       3.55
+      ]
+     ],
+     "use": "public",
+     "unit": null,
+     "area_m2": 32.59,
+     "area_ping": 9.86,
+     "target_ping": null
+    },
+    {
+     "id": "RING",
+     "name": "環狀散步步道",
+     "rects": [
+      [
+       -8.6,
+       -6.6,
+       8.6,
+       -4.8
+      ],
+      [
+       -8.6,
+       -2.6,
+       8.6,
+       -0.8
+      ],
+      [
+       -8.6,
+       -4.8,
+       -6.8,
+       -2.6
+      ],
+      [
+       6.8,
+       -4.8,
+       8.6,
+       -2.6
+      ]
+     ],
+     "use": "garden",
+     "unit": null,
+     "area_m2": 69.84,
+     "area_ping": 21.13,
+     "target_ping": null
+    },
+    {
+     "id": "ISLAND",
+     "name": "中央景觀島（花台＋水景）",
+     "rects": [
+      [
+       -6.8,
+       -4.8,
+       6.8,
+       -2.6
+      ]
+     ],
+     "use": "garden",
+     "unit": null,
+     "area_m2": 29.92,
+     "area_ping": 9.05,
+     "target_ping": null
+    },
+    {
+     "id": "EAST_GARDEN",
+     "name": "東側花園＋涼亭",
+     "rects": [
+      [
+       3.3,
+       -0.8,
+       8.85,
+       6.85
+      ]
+     ],
+     "use": "garden",
+     "unit": null,
+     "area_m2": 42.46,
+     "area_ping": 12.84,
+     "target_ping": null
+    }
+   ],
+   "furniture": [
+    {
+     "id": "RF.PLANTER.W",
+     "type": "PLANTER",
+     "rect": [
+      -6.6,
+      -4.6,
+      -1.5,
+      -3.1
+     ],
+     "h": 0.45,
+     "room": "ISLAND",
+     "label": "景觀花台（灌木＋觀賞草＋花卉）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.POOL",
+     "type": "WATER_FEATURE",
+     "rect": [
+      -1.3,
+      -4.4,
+      1.3,
+      -3.0
+     ],
+     "h": 0.4,
+     "room": "ISLAND",
+     "label": "小型水景",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.PLANTER.E",
+     "type": "PLANTER",
+     "rect": [
+      1.5,
+      -4.6,
+      6.6,
+      -3.1
+     ],
+     "h": 0.45,
+     "room": "ISLAND",
+     "label": "景觀花台（灌木＋觀賞草＋花卉）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.TREE1",
+     "type": "PLANT_PROXY",
+     "rect": [
+      -4.6,
+      -4.3,
+      -3.4,
+      -3.1
+     ],
+     "h": 4.0,
+     "room": "ISLAND",
+     "label": "植栽占位（景觀樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "景觀樹",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "RF.TREE2",
+     "type": "PLANT_PROXY",
+     "rect": [
+      3.4,
+      -4.3,
+      4.6,
+      -3.1
+     ],
+     "h": 4.0,
+     "room": "ISLAND",
+     "label": "植栽占位（景觀樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "景觀樹",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "RF.BENCH1",
+     "type": "BENCH",
+     "rect": [
+      -6.2,
+      -3.05,
+      -4.4,
+      -2.65
+     ],
+     "h": 0.45,
+     "room": "ISLAND",
+     "label": "戶外長椅（景觀島北緣，面向步道）",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.RF.BENCH1",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        -5.3,
+        -2.35
+       ],
+       "rot": 90,
+       "room": "RING",
+       "interaction": "rest",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.BENCH2",
+     "type": "BENCH",
+     "rect": [
+      4.4,
+      -3.05,
+      6.2,
+      -2.65
+     ],
+     "h": 0.45,
+     "room": "ISLAND",
+     "label": "戶外長椅（景觀島北緣，面向步道）",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.RF.BENCH2",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        5.3,
+        -2.35
+       ],
+       "rot": 90,
+       "room": "RING",
+       "interaction": "rest",
+       "required_clearance": 0.6,
+       "capacity": 2
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.PAV.POSTS",
+     "type": "PAVILION_POSTS",
+     "rect": [
+      4.6,
+      2.6,
+      8.4,
+      6.4
+     ],
+     "h": 3.0,
+     "room": "EAST_GARDEN",
+     "label": "景觀涼亭（四角柱，柱位不在步道上）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": false
+    },
+    {
+     "id": "RF.PAV.SOFA",
+     "type": "OUTDOOR_SET",
+     "rect": [
+      5.4,
+      4.8,
+      7.6,
+      5.8
+     ],
+     "h": 0.75,
+     "room": "EAST_GARDEN",
+     "label": "涼亭座位",
+     "clearance": [],
+     "anchors": [
+      {
+       "id": "ANC.RF.PAVILION",
+       "type": "ANCHOR_SOFA",
+       "pos": [
+        6.5,
+        4.4
+       ],
+       "rot": 90,
+       "room": "EAST_GARDEN",
+       "interaction": "rest",
+       "required_clearance": 0.8,
+       "capacity": 4
+      }
+     ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.BED.E1",
+     "type": "PLANTER",
+     "rect": [
+      3.4,
+      2.6,
+      4.3,
+      6.6
+     ],
+     "h": 0.45,
+     "room": "EAST_GARDEN",
+     "label": "花台",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.BED.E2",
+     "type": "PLANTER",
+     "rect": [
+      5.0,
+      -0.7,
+      6.6,
+      0.5
+     ],
+     "h": 0.45,
+     "room": "EAST_GARDEN",
+     "label": "花台",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.TREE3",
+     "type": "PLANT_PROXY",
+     "rect": [
+      7.6,
+      5.8,
+      8.6,
+      6.8
+     ],
+     "h": 3.5,
+     "room": "EAST_GARDEN",
+     "label": "植栽占位（景觀樹）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true,
+     "species": "景觀樹",
+     "plant_zone": "planter"
+    },
+    {
+     "id": "RF.PAV.POST0",
+     "type": "PAVILION_POST",
+     "rect": [
+      4.52,
+      2.52,
+      4.68,
+      2.68
+     ],
+     "h": 3.0,
+     "room": "EAST_GARDEN",
+     "label": "涼亭柱（戶外）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.PAV.POST1",
+     "type": "PAVILION_POST",
+     "rect": [
+      8.32,
+      2.52,
+      8.48,
+      2.68
+     ],
+     "h": 3.0,
+     "room": "EAST_GARDEN",
+     "label": "涼亭柱（戶外）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.PAV.POST2",
+     "type": "PAVILION_POST",
+     "rect": [
+      4.52,
+      6.32,
+      4.68,
+      6.48
+     ],
+     "h": 3.0,
+     "room": "EAST_GARDEN",
+     "label": "涼亭柱（戶外）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "RF.PAV.POST3",
+     "type": "PAVILION_POST",
+     "rect": [
+      8.32,
+      6.32,
+      8.48,
+      6.48
+     ],
+     "h": 3.0,
+     "room": "EAST_GARDEN",
+     "label": "涼亭柱（戶外）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    }
+   ],
+   "checks": [
+    {
+     "id": "C.LOBBY_DEPTH_A",
+     "name": "電梯A等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      -2.1,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LOBBY_DEPTH_B",
+     "name": "電梯B等候區淨深",
+     "kind": "elevator_lobby",
+     "need": 3.0,
+     "axis": "y",
+     "fixed": 2.0,
+     "span": [
+      1.1,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.STAIR_DOOR",
+     "name": "樓梯間入口淨寬",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 0.6,
+     "span": [
+      -5.25,
+      -5.25
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_A_DOOR",
+     "name": "電梯A門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": -1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "C.LIFT_B_DOOR",
+     "name": "電梯B門淨寬",
+     "kind": "lift_door",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 1.6,
+     "span": [
+      3.62,
+      3.62
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.RING_S",
+     "name": "環狀步道（南）",
+     "kind": "roof_path",
+     "need": 1.8,
+     "axis": "y",
+     "fixed": -5.7,
+     "span": [
+      -8.4,
+      8.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.RING_N",
+     "name": "環狀步道（北）",
+     "kind": "roof_path",
+     "need": 1.8,
+     "axis": "y",
+     "fixed": -1.7,
+     "span": [
+      -8.0,
+      8.0
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.RING_W",
+     "name": "環狀步道（西）",
+     "kind": "roof_path",
+     "need": 1.8,
+     "axis": "x",
+     "fixed": -7.7,
+     "span": [
+      -6.4,
+      -1.0
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.RING_E",
+     "name": "環狀步道（東）",
+     "kind": "roof_path",
+     "need": 1.8,
+     "axis": "x",
+     "fixed": 7.7,
+     "span": [
+      -6.4,
+      -1.0
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.SPUR",
+     "name": "涼亭步道",
+     "kind": "roof_path",
+     "need": 1.8,
+     "axis": "x",
+     "fixed": 7.7,
+     "span": [
+      -0.5,
+      2.4
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.PH_DOOR",
+     "name": "屋頂梯廳南出口",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "x",
+     "fixed": 0.0,
+     "span": [
+      -0.5,
+      -0.5
+     ],
+     "note": ""
+    },
+    {
+     "id": "RF.PH_DOOR_E",
+     "name": "屋頂梯廳東出口",
+     "kind": "door_public",
+     "need": 1.2,
+     "axis": "y",
+     "fixed": 1.4,
+     "span": [
+      3.2,
+      3.2
+     ],
+     "note": ""
+    }
+   ],
+   "paths": [
+    [
+     "電梯A→花園",
+     "ELEVATOR_A_EXIT",
+     "RING"
+    ],
+    [
+     "電梯B→花園",
+     "ELEVATOR_B_EXIT",
+     "RING"
+    ],
+    [
+     "樓梯→花園",
+     "STAIR_EXIT",
+     "RING"
+    ],
+    [
+     "步道→西側長椅",
+     "RING",
+     "ANC.RF.BENCH1"
+    ],
+    [
+     "步道→東側長椅",
+     "RING",
+     "ANC.RF.BENCH2"
+    ],
+    [
+     "電梯→涼亭",
+     "ELEVATOR_B_EXIT",
+     "ANC.RF.PAVILION"
+    ],
+    [
+     "環狀步道 西南角",
+     "RING",
+     "P.RING_SW"
+    ],
+    [
+     "環狀步道 東南角",
+     "RING",
+     "P.RING_SE"
+    ],
+    [
+     "環狀步道 西北角",
+     "RING",
+     "P.RING_NW"
+    ]
+   ],
+   "points": {
+    "P.RING_SW": [
+     -7.7,
+     -5.7
+    ],
+    "P.RING_SE": [
+     7.7,
+     -5.7
+    ],
+    "P.RING_NW": [
+     -7.7,
+     -1.7
+    ],
+    "RING": [
+     0.0,
+     -1.7
+    ]
+   },
+   "terraces": [],
+   "open_roof": true,
+   "ring": {
+    "outer": [
+     -8.6,
+     -6.6,
+     8.6,
+     -0.8
+    ],
+    "inner": [
+     -6.8,
+     -4.8,
+     6.8,
+     -2.6
+    ],
+    "width": 1.8
+   },
+   "humans": [
+    {
+     "pos": [
+      -4.6,
+      2.0
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    },
+    {
+     "pos": [
+      5.0,
+      3.4
+     ],
+     "radius": 0.28,
+     "height": 1.75
+    }
+   ]
+  }
+ }
+}

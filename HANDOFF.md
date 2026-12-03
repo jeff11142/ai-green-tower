@@ -1,0 +1,46 @@
+# HANDOFF — 給下一個 Claude Session
+
+## 現在在哪
+
+- **Phase 2 完成，停在 Gate A，等待使用者確認。** Gate 狀態以 `ACCEPTANCE.md` 為準。
+- 使用者若批准 Gate A，在 `ACCEPTANCE.md` 記下批准者與日期，然後開始 Phase 3 Golden Floor。
+  - 範圍：一層辦公、一戶 A 戶。
+  - Gate A 後可平行的工作見 `AGENTS.md`。
+- 使用者若要求修改格局：
+  1. 只改 `scripts/blueprint_v3.py`。
+  2. 依 `CLAUDE.md` 的命令順序重跑全套（藍圖 → 建置 → 三支驗證 → 渲染 → 圖集 → 報告）。
+  3. 全部 PASS 後才 commit。
+
+## 環境
+
+- Windows 11；工作目錄 `C:\video\素材\ai-office-building`。
+- Git 分支 `v3-boutique-campus`。不要推送；`main` 是線上正式版。
+- Blender 5.3 透過 MCP 控制。目前場景應為 `blender/master/ai_green_tower_v3_graybox.blend`，約 856 個物件。
+- 系統 Python 3.12，沒有 numpy、PIL。輸出中文要加 `PYTHONIOENCODING=utf-8`。
+- PNG 轉檔用 Chrome headless（`generate_floor_plans.py` 已內建）。
+- commit 身分（不得使用使用者的真實 email）：
+
+  ```
+  git -c user.name=jeff11142 -c user.email=22297200+jeff11142@users.noreply.github.com commit
+  ```
+
+## 關鍵事實（不要重新推導）
+
+- 核心座標：見 `blueprints/VerticalCoreBlueprint.json`。
+  - 樓梯室內 x −8.75…−5.35。
+  - 電梯 A／B 井道 x −3.0…−0.2／0.2…3.0。
+  - 電梯廳 y 0.55…3.55。
+- 樓高 6.0／4.8／4.5／4.2 m。辦公 4.5 m 尚待使用者確認（D-02）。
+- 驗證方法與限制：見 `ARCHITECTURE.md`、`validation/PHASE2_VALIDATION_REPORT.md`。
+- 大型家具錨點的接近距離規則：見 D-08。
+- 梯井用玻璃欄杆，不做全高牆（D-05）。改回全高牆會讓 1F 平台淨高只剩 1.5 m。
+- 渲染：
+  - `render_previews.run([...], samples)`，單次 MCP 呼叫少於 180 秒，大約 4–5 張 × 40 samples。
+  - 剖面圖自動切換成 Workbench。
+- v2 寫實植栽庫：`blender/assets/vegetation_library.blend`（536 MB，不在 Git），用 `blender/vegetation_library.py` 重建。Phase 3 可沿用。
+
+## 不要做
+
+- 不要在 Gate A 批准前開始精細建模、正式家具、大量植栽、正式材質燈光、人物動畫、電梯 Runtime、後端重構、Pages 部署。
+- 不要修改驗證門檻來讓測試通過。
+- 不要把 `blender/assets/` 或任何真實 Session 資料加入 Git。

@@ -1,0 +1,3145 @@
+{
+ "checks": [
+  {
+   "id": "1F.C.LOBBY_DEPTH_A",
+   "floor": "1F",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 6.65,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -3.0,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.C.LOBBY_DEPTH_B",
+   "floor": "1F",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 9.3,
+   "at": [
+    2.1,
+    2.0
+   ],
+   "extent": [
+    -5.65,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.C.STAIR_DOOR",
+   "floor": "1F",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.C.LIFT_A_DOOR",
+   "floor": "1F",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.C.LIFT_B_DOOR",
+   "floor": "1F",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.L.MAIN_PATH",
+   "floor": "1F",
+   "name": "一樓主要通道（入口→電梯廳）",
+   "kind": "lobby_main",
+   "required": 3.0,
+   "measured": 3.85,
+   "at": [
+    0.0,
+    -6.45
+   ],
+   "extent": [
+    -1.8,
+    2.05
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.L.MAIN_PATH2",
+   "floor": "1F",
+   "name": "一樓主要通道（電梯廳段）",
+   "kind": "lobby_main",
+   "required": 3.0,
+   "measured": 9.75,
+   "at": [
+    0.0,
+    1.2
+   ],
+   "extent": [
+    -5.15,
+    4.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.L.ENTRANCE",
+   "floor": "1F",
+   "name": "建築主要入口淨寬",
+   "kind": "entrance",
+   "required": 2.4,
+   "measured": 3.0,
+   "at": [
+    0.0,
+    -6.875
+   ],
+   "extent": [
+    -1.5,
+    1.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.L.CORR_E",
+   "floor": "1F",
+   "name": "東側公共走廊",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 2.5,
+   "at": [
+    5.0,
+    2.6
+   ],
+   "extent": [
+    1.35,
+    3.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.L.WC1",
+   "floor": "1F",
+   "name": "公共衛浴 1 入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    4.5,
+    3.95
+   ],
+   "extent": [
+    4.05,
+    4.95
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "1F.L.WC2",
+   "floor": "1F",
+   "name": "公共衛浴 2 入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    7.5,
+    3.95
+   ],
+   "extent": [
+    7.05,
+    7.95
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.C.LOBBY_DEPTH_A",
+   "floor": "2F",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.5,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -0.85,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.C.LOBBY_DEPTH_B",
+   "floor": "2F",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.95,
+   "at": [
+    1.7,
+    2.0
+   ],
+   "extent": [
+    -1.3,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.C.STAIR_DOOR",
+   "floor": "2F",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.C.LIFT_A_DOOR",
+   "floor": "2F",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.C.LIFT_B_DOOR",
+   "floor": "2F",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.R.HALL",
+   "floor": "2F",
+   "name": "公共主走廊（電梯廳前）",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 4.4,
+   "at": [
+    -2.7,
+    1.0
+   ],
+   "extent": [
+    -0.85,
+    3.55
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.R.CORR_E",
+   "floor": "2F",
+   "name": "東側公共走廊",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 2.55,
+   "at": [
+    8.4,
+    2.6
+   ],
+   "extent": [
+    1.3,
+    3.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.R.GYM_DOOR",
+   "floor": "2F",
+   "name": "健身區入口",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    3.2,
+    -1.35
+   ],
+   "extent": [
+    -1.95,
+    -0.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.R.BILLIARD_N",
+   "floor": "2F",
+   "name": "撞球桌周圍操作空間（北）",
+   "kind": "billiard",
+   "required": 1.5,
+   "measured": 1.65,
+   "at": [
+    -4.95,
+    -3.2
+   ],
+   "extent": [
+    -3.9,
+    -2.25
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.R.BILLIARD_E",
+   "floor": "2F",
+   "name": "撞球桌周圍操作空間（東）",
+   "kind": "billiard",
+   "required": 1.5,
+   "measured": 1.9,
+   "at": [
+    -4.0,
+    -5.0
+   ],
+   "extent": [
+    -4.5,
+    -2.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "2F.R.CAFE_QUEUE",
+   "floor": "2F",
+   "name": "咖啡吧排隊區",
+   "kind": "secondary",
+   "required": 1.0,
+   "measured": 2.6,
+   "at": [
+    -7.1,
+    -1.8
+   ],
+   "extent": [
+    -3.9,
+    -1.3
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.C.LOBBY_DEPTH_A",
+   "floor": "3F",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 5.65,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -2.0,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.C.LOBBY_DEPTH_B",
+   "floor": "3F",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 5.65,
+   "at": [
+    1.9,
+    2.0
+   ],
+   "extent": [
+    -2.0,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.C.STAIR_DOOR",
+   "floor": "3F",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.C.LIFT_A_DOOR",
+   "floor": "3F",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.C.LIFT_B_DOOR",
+   "floor": "3F",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.HALL",
+   "floor": "3F",
+   "name": "公共主走廊（電梯廳前）",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 4.9,
+   "at": [
+    -2.45,
+    1.0
+   ],
+   "extent": [
+    -2.0,
+    2.9
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.CORR_E",
+   "floor": "3F",
+   "name": "東側公共走廊",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 2.55,
+   "at": [
+    5.85,
+    2.6
+   ],
+   "extent": [
+    1.3,
+    3.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.AISLE_W",
+   "floor": "3F",
+   "name": "會議室前次要走道",
+   "kind": "secondary",
+   "required": 1.5,
+   "measured": 1.6,
+   "at": [
+    -3.9,
+    -2.75
+   ],
+   "extent": [
+    -4.5,
+    -2.9
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.AISLE_V",
+   "floor": "3F",
+   "name": "訪客座位與團隊座位間次要走道",
+   "kind": "secondary",
+   "required": 1.5,
+   "measured": 1.6,
+   "at": [
+    0.7,
+    -3.35
+   ],
+   "extent": [
+    -0.1,
+    1.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.AISLE_E",
+   "floor": "3F",
+   "name": "團隊座位東側次要走道",
+   "kind": "secondary",
+   "required": 1.5,
+   "measured": 3.15,
+   "at": [
+    6.5,
+    -4.05
+   ],
+   "extent": [
+    5.7,
+    8.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.CHAIR_N",
+   "floor": "3F",
+   "name": "辦公椅後方通行（北列）",
+   "kind": "chair_back",
+   "required": 1.2,
+   "measured": 1.55,
+   "at": [
+    3.4,
+    -1.3
+   ],
+   "extent": [
+    -2.0,
+    -0.45
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.CHAIR_S",
+   "floor": "3F",
+   "name": "辦公椅後方通行（南列）",
+   "kind": "chair_back",
+   "required": 1.2,
+   "measured": 2.05,
+   "at": [
+    1.9,
+    -5.5
+   ],
+   "extent": [
+    -6.85,
+    -4.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.MEET_DOOR",
+   "floor": "3F",
+   "name": "會議室入口",
+   "kind": "door_meeting",
+   "required": 1.0,
+   "measured": 1.0,
+   "at": [
+    -4.6,
+    -3.3
+   ],
+   "extent": [
+    -3.8,
+    -2.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.FOCUS_DOOR",
+   "floor": "3F",
+   "name": "專注室入口",
+   "kind": "door_meeting",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    -5.21,
+    -1.6
+   ],
+   "extent": [
+    -2.05,
+    -1.15
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.WC_DOOR",
+   "floor": "3F",
+   "name": "衛浴入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    4.4,
+    3.95
+   ],
+   "extent": [
+    3.95,
+    4.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "3F.O.PANTRY",
+   "floor": "3F",
+   "name": "茶水間操作通道",
+   "kind": "kitchen",
+   "required": 1.2,
+   "measured": 2.1,
+   "at": [
+    6.0,
+    5.5
+   ],
+   "extent": [
+    4.05,
+    6.15
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.C.LOBBY_DEPTH_A",
+   "floor": "4F",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 5.65,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -2.0,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.C.LOBBY_DEPTH_B",
+   "floor": "4F",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 5.65,
+   "at": [
+    1.9,
+    2.0
+   ],
+   "extent": [
+    -2.0,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.C.STAIR_DOOR",
+   "floor": "4F",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.C.LIFT_A_DOOR",
+   "floor": "4F",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.C.LIFT_B_DOOR",
+   "floor": "4F",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.HALL",
+   "floor": "4F",
+   "name": "公共主走廊（電梯廳前）",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 4.9,
+   "at": [
+    -2.45,
+    1.0
+   ],
+   "extent": [
+    -2.0,
+    2.9
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.CORR_E",
+   "floor": "4F",
+   "name": "東側公共走廊",
+   "kind": "public_corridor",
+   "required": 2.4,
+   "measured": 2.55,
+   "at": [
+    5.85,
+    2.6
+   ],
+   "extent": [
+    1.3,
+    3.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.AISLE_W",
+   "floor": "4F",
+   "name": "會議室前次要走道",
+   "kind": "secondary",
+   "required": 1.5,
+   "measured": 1.6,
+   "at": [
+    -3.9,
+    -2.75
+   ],
+   "extent": [
+    -4.5,
+    -2.9
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.AISLE_V",
+   "floor": "4F",
+   "name": "訪客座位與團隊座位間次要走道",
+   "kind": "secondary",
+   "required": 1.5,
+   "measured": 1.6,
+   "at": [
+    0.7,
+    -3.35
+   ],
+   "extent": [
+    -0.1,
+    1.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.AISLE_E",
+   "floor": "4F",
+   "name": "團隊座位東側次要走道",
+   "kind": "secondary",
+   "required": 1.5,
+   "measured": 3.15,
+   "at": [
+    6.5,
+    -4.05
+   ],
+   "extent": [
+    5.7,
+    8.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.CHAIR_N",
+   "floor": "4F",
+   "name": "辦公椅後方通行（北列）",
+   "kind": "chair_back",
+   "required": 1.2,
+   "measured": 1.55,
+   "at": [
+    3.4,
+    -1.3
+   ],
+   "extent": [
+    -2.0,
+    -0.45
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.CHAIR_S",
+   "floor": "4F",
+   "name": "辦公椅後方通行（南列）",
+   "kind": "chair_back",
+   "required": 1.2,
+   "measured": 2.05,
+   "at": [
+    1.9,
+    -5.5
+   ],
+   "extent": [
+    -6.85,
+    -4.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.MEET_DOOR",
+   "floor": "4F",
+   "name": "會議室入口",
+   "kind": "door_meeting",
+   "required": 1.0,
+   "measured": 1.0,
+   "at": [
+    -4.6,
+    -3.3
+   ],
+   "extent": [
+    -3.8,
+    -2.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.FOCUS_DOOR",
+   "floor": "4F",
+   "name": "專注室入口",
+   "kind": "door_meeting",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    -5.21,
+    -1.6
+   ],
+   "extent": [
+    -2.05,
+    -1.15
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.WC_DOOR",
+   "floor": "4F",
+   "name": "衛浴入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    4.4,
+    3.95
+   ],
+   "extent": [
+    3.95,
+    4.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "4F.O.PANTRY",
+   "floor": "4F",
+   "name": "茶水間操作通道",
+   "kind": "kitchen",
+   "required": 1.2,
+   "measured": 2.1,
+   "at": [
+    6.0,
+    5.5
+   ],
+   "extent": [
+    4.05,
+    6.15
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.C.LOBBY_DEPTH_A",
+   "floor": "5F",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.05,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -0.4,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.C.LOBBY_DEPTH_B",
+   "floor": "5F",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.05,
+   "at": [
+    1.1,
+    2.0
+   ],
+   "extent": [
+    -0.4,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.C.STAIR_DOOR",
+   "floor": "5F",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.C.LIFT_A_DOOR",
+   "floor": "5F",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.C.LIFT_B_DOOR",
+   "floor": "5F",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.H.HALL",
+   "floor": "5F",
+   "name": "住宅公共走廊（電梯廳前）",
+   "kind": "res_corridor",
+   "required": 2.4,
+   "measured": 3.2,
+   "at": [
+    2.6,
+    1.0
+   ],
+   "extent": [
+    -0.4,
+    2.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.H.A_DOOR",
+   "floor": "5F",
+   "name": "A戶住宅入口",
+   "kind": "door_res",
+   "required": 1.0,
+   "measured": 1.0,
+   "at": [
+    -3.4,
+    -0.5
+   ],
+   "extent": [
+    -3.9,
+    -2.9
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.H.B_DOOR",
+   "floor": "5F",
+   "name": "B戶住宅入口",
+   "kind": "door_res",
+   "required": 1.0,
+   "measured": 1.0,
+   "at": [
+    3.2,
+    0.3
+   ],
+   "extent": [
+    -0.2,
+    0.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.H.B_DOOR_APPROACH",
+   "floor": "5F",
+   "name": "B戶入口前走廊側淨寬",
+   "kind": "door_res",
+   "required": 1.0,
+   "measured": 3.2,
+   "at": [
+    2.6,
+    0.3
+   ],
+   "extent": [
+    -0.4,
+    2.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.PATH",
+   "floor": "5F",
+   "name": "A戶主要室內通道（玄關→客廳）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 5.2,
+   "at": [
+    -3.4,
+    -3.0
+   ],
+   "extent": [
+    -4.7,
+    0.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BATH_DOOR",
+   "floor": "5F",
+   "name": "A戶衛浴入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    -4.8,
+    -2.15
+   ],
+   "extent": [
+    -2.6,
+    -1.7
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BATH_APPROACH",
+   "floor": "5F",
+   "name": "A戶衛浴門前（玄關側）淨寬",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 1.7,
+   "at": [
+    -4.6,
+    -2.15
+   ],
+   "extent": [
+    -3.2,
+    -1.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED_DOOR",
+   "floor": "5F",
+   "name": "A戶臥室入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    -4.0,
+    -4.05
+   ],
+   "extent": [
+    -4.5,
+    -3.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED_SIDE_S",
+   "floor": "5F",
+   "name": "A戶床側通行（南）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 0.9,
+   "at": [
+    -8.2,
+    -6.3
+   ],
+   "extent": [
+    -6.75,
+    -5.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED_SIDE_N",
+   "floor": "5F",
+   "name": "A戶床側通行（北）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 0.85,
+   "at": [
+    -8.2,
+    -3.8
+   ],
+   "extent": [
+    -4.25,
+    -3.4
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED_END",
+   "floor": "5F",
+   "name": "A戶床尾通行",
+   "kind": "bed_end",
+   "required": 1.0,
+   "measured": 2.65,
+   "at": [
+    -6.2,
+    -5.6
+   ],
+   "extent": [
+    -6.75,
+    -4.1
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED_ENTRY",
+   "floor": "5F",
+   "name": "A戶臥室門內通道（書桌與床尾區之間）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 2.75,
+   "at": [
+    -5.0,
+    -4.05
+   ],
+   "extent": [
+    -6.15,
+    -3.4
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.KITCHEN",
+   "floor": "5F",
+   "name": "A戶廚房操作通道",
+   "kind": "kitchen",
+   "required": 1.2,
+   "measured": 1.3,
+   "at": [
+    0.5,
+    -1.8
+   ],
+   "extent": [
+    -2.5,
+    -1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.PATH",
+   "floor": "5F",
+   "name": "B戶主要室內通道（玄關→臥室）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 1.7,
+   "at": [
+    7.9,
+    1.0
+   ],
+   "extent": [
+    7.05,
+    8.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BATH_DOOR",
+   "floor": "5F",
+   "name": "B戶衛浴入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    6.96,
+    2.3
+   ],
+   "extent": [
+    1.85,
+    2.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED_DOOR",
+   "floor": "5F",
+   "name": "B戶臥室入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    7.9,
+    3.59
+   ],
+   "extent": [
+    7.45,
+    8.35
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED_SIDE_W",
+   "floor": "5F",
+   "name": "B戶床側通行（西）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 1.4,
+   "at": [
+    4.5,
+    4.9
+   ],
+   "extent": [
+    3.8,
+    5.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED_SIDE_E",
+   "floor": "5F",
+   "name": "B戶床側通行（東）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 1.45,
+   "at": [
+    7.5,
+    4.9
+   ],
+   "extent": [
+    6.8,
+    8.25
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED_END",
+   "floor": "5F",
+   "name": "B戶床尾通行",
+   "kind": "bed_end",
+   "required": 1.0,
+   "measured": 1.1,
+   "at": [
+    5.3,
+    4.2
+   ],
+   "extent": [
+    3.65,
+    4.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.KITCHEN",
+   "floor": "5F",
+   "name": "B戶廚房操作通道",
+   "kind": "kitchen",
+   "required": 1.2,
+   "measured": 1.7,
+   "at": [
+    4.5,
+    -2.65
+   ],
+   "extent": [
+    3.9,
+    5.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.TERRACE",
+   "floor": "5F",
+   "name": "A戶露台通行",
+   "kind": "terrace",
+   "required": 1.2,
+   "measured": 1.55,
+   "at": [
+    -0.8,
+    -8.2
+   ],
+   "extent": [
+    -8.55,
+    -7.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.TERRACE",
+   "floor": "5F",
+   "name": "B戶露台通行",
+   "kind": "terrace",
+   "required": 1.2,
+   "measured": 1.65,
+   "at": [
+    10.2,
+    -6.2
+   ],
+   "extent": [
+    8.9,
+    10.55
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.C.LOBBY_DEPTH_A",
+   "floor": "6F",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.05,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -0.4,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.C.LOBBY_DEPTH_B",
+   "floor": "6F",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.05,
+   "at": [
+    1.1,
+    2.0
+   ],
+   "extent": [
+    -0.4,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.C.STAIR_DOOR",
+   "floor": "6F",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.C.LIFT_A_DOOR",
+   "floor": "6F",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.C.LIFT_B_DOOR",
+   "floor": "6F",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.H.HALL",
+   "floor": "6F",
+   "name": "住宅公共走廊（電梯廳前）",
+   "kind": "res_corridor",
+   "required": 2.4,
+   "measured": 3.2,
+   "at": [
+    2.6,
+    1.0
+   ],
+   "extent": [
+    -0.4,
+    2.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.H.A_DOOR",
+   "floor": "6F",
+   "name": "A戶住宅入口",
+   "kind": "door_res",
+   "required": 1.0,
+   "measured": 1.0,
+   "at": [
+    -3.4,
+    -0.5
+   ],
+   "extent": [
+    -3.9,
+    -2.9
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.H.B_DOOR",
+   "floor": "6F",
+   "name": "B戶住宅入口",
+   "kind": "door_res",
+   "required": 1.0,
+   "measured": 1.0,
+   "at": [
+    3.2,
+    0.3
+   ],
+   "extent": [
+    -0.2,
+    0.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.H.B_DOOR_APPROACH",
+   "floor": "6F",
+   "name": "B戶入口前走廊側淨寬",
+   "kind": "door_res",
+   "required": 1.0,
+   "measured": 3.2,
+   "at": [
+    2.6,
+    0.3
+   ],
+   "extent": [
+    -0.4,
+    2.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.PATH",
+   "floor": "6F",
+   "name": "A戶主要室內通道（玄關→客廳）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 5.2,
+   "at": [
+    -3.4,
+    -3.0
+   ],
+   "extent": [
+    -4.7,
+    0.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BATH_DOOR",
+   "floor": "6F",
+   "name": "A戶衛浴入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    -4.8,
+    -2.15
+   ],
+   "extent": [
+    -2.6,
+    -1.7
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BATH_APPROACH",
+   "floor": "6F",
+   "name": "A戶衛浴門前（玄關側）淨寬",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 1.7,
+   "at": [
+    -4.6,
+    -2.15
+   ],
+   "extent": [
+    -3.2,
+    -1.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED_DOOR",
+   "floor": "6F",
+   "name": "A戶臥室入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    -4.0,
+    -4.05
+   ],
+   "extent": [
+    -4.5,
+    -3.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED_SIDE_S",
+   "floor": "6F",
+   "name": "A戶床側通行（南）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 0.9,
+   "at": [
+    -8.2,
+    -6.3
+   ],
+   "extent": [
+    -6.75,
+    -5.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED_SIDE_N",
+   "floor": "6F",
+   "name": "A戶床側通行（北）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 0.85,
+   "at": [
+    -8.2,
+    -3.8
+   ],
+   "extent": [
+    -4.25,
+    -3.4
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED_END",
+   "floor": "6F",
+   "name": "A戶床尾通行",
+   "kind": "bed_end",
+   "required": 1.0,
+   "measured": 2.65,
+   "at": [
+    -6.2,
+    -5.6
+   ],
+   "extent": [
+    -6.75,
+    -4.1
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED_ENTRY",
+   "floor": "6F",
+   "name": "A戶臥室門內通道（書桌與床尾區之間）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 2.75,
+   "at": [
+    -5.0,
+    -4.05
+   ],
+   "extent": [
+    -6.15,
+    -3.4
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.KITCHEN",
+   "floor": "6F",
+   "name": "A戶廚房操作通道",
+   "kind": "kitchen",
+   "required": 1.2,
+   "measured": 1.3,
+   "at": [
+    0.5,
+    -1.8
+   ],
+   "extent": [
+    -2.5,
+    -1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.PATH",
+   "floor": "6F",
+   "name": "B戶主要室內通道（玄關→臥室）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 1.7,
+   "at": [
+    7.9,
+    1.0
+   ],
+   "extent": [
+    7.05,
+    8.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BATH_DOOR",
+   "floor": "6F",
+   "name": "B戶衛浴入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    6.96,
+    2.3
+   ],
+   "extent": [
+    1.85,
+    2.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED_DOOR",
+   "floor": "6F",
+   "name": "B戶臥室入口",
+   "kind": "door_bath",
+   "required": 0.9,
+   "measured": 0.9,
+   "at": [
+    7.9,
+    3.59
+   ],
+   "extent": [
+    7.45,
+    8.35
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED_SIDE_W",
+   "floor": "6F",
+   "name": "B戶床側通行（西）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 1.4,
+   "at": [
+    4.5,
+    4.9
+   ],
+   "extent": [
+    3.8,
+    5.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED_SIDE_E",
+   "floor": "6F",
+   "name": "B戶床側通行（東）",
+   "kind": "bed_side",
+   "required": 0.8,
+   "measured": 1.45,
+   "at": [
+    7.5,
+    4.9
+   ],
+   "extent": [
+    6.8,
+    8.25
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED_END",
+   "floor": "6F",
+   "name": "B戶床尾通行",
+   "kind": "bed_end",
+   "required": 1.0,
+   "measured": 1.1,
+   "at": [
+    5.3,
+    4.2
+   ],
+   "extent": [
+    3.65,
+    4.75
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.KITCHEN",
+   "floor": "6F",
+   "name": "B戶廚房操作通道",
+   "kind": "kitchen",
+   "required": 1.2,
+   "measured": 1.7,
+   "at": [
+    4.5,
+    -2.65
+   ],
+   "extent": [
+    3.9,
+    5.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.TERRACE",
+   "floor": "6F",
+   "name": "A戶露台通行",
+   "kind": "terrace",
+   "required": 1.2,
+   "measured": 1.55,
+   "at": [
+    -0.8,
+    -8.2
+   ],
+   "extent": [
+    -8.55,
+    -7.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.TERRACE",
+   "floor": "6F",
+   "name": "B戶露台通行",
+   "kind": "terrace",
+   "required": 1.2,
+   "measured": 1.65,
+   "at": [
+    10.2,
+    -6.2
+   ],
+   "extent": [
+    8.9,
+    10.55
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.C.LOBBY_DEPTH_A",
+   "floor": "RF",
+   "name": "電梯A等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.05,
+   "at": [
+    -2.1,
+    2.0
+   ],
+   "extent": [
+    -0.4,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.C.LOBBY_DEPTH_B",
+   "floor": "RF",
+   "name": "電梯B等候區淨深",
+   "kind": "elevator_lobby",
+   "required": 3.0,
+   "measured": 4.05,
+   "at": [
+    1.1,
+    2.0
+   ],
+   "extent": [
+    -0.4,
+    3.65
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.C.STAIR_DOOR",
+   "floor": "RF",
+   "name": "樓梯間入口淨寬",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -5.25,
+    0.6
+   ],
+   "extent": [
+    0.0,
+    1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.C.LIFT_A_DOOR",
+   "floor": "RF",
+   "name": "電梯A門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    -1.6,
+    3.62
+   ],
+   "extent": [
+    -2.2,
+    -1.0
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.C.LIFT_B_DOOR",
+   "floor": "RF",
+   "name": "電梯B門淨寬",
+   "kind": "lift_door",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    1.6,
+    3.62
+   ],
+   "extent": [
+    1.0,
+    2.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.RING_S",
+   "floor": "RF",
+   "name": "環狀步道（南）",
+   "kind": "roof_path",
+   "required": 1.8,
+   "measured": 2.25,
+   "at": [
+    -6.6,
+    -5.7
+   ],
+   "extent": [
+    -6.85,
+    -4.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.RING_N",
+   "floor": "RF",
+   "name": "環狀步道（北）",
+   "kind": "roof_path",
+   "required": 1.8,
+   "measured": 1.95,
+   "at": [
+    -6.15,
+    -1.7
+   ],
+   "extent": [
+    -2.65,
+    -0.7
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.RING_W",
+   "floor": "RF",
+   "name": "環狀步道（西）",
+   "kind": "roof_path",
+   "required": 1.8,
+   "measured": 2.25,
+   "at": [
+    -7.7,
+    -4.55
+   ],
+   "extent": [
+    -8.85,
+    -6.6
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.RING_E",
+   "floor": "RF",
+   "name": "環狀步道（東）",
+   "kind": "roof_path",
+   "required": 1.8,
+   "measured": 2.25,
+   "at": [
+    7.7,
+    -4.55
+   ],
+   "extent": [
+    6.6,
+    8.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.SPUR",
+   "floor": "RF",
+   "name": "涼亭步道",
+   "kind": "roof_path",
+   "required": 1.8,
+   "measured": 2.25,
+   "at": [
+    7.7,
+    -0.5
+   ],
+   "extent": [
+    6.6,
+    8.85
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.PH_DOOR",
+   "floor": "RF",
+   "name": "屋頂梯廳南出口",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.6,
+   "at": [
+    0.0,
+    -0.5
+   ],
+   "extent": [
+    -0.8,
+    0.8
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "RF.RF.PH_DOOR_E",
+   "floor": "RF",
+   "name": "屋頂梯廳東出口",
+   "kind": "door_public",
+   "required": 1.2,
+   "measured": 1.2,
+   "at": [
+    3.2,
+    1.4
+   ],
+   "extent": [
+    0.8,
+    2.0
+   ],
+   "status": "PASS"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "1F.TMP.DESK1.chair_back",
+   "floor": "1F",
+   "item": "臨時工作桌 1",
+   "zone": "chair_back",
+   "rect": [
+    -7.25,
+    -3.5,
+    -6.05,
+    -2.1
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.TMP.DESK2.chair_back",
+   "floor": "1F",
+   "item": "臨時工作桌 2",
+   "zone": "chair_back",
+   "rect": [
+    -7.25,
+    -1.95,
+    -6.05,
+    -0.75
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.BIL.TABLE.cue_zone",
+   "floor": "2F",
+   "item": "撞球桌 2.54×1.27",
+   "zone": "cue_zone",
+   "rect": [
+    -8.57,
+    -6.685,
+    -3.03,
+    -2.415
+   ],
+   "required": 1.5,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.CAFE.COUNTER.queue",
+   "floor": "2F",
+   "item": "咖啡吧台＋飲水機",
+   "zone": "queue",
+   "rect": [
+    -8.6,
+    -2.3,
+    -5.55,
+    -1.29
+   ],
+   "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.GYM.TREAD.rear_safety",
+   "floor": "2F",
+   "item": "跑步機",
+   "zone": "rear_safety",
+   "rect": [
+    7.75,
+    -4.55,
+    8.6,
+    -3.55
+   ],
+   "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.N1.chair_back",
+   "floor": "3F",
+   "item": "組長座位",
+   "zone": "chair_back",
+   "rect": [
+    1.5,
+    -1.9,
+    2.9,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.S1.chair_back",
+   "floor": "3F",
+   "item": "組長座位",
+   "zone": "chair_back",
+   "rect": [
+    1.5,
+    -6.1,
+    2.9,
+    -4.9
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.N2.chair_back",
+   "floor": "3F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    2.9,
+    -1.9,
+    4.3,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.S2.chair_back",
+   "floor": "3F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    2.9,
+    -6.1,
+    4.3,
+    -4.9
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.N3.chair_back",
+   "floor": "3F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    4.3,
+    -1.9,
+    5.7,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.S3.chair_back",
+   "floor": "3F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    4.3,
+    -6.1,
+    5.7,
+    -4.9
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.V1.chair_back",
+   "floor": "3F",
+   "item": "跨專案訪客座位",
+   "zone": "chair_back",
+   "rect": [
+    -2.9,
+    -1.9,
+    -1.5,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.DSK.V2.chair_back",
+   "floor": "3F",
+   "item": "跨專案訪客座位",
+   "zone": "chair_back",
+   "rect": [
+    -1.5,
+    -1.9,
+    -0.1,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.PANTRY.COUNTER.work_aisle",
+   "floor": "3F",
+   "item": "茶水間流理台",
+   "zone": "work_aisle",
+   "rect": [
+    5.8,
+    4.95,
+    8.75,
+    6.15
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.N1.chair_back",
+   "floor": "4F",
+   "item": "組長座位",
+   "zone": "chair_back",
+   "rect": [
+    1.5,
+    -1.9,
+    2.9,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.S1.chair_back",
+   "floor": "4F",
+   "item": "組長座位",
+   "zone": "chair_back",
+   "rect": [
+    1.5,
+    -6.1,
+    2.9,
+    -4.9
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.N2.chair_back",
+   "floor": "4F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    2.9,
+    -1.9,
+    4.3,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.S2.chair_back",
+   "floor": "4F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    2.9,
+    -6.1,
+    4.3,
+    -4.9
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.N3.chair_back",
+   "floor": "4F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    4.3,
+    -1.9,
+    5.7,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.S3.chair_back",
+   "floor": "4F",
+   "item": "組員座位",
+   "zone": "chair_back",
+   "rect": [
+    4.3,
+    -6.1,
+    5.7,
+    -4.9
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.V1.chair_back",
+   "floor": "4F",
+   "item": "跨專案訪客座位",
+   "zone": "chair_back",
+   "rect": [
+    -2.9,
+    -1.9,
+    -1.5,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.DSK.V2.chair_back",
+   "floor": "4F",
+   "item": "跨專案訪客座位",
+   "zone": "chair_back",
+   "rect": [
+    -1.5,
+    -1.9,
+    -0.1,
+    -0.7
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.PANTRY.COUNTER.work_aisle",
+   "floor": "4F",
+   "item": "茶水間流理台",
+   "zone": "work_aisle",
+   "rect": [
+    5.8,
+    4.95,
+    8.75,
+    6.15
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED.BED.bed_side_S",
+   "floor": "5F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_S",
+   "rect": [
+    -8.3,
+    -6.75,
+    -6.75,
+    -5.85
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED.BED.bed_side_N",
+   "floor": "5F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_N",
+   "rect": [
+    -8.3,
+    -4.25,
+    -6.75,
+    -3.4
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.BED.BED.bed_end",
+   "floor": "5F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_end",
+   "rect": [
+    -6.75,
+    -5.85,
+    -5.75,
+    -4.25
+   ],
+   "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.KIT.COUNTER.work_aisle",
+   "floor": "5F",
+   "item": "流理台＋電磁爐",
+   "zone": "work_aisle",
+   "rect": [
+    -1.6,
+    -2.4,
+    2.2,
+    -1.2
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.KIT.COUNTER.work_aisle",
+   "floor": "5F",
+   "item": "流理台＋電磁爐",
+   "zone": "work_aisle",
+   "rect": [
+    4.0,
+    -3.1,
+    5.2,
+    -1.05
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED.BED.bed_side_W",
+   "floor": "5F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_W",
+   "rect": [
+    3.8,
+    4.75,
+    5.2,
+    6.3
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED.BED.bed_side_E",
+   "floor": "5F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_E",
+   "rect": [
+    6.8,
+    4.75,
+    8.25,
+    6.3
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.BED.BED.bed_end",
+   "floor": "5F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_end",
+   "rect": [
+    5.2,
+    3.65,
+    6.8,
+    4.75
+   ],
+   "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED.BED.bed_side_S",
+   "floor": "6F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_S",
+   "rect": [
+    -8.3,
+    -6.75,
+    -6.75,
+    -5.85
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED.BED.bed_side_N",
+   "floor": "6F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_N",
+   "rect": [
+    -8.3,
+    -4.25,
+    -6.75,
+    -3.4
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED.BED.bed_end",
+   "floor": "6F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_end",
+   "rect": [
+    -6.75,
+    -5.85,
+    -5.75,
+    -4.25
+   ],
+   "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.KIT.COUNTER.work_aisle",
+   "floor": "6F",
+   "item": "流理台＋電磁爐",
+   "zone": "work_aisle",
+   "rect": [
+    -1.6,
+    -2.4,
+    2.2,
+    -1.2
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.KIT.COUNTER.work_aisle",
+   "floor": "6F",
+   "item": "流理台＋電磁爐",
+   "zone": "work_aisle",
+   "rect": [
+    4.0,
+    -3.1,
+    5.2,
+    -1.05
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED.BED.bed_side_W",
+   "floor": "6F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_W",
+   "rect": [
+    3.8,
+    4.75,
+    5.2,
+    6.3
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED.BED.bed_side_E",
+   "floor": "6F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_side_E",
+   "rect": [
+    6.8,
+    4.75,
+    8.25,
+    6.3
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.BED.BED.bed_end",
+   "floor": "6F",
+   "item": "雙人床 1.6×2.0",
+   "zone": "bed_end",
+   "rect": [
+    5.2,
+    3.65,
+    6.8,
+    4.75
+   ],
+   "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  }
+ ],
+ "doors": [
+  {
+   "id": "1F.D.MEP.SWEEP",
+   "floor": "1F",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.D.STAIR.SWEEP",
+   "floor": "1F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.D.WC1.SWEEP",
+   "floor": "1F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.D.WC2.SWEEP",
+   "floor": "1F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.D.CHANGE.SWEEP",
+   "floor": "2F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.D.GYM.SWEEP",
+   "floor": "2F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.D.MEP.SWEEP",
+   "floor": "2F",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.D.STAIR.SWEEP",
+   "floor": "2F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.D.WC.SWEEP",
+   "floor": "2F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.D.FOCUS.SWEEP",
+   "floor": "3F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.D.MEET.SWEEP",
+   "floor": "3F",
+   "radius": 1.0,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.D.MEP.SWEEP",
+   "floor": "3F",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.D.STAIR.SWEEP",
+   "floor": "3F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.D.WC.SWEEP",
+   "floor": "3F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.D.FOCUS.SWEEP",
+   "floor": "4F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.D.MEET.SWEEP",
+   "floor": "4F",
+   "radius": 1.0,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.D.MEP.SWEEP",
+   "floor": "4F",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.D.STAIR.SWEEP",
+   "floor": "4F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.D.WC.SWEEP",
+   "floor": "4F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.A.BATH.SWEEP",
+   "floor": "5F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.A.BED.SWEEP",
+   "floor": "5F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.A.ENTRY.SWEEP",
+   "floor": "5F",
+   "radius": 1.0,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.B.BATH.SWEEP",
+   "floor": "5F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.B.BED.SWEEP",
+   "floor": "5F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.B.ENTRY.SWEEP",
+   "floor": "5F",
+   "radius": 1.0,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.MEP.SWEEP",
+   "floor": "5F",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.D.STAIR.SWEEP",
+   "floor": "5F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.A.BATH.SWEEP",
+   "floor": "6F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.A.BED.SWEEP",
+   "floor": "6F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.A.ENTRY.SWEEP",
+   "floor": "6F",
+   "radius": 1.0,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.B.BATH.SWEEP",
+   "floor": "6F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.B.BED.SWEEP",
+   "floor": "6F",
+   "radius": 0.9,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.B.ENTRY.SWEEP",
+   "floor": "6F",
+   "radius": 1.0,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.MEP.SWEEP",
+   "floor": "6F",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.D.STAIR.SWEEP",
+   "floor": "6F",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "RF.D.MEP.SWEEP",
+   "floor": "RF",
+   "radius": 0.8,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "RF.D.STAIR.SWEEP",
+   "floor": "RF",
+   "radius": 1.2,
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  }
+ ],
+ "lifts": [
+  {
+   "id": "1F.LIFT_A.EXIT_ZONE",
+   "floor": "1F",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.LIFT_A.QUEUE",
+   "floor": "1F",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.LIFT_B.EXIT_ZONE",
+   "floor": "1F",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "1F.LIFT_B.QUEUE",
+   "floor": "1F",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.LIFT_A.EXIT_ZONE",
+   "floor": "2F",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.LIFT_A.QUEUE",
+   "floor": "2F",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.LIFT_B.EXIT_ZONE",
+   "floor": "2F",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "2F.LIFT_B.QUEUE",
+   "floor": "2F",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.LIFT_A.EXIT_ZONE",
+   "floor": "3F",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.LIFT_A.QUEUE",
+   "floor": "3F",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.LIFT_B.EXIT_ZONE",
+   "floor": "3F",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "3F.LIFT_B.QUEUE",
+   "floor": "3F",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.LIFT_A.EXIT_ZONE",
+   "floor": "4F",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.LIFT_A.QUEUE",
+   "floor": "4F",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.LIFT_B.EXIT_ZONE",
+   "floor": "4F",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "4F.LIFT_B.QUEUE",
+   "floor": "4F",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.LIFT_A.EXIT_ZONE",
+   "floor": "5F",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.LIFT_A.QUEUE",
+   "floor": "5F",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.LIFT_B.EXIT_ZONE",
+   "floor": "5F",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "5F.LIFT_B.QUEUE",
+   "floor": "5F",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.LIFT_A.EXIT_ZONE",
+   "floor": "6F",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.LIFT_A.QUEUE",
+   "floor": "6F",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.LIFT_B.EXIT_ZONE",
+   "floor": "6F",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.LIFT_B.QUEUE",
+   "floor": "6F",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "RF.LIFT_A.EXIT_ZONE",
+   "floor": "RF",
+   "name": "電梯A出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "RF.LIFT_A.QUEUE",
+   "floor": "RF",
+   "name": "電梯A排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  },
+  {
+   "id": "RF.LIFT_B.EXIT_ZONE",
+   "floor": "RF",
+   "name": "電梯B出口淨空區（不得有家具／排隊人員）",
+   "blocked_m2": 0.0,
+   "status": "PASS"
+  },
+  {
+   "id": "RF.LIFT_B.QUEUE",
+   "floor": "RF",
+   "name": "電梯B排隊區位於出口區側邊（不擋出口）",
+   "overlap_exit": false,
+   "status": "PASS"
+  }
+ ],
+ "units": [
+  {
+   "id": "RES.D.A.ENTRY.FACING_LIFT",
+   "name": "D.A.ENTRY 不正對電梯車廂",
+   "faces": [],
+   "status": "PASS",
+   "note": "A戶門 x −3.9…−2.9 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"
+  },
+  {
+   "id": "RES.D.B.ENTRY.FACING_LIFT",
+   "name": "D.B.ENTRY 不正對電梯車廂",
+   "faces": [],
+   "status": "PASS",
+   "note": "A戶門 x −3.9…−2.9 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"
+  }
+ ]
+}

@@ -1,0 +1,910 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "core": {
+  "STAIR_ENTRY": [
+   -4.55,
+   0.6
+  ],
+  "STAIR_EXIT": [
+   -4.55,
+   0.6
+  ],
+  "STAIR_LANDING": [
+   -6.95,
+   0.4
+  ],
+  "ELEVATOR_A_QUEUE": [
+   -2.78,
+   2.3
+  ],
+  "ELEVATOR_A_ENTRY": [
+   -1.6,
+   3.3
+  ],
+  "ELEVATOR_A_EXIT": [
+   -1.6,
+   2.4
+  ],
+  "ELEVATOR_B_QUEUE": [
+   2.78,
+   2.3
+  ],
+  "ELEVATOR_B_ENTRY": [
+   1.6,
+   3.3
+  ],
+  "ELEVATOR_B_EXIT": [
+   1.6,
+   2.4
+  ],
+  "ELEVATOR_A_CAR": [
+   -1.6,
+   5.05
+  ],
+  "ELEVATOR_B_CAR": [
+   1.6,
+   5.05
+  ],
+  "HALL_CENTER": [
+   -0.8,
+   0.9
+  ]
+ },
+ "per_floor_type": {
+  "LOBBY": [
+   {
+    "id": "ANC.RCP.STAFF1",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -4.9,
+     -1.3
+    ],
+    "rot": 270,
+    "room": "RECEPTION",
+    "interaction": "work",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.RCP.STAFF2",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -3.3,
+     -1.3
+    ],
+    "rot": 270,
+    "room": "RECEPTION",
+    "interaction": "work",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.RCP.GUEST1",
+    "type": "ANCHOR_CHARACTER_SPAWN",
+    "pos": [
+     -4.1,
+     -3.1
+    ],
+    "rot": 90,
+    "room": "RECEPTION",
+    "interaction": "check_in",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.WAIT.S1",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -7.95,
+     -5.8
+    ],
+    "rot": 90,
+    "room": "WAITING",
+    "interaction": "sit",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.WAIT.S2",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -6.75,
+     -5.8
+    ],
+    "rot": 90,
+    "room": "WAITING",
+    "interaction": "sit",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.TMP.D1",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     -7.7,
+     -2.8
+    ],
+    "rot": 180,
+    "room": "TEMP_WORK",
+    "interaction": "work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.TMP.D2",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     -7.7,
+     -1.35
+    ],
+    "rot": 180,
+    "room": "TEMP_WORK",
+    "interaction": "work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.PRM.DESK",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     6.95,
+     -4.1
+    ],
+    "rot": 0,
+    "room": "PERMISSION",
+    "interaction": "permission_wait",
+    "required_clearance": 1.0,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.PRM.S1",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     4.6,
+     -5.9
+    ],
+    "rot": 90,
+    "room": "PERMISSION",
+    "interaction": "permission_wait",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.PRM.S2",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     5.8,
+     -5.9
+    ],
+    "rot": 90,
+    "room": "PERMISSION",
+    "interaction": "permission_wait",
+    "required_clearance": 0.6,
+    "capacity": 1
+   }
+  ],
+  "REC": [
+   {
+    "id": "ANC.BIL.1",
+    "type": "ANCHOR_BILLIARD_TABLE",
+    "pos": [
+     -5.8,
+     -2.95
+    ],
+    "rot": 270,
+    "room": "BILLIARD",
+    "interaction": "play_billiards",
+    "required_clearance": 1.5,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.BIL.2",
+    "type": "ANCHOR_BILLIARD_TABLE",
+    "pos": [
+     -5.8,
+     -6.15
+    ],
+    "rot": 90,
+    "room": "BILLIARD",
+    "interaction": "play_billiards",
+    "required_clearance": 1.5,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.CAFE.COFFEE",
+    "type": "ANCHOR_COFFEE_MACHINE",
+    "pos": [
+     -7.6,
+     -1.75
+    ],
+    "rot": 90,
+    "room": "CAFE",
+    "interaction": "make_coffee",
+    "required_clearance": 1.0,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.CAFE.WATER",
+    "type": "ANCHOR_COFFEE_MACHINE",
+    "pos": [
+     -6.1,
+     -1.75
+    ],
+    "rot": 90,
+    "room": "CAFE",
+    "interaction": "drink_water",
+    "required_clearance": 1.0,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.LNG.S1",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -0.65,
+     -2.75
+    ],
+    "rot": 270,
+    "room": "LOUNGE",
+    "interaction": "watch_tv",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.LNG.S2",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     0.65,
+     -2.75
+    ],
+    "rot": 270,
+    "room": "LOUNGE",
+    "interaction": "play_games",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.LNG.TV",
+    "type": "ANCHOR_TV",
+    "pos": [
+     0.0,
+     -6.0
+    ],
+    "rot": 90,
+    "room": "LOUNGE",
+    "interaction": "watch_tv",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.LNG.CONSOLE",
+    "type": "ANCHOR_GAME_CONSOLE",
+    "pos": [
+     0.9,
+     -6.0
+    ],
+    "rot": 90,
+    "room": "LOUNGE",
+    "interaction": "play_games",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.ARCADE1",
+    "type": "ANCHOR_GAME_CONSOLE",
+    "pos": [
+     -2.4,
+     -2.0
+    ],
+    "rot": 90,
+    "room": "LOUNGE",
+    "interaction": "play_arcade",
+    "required_clearance": 0.8,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.BISTRO1",
+    "type": "ANCHOR_DINING_TABLE",
+    "pos": [
+     -2.2,
+     -4.3
+    ],
+    "rot": 270,
+    "room": "LOUNGE",
+    "interaction": "eat",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.GYM.TREAD",
+    "type": "ANCHOR_GYM_EQUIPMENT",
+    "pos": [
+     8.17,
+     -5.6
+    ],
+    "rot": 270,
+    "room": "GYM",
+    "interaction": "run",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.GYM.BIKE",
+    "type": "ANCHOR_GYM_EQUIPMENT",
+    "pos": [
+     6.2,
+     -5.85
+    ],
+    "rot": 90,
+    "room": "GYM",
+    "interaction": "cycle",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.GYM.WEIGHTS",
+    "type": "ANCHOR_GYM_EQUIPMENT",
+    "pos": [
+     7.3,
+     -2.05
+    ],
+    "rot": 0,
+    "room": "GYM",
+    "interaction": "lift_weights",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.READ.1",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     5.4,
+     0.15
+    ],
+    "rot": 90,
+    "room": "READING",
+    "interaction": "read",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.READ.2",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     7.2,
+     0.15
+    ],
+    "rot": 90,
+    "room": "READING",
+    "interaction": "read",
+    "required_clearance": 0.6,
+    "capacity": 1
+   }
+  ],
+  "OFFICE": [
+   {
+    "id": "ANC.DSK.N1",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     2.2,
+     -2.3
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "lead_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.N1.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     2.2,
+     -1.55
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.S1",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     2.2,
+     -4.5
+    ],
+    "rot": 90,
+    "room": "OPEN",
+    "interaction": "lead_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.S1.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     2.2,
+     -5.25
+    ],
+    "rot": 90,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.N2",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     3.6,
+     -2.3
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "agent_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.N2.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     3.6,
+     -1.55
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.S2",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     3.6,
+     -4.5
+    ],
+    "rot": 90,
+    "room": "OPEN",
+    "interaction": "agent_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.S2.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     3.6,
+     -5.25
+    ],
+    "rot": 90,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.N3",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     5.0,
+     -2.3
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "agent_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.N3.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     5.0,
+     -1.55
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.S3",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     5.0,
+     -4.5
+    ],
+    "rot": 90,
+    "room": "OPEN",
+    "interaction": "agent_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.S3.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     5.0,
+     -5.25
+    ],
+    "rot": 90,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.V1",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     -2.2,
+     -2.3
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "visitor_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.V1.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -2.2,
+     -1.55
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.V2",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     -0.8,
+     -2.3
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "visitor_work",
+    "required_clearance": 1.2,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.DSK.V2.STAND",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -0.8,
+     -1.55
+    ],
+    "rot": 270,
+    "room": "OPEN",
+    "interaction": "stand_up",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.MEET.0",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -7.35,
+     -5.6
+    ],
+    "rot": 90,
+    "room": "MEETING",
+    "interaction": "meeting",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.MEET.1",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -6.7,
+     -5.6
+    ],
+    "rot": 90,
+    "room": "MEETING",
+    "interaction": "meeting",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.MEET.2",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -6.05,
+     -5.6
+    ],
+    "rot": 90,
+    "room": "MEETING",
+    "interaction": "meeting",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.MEET.3",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -7.35,
+     -3.8
+    ],
+    "rot": 270,
+    "room": "MEETING",
+    "interaction": "meeting",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.MEET.4",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -6.7,
+     -3.8
+    ],
+    "rot": 270,
+    "room": "MEETING",
+    "interaction": "meeting",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.MEET.5",
+    "type": "ANCHOR_CHAIR",
+    "pos": [
+     -6.05,
+     -3.8
+    ],
+    "rot": 270,
+    "room": "MEETING",
+    "interaction": "meeting",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.FOCUS",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     -7.0,
+     -2.05
+    ],
+    "rot": 180,
+    "room": "FOCUS",
+    "interaction": "focus_work",
+    "required_clearance": 1.0,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.LNG.1",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -2.3,
+     -5.9
+    ],
+    "rot": 90,
+    "room": "LOUNGE",
+    "interaction": "rest",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.LNG.2",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -1.3,
+     -5.9
+    ],
+    "rot": 90,
+    "room": "LOUNGE",
+    "interaction": "rest",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.COL.1",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     6.0,
+     -0.3
+    ],
+    "rot": 90,
+    "room": "COLLAB",
+    "interaction": "collaborate",
+    "required_clearance": 0.8,
+    "capacity": 4
+   },
+   {
+    "id": "ANC.PANTRY",
+    "type": "ANCHOR_COFFEE_MACHINE",
+    "pos": [
+     7.0,
+     5.6
+    ],
+    "rot": 90,
+    "room": "PANTRY",
+    "interaction": "make_coffee",
+    "required_clearance": 1.0,
+    "capacity": 2
+   }
+  ],
+  "RES": [
+   {
+    "id": "ANC.A.BED",
+    "type": "ANCHOR_BED",
+    "pos": [
+     -7.75,
+     -5.05
+    ],
+    "rot": 0,
+    "room": "A.BED",
+    "interaction": "sleep",
+    "required_clearance": 0.8,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.A.DINE",
+    "type": "ANCHOR_DINING_TABLE",
+    "pos": [
+     1.1,
+     -3.6
+    ],
+    "rot": 90,
+    "room": "A.KITCHEN",
+    "interaction": "eat",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.A.SOFA",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     0.3,
+     -5.05
+    ],
+    "rot": 0,
+    "room": "A.LIVING",
+    "interaction": "sit",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.A.TV",
+    "type": "ANCHOR_TV",
+    "pos": [
+     2.5,
+     -4.95
+    ],
+    "rot": 180,
+    "room": "A.LIVING",
+    "interaction": "watch_tv",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.B.DINE",
+    "type": "ANCHOR_DINING_TABLE",
+    "pos": [
+     6.2,
+     -1.6
+    ],
+    "rot": 270,
+    "room": "B.KITCHEN",
+    "interaction": "eat",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.B.SOFA",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     5.75,
+     -5.85
+    ],
+    "rot": 90,
+    "room": "B.LIVING",
+    "interaction": "sit",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.B.TV",
+    "type": "ANCHOR_TV",
+    "pos": [
+     5.7,
+     -3.75
+    ],
+    "rot": 270,
+    "room": "B.LIVING",
+    "interaction": "watch_tv",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.B.BED",
+    "type": "ANCHOR_BED",
+    "pos": [
+     6.0,
+     5.75
+    ],
+    "rot": 270,
+    "room": "B.BED",
+    "interaction": "sleep",
+    "required_clearance": 0.8,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.A.TERRACE",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -6.6,
+     -8.25
+    ],
+    "rot": 180,
+    "room": "A.TERRACE",
+    "interaction": "rest",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.B.TERRACE",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     10.1,
+     -0.2
+    ],
+    "rot": 90,
+    "room": "B.TERRACE",
+    "interaction": "rest",
+    "required_clearance": 0.6,
+    "capacity": 1
+   }
+  ],
+  "ROOF": [
+   {
+    "id": "ANC.RF.BENCH1",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     -5.3,
+     -2.35
+    ],
+    "rot": 90,
+    "room": "RING",
+    "interaction": "rest",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.RF.BENCH2",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     5.3,
+     -2.35
+    ],
+    "rot": 90,
+    "room": "RING",
+    "interaction": "rest",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
+    "id": "ANC.RF.PAVILION",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     6.5,
+     4.4
+    ],
+    "rot": 90,
+    "room": "EAST_GARDEN",
+    "interaction": "rest",
+    "required_clearance": 0.8,
+    "capacity": 4
+   }
+  ]
+ }
+}

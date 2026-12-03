@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1259" height="760" viewBox="0 0 1259 760">
+<rect width="1259" height="760" fill="#ffffff"/>
+<text x="60" y="38" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="bold" fill="#111">A-006　中央雙電梯 詳細圖（平面＋井道剖面）</text>
+<text x="60" y="60" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#555">井道 2.8 × 3.0 m、車廂 2.0 × 2.2 m、門淨寬 1.2 m（雙扇中分）、載客 6 人、底坑 1.5 m、頂部緩衝 1.4 m；每層呼叫鈕與樓層顯示</text>
+<rect x="-167.7" y="129.9" width="156.4" height="333.04" fill="#f3efe9" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="-167.7" y1="380.14" x2="-94.1" y2="380.14" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="367.26" x2="-94.1" y2="367.26" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="354.38" x2="-94.1" y2="354.38" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="341.5" x2="-94.1" y2="341.5" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="328.62" x2="-94.1" y2="328.62" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="315.74" x2="-94.1" y2="315.74" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="302.86" x2="-94.1" y2="302.86" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="289.98" x2="-94.1" y2="289.98" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="277.1" x2="-94.1" y2="277.1" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="264.22" x2="-94.1" y2="264.22" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="251.34" x2="-94.1" y2="251.34" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-167.7" y1="238.46" x2="-94.1" y2="238.46" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-130.9" y1="380.14" x2="-130.9" y2="238.46" stroke="#7c6f64" stroke-width="1.1" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="-137.8,249.96 -130.9,238.46 -124.0,249.96" fill="none" stroke="#7c6f64" stroke-width="1.1" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="-150.64000000000001" y="301.65000000000003" width="39.48" height="10.799999999999999" fill="#fff" fill-opacity="0.82" transform="rotate(-90 -130.9 309.3)"/>
+<text x="-130.9" y="309.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 -130.9 309.3)">上 12 級</text>
+<line x1="-84.9" y1="238.46" x2="-11.3" y2="238.46" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="251.34" x2="-11.3" y2="251.34" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="264.22" x2="-11.3" y2="264.22" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="277.1" x2="-11.3" y2="277.1" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="289.98" x2="-11.3" y2="289.98" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="302.86" x2="-11.3" y2="302.86" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="315.74" x2="-11.3" y2="315.74" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="328.62" x2="-11.3" y2="328.62" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="341.5" x2="-11.3" y2="341.5" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="354.38" x2="-11.3" y2="354.38" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="367.26" x2="-11.3" y2="367.26" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-84.9" y1="380.14" x2="-11.3" y2="380.14" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="-48.1" y1="238.46" x2="-48.1" y2="380.14" stroke="#7c6f64" stroke-width="1.1" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="-55.0,368.64 -48.1,380.14 -41.2,368.64" fill="none" stroke="#7c6f64" stroke-width="1.1" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="-67.84" y="301.65000000000003" width="39.48" height="10.799999999999999" fill="#fff" fill-opacity="0.82" transform="rotate(-90 -48.1 309.3)"/>
+<text x="-48.1" y="309.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 -48.1 309.3)">上 12 級</text>
+<line x1="-89.5" y1="380.14" x2="-89.5" y2="238.46" stroke="#6fb3d2" stroke-width="2.2" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="-167.7" y="380.14" width="156.4" height="82.8" fill="none" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" stroke-dasharray="4,3" rx="0" />
+<rect x="-124.89500000000001" y="416.225" width="70.79" height="11.4" fill="#fff" fill-opacity="0.82"/>
+<text x="-89.5" y="424.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">樓梯平台 1.80 m</text>
+<rect x="96.8" y="129.9" width="128.8" height="138.0" fill="#eef1f5" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="96.8" y1="267.9" x2="225.6" y2="129.9" stroke="#5b6b7f" stroke-width="0.6" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="96.8" y1="129.9" x2="225.6" y2="267.9" stroke="#5b6b7f" stroke-width="0.6" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="115.2" y="157.5" width="92.0" height="101.2" fill="none" fill-opacity="1" stroke="#5b6b7f" stroke-width="1.2" rx="0" />
+<rect x="147.04" y="184.10000000000002" width="28.32" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="161.2" y="194.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#5b6b7f" text-anchor="middle" font-weight="bold">電梯A</text>
+<rect x="107.97999999999999" y="209.65" width="106.44" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="161.2" y="217.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#5b6b7f" text-anchor="middle" font-weight="normal">車廂 2.0×2.2 m · 6 人</text>
+<rect x="244.0" y="129.9" width="128.8" height="138.0" fill="#eef1f5" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="244.0" y1="267.9" x2="372.8" y2="129.9" stroke="#5b6b7f" stroke-width="0.6" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="244.0" y1="129.9" x2="372.8" y2="267.9" stroke="#5b6b7f" stroke-width="0.6" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="262.4" y="157.5" width="92.0" height="101.2" fill="none" fill-opacity="1" stroke="#5b6b7f" stroke-width="1.2" rx="0" />
+<rect x="294.23999999999995" y="184.10000000000002" width="28.32" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="308.4" y="194.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#5b6b7f" text-anchor="middle" font-weight="bold">電梯B</text>
+<rect x="255.17999999999998" y="209.65" width="106.44" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="308.4" y="217.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#5b6b7f" text-anchor="middle" font-weight="normal">車廂 2.0×2.2 m · 6 人</text>
+<rect x="-2.1" y="129.9" width="89.7" height="138.0" fill="#ece7f3" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="42.75" y="201.2" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#6b5b8a" text-anchor="middle" font-weight="normal">設備</text>
+<text x="42.75" y="219.6" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#6b5b8a" text-anchor="middle" font-weight="normal">管道間</text>
+<rect x="87.6" y="129.9" width="9.2" height="147.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="372.8" y="129.9" width="9.2" height="147.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="87.6" y="267.9" width="43.7" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="131.3" y="267.9" width="2.3" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="188.8" y="267.9" width="2.3" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="191.1" y="267.9" width="87.4" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="278.5" y="267.9" width="2.3" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="336.0" y="267.9" width="2.3" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="338.3" y="267.9" width="43.7" height="9.2" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="133.6" y1="269.74" x2="161.2" y2="269.74" stroke="#5b6b7f" stroke-width="3" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="161.2" y1="269.74" x2="188.8" y2="269.74" stroke="#5b6b7f" stroke-width="3" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="280.8" y1="269.74" x2="308.4" y2="269.74" stroke="#5b6b7f" stroke-width="3" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="308.4" y1="269.74" x2="336.0" y2="269.74" stroke="#5b6b7f" stroke-width="3" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="225.6" y="129.9" width="18.4" height="138.0" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="114.74" y="277.1" width="5.52" height="1.84" fill="#111" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="117.5" y="290.9" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="middle" font-weight="normal">呼叫鈕</text>
+<rect x="87.6" y="281.7" width="39.1" height="103.5" fill="#fde68a" fill-opacity="0.5" stroke="none" stroke-width="1" rx="0" />
+<rect x="133.6" y="277.1" width="55.2" height="64.4" fill="#bbf7d0" fill-opacity="0.6" stroke="none" stroke-width="1" rx="0" />
+<rect x="349.34" y="277.1" width="5.52" height="1.84" fill="#111" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="352.1" y="290.9" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="middle" font-weight="normal">呼叫鈕</text>
+<rect x="342.9" y="281.7" width="39.1" height="103.5" fill="#fde68a" fill-opacity="0.5" stroke="none" stroke-width="1" rx="0" />
+<rect x="280.8" y="277.1" width="55.2" height="64.4" fill="#bbf7d0" fill-opacity="0.6" stroke="none" stroke-width="1" rx="0" />
+<rect x="87.6" y="277.1" width="294.4" height="138.0" fill="none" fill-opacity="1" stroke="#16a34a" stroke-width="1" stroke-dasharray="5,3" rx="0" />
+<rect x="172.9" y="395.1" width="123.8" height="12.0" fill="#fff" fill-opacity="0.82"/>
+<text x="234.8" y="403.6" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10" fill="#166534" text-anchor="middle" font-weight="normal">電梯等候區 6.40 × 3.00 m</text>
+<rect x="533.8" y="156.26" width="138.0" height="366.94" fill="none" fill-opacity="1" stroke="#5b6b7f" stroke-width="1.5" rx="0" />
+<line x1="520.0" y1="507.34" x2="685.6" y2="507.34" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="483.02" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="505.04" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">1F +0.00（停靠）</text>
+<line x1="520.0" y1="443.89" x2="685.6" y2="443.89" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="419.57" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="441.59" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">2F +6.00（停靠）</text>
+<line x1="520.0" y1="393.13" x2="685.6" y2="393.13" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="368.81" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="390.83" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">3F +10.80（停靠）</text>
+<line x1="520.0" y1="345.54" x2="685.6" y2="345.54" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="321.22" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="343.24" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">4F +15.30（停靠）</text>
+<line x1="520.0" y1="297.96" x2="685.6" y2="297.96" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="273.64" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="295.66" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">5F +19.80（停靠）</text>
+<line x1="520.0" y1="253.54" x2="685.6" y2="253.54" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="229.22" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="251.24" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">6F +24.00（停靠）</text>
+<line x1="520.0" y1="209.13" x2="685.6" y2="209.13" stroke="#6b7280" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="531.04" y="184.81" width="2.76" height="24.32" fill="#5b6b7f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="694.8" y="206.83" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#111" text-anchor="start" font-weight="normal">RF +28.20（停靠）</text>
+<rect x="552.2" y="480.37" width="101.2" height="26.97" fill="#cbd5e1" fill-opacity="1" stroke="#5b6b7f" stroke-width="1" rx="0" />
+<text x="602.8" y="516.86" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#5b6b7f" text-anchor="middle" font-weight="normal">底坑 1.5 m</text>
+<text x="602.8" y="164.72" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#5b6b7f" text-anchor="middle" font-weight="normal">緩衝頂 1.4 m</text>
+<text x="602.8" y="147.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10" fill="#111" text-anchor="middle" font-weight="bold">井道剖面（垂直比例縮小）</text>
+<line x1="929" y1="20" x2="929" y2="740" stroke="#ccc"/>
+<text x="947" y="96" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="14" font-weight="bold">圖例</text>
+<text x="947" y="136" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">兩部電梯服務 1F～RF 共 7 個停靠層；井道自底坑至屋頂</text>
+<text x="947" y="153" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">連續、無樓板侵入（Blender 幾何檢查）。</text>
+<text x="947" y="176" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">電梯門朝 −Y（前方公共走廊），等候區淨深 3.0 </text>
+<text x="947" y="193" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m；住宅入口不正對電梯門。</text>
+<text x="947" y="216" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">Runtime 調度（狀態機、排隊、避讓）屬 Phase </text>
+<text x="947" y="233" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">6。</text>
+<rect x="947" y="690" width="230" height="6" fill="none" stroke="#111"/>
+<rect x="947" y="690" width="46" height="6" fill="#111"/>
+<rect x="1039" y="690" width="46" height="6" fill="#111"/>
+<rect x="1131" y="690" width="46" height="6" fill="#111"/>
+<text x="947" y="712" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11">0　　1　　2　　3　　4　　5 m（比例尺：46 px = 1 m）</text>
+<text x="947" y="736" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10.5" fill="#666">AI Green Tower V3.1 · V3.1-PH2-2026-12-03 · 由 blueprints/*.json 生成</text>
+</svg>

@@ -1,0 +1,669 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "blend": "blender\\master\\ai_green_tower_v3_graybox.blend",
+ "stack": [
+  [
+   "1F",
+   "FL-LOBBY",
+   "LOBBY",
+   0.0
+  ],
+  [
+   "2F",
+   "FL-REC",
+   "REC",
+   6.0
+  ],
+  [
+   "3F",
+   "FL-OFF-P001",
+   "OFFICE",
+   10.8
+  ],
+  [
+   "4F",
+   "FL-OFF-P002",
+   "OFFICE",
+   15.3
+  ],
+  [
+   "5F",
+   "FL-RES-001",
+   "RES",
+   19.8
+  ],
+  [
+   "6F",
+   "FL-RES-002",
+   "RES",
+   24.0
+  ],
+  [
+   "RF",
+   "FL-ROOF",
+   "ROOF",
+   28.2
+  ]
+ ],
+ "objects": 856,
+ "by_category": {
+  "CORE_ELEVATOR_CENTER_A": 15,
+  "CORE_ELEVATOR_CENTER_B": 15,
+  "CORE_STRUCTURAL_WALLS": 2,
+  "OTHER": 211,
+  "ARCH_EXTERIOR": 3,
+  "ARCH_CEILINGS": 6,
+  "COLLISION": 7,
+  "WALL_CORE": 49,
+  "ARCH_DOORS": 61,
+  "DOOR_SWEEP": 37,
+  "WALL_EXTERIOR_BACK": 7,
+  "ARCH_WINDOWS": 38,
+  "WALL_EXTERIOR_FRONT": 6,
+  "WALL_EXTERIOR_LEFT": 7,
+  "WALL_EXTERIOR_RIGHT": 6,
+  "WALL_INTERIOR_PARTITIONS": 39,
+  "PROXY_HUMAN": 24,
+  "CORE_ELEVATOR_LOBBY": 14,
+  "CORE_MAIN_CORRIDOR": 7,
+  "NAV_CLEARANCE": 6,
+  "NAV_OBSTACLES": 7,
+  "CORE_FLOOR_OPENINGS": 26,
+  "PROXY_FURNITURE": 213,
+  "ARCH_FLOORS": 7,
+  "CORE_STAIRCASE_LEFT": 24,
+  "ARCH_BALCONIES": 18,
+  "ARCH_STRUCTURE": 1
+ },
+ "stairs": [
+  {
+   "floor": "FL-LOBBY",
+   "type": "LOBBY",
+   "z": 0.0,
+   "risers": 36,
+   "riser_m": 0.1667,
+   "flights": 4,
+   "top_z": 6.0
+  },
+  {
+   "floor": "FL-REC",
+   "type": "REC",
+   "z": 6.0,
+   "risers": 28,
+   "riser_m": 0.1714,
+   "flights": 2,
+   "top_z": 10.8
+  },
+  {
+   "floor": "FL-OFF-P001",
+   "type": "OFFICE",
+   "z": 10.8,
+   "risers": 26,
+   "riser_m": 0.1731,
+   "flights": 2,
+   "top_z": 15.3
+  },
+  {
+   "floor": "FL-OFF-P002",
+   "type": "OFFICE",
+   "z": 15.3,
+   "risers": 26,
+   "riser_m": 0.1731,
+   "flights": 2,
+   "top_z": 19.8
+  },
+  {
+   "floor": "FL-RES-001",
+   "type": "RES",
+   "z": 19.8,
+   "risers": 24,
+   "riser_m": 0.175,
+   "flights": 2,
+   "top_z": 24.0
+  },
+  {
+   "floor": "FL-RES-002",
+   "type": "RES",
+   "z": 24.0,
+   "risers": 24,
+   "riser_m": 0.175,
+   "flights": 2,
+   "top_z": 28.2
+  }
+ ],
+ "door_sweeps": {
+  "FL-LOBBY": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   },
+   {
+    "id": "D.WC1",
+    "wall": "P.WC.S",
+    "hinge": [
+     4.05,
+     3.89
+    ],
+    "face": 3.89,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 4.05,
+    "a1": 4.95
+   },
+   {
+    "id": "D.WC2",
+    "wall": "P.WC.S",
+    "hinge": [
+     7.05,
+     3.89
+    ],
+    "face": 3.89,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 7.05,
+    "a1": 7.95
+   }
+  ],
+  "FL-REC": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   },
+   {
+    "id": "D.WC",
+    "wall": "P.SVC.S",
+    "hinge": [
+     3.95,
+     3.89
+    ],
+    "face": 3.89,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 3.95,
+    "a1": 4.8500000000000005
+   },
+   {
+    "id": "D.CHANGE",
+    "wall": "P.SVC.S",
+    "hinge": [
+     6.75,
+     3.89
+    ],
+    "face": 3.89,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 6.75,
+    "a1": 7.65
+   },
+   {
+    "id": "D.GYM",
+    "wall": "G.GYM.W",
+    "hinge": [
+     3.26,
+     -1.9500000000000002
+    ],
+    "face": 3.26,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": -1.9500000000000002,
+    "a1": -0.7500000000000001
+   }
+  ],
+  "FL-OFF-P001": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   },
+   {
+    "id": "D.WC",
+    "wall": "P.SVC.S",
+    "hinge": [
+     3.95,
+     3.89
+    ],
+    "face": 3.89,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 3.95,
+    "a1": 4.8500000000000005
+   },
+   {
+    "id": "D.MEET",
+    "wall": "G.MEET.E",
+    "hinge": [
+     -4.54,
+     -3.8
+    ],
+    "face": -4.54,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.0,
+    "a0": -3.8,
+    "a1": -2.8
+   },
+   {
+    "id": "D.FOCUS",
+    "wall": "P.FOCUS.E",
+    "hinge": [
+     -5.15,
+     -2.0500000000000003
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 0.9,
+    "a0": -2.0500000000000003,
+    "a1": -1.1500000000000001
+   }
+  ],
+  "FL-OFF-P002": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   },
+   {
+    "id": "D.WC",
+    "wall": "P.SVC.S",
+    "hinge": [
+     3.95,
+     3.89
+    ],
+    "face": 3.89,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 3.95,
+    "a1": 4.8500000000000005
+   },
+   {
+    "id": "D.MEET",
+    "wall": "G.MEET.E",
+    "hinge": [
+     -4.54,
+     -3.8
+    ],
+    "face": -4.54,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.0,
+    "a0": -3.8,
+    "a1": -2.8
+   },
+   {
+    "id": "D.FOCUS",
+    "wall": "P.FOCUS.E",
+    "hinge": [
+     -5.15,
+     -2.0500000000000003
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 0.9,
+    "a0": -2.0500000000000003,
+    "a1": -1.1500000000000001
+   }
+  ],
+  "FL-RES-001": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   },
+   {
+    "id": "D.A.ENTRY",
+    "wall": "DM.HALL.S",
+    "hinge": [
+     -3.9,
+     -0.6
+    ],
+    "face": -0.6,
+    "axis": "x",
+    "side": -1,
+    "clear": 1.0,
+    "a0": -3.9,
+    "a1": -2.9
+   },
+   {
+    "id": "D.B.ENTRY",
+    "wall": "DM.AB",
+    "hinge": [
+     3.3,
+     0.8
+    ],
+    "face": 3.3,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.0,
+    "a0": -0.2,
+    "a1": 0.8
+   },
+   {
+    "id": "D.A.BED",
+    "wall": "A.P.BED.E",
+    "hinge": [
+     -4.06,
+     -4.5
+    ],
+    "face": -4.06,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": -4.5,
+    "a1": -3.5999999999999996
+   },
+   {
+    "id": "D.A.BATH",
+    "wall": "A.P.BATH.E",
+    "hinge": [
+     -4.86,
+     -2.6
+    ],
+    "face": -4.86,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": -2.6,
+    "a1": -1.7
+   },
+   {
+    "id": "D.B.BATH",
+    "wall": "B.P.BATH.E",
+    "hinge": [
+     6.9,
+     1.8499999999999999
+    ],
+    "face": 6.9,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 1.8499999999999999,
+    "a1": 2.75
+   },
+   {
+    "id": "D.B.BED",
+    "wall": "B.P.BED.S",
+    "hinge": [
+     7.45,
+     3.65
+    ],
+    "face": 3.65,
+    "axis": "x",
+    "side": 1,
+    "clear": 0.9,
+    "a0": 7.45,
+    "a1": 8.35
+   }
+  ],
+  "FL-RES-002": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   },
+   {
+    "id": "D.A.ENTRY",
+    "wall": "DM.HALL.S",
+    "hinge": [
+     -3.9,
+     -0.6
+    ],
+    "face": -0.6,
+    "axis": "x",
+    "side": -1,
+    "clear": 1.0,
+    "a0": -3.9,
+    "a1": -2.9
+   },
+   {
+    "id": "D.B.ENTRY",
+    "wall": "DM.AB",
+    "hinge": [
+     3.3,
+     0.8
+    ],
+    "face": 3.3,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.0,
+    "a0": -0.2,
+    "a1": 0.8
+   },
+   {
+    "id": "D.A.BED",
+    "wall": "A.P.BED.E",
+    "hinge": [
+     -4.06,
+     -4.5
+    ],
+    "face": -4.06,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": -4.5,
+    "a1": -3.5999999999999996
+   },
+   {
+    "id": "D.A.BATH",
+    "wall": "A.P.BATH.E",
+    "hinge": [
+     -4.86,
+     -2.6
+    ],
+    "face": -4.86,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": -2.6,
+    "a1": -1.7
+   },
+   {
+    "id": "D.B.BATH",
+    "wall": "B.P.BATH.E",
+    "hinge": [
+     6.9,
+     1.8499999999999999
+    ],
+    "face": 6.9,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 1.8499999999999999,
+    "a1": 2.75
+   },
+   {
+    "id": "D.B.BED",
+    "wall": "B.P.BED.S",
+    "hinge": [
+     7.45,
+     3.65
+    ],
+    "face": 3.65,
+    "axis": "x",
+    "side": 1,
+    "clear": 0.9,
+    "a0": 7.45,
+    "a1": 8.35
+   }
+  ],
+  "FL-ROOF": [
+   {
+    "id": "D.STAIR",
+    "wall": "CORE.STAIR.E",
+    "hinge": [
+     -5.15,
+     0.0
+    ],
+    "face": -5.15,
+    "axis": "y",
+    "side": 1,
+    "clear": 1.2,
+    "a0": 0.0,
+    "a1": 1.2
+   },
+   {
+    "id": "D.MEP",
+    "wall": "CORE.MEP.S",
+    "hinge": [
+     -4.65,
+     3.55
+    ],
+    "face": 3.55,
+    "axis": "x",
+    "side": -1,
+    "clear": 0.8,
+    "a0": -4.65,
+    "a1": -3.85
+   }
+  ]
+ },
+ "seconds": 0.5
+}

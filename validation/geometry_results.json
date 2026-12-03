@@ -1,0 +1,1121 @@
+{
+ "core": [
+  {
+   "id": "CORE.ALIGN.CORE.LIFT.E",
+   "name": "CORE.LIFT.E 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(3.0, 3.55, 3.2, 6.75)]"
+  },
+  {
+   "id": "CORE.ALIGN.CORE.LIFT.MID",
+   "name": "CORE.LIFT.MID 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(-0.2, 3.75, 0.2, 6.75)]"
+  },
+  {
+   "id": "CORE.ALIGN.CORE.LIFT.S",
+   "name": "CORE.LIFT.S 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(-3.2, 3.55, 3.2, 3.75)]"
+  },
+  {
+   "id": "CORE.ALIGN.CORE.LIFT.W",
+   "name": "CORE.LIFT.W 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(-3.2, 3.55, -3.0, 6.75)]"
+  },
+  {
+   "id": "CORE.ALIGN.CORE.MEP.S",
+   "name": "CORE.MEP.S 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(-5.15, 3.55, -3.2, 3.75)]"
+  },
+  {
+   "id": "CORE.ALIGN.CORE.STAIR.E",
+   "name": "CORE.STAIR.E 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(-5.35, -0.69, -5.15, 6.75)]"
+  },
+  {
+   "id": "CORE.ALIGN.CORE.STAIR.S",
+   "name": "CORE.STAIR.S 各層水平位置一致",
+   "status": "PASS",
+   "measured": "7 層，1 種平面位置",
+   "required": "1 種",
+   "where": "",
+   "note": "[(-8.75, -0.69, -5.15, -0.49)]"
+  }
+ ],
+ "shafts_openings": [
+  {
+   "id": "CORE.SHAFT_A",
+   "name": "電梯A井道自底坑至屋頂淨空（無樓板／構件侵入）",
+   "status": "PASS",
+   "measured": "0 個侵入物件",
+   "required": "0",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "CORE.SHAFT_B",
+   "name": "電梯B井道自底坑至屋頂淨空（無樓板／構件侵入）",
+   "status": "PASS",
+   "measured": "0 個侵入物件",
+   "required": "0",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "SLAB.1F.lift_A",
+   "name": "1F 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.1F.lift_B",
+   "name": "1F 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.2F.stair",
+   "name": "2F 樓板開口 stair",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-8.75, 1.31, -5.35, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.2F.lift_A",
+   "name": "2F 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.2F.lift_B",
+   "name": "2F 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.2F.mep_riser",
+   "name": "2F 樓板開口 mep_riser",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-4.949999999999999, 4.0, -3.4000000000000004, 6.55]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.3F.stair",
+   "name": "3F 樓板開口 stair",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-8.75, 1.31, -5.35, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.3F.lift_A",
+   "name": "3F 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.3F.lift_B",
+   "name": "3F 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.3F.mep_riser",
+   "name": "3F 樓板開口 mep_riser",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-4.949999999999999, 4.0, -3.4000000000000004, 6.55]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.4F.stair",
+   "name": "4F 樓板開口 stair",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-8.75, 1.31, -5.35, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.4F.lift_A",
+   "name": "4F 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.4F.lift_B",
+   "name": "4F 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.4F.mep_riser",
+   "name": "4F 樓板開口 mep_riser",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-4.949999999999999, 4.0, -3.4000000000000004, 6.55]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.5F.stair",
+   "name": "5F 樓板開口 stair",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-8.75, 1.31, -5.35, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.5F.lift_A",
+   "name": "5F 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.5F.lift_B",
+   "name": "5F 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.5F.mep_riser",
+   "name": "5F 樓板開口 mep_riser",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-4.949999999999999, 4.0, -3.4000000000000004, 6.55]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.6F.stair",
+   "name": "6F 樓板開口 stair",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-8.75, 1.31, -5.35, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.6F.lift_A",
+   "name": "6F 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.6F.lift_B",
+   "name": "6F 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.6F.mep_riser",
+   "name": "6F 樓板開口 mep_riser",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-4.949999999999999, 4.0, -3.4000000000000004, 6.55]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.RF.stair",
+   "name": "RF 樓板開口 stair",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-8.75, 1.31, -5.35, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.RF.lift_A",
+   "name": "RF 樓板開口 lift_A",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-3.0, 3.75, -0.2, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.RF.lift_B",
+   "name": "RF 樓板開口 lift_B",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[0.2, 3.75, 3.0, 6.75]",
+   "note": ""
+  },
+  {
+   "id": "SLAB.RF.mep_riser",
+   "name": "RF 樓板開口 mep_riser",
+   "status": "PASS",
+   "measured": "0.00 m² 被樓板覆蓋",
+   "required": "0",
+   "where": "[-4.949999999999999, 4.0, -3.4000000000000004, 6.55]",
+   "note": ""
+  }
+ ],
+ "stairs": [
+  {
+   "id": "STAIR.CONT.1F",
+   "name": "1F→2F 樓梯連續（36 級 × 16.67 cm）",
+   "status": "PASS",
+   "measured": "抵達 6.001 m",
+   "required": "6.000 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.RISER.1F",
+   "name": "1F 級高／級深",
+   "status": "PASS",
+   "measured": "16.67 / 28 cm",
+   "required": "16–18 / 28–30 cm",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.WIDTH.1F",
+   "name": "1F 梯段扶手間淨寬",
+   "status": "PASS",
+   "measured": [
+    1.5,
+    1.5
+   ],
+   "required": "≥ 1.50 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.HEAD.1F",
+   "name": "1F 梯段／平台頭部淨高",
+   "status": "PASS",
+   "measured": 2.55,
+   "required": "≥ 2.20 m",
+   "where": "[-5.45, 1.73, 2.67]",
+   "note": "最低處上方物件：FL-LOBBY.STAIR.FLIGHTS"
+  },
+  {
+   "id": "STAIR.CONT.2F",
+   "name": "2F→3F 樓梯連續（28 級 × 17.14 cm）",
+   "status": "PASS",
+   "measured": "抵達 10.799 m",
+   "required": "10.800 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.RISER.2F",
+   "name": "2F 級高／級深",
+   "status": "PASS",
+   "measured": "17.14 / 28 cm",
+   "required": "16–18 / 28–30 cm",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.WIDTH.2F",
+   "name": "2F 梯段扶手間淨寬",
+   "status": "PASS",
+   "measured": [
+    1.5,
+    1.5
+   ],
+   "required": "≥ 1.50 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.HEAD.2F",
+   "name": "2F 梯段／平台頭部淨高",
+   "status": "PASS",
+   "measured": 4.034,
+   "required": "≥ 2.20 m",
+   "where": "[-5.45, 3.97, 9.09]",
+   "note": "最低處上方物件：FL-OFF-P001.STAIR.FLIGHTS"
+  },
+  {
+   "id": "STAIR.CONT.3F",
+   "name": "3F→4F 樓梯連續（26 級 × 17.31 cm）",
+   "status": "PASS",
+   "measured": "抵達 15.301 m",
+   "required": "15.300 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.RISER.3F",
+   "name": "3F 級高／級深",
+   "status": "PASS",
+   "measured": "17.31 / 28 cm",
+   "required": "16–18 / 28–30 cm",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.WIDTH.3F",
+   "name": "3F 梯段扶手間淨寬",
+   "status": "PASS",
+   "measured": [
+    1.5,
+    1.5
+   ],
+   "required": "≥ 1.50 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.HEAD.3F",
+   "name": "3F 梯段／平台頭部淨高",
+   "status": "PASS",
+   "measured": 4.05,
+   "required": "≥ 2.20 m",
+   "where": "[-5.45, 2.01, 14.78]",
+   "note": "最低處上方物件：FL-OFF-P002.STAIR.FLIGHTS"
+  },
+  {
+   "id": "STAIR.CONT.4F",
+   "name": "4F→5F 樓梯連續（26 級 × 17.31 cm）",
+   "status": "PASS",
+   "measured": "抵達 19.801 m",
+   "required": "19.800 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.RISER.4F",
+   "name": "4F 級高／級深",
+   "status": "PASS",
+   "measured": "17.31 / 28 cm",
+   "required": "16–18 / 28–30 cm",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.WIDTH.4F",
+   "name": "4F 梯段扶手間淨寬",
+   "status": "PASS",
+   "measured": [
+    1.5,
+    1.5
+   ],
+   "required": "≥ 1.50 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.HEAD.4F",
+   "name": "4F 梯段／平台頭部淨高",
+   "status": "PASS",
+   "measured": 3.733,
+   "required": "≥ 2.20 m",
+   "where": "[-5.45, 3.69, 18.24]",
+   "note": "最低處上方物件：FL-RES-001.STAIR.FLIGHTS"
+  },
+  {
+   "id": "STAIR.CONT.5F",
+   "name": "5F→6F 樓梯連續（24 級 × 17.50 cm）",
+   "status": "PASS",
+   "measured": "抵達 24.000 m",
+   "required": "24.000 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.RISER.5F",
+   "name": "5F 級高／級深",
+   "status": "PASS",
+   "measured": "17.50 / 28 cm",
+   "required": "16–18 / 28–30 cm",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.WIDTH.5F",
+   "name": "5F 梯段扶手間淨寬",
+   "status": "PASS",
+   "measured": [
+    1.5,
+    1.5
+   ],
+   "required": "≥ 1.50 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.HEAD.5F",
+   "name": "5F 梯段／平台頭部淨高",
+   "status": "PASS",
+   "measured": 3.75,
+   "required": "≥ 2.20 m",
+   "where": "[-5.45, 1.73, 23.65]",
+   "note": "最低處上方物件：FL-RES-002.STAIR.FLIGHTS"
+  },
+  {
+   "id": "STAIR.CONT.6F",
+   "name": "6F→RF 樓梯連續（24 級 × 17.50 cm）",
+   "status": "PASS",
+   "measured": "抵達 28.200 m",
+   "required": "28.200 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.RISER.6F",
+   "name": "6F 級高／級深",
+   "status": "PASS",
+   "measured": "17.50 / 28 cm",
+   "required": "16–18 / 28–30 cm",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.WIDTH.6F",
+   "name": "6F 梯段扶手間淨寬",
+   "status": "PASS",
+   "measured": [
+    1.5,
+    1.5
+   ],
+   "required": "≥ 1.50 m",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "STAIR.HEAD.6F",
+   "name": "6F 梯段／平台頭部淨高",
+   "status": "PASS",
+   "measured": 3.455,
+   "required": "≥ 2.20 m",
+   "where": "[-5.45, 1.45, 28.03]",
+   "note": "最低處上方物件：RF.PENTHOUSE.ROOF"
+  }
+ ],
+ "envelope": [
+  {
+   "id": "ENV.1F.FRONT",
+   "name": "1F FRONT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 25.7 m²（立面 102.2 m² 的 25%），窗 2 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.1F.BACK",
+   "name": "1F BACK 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 93.9 m²（立面 102.2 m² 的 92%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.1F.LEFT",
+   "name": "1F LEFT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 50.7 m²（立面 76.7 m² 的 66%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.1F.RIGHT",
+   "name": "1F RIGHT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 39.7 m²（立面 76.7 m² 的 52%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.1F.CEILING",
+   "name": "1F 天花板",
+   "status": "PASS",
+   "measured": "1 件，淨高 5.38 m",
+   "required": "存在",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.2F.FRONT",
+   "name": "2F FRONT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 22.1 m²（立面 80.6 m² 的 27%），窗 2 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.2F.BACK",
+   "name": "2F BACK 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 77.6 m²（立面 80.6 m² 的 96%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.2F.LEFT",
+   "name": "2F LEFT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 45.6 m²（立面 60.5 m² 的 75%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.2F.RIGHT",
+   "name": "2F RIGHT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 39.6 m²（立面 60.5 m² 的 65%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.2F.CEILING",
+   "name": "2F 天花板",
+   "status": "PASS",
+   "measured": "1 件，淨高 4.08 m",
+   "required": "存在",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.3F.FRONT",
+   "name": "3F FRONT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 27.1 m²（立面 75.2 m² 的 36%），窗 2 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.3F.BACK",
+   "name": "3F BACK 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 71.7 m²（立面 75.2 m² 的 95%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.3F.LEFT",
+   "name": "3F LEFT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.3F.RIGHT",
+   "name": "3F RIGHT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 34.5 m²（立面 56.4 m² 的 61%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.3F.CEILING",
+   "name": "3F 天花板",
+   "status": "PASS",
+   "measured": "1 件，淨高 3.68 m",
+   "required": "存在",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.4F.FRONT",
+   "name": "4F FRONT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 27.1 m²（立面 75.2 m² 的 36%），窗 2 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.4F.BACK",
+   "name": "4F BACK 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 71.7 m²（立面 75.2 m² 的 95%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.4F.LEFT",
+   "name": "4F LEFT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.4F.RIGHT",
+   "name": "4F RIGHT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 34.5 m²（立面 56.4 m² 的 61%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.4F.CEILING",
+   "name": "4F 天花板",
+   "status": "PASS",
+   "measured": "1 件，淨高 3.68 m",
+   "required": "存在",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.5F.FRONT",
+   "name": "5F FRONT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 31.8 m²（立面 69.8 m² 的 46%），窗 3 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.5F.BACK",
+   "name": "5F BACK 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 61.7 m²（立面 69.8 m² 的 88%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.5F.LEFT",
+   "name": "5F LEFT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 47.8 m²（立面 52.4 m² 的 91%），窗 2 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.5F.RIGHT",
+   "name": "5F RIGHT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 41.1 m²（立面 52.4 m² 的 79%），窗 3 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.5F.CEILING",
+   "name": "5F 天花板",
+   "status": "PASS",
+   "measured": "1 件，淨高 3.58 m",
+   "required": "存在",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.6F.FRONT",
+   "name": "6F FRONT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 31.8 m²（立面 69.8 m² 的 46%），窗 3 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.6F.BACK",
+   "name": "6F BACK 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 61.7 m²（立面 69.8 m² 的 88%），窗 1 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.6F.LEFT",
+   "name": "6F LEFT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 47.8 m²（立面 52.4 m² 的 91%），窗 2 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.6F.RIGHT",
+   "name": "6F RIGHT 外牆（實牆＋窗）存在",
+   "status": "PASS",
+   "measured": "實牆 41.1 m²（立面 52.4 m² 的 79%），窗 3 樘",
+   "required": "四面外牆完整",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.6F.CEILING",
+   "name": "6F 天花板",
+   "status": "PASS",
+   "measured": "1 件，淨高 3.58 m",
+   "required": "存在",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "ENV.RF.RAIL",
+   "name": "屋頂周邊安全護欄（1.2 m）",
+   "status": "PASS",
+   "measured": "4 段",
+   "required": "4 段（四面）",
+   "where": "",
+   "note": ""
+  }
+ ],
+ "columns": [
+  {
+   "id": "COL.1F",
+   "name": "1F 室內無獨立柱體（幾何偵測）",
+   "status": "PASS",
+   "measured": "0 支",
+   "required": "0",
+   "where": "",
+   "note": "[]"
+  },
+  {
+   "id": "COL.2F",
+   "name": "2F 室內無獨立柱體（幾何偵測）",
+   "status": "PASS",
+   "measured": "0 支",
+   "required": "0",
+   "where": "",
+   "note": "[]"
+  },
+  {
+   "id": "COL.3F",
+   "name": "3F 室內無獨立柱體（幾何偵測）",
+   "status": "PASS",
+   "measured": "0 支",
+   "required": "0",
+   "where": "",
+   "note": "[]"
+  },
+  {
+   "id": "COL.4F",
+   "name": "4F 室內無獨立柱體（幾何偵測）",
+   "status": "PASS",
+   "measured": "0 支",
+   "required": "0",
+   "where": "",
+   "note": "[]"
+  },
+  {
+   "id": "COL.5F",
+   "name": "5F 室內無獨立柱體（幾何偵測）",
+   "status": "PASS",
+   "measured": "0 支",
+   "required": "0",
+   "where": "",
+   "note": "[]"
+  },
+  {
+   "id": "COL.6F",
+   "name": "6F 室內無獨立柱體（幾何偵測）",
+   "status": "PASS",
+   "measured": "0 支",
+   "required": "0",
+   "where": "",
+   "note": "[]"
+  },
+  {
+   "id": "COL.RF",
+   "name": "RF 屋頂梯廳內無獨立柱體",
+   "status": "PASS",
+   "measured": "0 支（戶外涼亭柱 4 支，屬戶外景觀構造）",
+   "required": "0",
+   "where": "",
+   "note": ""
+  }
+ ],
+ "plants": [
+  {
+   "id": "PLANT.1F",
+   "name": "1F 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "4 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "PLANT.2F",
+   "name": "2F 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "3 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "PLANT.3F",
+   "name": "3F 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "3 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "PLANT.4F",
+   "name": "4F 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "3 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "PLANT.5F",
+   "name": "5F 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "4 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "PLANT.6F",
+   "name": "6F 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "4 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "PLANT.RF",
+   "name": "RF 植栽占位落地（無浮空／穿透）",
+   "status": "PASS",
+   "measured": "3 盆，0 異常",
+   "required": "0 異常",
+   "where": "",
+   "note": ""
+  }
+ ],
+ "areas": [
+  {
+   "id": "AREA.A",
+   "name": "A戶室內淨面積（不含牆、公共區、露台）",
+   "status": "PASS",
+   "measured": "71.26 m²（21.56 坪）；柵格 70.42 m²",
+   "required": "≥ 66.12 m²（20 坪）",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "AREA.A.TERRACE",
+   "name": "A戶私人露台",
+   "status": "PASS",
+   "measured": "19.92 m²（6.03 坪）",
+   "required": "約 19.8 m²（6 坪）",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "AREA.A.WALLFREE",
+   "name": "A戶房間淨面積範圍與實際牆體無重疊（淋浴玻璃除外）",
+   "status": "PASS",
+   "measured": "0.000 m²",
+   "required": "0 m²",
+   "where": "",
+   "note": "；柵格面積較精確值少約 2–3 %，為 5 cm 保守柵格切到非整格牆面所致"
+  },
+  {
+   "id": "AREA.B",
+   "name": "B戶室內淨面積（不含牆、公共區、露台）",
+   "status": "PASS",
+   "measured": "72.48 m²（21.93 坪）；柵格 72.10 m²",
+   "required": "≥ 66.12 m²（20 坪）",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "AREA.B.TERRACE",
+   "name": "B戶私人露台",
+   "status": "PASS",
+   "measured": "19.92 m²（6.03 坪）",
+   "required": "約 19.8 m²（6 坪）",
+   "where": "",
+   "note": ""
+  },
+  {
+   "id": "AREA.B.WALLFREE",
+   "name": "B戶房間淨面積範圍與實際牆體無重疊（淋浴玻璃除外）",
+   "status": "PASS",
+   "measured": "0.000 m²",
+   "required": "0 m²",
+   "where": "",
+   "note": "；柵格面積較精確值少約 2–3 %，為 5 cm 保守柵格切到非整格牆面所致"
+  }
+ ],
+ "area_detail": {
+  "A": {
+   "rooms": [
+    {
+     "id": "A.ENTRY",
+     "name": "A戶 玄關＋收納＋室內通道",
+     "m2": 6.18,
+     "ping": 1.87,
+     "target_ping": null
+    },
+    {
+     "id": "A.LIVING",
+     "name": "A戶 客廳",
+     "m2": 24.71,
+     "ping": 7.47,
+     "target_ping": 5.5
+    },
+    {
+     "id": "A.KITCHEN",
+     "name": "A戶 開放式廚房＋餐區",
+     "m2": 14.52,
+     "ping": 4.39,
+     "target_ping": 3.0
+    },
+    {
+     "id": "A.BED",
+     "name": "A戶 臥室",
+     "m2": 15.9,
+     "ping": 4.81,
+     "target_ping": 5.0
+    },
+    {
+     "id": "A.BATH",
+     "name": "A戶 乾濕分離衛浴",
+     "m2": 9.95,
+     "ping": 3.01,
+     "target_ping": 3.0
+    }
+   ],
+   "exact_m2": 71.26,
+   "exact_ping": 21.56,
+   "raster_m2": 70.42,
+   "terrace_m2": 19.92,
+   "terrace_ping": 6.03
+  },
+  "B": {
+   "rooms": [
+    {
+     "id": "B.LIVING",
+     "name": "B戶 客廳",
+     "m2": 19.62,
+     "ping": 5.94,
+     "target_ping": 5.5
+    },
+    {
+     "id": "B.KITCHEN",
+     "name": "B戶 開放式廚房＋餐區",
+     "m2": 11.44,
+     "ping": 3.46,
+     "target_ping": 3.0
+    },
+    {
+     "id": "B.ENTRY",
+     "name": "B戶 玄關＋收納",
+     "m2": 10.36,
+     "ping": 3.13,
+     "target_ping": 1.5
+    },
+    {
+     "id": "B.HALLWAY",
+     "name": "B戶 室內通道",
+     "m2": 4.64,
+     "ping": 1.4,
+     "target_ping": null
+    },
+    {
+     "id": "B.BATH",
+     "name": "B戶 乾濕分離衛浴",
+     "m2": 9.22,
+     "ping": 2.79,
+     "target_ping": 3.0
+    },
+    {
+     "id": "B.BED",
+     "name": "B戶 臥室",
+     "m2": 17.2,
+     "ping": 5.2,
+     "target_ping": 5.0
+    }
+   ],
+   "exact_m2": 72.48,
+   "exact_ping": 21.93,
+   "raster_m2": 72.1,
+   "terrace_m2": 19.92,
+   "terrace_ping": 6.03
+  }
+ }
+}

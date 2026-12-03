@@ -1,0 +1,848 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "rule": {
+  "office": "officeFloorCount = max(1, projectCount)",
+  "residential": "residentialFloorCount = max(1, ceil(eligibleEmployeeCount/2))（另受既有分配與保留政策影響）",
+  "order": "1F 接待 → 2F 娛樂 → 辦公層 → 住宅層 → RF",
+  "stable_id": "樓層 Stable ID 與樓層編號分離"
+ },
+ "floor_types": {
+  "LOBBY": {
+   "h": 6.0,
+   "plenum": 0.3,
+   "name": "接待中心",
+   "ceiling_z": 5.38,
+   "clear_height": 5.38
+  },
+  "REC": {
+   "h": 4.8,
+   "plenum": 0.4,
+   "name": "娛樂中心",
+   "ceiling_z": 4.08,
+   "clear_height": 4.08
+  },
+  "OFFICE": {
+   "h": 4.5,
+   "plenum": 0.5,
+   "name": "專案辦公室",
+   "ceiling_z": 3.68,
+   "clear_height": 3.68
+  },
+  "RES": {
+   "h": 4.2,
+   "plenum": 0.3,
+   "name": "員工住宅（雙戶）",
+   "ceiling_z": 3.58,
+   "clear_height": 3.58
+  },
+  "ROOF": {
+   "h": 3.6,
+   "plenum": 0.0,
+   "name": "空中花園",
+   "ceiling_z": null,
+   "clear_height": null
+  }
+ },
+ "scenarios": {
+  "S0_empty": {
+   "input": {
+    "projects": [],
+    "employees": 0
+   },
+   "stack": [
+    {
+     "stable_id": "FL-LOBBY",
+     "type": "LOBBY",
+     "level_no": 1,
+     "label": "1F",
+     "z": 0.0,
+     "h": 6.0,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-REC",
+     "type": "REC",
+     "level_no": 2,
+     "label": "2F",
+     "z": 6.0,
+     "h": 4.8,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-VACANT-01",
+     "type": "OFFICE",
+     "level_no": 3,
+     "label": "3F",
+     "z": 10.8,
+     "h": 4.5,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-RES-001",
+     "type": "RES",
+     "level_no": 4,
+     "label": "4F",
+     "z": 15.3,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-ROOF",
+     "type": "ROOF",
+     "level_no": null,
+     "label": "RF",
+     "z": 19.5,
+     "h": 3.6,
+     "project_id": null,
+     "units": []
+    }
+   ]
+  },
+  "S1_1p_1e": {
+   "input": {
+    "projects": [
+     "P001"
+    ],
+    "employees": 1
+   },
+   "stack": [
+    {
+     "stable_id": "FL-LOBBY",
+     "type": "LOBBY",
+     "level_no": 1,
+     "label": "1F",
+     "z": 0.0,
+     "h": 6.0,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-REC",
+     "type": "REC",
+     "level_no": 2,
+     "label": "2F",
+     "z": 6.0,
+     "h": 4.8,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P001",
+     "type": "OFFICE",
+     "level_no": 3,
+     "label": "3F",
+     "z": 10.8,
+     "h": 4.5,
+     "project_id": "P001",
+     "units": []
+    },
+    {
+     "stable_id": "FL-RES-001",
+     "type": "RES",
+     "level_no": 4,
+     "label": "4F",
+     "z": 15.3,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-ROOF",
+     "type": "ROOF",
+     "level_no": null,
+     "label": "RF",
+     "z": 19.5,
+     "h": 3.6,
+     "project_id": null,
+     "units": []
+    }
+   ]
+  },
+  "S2_2p_4e": {
+   "input": {
+    "projects": [
+     "P001",
+     "P002"
+    ],
+    "employees": 4
+   },
+   "stack": [
+    {
+     "stable_id": "FL-LOBBY",
+     "type": "LOBBY",
+     "level_no": 1,
+     "label": "1F",
+     "z": 0.0,
+     "h": 6.0,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-REC",
+     "type": "REC",
+     "level_no": 2,
+     "label": "2F",
+     "z": 6.0,
+     "h": 4.8,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P001",
+     "type": "OFFICE",
+     "level_no": 3,
+     "label": "3F",
+     "z": 10.8,
+     "h": 4.5,
+     "project_id": "P001",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P002",
+     "type": "OFFICE",
+     "level_no": 4,
+     "label": "4F",
+     "z": 15.3,
+     "h": 4.5,
+     "project_id": "P002",
+     "units": []
+    },
+    {
+     "stable_id": "FL-RES-001",
+     "type": "RES",
+     "level_no": 5,
+     "label": "5F",
+     "z": 19.8,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-002",
+     "type": "RES",
+     "level_no": 6,
+     "label": "6F",
+     "z": 24.0,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-ROOF",
+     "type": "ROOF",
+     "level_no": null,
+     "label": "RF",
+     "z": 28.2,
+     "h": 3.6,
+     "project_id": null,
+     "units": []
+    }
+   ]
+  },
+  "S3_3p_5e": {
+   "input": {
+    "projects": [
+     "P001",
+     "P002",
+     "P003"
+    ],
+    "employees": 5
+   },
+   "stack": [
+    {
+     "stable_id": "FL-LOBBY",
+     "type": "LOBBY",
+     "level_no": 1,
+     "label": "1F",
+     "z": 0.0,
+     "h": 6.0,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-REC",
+     "type": "REC",
+     "level_no": 2,
+     "label": "2F",
+     "z": 6.0,
+     "h": 4.8,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P001",
+     "type": "OFFICE",
+     "level_no": 3,
+     "label": "3F",
+     "z": 10.8,
+     "h": 4.5,
+     "project_id": "P001",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P002",
+     "type": "OFFICE",
+     "level_no": 4,
+     "label": "4F",
+     "z": 15.3,
+     "h": 4.5,
+     "project_id": "P002",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P003",
+     "type": "OFFICE",
+     "level_no": 5,
+     "label": "5F",
+     "z": 19.8,
+     "h": 4.5,
+     "project_id": "P003",
+     "units": []
+    },
+    {
+     "stable_id": "FL-RES-001",
+     "type": "RES",
+     "level_no": 6,
+     "label": "6F",
+     "z": 24.3,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-002",
+     "type": "RES",
+     "level_no": 7,
+     "label": "7F",
+     "z": 28.5,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-003",
+     "type": "RES",
+     "level_no": 8,
+     "label": "8F",
+     "z": 32.7,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-ROOF",
+     "type": "ROOF",
+     "level_no": null,
+     "label": "RF",
+     "z": 36.9,
+     "h": 3.6,
+     "project_id": null,
+     "units": []
+    }
+   ]
+  },
+  "S5_5p_10e": {
+   "input": {
+    "projects": [
+     "P001",
+     "P002",
+     "P003",
+     "P004",
+     "P005"
+    ],
+    "employees": 10
+   },
+   "stack": [
+    {
+     "stable_id": "FL-LOBBY",
+     "type": "LOBBY",
+     "level_no": 1,
+     "label": "1F",
+     "z": 0.0,
+     "h": 6.0,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-REC",
+     "type": "REC",
+     "level_no": 2,
+     "label": "2F",
+     "z": 6.0,
+     "h": 4.8,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P001",
+     "type": "OFFICE",
+     "level_no": 3,
+     "label": "3F",
+     "z": 10.8,
+     "h": 4.5,
+     "project_id": "P001",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P002",
+     "type": "OFFICE",
+     "level_no": 4,
+     "label": "4F",
+     "z": 15.3,
+     "h": 4.5,
+     "project_id": "P002",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P003",
+     "type": "OFFICE",
+     "level_no": 5,
+     "label": "5F",
+     "z": 19.8,
+     "h": 4.5,
+     "project_id": "P003",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P004",
+     "type": "OFFICE",
+     "level_no": 6,
+     "label": "6F",
+     "z": 24.3,
+     "h": 4.5,
+     "project_id": "P004",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P005",
+     "type": "OFFICE",
+     "level_no": 7,
+     "label": "7F",
+     "z": 28.8,
+     "h": 4.5,
+     "project_id": "P005",
+     "units": []
+    },
+    {
+     "stable_id": "FL-RES-001",
+     "type": "RES",
+     "level_no": 8,
+     "label": "8F",
+     "z": 33.3,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-002",
+     "type": "RES",
+     "level_no": 9,
+     "label": "9F",
+     "z": 37.5,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-003",
+     "type": "RES",
+     "level_no": 10,
+     "label": "10F",
+     "z": 41.7,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-004",
+     "type": "RES",
+     "level_no": 11,
+     "label": "11F",
+     "z": 45.9,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-005",
+     "type": "RES",
+     "level_no": 12,
+     "label": "12F",
+     "z": 50.1,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-ROOF",
+     "type": "ROOF",
+     "level_no": null,
+     "label": "RF",
+     "z": 54.3,
+     "h": 3.6,
+     "project_id": null,
+     "units": []
+    }
+   ]
+  },
+  "S10_10p_25e": {
+   "input": {
+    "projects": [
+     "P001",
+     "P002",
+     "P003",
+     "P004",
+     "P005",
+     "P006",
+     "P007",
+     "P008",
+     "P009",
+     "P010"
+    ],
+    "employees": 25
+   },
+   "stack": [
+    {
+     "stable_id": "FL-LOBBY",
+     "type": "LOBBY",
+     "level_no": 1,
+     "label": "1F",
+     "z": 0.0,
+     "h": 6.0,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-REC",
+     "type": "REC",
+     "level_no": 2,
+     "label": "2F",
+     "z": 6.0,
+     "h": 4.8,
+     "project_id": null,
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P001",
+     "type": "OFFICE",
+     "level_no": 3,
+     "label": "3F",
+     "z": 10.8,
+     "h": 4.5,
+     "project_id": "P001",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P002",
+     "type": "OFFICE",
+     "level_no": 4,
+     "label": "4F",
+     "z": 15.3,
+     "h": 4.5,
+     "project_id": "P002",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P003",
+     "type": "OFFICE",
+     "level_no": 5,
+     "label": "5F",
+     "z": 19.8,
+     "h": 4.5,
+     "project_id": "P003",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P004",
+     "type": "OFFICE",
+     "level_no": 6,
+     "label": "6F",
+     "z": 24.3,
+     "h": 4.5,
+     "project_id": "P004",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P005",
+     "type": "OFFICE",
+     "level_no": 7,
+     "label": "7F",
+     "z": 28.8,
+     "h": 4.5,
+     "project_id": "P005",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P006",
+     "type": "OFFICE",
+     "level_no": 8,
+     "label": "8F",
+     "z": 33.3,
+     "h": 4.5,
+     "project_id": "P006",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P007",
+     "type": "OFFICE",
+     "level_no": 9,
+     "label": "9F",
+     "z": 37.8,
+     "h": 4.5,
+     "project_id": "P007",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P008",
+     "type": "OFFICE",
+     "level_no": 10,
+     "label": "10F",
+     "z": 42.3,
+     "h": 4.5,
+     "project_id": "P008",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P009",
+     "type": "OFFICE",
+     "level_no": 11,
+     "label": "11F",
+     "z": 46.8,
+     "h": 4.5,
+     "project_id": "P009",
+     "units": []
+    },
+    {
+     "stable_id": "FL-OFF-P010",
+     "type": "OFFICE",
+     "level_no": 12,
+     "label": "12F",
+     "z": 51.3,
+     "h": 4.5,
+     "project_id": "P010",
+     "units": []
+    },
+    {
+     "stable_id": "FL-RES-001",
+     "type": "RES",
+     "level_no": 13,
+     "label": "13F",
+     "z": 55.8,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-002",
+     "type": "RES",
+     "level_no": 14,
+     "label": "14F",
+     "z": 60.0,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-003",
+     "type": "RES",
+     "level_no": 15,
+     "label": "15F",
+     "z": 64.2,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-004",
+     "type": "RES",
+     "level_no": 16,
+     "label": "16F",
+     "z": 68.4,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-005",
+     "type": "RES",
+     "level_no": 17,
+     "label": "17F",
+     "z": 72.6,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-006",
+     "type": "RES",
+     "level_no": 18,
+     "label": "18F",
+     "z": 76.8,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-007",
+     "type": "RES",
+     "level_no": 19,
+     "label": "19F",
+     "z": 81.0,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-008",
+     "type": "RES",
+     "level_no": 20,
+     "label": "20F",
+     "z": 85.2,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-009",
+     "type": "RES",
+     "level_no": 21,
+     "label": "21F",
+     "z": 89.4,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-010",
+     "type": "RES",
+     "level_no": 22,
+     "label": "22F",
+     "z": 93.6,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-011",
+     "type": "RES",
+     "level_no": 23,
+     "label": "23F",
+     "z": 97.8,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-012",
+     "type": "RES",
+     "level_no": 24,
+     "label": "24F",
+     "z": 102.0,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-RES-013",
+     "type": "RES",
+     "level_no": 25,
+     "label": "25F",
+     "z": 106.2,
+     "h": 4.2,
+     "project_id": null,
+     "units": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "stable_id": "FL-ROOF",
+     "type": "ROOF",
+     "level_no": null,
+     "label": "RF",
+     "z": 110.4,
+     "h": 3.6,
+     "project_id": null,
+     "units": []
+    }
+   ]
+  }
+ },
+ "graybox_scenario": "S2_2p_4e"
+}

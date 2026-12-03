@@ -1,0 +1,28 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "count": 2,
+ "shaft_m": [
+  2.8,
+  3.0
+ ],
+ "car_interior_m": [
+  2.0,
+  2.2
+ ],
+ "door_clear_m": 1.2,
+ "capacity": 6,
+ "lobby_depth_min_m": 3.0,
+ "serves": "all floors + RF",
+ "runtime_states": [
+  "IDLE",
+  "MOVING_UP",
+  "MOVING_DOWN",
+  "ARRIVING",
+  "DOOR_OPENING",
+  "ALIGHTING",
+  "BOARDING",
+  "DOOR_CLOSING",
+  "OUT_OF_SERVICE"
+ ],
+ "note": "Phase 2 只建立幾何（井道、車廂、門）；Runtime 調度屬 Phase 6"
+}

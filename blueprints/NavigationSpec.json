@@ -1,0 +1,1638 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "agent_radii_m": [
+  0.28,
+  0.35,
+  0.4
+ ],
+ "agent_heights_m": [
+  1.5,
+  1.95
+ ],
+ "body_band_m": [
+  0.05,
+  1.95
+ ],
+ "cell_m": 0.05,
+ "required_clearances": {
+  "LOBBY": [
+   {
+    "id": "C.LOBBY_DEPTH_A",
+    "name": "電梯A等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     -2.1,
+     -1.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LOBBY_DEPTH_B",
+    "name": "電梯B等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     1.1,
+     2.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.STAIR_DOOR",
+    "name": "樓梯間入口淨寬",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 0.6,
+    "span": [
+     -5.25,
+     -5.25
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_A_DOOR",
+    "name": "電梯A門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_B_DOOR",
+    "name": "電梯B門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "L.MAIN_PATH",
+    "name": "一樓主要通道（入口→電梯廳）",
+    "kind": "lobby_main",
+    "need": 3.0,
+    "axis": "x",
+    "fixed": 0.0,
+    "span": [
+     -6.6,
+     0.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "L.MAIN_PATH2",
+    "name": "一樓主要通道（電梯廳段）",
+    "kind": "lobby_main",
+    "need": 3.0,
+    "axis": "x",
+    "fixed": 0.0,
+    "span": [
+     0.6,
+     3.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "L.ENTRANCE",
+    "name": "建築主要入口淨寬",
+    "kind": "entrance",
+    "need": 2.4,
+    "axis": "x",
+    "fixed": 0.0,
+    "span": [
+     -6.875,
+     -6.875
+    ],
+    "note": ""
+   },
+   {
+    "id": "L.CORR_E",
+    "name": "東側公共走廊",
+    "kind": "public_corridor",
+    "need": 2.4,
+    "axis": "y",
+    "fixed": 2.6,
+    "span": [
+     3.4,
+     8.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "L.WC1",
+    "name": "公共衛浴 1 入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "x",
+    "fixed": 4.5,
+    "span": [
+     3.95,
+     3.95
+    ],
+    "note": ""
+   },
+   {
+    "id": "L.WC2",
+    "name": "公共衛浴 2 入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "x",
+    "fixed": 7.5,
+    "span": [
+     3.95,
+     3.95
+    ],
+    "note": ""
+   }
+  ],
+  "REC": [
+   {
+    "id": "C.LOBBY_DEPTH_A",
+    "name": "電梯A等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     -2.1,
+     -1.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LOBBY_DEPTH_B",
+    "name": "電梯B等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     1.1,
+     2.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.STAIR_DOOR",
+    "name": "樓梯間入口淨寬",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 0.6,
+    "span": [
+     -5.25,
+     -5.25
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_A_DOOR",
+    "name": "電梯A門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_B_DOOR",
+    "name": "電梯B門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "R.HALL",
+    "name": "公共主走廊（電梯廳前）",
+    "kind": "public_corridor",
+    "need": 2.4,
+    "axis": "y",
+    "fixed": 1.0,
+    "span": [
+     -4.8,
+     2.9
+    ],
+    "note": ""
+   },
+   {
+    "id": "R.CORR_E",
+    "name": "東側公共走廊",
+    "kind": "public_corridor",
+    "need": 2.4,
+    "axis": "y",
+    "fixed": 2.6,
+    "span": [
+     3.4,
+     8.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "R.GYM_DOOR",
+    "name": "健身區入口",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -1.35,
+    "span": [
+     3.2,
+     3.2
+    ],
+    "note": ""
+   },
+   {
+    "id": "R.BILLIARD_N",
+    "name": "撞球桌周圍操作空間（北）",
+    "kind": "billiard",
+    "need": 1.5,
+    "axis": "y",
+    "fixed": -3.2,
+    "span": [
+     -6.9,
+     -4.7
+    ],
+    "note": ""
+   },
+   {
+    "id": "R.BILLIARD_E",
+    "name": "撞球桌周圍操作空間（東）",
+    "kind": "billiard",
+    "need": 1.5,
+    "axis": "x",
+    "fixed": -4.0,
+    "span": [
+     -5.0,
+     -4.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "R.CAFE_QUEUE",
+    "name": "咖啡吧排隊區",
+    "kind": "secondary",
+    "need": 1.0,
+    "axis": "y",
+    "fixed": -1.8,
+    "span": [
+     -8.4,
+     -5.8
+    ],
+    "note": ""
+   }
+  ],
+  "OFFICE": [
+   {
+    "id": "C.LOBBY_DEPTH_A",
+    "name": "電梯A等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     -2.1,
+     -1.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LOBBY_DEPTH_B",
+    "name": "電梯B等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     1.1,
+     2.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.STAIR_DOOR",
+    "name": "樓梯間入口淨寬",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 0.6,
+    "span": [
+     -5.25,
+     -5.25
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_A_DOOR",
+    "name": "電梯A門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_B_DOOR",
+    "name": "電梯B門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.HALL",
+    "name": "公共主走廊（電梯廳前）",
+    "kind": "public_corridor",
+    "need": 2.4,
+    "axis": "y",
+    "fixed": 1.0,
+    "span": [
+     -4.8,
+     2.9
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.CORR_E",
+    "name": "東側公共走廊",
+    "kind": "public_corridor",
+    "need": 2.4,
+    "axis": "y",
+    "fixed": 2.6,
+    "span": [
+     3.4,
+     8.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.AISLE_W",
+    "name": "會議室前次要走道",
+    "kind": "secondary",
+    "need": 1.5,
+    "axis": "x",
+    "fixed": -3.9,
+    "span": [
+     -3.35,
+     -2.75
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.AISLE_V",
+    "name": "訪客座位與團隊座位間次要走道",
+    "kind": "secondary",
+    "need": 1.5,
+    "axis": "x",
+    "fixed": 0.7,
+    "span": [
+     -3.35,
+     -2.75
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.AISLE_E",
+    "name": "團隊座位東側次要走道",
+    "kind": "secondary",
+    "need": 1.5,
+    "axis": "x",
+    "fixed": 6.5,
+    "span": [
+     -4.05,
+     -2.75
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.CHAIR_N",
+    "name": "辦公椅後方通行（北列）",
+    "kind": "chair_back",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -1.3,
+    "span": [
+     1.6,
+     5.6
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.CHAIR_S",
+    "name": "辦公椅後方通行（南列）",
+    "kind": "chair_back",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -5.5,
+    "span": [
+     1.6,
+     5.6
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.MEET_DOOR",
+    "name": "會議室入口",
+    "kind": "door_meeting",
+    "need": 1.0,
+    "axis": "y",
+    "fixed": -3.3,
+    "span": [
+     -4.6,
+     -4.6
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.FOCUS_DOOR",
+    "name": "專注室入口",
+    "kind": "door_meeting",
+    "need": 0.9,
+    "axis": "y",
+    "fixed": -1.6,
+    "span": [
+     -5.21,
+     -5.21
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.WC_DOOR",
+    "name": "衛浴入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "x",
+    "fixed": 4.4,
+    "span": [
+     3.95,
+     3.95
+    ],
+    "note": ""
+   },
+   {
+    "id": "O.PANTRY",
+    "name": "茶水間操作通道",
+    "kind": "kitchen",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 5.5,
+    "span": [
+     6.0,
+     8.5
+    ],
+    "note": ""
+   }
+  ],
+  "RES": [
+   {
+    "id": "C.LOBBY_DEPTH_A",
+    "name": "電梯A等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     -2.1,
+     -1.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LOBBY_DEPTH_B",
+    "name": "電梯B等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     1.1,
+     2.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.STAIR_DOOR",
+    "name": "樓梯間入口淨寬",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 0.6,
+    "span": [
+     -5.25,
+     -5.25
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_A_DOOR",
+    "name": "電梯A門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_B_DOOR",
+    "name": "電梯B門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "H.HALL",
+    "name": "住宅公共走廊（電梯廳前）",
+    "kind": "res_corridor",
+    "need": 2.4,
+    "axis": "y",
+    "fixed": 1.0,
+    "span": [
+     -4.9,
+     2.9
+    ],
+    "note": ""
+   },
+   {
+    "id": "H.A_DOOR",
+    "name": "A戶住宅入口",
+    "kind": "door_res",
+    "need": 1.0,
+    "axis": "x",
+    "fixed": -3.4,
+    "span": [
+     -0.5,
+     -0.5
+    ],
+    "note": ""
+   },
+   {
+    "id": "H.B_DOOR",
+    "name": "B戶住宅入口",
+    "kind": "door_res",
+    "need": 1.0,
+    "axis": "y",
+    "fixed": 0.3,
+    "span": [
+     3.2,
+     3.2
+    ],
+    "note": ""
+   },
+   {
+    "id": "H.B_DOOR_APPROACH",
+    "name": "B戶入口前走廊側淨寬",
+    "kind": "door_res",
+    "need": 1.0,
+    "axis": "y",
+    "fixed": 0.3,
+    "span": [
+     2.4,
+     3.0
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.PATH",
+    "name": "A戶主要室內通道（玄關→客廳）",
+    "kind": "res_main",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -3.4,
+    "span": [
+     -3.0,
+     -1.8
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BATH_DOOR",
+    "name": "A戶衛浴入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "y",
+    "fixed": -2.15,
+    "span": [
+     -4.8,
+     -4.8
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BATH_APPROACH",
+    "name": "A戶衛浴門前（玄關側）淨寬",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "y",
+    "fixed": -2.15,
+    "span": [
+     -4.6,
+     -4.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BED_DOOR",
+    "name": "A戶臥室入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "y",
+    "fixed": -4.05,
+    "span": [
+     -4.0,
+     -4.0
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BED_SIDE_S",
+    "name": "A戶床側通行（南）",
+    "kind": "bed_side",
+    "need": 0.8,
+    "axis": "y",
+    "fixed": -6.3,
+    "span": [
+     -8.2,
+     -6.8
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BED_SIDE_N",
+    "name": "A戶床側通行（北）",
+    "kind": "bed_side",
+    "need": 0.8,
+    "axis": "y",
+    "fixed": -3.8,
+    "span": [
+     -8.2,
+     -6.8
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BED_END",
+    "name": "A戶床尾通行",
+    "kind": "bed_end",
+    "need": 1.0,
+    "axis": "x",
+    "fixed": -6.2,
+    "span": [
+     -5.6,
+     -4.5
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.BED_ENTRY",
+    "name": "A戶臥室門內通道（書桌與床尾區之間）",
+    "kind": "res_main",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -4.05,
+    "span": [
+     -5.0,
+     -4.2
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.KITCHEN",
+    "name": "A戶廚房操作通道",
+    "kind": "kitchen",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -1.8,
+    "span": [
+     -1.5,
+     2.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.PATH",
+    "name": "B戶主要室內通道（玄關→臥室）",
+    "kind": "res_main",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 7.9,
+    "span": [
+     1.0,
+     3.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.BATH_DOOR",
+    "name": "B戶衛浴入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "y",
+    "fixed": 2.3,
+    "span": [
+     6.96,
+     6.96
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.BED_DOOR",
+    "name": "B戶臥室入口",
+    "kind": "door_bath",
+    "need": 0.9,
+    "axis": "x",
+    "fixed": 7.9,
+    "span": [
+     3.59,
+     3.59
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.BED_SIDE_W",
+    "name": "B戶床側通行（西）",
+    "kind": "bed_side",
+    "need": 0.8,
+    "axis": "x",
+    "fixed": 4.5,
+    "span": [
+     4.9,
+     6.2
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.BED_SIDE_E",
+    "name": "B戶床側通行（東）",
+    "kind": "bed_side",
+    "need": 0.8,
+    "axis": "x",
+    "fixed": 7.5,
+    "span": [
+     4.9,
+     6.2
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.BED_END",
+    "name": "B戶床尾通行",
+    "kind": "bed_end",
+    "need": 1.0,
+    "axis": "y",
+    "fixed": 4.2,
+    "span": [
+     5.3,
+     6.7
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.KITCHEN",
+    "name": "B戶廚房操作通道",
+    "kind": "kitchen",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 4.5,
+    "span": [
+     -3.0,
+     -1.9
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.TERRACE",
+    "name": "A戶露台通行",
+    "kind": "terrace",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -8.2,
+    "span": [
+     -6.6,
+     -0.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.TERRACE",
+    "name": "B戶露台通行",
+    "kind": "terrace",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 10.2,
+    "span": [
+     -6.2,
+     -0.2
+    ],
+    "note": ""
+   }
+  ],
+  "ROOF": [
+   {
+    "id": "C.LOBBY_DEPTH_A",
+    "name": "電梯A等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     -2.1,
+     -1.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LOBBY_DEPTH_B",
+    "name": "電梯B等候區淨深",
+    "kind": "elevator_lobby",
+    "need": 3.0,
+    "axis": "y",
+    "fixed": 2.0,
+    "span": [
+     1.1,
+     2.1
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.STAIR_DOOR",
+    "name": "樓梯間入口淨寬",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 0.6,
+    "span": [
+     -5.25,
+     -5.25
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_A_DOOR",
+    "name": "電梯A門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "C.LIFT_B_DOOR",
+    "name": "電梯B門淨寬",
+    "kind": "lift_door",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 1.6,
+    "span": [
+     3.62,
+     3.62
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.RING_S",
+    "name": "環狀步道（南）",
+    "kind": "roof_path",
+    "need": 1.8,
+    "axis": "y",
+    "fixed": -5.7,
+    "span": [
+     -8.4,
+     8.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.RING_N",
+    "name": "環狀步道（北）",
+    "kind": "roof_path",
+    "need": 1.8,
+    "axis": "y",
+    "fixed": -1.7,
+    "span": [
+     -8.0,
+     8.0
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.RING_W",
+    "name": "環狀步道（西）",
+    "kind": "roof_path",
+    "need": 1.8,
+    "axis": "x",
+    "fixed": -7.7,
+    "span": [
+     -6.4,
+     -1.0
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.RING_E",
+    "name": "環狀步道（東）",
+    "kind": "roof_path",
+    "need": 1.8,
+    "axis": "x",
+    "fixed": 7.7,
+    "span": [
+     -6.4,
+     -1.0
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.SPUR",
+    "name": "涼亭步道",
+    "kind": "roof_path",
+    "need": 1.8,
+    "axis": "x",
+    "fixed": 7.7,
+    "span": [
+     -0.5,
+     2.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.PH_DOOR",
+    "name": "屋頂梯廳南出口",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 0.0,
+    "span": [
+     -0.5,
+     -0.5
+    ],
+    "note": ""
+   },
+   {
+    "id": "RF.PH_DOOR_E",
+    "name": "屋頂梯廳東出口",
+    "kind": "door_public",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": 1.4,
+    "span": [
+     3.2,
+     3.2
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "required_paths": {
+  "LOBBY": [
+   [
+    "入口→接待櫃檯",
+    "ENTRY",
+    "ANC.RCP.GUEST1"
+   ],
+   [
+    "入口→電梯A",
+    "ENTRY",
+    "ELEVATOR_A_EXIT"
+   ],
+   [
+    "入口→電梯B",
+    "ENTRY",
+    "ELEVATOR_B_EXIT"
+   ],
+   [
+    "入口→樓梯",
+    "ENTRY",
+    "STAIR_EXIT"
+   ],
+   [
+    "接待區→授權處理區",
+    "ANC.RCP.GUEST1",
+    "ANC.PRM.DESK"
+   ],
+   [
+    "等候區→公共衛浴",
+    "ANC.WAIT.S1",
+    "WC1"
+   ],
+   [
+    "等候區→公共衛浴2",
+    "ANC.WAIT.S1",
+    "WC2"
+   ],
+   [
+    "電梯→臨時工作區",
+    "ELEVATOR_A_EXIT",
+    "ANC.TMP.D1"
+   ]
+  ],
+  "REC": [
+   [
+    "電梯→咖啡吧",
+    "ELEVATOR_A_EXIT",
+    "ANC.CAFE.COFFEE"
+   ],
+   [
+    "電梯→休憩區",
+    "ELEVATOR_A_EXIT",
+    "ANC.LNG.S1"
+   ],
+   [
+    "電梯→電玩區",
+    "ELEVATOR_B_EXIT",
+    "ANC.ARCADE1"
+   ],
+   [
+    "電梯→撞球區",
+    "ELEVATOR_A_EXIT",
+    "ANC.BIL.1"
+   ],
+   [
+    "電梯→健身區",
+    "ELEVATOR_B_EXIT",
+    "ANC.GYM.WEIGHTS"
+   ],
+   [
+    "電梯→跑步機",
+    "ELEVATOR_B_EXIT",
+    "ANC.GYM.TREAD"
+   ],
+   [
+    "電梯→公共衛浴",
+    "ELEVATOR_B_EXIT",
+    "WC"
+   ],
+   [
+    "電梯→更衣室",
+    "ELEVATOR_B_EXIT",
+    "CHANGE"
+   ],
+   [
+    "電梯→閱讀區",
+    "ELEVATOR_B_EXIT",
+    "ANC.READ.2"
+   ],
+   [
+    "電梯→露台",
+    "ELEVATOR_A_EXIT",
+    "TERRACE"
+   ],
+   [
+    "樓梯→咖啡吧",
+    "STAIR_EXIT",
+    "ANC.CAFE.WATER"
+   ]
+  ],
+  "OFFICE": [
+   [
+    "電梯→DSK.N1",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.N1"
+   ],
+   [
+    "電梯→DSK.N2",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.N2"
+   ],
+   [
+    "電梯→DSK.N3",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.N3"
+   ],
+   [
+    "電梯→DSK.S1",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.S1"
+   ],
+   [
+    "電梯→DSK.S2",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.S2"
+   ],
+   [
+    "電梯→DSK.S3",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.S3"
+   ],
+   [
+    "電梯→DSK.V1",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.V1"
+   ],
+   [
+    "電梯→DSK.V2",
+    "ELEVATOR_A_EXIT",
+    "ANC.DSK.V2"
+   ],
+   [
+    "DSK.N1→會議室",
+    "ANC.DSK.N1",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.N1→專注室",
+    "ANC.DSK.N1",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.N1→茶水間",
+    "ANC.DSK.N1",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.N1→衛浴",
+    "ANC.DSK.N1",
+    "WC"
+   ],
+   [
+    "DSK.N1→露台",
+    "ANC.DSK.N1",
+    "TERRACE"
+   ],
+   [
+    "DSK.N1→樓梯",
+    "ANC.DSK.N1",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.N2→會議室",
+    "ANC.DSK.N2",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.N2→專注室",
+    "ANC.DSK.N2",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.N2→茶水間",
+    "ANC.DSK.N2",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.N2→衛浴",
+    "ANC.DSK.N2",
+    "WC"
+   ],
+   [
+    "DSK.N2→露台",
+    "ANC.DSK.N2",
+    "TERRACE"
+   ],
+   [
+    "DSK.N2→樓梯",
+    "ANC.DSK.N2",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.N3→會議室",
+    "ANC.DSK.N3",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.N3→專注室",
+    "ANC.DSK.N3",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.N3→茶水間",
+    "ANC.DSK.N3",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.N3→衛浴",
+    "ANC.DSK.N3",
+    "WC"
+   ],
+   [
+    "DSK.N3→露台",
+    "ANC.DSK.N3",
+    "TERRACE"
+   ],
+   [
+    "DSK.N3→樓梯",
+    "ANC.DSK.N3",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.S1→會議室",
+    "ANC.DSK.S1",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.S1→專注室",
+    "ANC.DSK.S1",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.S1→茶水間",
+    "ANC.DSK.S1",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.S1→衛浴",
+    "ANC.DSK.S1",
+    "WC"
+   ],
+   [
+    "DSK.S1→露台",
+    "ANC.DSK.S1",
+    "TERRACE"
+   ],
+   [
+    "DSK.S1→樓梯",
+    "ANC.DSK.S1",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.S2→會議室",
+    "ANC.DSK.S2",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.S2→專注室",
+    "ANC.DSK.S2",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.S2→茶水間",
+    "ANC.DSK.S2",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.S2→衛浴",
+    "ANC.DSK.S2",
+    "WC"
+   ],
+   [
+    "DSK.S2→露台",
+    "ANC.DSK.S2",
+    "TERRACE"
+   ],
+   [
+    "DSK.S2→樓梯",
+    "ANC.DSK.S2",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.S3→會議室",
+    "ANC.DSK.S3",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.S3→專注室",
+    "ANC.DSK.S3",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.S3→茶水間",
+    "ANC.DSK.S3",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.S3→衛浴",
+    "ANC.DSK.S3",
+    "WC"
+   ],
+   [
+    "DSK.S3→露台",
+    "ANC.DSK.S3",
+    "TERRACE"
+   ],
+   [
+    "DSK.S3→樓梯",
+    "ANC.DSK.S3",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.V1→會議室",
+    "ANC.DSK.V1",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.V1→專注室",
+    "ANC.DSK.V1",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.V1→茶水間",
+    "ANC.DSK.V1",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.V1→衛浴",
+    "ANC.DSK.V1",
+    "WC"
+   ],
+   [
+    "DSK.V1→露台",
+    "ANC.DSK.V1",
+    "TERRACE"
+   ],
+   [
+    "DSK.V1→樓梯",
+    "ANC.DSK.V1",
+    "STAIR_EXIT"
+   ],
+   [
+    "DSK.V2→會議室",
+    "ANC.DSK.V2",
+    "ANC.MEET.0"
+   ],
+   [
+    "DSK.V2→專注室",
+    "ANC.DSK.V2",
+    "ANC.FOCUS"
+   ],
+   [
+    "DSK.V2→茶水間",
+    "ANC.DSK.V2",
+    "ANC.PANTRY"
+   ],
+   [
+    "DSK.V2→衛浴",
+    "ANC.DSK.V2",
+    "WC"
+   ],
+   [
+    "DSK.V2→露台",
+    "ANC.DSK.V2",
+    "TERRACE"
+   ],
+   [
+    "DSK.V2→樓梯",
+    "ANC.DSK.V2",
+    "STAIR_EXIT"
+   ],
+   [
+    "電梯B→協作區",
+    "ELEVATOR_B_EXIT",
+    "ANC.COL.1"
+   ],
+   [
+    "電梯→休憩區",
+    "ELEVATOR_B_EXIT",
+    "ANC.LNG.1"
+   ]
+  ],
+  "RES": [
+   [
+    "電梯→A戶",
+    "ELEVATOR_A_EXIT",
+    "A.ENTRY"
+   ],
+   [
+    "電梯→B戶",
+    "ELEVATOR_B_EXIT",
+    "B.ENTRY"
+   ],
+   [
+    "樓梯→A戶",
+    "STAIR_EXIT",
+    "A.ENTRY"
+   ],
+   [
+    "樓梯→B戶",
+    "STAIR_EXIT",
+    "B.ENTRY"
+   ],
+   [
+    "A 玄關→客廳",
+    "A.ENTRY",
+    "A.LIVING"
+   ],
+   [
+    "A 客廳→臥室",
+    "A.LIVING",
+    "A.BED"
+   ],
+   [
+    "A 客廳→衛浴",
+    "A.LIVING",
+    "A.BATH"
+   ],
+   [
+    "A 臥室→衛浴",
+    "A.BED",
+    "A.BATH"
+   ],
+   [
+    "A 客廳→廚房",
+    "A.LIVING",
+    "A.KITCHEN"
+   ],
+   [
+    "A 客廳→露台",
+    "A.LIVING",
+    "A.TERRACE"
+   ],
+   [
+    "A 客廳→床邊",
+    "A.LIVING",
+    "ANC.A.BED"
+   ],
+   [
+    "A 客廳→沙發",
+    "A.ENTRY",
+    "ANC.A.SOFA"
+   ],
+   [
+    "A 露台→戶外座椅",
+    "A.LIVING",
+    "ANC.A.TERRACE"
+   ],
+   [
+    "A 住宅→公共走廊",
+    "A.ENTRY",
+    "HALL"
+   ],
+   [
+    "B 玄關→客廳",
+    "B.ENTRY",
+    "B.LIVING"
+   ],
+   [
+    "B 客廳→臥室",
+    "B.LIVING",
+    "B.BED"
+   ],
+   [
+    "B 客廳→衛浴",
+    "B.LIVING",
+    "B.BATH"
+   ],
+   [
+    "B 臥室→衛浴",
+    "B.BED",
+    "B.BATH"
+   ],
+   [
+    "B 客廳→廚房",
+    "B.LIVING",
+    "B.KITCHEN"
+   ],
+   [
+    "B 客廳→露台",
+    "B.LIVING",
+    "B.TERRACE"
+   ],
+   [
+    "B 客廳→床邊",
+    "B.LIVING",
+    "ANC.B.BED"
+   ],
+   [
+    "B 玄關→沙發",
+    "B.ENTRY",
+    "ANC.B.SOFA"
+   ],
+   [
+    "B 露台→戶外座椅",
+    "B.LIVING",
+    "ANC.B.TERRACE"
+   ],
+   [
+    "B 住宅→公共走廊",
+    "B.ENTRY",
+    "HALL"
+   ]
+  ],
+  "ROOF": [
+   [
+    "電梯A→花園",
+    "ELEVATOR_A_EXIT",
+    "RING"
+   ],
+   [
+    "電梯B→花園",
+    "ELEVATOR_B_EXIT",
+    "RING"
+   ],
+   [
+    "樓梯→花園",
+    "STAIR_EXIT",
+    "RING"
+   ],
+   [
+    "步道→西側長椅",
+    "RING",
+    "ANC.RF.BENCH1"
+   ],
+   [
+    "步道→東側長椅",
+    "RING",
+    "ANC.RF.BENCH2"
+   ],
+   [
+    "電梯→涼亭",
+    "ELEVATOR_B_EXIT",
+    "ANC.RF.PAVILION"
+   ],
+   [
+    "環狀步道 西南角",
+    "RING",
+    "P.RING_SW"
+   ],
+   [
+    "環狀步道 東南角",
+    "RING",
+    "P.RING_SE"
+   ],
+   [
+    "環狀步道 西北角",
+    "RING",
+    "P.RING_NW"
+   ]
+  ]
+ },
+ "negative_paths": {
+  "LOBBY": [],
+  "REC": [],
+  "OFFICE": [],
+  "RES": [
+   [
+    "A 露台↛B 露台",
+    "ANC.A.TERRACE",
+    "ANC.B.TERRACE",
+    "units_separate"
+   ]
+  ],
+  "ROOF": []
+ },
+ "cross_floor": [
+  "1F→任一辦公層",
+  "辦公A→辦公B",
+  "辦公→娛樂",
+  "辦公→住宅",
+  "住宅→屋頂",
+  "屋頂→1F出口",
+  "電梯A 抵達所有樓層",
+  "電梯B 抵達所有樓層",
+  "樓梯逐層抵達所有樓層"
+ ],
+ "node_names": [
+  "STAIR_ENTRY",
+  "STAIR_EXIT",
+  "STAIR_LANDING",
+  "ELEVATOR_A_QUEUE",
+  "ELEVATOR_A_ENTRY",
+  "ELEVATOR_A_EXIT",
+  "ELEVATOR_B_QUEUE",
+  "ELEVATOR_B_ENTRY",
+  "ELEVATOR_B_EXIT",
+  "ELEVATOR_A_CAR",
+  "ELEVATOR_B_CAR",
+  "HALL_CENTER",
+  "FLOOR_ENTRY",
+  "FLOOR_EXIT",
+  "MAIN_CORRIDOR",
+  "ROOM_ENTRY",
+  "ROOM_EXIT",
+  "DESK_INTERACTION",
+  "FURNITURE_INTERACTION"
+ ]
+}

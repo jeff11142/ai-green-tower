@@ -1,0 +1,7 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "phase": "Phase 2",
+ "formal_assets": [],
+ "proxies": "PROXY_FURNITURE / PROXY_HUMAN（真實尺寸占位，不得出現在正式渲染）",
+ "vegetation": "Phase 2 只放植栽占位（PLANT_PROXY）；V2 的 Poly Haven 植栽庫保留，正式選用屬 Phase 3"
+}

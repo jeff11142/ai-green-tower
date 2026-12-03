@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1206" height="760" viewBox="0 0 1206 760">
+<rect width="1206" height="760" fill="#ffffff"/>
+<text x="60" y="38" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="bold" fill="#111">A-005　左側樓梯間 詳細圖（各樓高的梯段配置）</text>
+<text x="60" y="60" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#555">同一樓梯間（3.40 × 7.24 m）依樓高調整級數與跑數；級高 16–18 cm、級深 28 cm、淨寬 1.5 m、平台 1.8 m</text>
+<rect x="88.6" y="137.4" width="149.6" height="318.56" fill="#f3efe9" fill-opacity="1" stroke="#55595f" stroke-width="2" rx="0" />
+<line x1="88.6" y1="376.76" x2="159.0" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="364.44" x2="159.0" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="352.12" x2="159.0" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="339.8" x2="159.0" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="327.48" x2="159.0" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="315.16" x2="159.0" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="302.84" x2="159.0" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="290.52" x2="159.0" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="278.2" x2="159.0" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="112.8" y1="376.76" x2="112.8" y2="278.2" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="107.08,287.88 112.8,278.2 118.52,287.88" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="94.92" y="320.68" width="35.76" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 112.8 327.48)"/>
+<text x="112.8" y="327.48" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 112.8 327.48)">第1跑 9級</text>
+<rect x="88.6" y="199.0" width="149.6" height="79.2" fill="#e7e0d6" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" rx="0" />
+<rect x="139.32" y="231.375" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="163.4" y="238.6" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">平台 +1.50</text>
+<line x1="167.8" y1="278.2" x2="238.2" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="290.52" x2="238.2" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="302.84" x2="238.2" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="315.16" x2="238.2" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="327.48" x2="238.2" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="339.8" x2="238.2" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="352.12" x2="238.2" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="364.44" x2="238.2" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="376.76" x2="238.2" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="192.0" y1="278.2" x2="192.0" y2="376.76" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="186.28,367.08 192.0,376.76 197.72,367.08" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="174.12" y="320.68" width="35.76" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 192.0 327.48)"/>
+<text x="192.0" y="327.48" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 192.0 327.48)">第2跑 9級</text>
+<rect x="88.6" y="376.76" width="149.6" height="79.2" fill="#e7e0d6" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" rx="0" />
+<rect x="139.32" y="409.135" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="163.4" y="416.36" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">平台 +3.00</text>
+<line x1="88.6" y1="376.76" x2="159.0" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="364.44" x2="159.0" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="352.12" x2="159.0" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="339.8" x2="159.0" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="327.48" x2="159.0" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="315.16" x2="159.0" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="302.84" x2="159.0" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="290.52" x2="159.0" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="88.6" y1="278.2" x2="159.0" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="134.8" y1="376.76" x2="134.8" y2="278.2" stroke="#b45309" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="4,2"/>
+<polyline points="129.08,287.88 134.8,278.2 140.52,287.88" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="116.92000000000002" y="320.68" width="35.76" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 134.8 327.48)"/>
+<text x="134.8" y="327.48" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 134.8 327.48)">第3跑 9級</text>
+<rect x="88.6" y="199.0" width="149.6" height="79.2" fill="#e7e0d6" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" rx="0" />
+<rect x="139.32" y="231.375" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="163.4" y="238.6" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">平台 +4.50</text>
+<line x1="167.8" y1="278.2" x2="238.2" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="290.52" x2="238.2" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="302.84" x2="238.2" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="315.16" x2="238.2" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="327.48" x2="238.2" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="339.8" x2="238.2" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="352.12" x2="238.2" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="364.44" x2="238.2" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="167.8" y1="376.76" x2="238.2" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="214.0" y1="278.2" x2="214.0" y2="376.76" stroke="#b45309" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="4,2"/>
+<polyline points="208.28,367.08 214.0,376.76 219.72,367.08" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="196.12" y="320.68" width="35.76" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 214.0 327.48)"/>
+<text x="214.0" y="327.48" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 214.0 327.48)">第4跑 9級</text>
+<rect x="88.6" y="376.76" width="149.6" height="79.2" fill="none" fill-opacity="1" stroke="#7c6f64" stroke-width="0.8" stroke-dasharray="4,3" rx="0" />
+<text x="163.4" y="471.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="middle" font-weight="bold">接待中心（樓高 6.0 m）</text>
+<text x="163.4" y="115.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#333" text-anchor="middle" font-weight="normal">36 級 × 16.67 cm · 4 跑 · 梯段長 2.24 m</text>
+<rect x="277.8" y="137.4" width="149.6" height="318.56" fill="#f3efe9" fill-opacity="1" stroke="#55595f" stroke-width="2" rx="0" />
+<line x1="277.8" y1="376.76" x2="348.2" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="364.44" x2="348.2" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="352.12" x2="348.2" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="339.8" x2="348.2" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="327.48" x2="348.2" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="315.16" x2="348.2" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="302.84" x2="348.2" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="290.52" x2="348.2" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="278.2" x2="348.2" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="265.88" x2="348.2" y2="265.88" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="253.56" x2="348.2" y2="253.56" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="241.24" x2="348.2" y2="241.24" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="228.92" x2="348.2" y2="228.92" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="277.8" y1="216.6" x2="348.2" y2="216.6" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="313.0" y1="376.76" x2="313.0" y2="216.6" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="307.28,226.28 313.0,216.6 318.72,226.28" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="292.64" y="289.88" width="40.72" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 313.0 296.68)"/>
+<text x="313.0" y="296.68" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 313.0 296.68)">第1跑 14級</text>
+<rect x="277.8" y="137.4" width="149.6" height="79.2" fill="#e7e0d6" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" rx="0" />
+<rect x="328.52000000000004" y="169.775" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="352.6" y="177.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">平台 +2.40</text>
+<line x1="357.0" y1="216.6" x2="427.4" y2="216.6" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="228.92" x2="427.4" y2="228.92" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="241.24" x2="427.4" y2="241.24" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="253.56" x2="427.4" y2="253.56" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="265.88" x2="427.4" y2="265.88" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="278.2" x2="427.4" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="290.52" x2="427.4" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="302.84" x2="427.4" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="315.16" x2="427.4" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="327.48" x2="427.4" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="339.8" x2="427.4" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="352.12" x2="427.4" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="364.44" x2="427.4" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="357.0" y1="376.76" x2="427.4" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="392.2" y1="216.6" x2="392.2" y2="376.76" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="386.48,367.08 392.2,376.76 397.92,367.08" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="371.84" y="289.88" width="40.72" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 392.2 296.68)"/>
+<text x="392.2" y="296.68" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 392.2 296.68)">第2跑 14級</text>
+<rect x="277.8" y="376.76" width="149.6" height="79.2" fill="none" fill-opacity="1" stroke="#7c6f64" stroke-width="0.8" stroke-dasharray="4,3" rx="0" />
+<text x="352.6" y="471.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="middle" font-weight="bold">娛樂中心（樓高 4.8 m）</text>
+<text x="352.6" y="115.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#333" text-anchor="middle" font-weight="normal">28 級 × 17.14 cm · 2 跑 · 梯段長 3.64 m</text>
+<rect x="467.0" y="137.4" width="149.6" height="318.56" fill="#f3efe9" fill-opacity="1" stroke="#55595f" stroke-width="2" rx="0" />
+<line x1="467.0" y1="376.76" x2="537.4" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="364.44" x2="537.4" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="352.12" x2="537.4" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="339.8" x2="537.4" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="327.48" x2="537.4" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="315.16" x2="537.4" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="302.84" x2="537.4" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="290.52" x2="537.4" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="278.2" x2="537.4" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="265.88" x2="537.4" y2="265.88" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="253.56" x2="537.4" y2="253.56" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="241.24" x2="537.4" y2="241.24" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="467.0" y1="228.92" x2="537.4" y2="228.92" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="502.2" y1="376.76" x2="502.2" y2="228.92" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="496.48,238.6 502.2,228.92 507.92,238.6" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="481.84" y="296.03999999999996" width="40.72" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 502.2 302.84)"/>
+<text x="502.2" y="302.84" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 502.2 302.84)">第1跑 13級</text>
+<rect x="467.0" y="149.72" width="149.6" height="79.2" fill="#e7e0d6" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" rx="0" />
+<rect x="517.7199999999999" y="182.095" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="541.8" y="189.32" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">平台 +2.25</text>
+<line x1="546.2" y1="228.92" x2="616.6" y2="228.92" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="241.24" x2="616.6" y2="241.24" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="253.56" x2="616.6" y2="253.56" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="265.88" x2="616.6" y2="265.88" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="278.2" x2="616.6" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="290.52" x2="616.6" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="302.84" x2="616.6" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="315.16" x2="616.6" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="327.48" x2="616.6" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="339.8" x2="616.6" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="352.12" x2="616.6" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="364.44" x2="616.6" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="546.2" y1="376.76" x2="616.6" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="581.4" y1="228.92" x2="581.4" y2="376.76" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="575.68,367.08 581.4,376.76 587.12,367.08" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="561.04" y="296.03999999999996" width="40.72" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 581.4 302.84)"/>
+<text x="581.4" y="302.84" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 581.4 302.84)">第2跑 13級</text>
+<rect x="467.0" y="376.76" width="149.6" height="79.2" fill="none" fill-opacity="1" stroke="#7c6f64" stroke-width="0.8" stroke-dasharray="4,3" rx="0" />
+<text x="541.8" y="471.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="middle" font-weight="bold">專案辦公室（樓高 4.5 m）</text>
+<text x="541.8" y="115.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#333" text-anchor="middle" font-weight="normal">26 級 × 17.31 cm · 2 跑 · 梯段長 3.36 m</text>
+<rect x="656.2" y="137.4" width="149.6" height="318.56" fill="#f3efe9" fill-opacity="1" stroke="#55595f" stroke-width="2" rx="0" />
+<line x1="656.2" y1="376.76" x2="726.6" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="364.44" x2="726.6" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="352.12" x2="726.6" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="339.8" x2="726.6" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="327.48" x2="726.6" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="315.16" x2="726.6" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="302.84" x2="726.6" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="290.52" x2="726.6" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="278.2" x2="726.6" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="265.88" x2="726.6" y2="265.88" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="253.56" x2="726.6" y2="253.56" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="656.2" y1="241.24" x2="726.6" y2="241.24" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="691.4" y1="376.76" x2="691.4" y2="241.24" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="685.68,250.92 691.4,241.24 697.12,250.92" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="671.04" y="302.2" width="40.72" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 691.4 309.0)"/>
+<text x="691.4" y="309.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 691.4 309.0)">第1跑 12級</text>
+<rect x="656.2" y="162.04" width="149.6" height="79.2" fill="#e7e0d6" fill-opacity="1" stroke="#7c6f64" stroke-width="0.6" rx="0" />
+<rect x="706.92" y="194.415" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="731.0" y="201.64" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#7c6f64" text-anchor="middle" font-weight="normal">平台 +2.10</text>
+<line x1="735.4" y1="241.24" x2="805.8" y2="241.24" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="253.56" x2="805.8" y2="253.56" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="265.88" x2="805.8" y2="265.88" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="278.2" x2="805.8" y2="278.2" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="290.52" x2="805.8" y2="290.52" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="302.84" x2="805.8" y2="302.84" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="315.16" x2="805.8" y2="315.16" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="327.48" x2="805.8" y2="327.48" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="339.8" x2="805.8" y2="339.8" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="352.12" x2="805.8" y2="352.12" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="364.44" x2="805.8" y2="364.44" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="735.4" y1="376.76" x2="805.8" y2="376.76" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="770.6" y1="241.24" x2="770.6" y2="376.76" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linecap="butt"/>
+<polyline points="764.88,367.08 770.6,376.76 776.32,367.08" fill="none" stroke="#7c6f64" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="750.24" y="302.2" width="40.72" height="9.6" fill="#fff" fill-opacity="0.82" transform="rotate(-90 770.6 309.0)"/>
+<text x="770.6" y="309.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#7c6f64" text-anchor="middle" font-weight="normal" transform="rotate(-90 770.6 309.0)">第2跑 12級</text>
+<rect x="656.2" y="376.76" width="149.6" height="79.2" fill="none" fill-opacity="1" stroke="#7c6f64" stroke-width="0.8" stroke-dasharray="4,3" rx="0" />
+<text x="731.0" y="471.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="middle" font-weight="bold">員工住宅（雙戶）（樓高 4.2 m）</text>
+<text x="731.0" y="115.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#333" text-anchor="middle" font-weight="normal">24 級 × 17.50 cm · 2 跑 · 梯段長 3.08 m</text>
+<line x1="876" y1="20" x2="876" y2="740" stroke="#ccc"/>
+<text x="894" y="96" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="14" font-weight="bold">圖例</text>
+<text x="894" y="136" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">1F（6.0 m）採雙 U 四跑：第1、2 跑至中途平台 </text>
+<text x="894" y="153" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">+3.00 m，第3、4 跑（虛線）疊在其上方，</text>
+<text x="894" y="170" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">抵達 2F 樓板。</text>
+<text x="894" y="193" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">樓梯間尺寸由最嚴苛的 2F（4.8 m、兩跑各 </text>
+<text x="894" y="210" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">14 級）決定：前平台 1.8 + 梯段 3.64 </text>
+<text x="894" y="227" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">+ 後平台 1.8 = 7.24 m。</text>
+<text x="894" y="250" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">所有梯段淨寬（扶手間）1.50 m，頭部淨高經 </text>
+<text x="894" y="267" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">Blender 射線檢查 ≥ 2.2 m。</text>
+<rect x="894" y="690" width="220" height="6" fill="none" stroke="#111"/>
+<rect x="894" y="690" width="44" height="6" fill="#111"/>
+<rect x="982" y="690" width="44" height="6" fill="#111"/>
+<rect x="1070" y="690" width="44" height="6" fill="#111"/>
+<text x="894" y="712" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11">0　　1　　2　　3　　4　　5 m（比例尺：44 px = 1 m）</text>
+<text x="894" y="736" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10.5" fill="#666">AI Green Tower V3.1 · V3.1-PH2-2026-12-03 · 由 blueprints/*.json 生成</text>
+</svg>

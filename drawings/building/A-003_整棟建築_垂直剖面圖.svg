@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="754" height="901" viewBox="0 0 754 901">
+<rect width="754" height="901" fill="#ffffff"/>
+<text x="60" y="38" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="bold" fill="#111">A-003　整棟建築 垂直剖面圖（剖切於左側樓梯西梯段 x = −7.95 m，向西看）</text>
+<text x="60" y="60" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#555">Y 軸水平（左＝前 −Y、右＝後 +Y），Z 軸垂直。樓梯梯段、平台、樓板開口、電梯井（投影虛線）、底坑與機房頂皆依 SSOT 繪製</text>
+<rect x="82.8" y="764.05" width="266.0" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="87.55" y1="661.83" x2="202.69" y2="661.83" stroke="#9ca3af" stroke-width="1" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="5,3"/>
+<text x="71.4" y="758.35" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">1F</text>
+<text x="71.4" y="771.65" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+0.00</text>
+<polyline points="240.69,764.05 240.69,760.88 246.01,760.88 246.01,760.88 246.01,757.72 251.33,757.72 251.33,757.72 251.33,754.55 256.65,754.55 256.65,754.55 256.65,751.38 261.97,751.38 261.97,751.38 261.97,748.21 267.29,748.21 267.29,748.21 267.29,745.05 272.61,745.05 272.61,745.05 272.61,741.88 277.93,741.88 277.93,741.88 277.93,738.71 283.25,738.71 283.25,738.71 283.25,735.54 283.25,735.54" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="283.25" y="735.55" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="283.25,735.55 283.25,732.38 277.93,732.38 277.93,732.38 277.93,729.22 272.61,729.22 272.61,729.22 272.61,726.05 267.29,726.05 267.29,726.05 267.29,722.88 261.97,722.88 261.97,722.88 261.97,719.71 256.65,719.71 256.65,719.71 256.65,716.55 251.33,716.55 251.33,716.55 251.33,713.38 246.01,713.38 246.01,713.38 246.01,710.21 240.69,710.21 240.69,710.21 240.69,707.04 240.69,707.04" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="206.49" y="707.05" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="240.69,707.05 240.69,703.88 246.01,703.88 246.01,703.88 246.01,700.72 251.33,700.72 251.33,700.72 251.33,697.55 256.65,697.55 256.65,697.55 256.65,694.38 261.97,694.38 261.97,694.38 261.97,691.21 267.29,691.21 267.29,691.21 267.29,688.05 272.61,688.05 272.61,688.05 272.61,684.88 277.93,684.88 277.93,684.88 277.93,681.71 283.25,681.71 283.25,681.71 283.25,678.54 283.25,678.54" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="283.25" y="678.55" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="283.25,678.55 283.25,675.38 277.93,675.38 277.93,675.38 277.93,672.22 272.61,672.22 272.61,672.22 272.61,669.05 267.29,669.05 267.29,669.05 267.29,665.88 261.97,665.88 261.97,665.88 261.97,662.71 256.65,662.71 256.65,662.71 256.65,659.55 251.33,659.55 251.33,659.55 251.33,656.38 246.01,656.38 246.01,656.38 246.01,653.21 240.69,653.21 240.69,653.21 240.69,650.04 240.69,650.04" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="214.0" y="699.4" width="117.6" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="707.05" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal">36 級 × 16.7 cm · 4 跑</text>
+<rect x="211.83" y="715.025" width="121.94" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="722.25" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#555" text-anchor="middle" font-weight="normal">樓高 6.0 m · 天花淨高 5.38 m</text>
+<rect x="82.8" y="650.05" width="157.89" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="650.05" width="4.75" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="87.55" y1="572.53" x2="202.69" y2="572.53" stroke="#9ca3af" stroke-width="1" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="5,3"/>
+<text x="71.4" y="644.35" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">2F</text>
+<text x="71.4" y="657.65" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+6.00</text>
+<polyline points="240.69,650.05 240.69,646.79 246.01,646.79 246.01,646.79 246.01,643.54 251.33,643.54 251.33,643.54 251.33,640.28 256.65,640.28 256.65,640.28 256.65,637.02 261.97,637.02 261.97,637.02 261.97,633.77 267.29,633.77 267.29,633.77 267.29,630.51 272.61,630.51 272.61,630.51 272.61,627.25 277.93,627.25 277.93,627.25 277.93,624.0 283.25,624.0 283.25,624.0 283.25,620.74 288.57,620.74 288.57,620.74 288.57,617.48 293.89,617.48 293.89,617.48 293.89,614.23 299.21,614.23 299.21,614.23 299.21,610.97 304.53,610.97 304.53,610.97 304.53,607.71 309.85,607.71 309.85,607.71 309.85,604.46 309.85,604.46" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="309.85" y="604.45" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="309.85,604.45 309.85,601.19 304.53,601.19 304.53,601.19 304.53,597.94 299.21,597.94 299.21,597.94 299.21,594.68 293.89,594.68 293.89,594.68 293.89,591.42 288.57,591.42 288.57,591.42 288.57,588.17 283.25,588.17 283.25,588.17 283.25,584.91 277.93,584.91 277.93,584.91 277.93,581.65 272.61,581.65 272.61,581.65 272.61,578.4 267.29,578.4 267.29,578.4 267.29,575.14 261.97,575.14 261.97,575.14 261.97,571.88 256.65,571.88 256.65,571.88 256.65,568.63 251.33,568.63 251.33,568.63 251.33,565.37 246.01,565.37 246.01,565.37 246.01,562.11 240.69,562.11 240.69,562.11 240.69,558.86 240.69,558.86" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="214.0" y="596.8000000000001" width="117.6" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="604.45" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal">28 級 × 17.1 cm · 2 跑</text>
+<rect x="211.83" y="612.425" width="121.94" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="619.65" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#555" text-anchor="middle" font-weight="normal">樓高 4.8 m · 天花淨高 4.08 m</text>
+<rect x="82.8" y="558.85" width="157.89" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="558.85" width="4.75" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="87.55" y1="488.93" x2="202.69" y2="488.93" stroke="#9ca3af" stroke-width="1" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="5,3"/>
+<text x="71.4" y="553.15" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">3F</text>
+<text x="71.4" y="566.45" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+10.80</text>
+<polyline points="240.69,558.85 240.69,555.56 246.01,555.56 246.01,555.56 246.01,552.27 251.33,552.27 251.33,552.27 251.33,548.98 256.65,548.98 256.65,548.98 256.65,545.69 261.97,545.69 261.97,545.69 261.97,542.41 267.29,542.41 267.29,542.41 267.29,539.12 272.61,539.12 272.61,539.12 272.61,535.83 277.93,535.83 277.93,535.83 277.93,532.54 283.25,532.54 283.25,532.54 283.25,529.25 288.57,529.25 288.57,529.25 288.57,525.96 293.89,525.96 293.89,525.96 293.89,522.67 299.21,522.67 299.21,522.67 299.21,519.38 304.53,519.38 304.53,519.38 304.53,516.09 304.53,516.09" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="304.53" y="516.1" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="304.53,516.1 304.53,512.81 299.21,512.81 299.21,512.81 299.21,509.52 293.89,509.52 293.89,509.52 293.89,506.23 288.57,506.23 288.57,506.23 288.57,502.94 283.25,502.94 283.25,502.94 283.25,499.66 277.93,499.66 277.93,499.66 277.93,496.37 272.61,496.37 272.61,496.37 272.61,493.08 267.29,493.08 267.29,493.08 267.29,489.79 261.97,489.79 261.97,489.79 261.97,486.5 256.65,486.5 256.65,486.5 256.65,483.21 251.33,483.21 251.33,483.21 251.33,479.92 246.01,479.92 246.01,479.92 246.01,476.63 240.69,476.63 240.69,476.63 240.69,473.34 240.69,473.34" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="214.0" y="508.45000000000005" width="117.6" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="516.1" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal">26 級 × 17.3 cm · 2 跑</text>
+<rect x="211.83" y="524.0749999999999" width="121.94" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="531.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#555" text-anchor="middle" font-weight="normal">樓高 4.5 m · 天花淨高 3.68 m</text>
+<rect x="82.8" y="473.35" width="157.89" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="473.35" width="4.75" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="87.55" y1="403.43" x2="202.69" y2="403.43" stroke="#9ca3af" stroke-width="1" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="5,3"/>
+<text x="71.4" y="467.65" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">4F</text>
+<text x="71.4" y="480.95" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+15.30</text>
+<polyline points="240.69,473.35 240.69,470.06 246.01,470.06 246.01,470.06 246.01,466.77 251.33,466.77 251.33,466.77 251.33,463.48 256.65,463.48 256.65,463.48 256.65,460.19 261.97,460.19 261.97,460.19 261.97,456.91 267.29,456.91 267.29,456.91 267.29,453.62 272.61,453.62 272.61,453.62 272.61,450.33 277.93,450.33 277.93,450.33 277.93,447.04 283.25,447.04 283.25,447.04 283.25,443.75 288.57,443.75 288.57,443.75 288.57,440.46 293.89,440.46 293.89,440.46 293.89,437.17 299.21,437.17 299.21,437.17 299.21,433.88 304.53,433.88 304.53,433.88 304.53,430.59 304.53,430.59" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="304.53" y="430.6" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="304.53,430.6 304.53,427.31 299.21,427.31 299.21,427.31 299.21,424.02 293.89,424.02 293.89,424.02 293.89,420.73 288.57,420.73 288.57,420.73 288.57,417.44 283.25,417.44 283.25,417.44 283.25,414.16 277.93,414.16 277.93,414.16 277.93,410.87 272.61,410.87 272.61,410.87 272.61,407.58 267.29,407.58 267.29,407.58 267.29,404.29 261.97,404.29 261.97,404.29 261.97,401.0 256.65,401.0 256.65,401.0 256.65,397.71 251.33,397.71 251.33,397.71 251.33,394.42 246.01,394.42 246.01,394.42 246.01,391.13 240.69,391.13 240.69,391.13 240.69,387.84 240.69,387.84" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="214.0" y="422.95000000000005" width="117.6" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="430.6" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal">26 級 × 17.3 cm · 2 跑</text>
+<rect x="211.83" y="438.575" width="121.94" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="445.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#555" text-anchor="middle" font-weight="normal">樓高 4.5 m · 天花淨高 3.68 m</text>
+<rect x="82.8" y="387.85" width="157.89" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="387.85" width="4.75" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="87.55" y1="319.83" x2="202.69" y2="319.83" stroke="#9ca3af" stroke-width="1" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="5,3"/>
+<text x="71.4" y="382.15" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">5F</text>
+<text x="71.4" y="395.45" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+19.80</text>
+<polyline points="240.69,387.85 240.69,384.53 246.01,384.53 246.01,384.53 246.01,381.2 251.33,381.2 251.33,381.2 251.33,377.88 256.65,377.88 256.65,377.88 256.65,374.55 261.97,374.55 261.97,374.55 261.97,371.23 267.29,371.23 267.29,371.23 267.29,367.9 272.61,367.9 272.61,367.9 272.61,364.57 277.93,364.57 277.93,364.58 277.93,361.25 283.25,361.25 283.25,361.25 283.25,357.93 288.57,357.93 288.57,357.93 288.57,354.6 293.89,354.6 293.89,354.6 293.89,351.28 299.21,351.28 299.21,351.28 299.21,347.95 299.21,347.95" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="299.21" y="347.95" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="299.21,347.95 299.21,344.62 293.89,344.62 293.89,344.62 293.89,341.3 288.57,341.3 288.57,341.3 288.57,337.98 283.25,337.98 283.25,337.98 283.25,334.65 277.93,334.65 277.93,334.65 277.93,331.33 272.61,331.33 272.61,331.33 272.61,328.0 267.29,328.0 267.29,328.0 267.29,324.67 261.97,324.67 261.97,324.68 261.97,321.35 256.65,321.35 256.65,321.35 256.65,318.03 251.33,318.03 251.33,318.03 251.33,314.7 246.01,314.7 246.01,314.7 246.01,311.38 240.69,311.38 240.69,311.38 240.69,308.05 240.69,308.05" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="214.0" y="340.3" width="117.6" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="347.95" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal">24 級 × 17.5 cm · 2 跑</text>
+<rect x="211.83" y="355.92499999999995" width="121.94" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="363.15" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#555" text-anchor="middle" font-weight="normal">樓高 4.2 m · 天花淨高 3.58 m</text>
+<rect x="82.8" y="308.05" width="157.89" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="308.05" width="4.75" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="87.55" y1="240.03" x2="202.69" y2="240.03" stroke="#9ca3af" stroke-width="1" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="5,3"/>
+<text x="71.4" y="302.35" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">6F</text>
+<text x="71.4" y="315.65" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+24.00</text>
+<polyline points="240.69,308.05 240.69,304.73 246.01,304.73 246.01,304.73 246.01,301.4 251.33,301.4 251.33,301.4 251.33,298.08 256.65,298.08 256.65,298.08 256.65,294.75 261.97,294.75 261.97,294.75 261.97,291.43 267.29,291.43 267.29,291.43 267.29,288.1 272.61,288.1 272.61,288.1 272.61,284.78 277.93,284.78 277.93,284.78 277.93,281.45 283.25,281.45 283.25,281.45 283.25,278.13 288.57,278.13 288.57,278.13 288.57,274.8 293.89,274.8 293.89,274.8 293.89,271.48 299.21,271.48 299.21,271.48 299.21,268.15 299.21,268.15" fill="none" stroke="#7c6f64" stroke-width="1.6" stroke-opacity="1" stroke-linejoin="round"/>
+<rect x="299.21" y="268.15" width="34.2" height="3.8" fill="#7c6f64" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<polyline points="299.21,268.15 299.21,264.83 293.89,264.83 293.89,264.83 293.89,261.5 288.57,261.5 288.57,261.5 288.57,258.18 283.25,258.18 283.25,258.18 283.25,254.85 277.93,254.85 277.93,254.85 277.93,251.53 272.61,251.53 272.61,251.53 272.61,248.2 267.29,248.2 267.29,248.2 267.29,244.88 261.97,244.88 261.97,244.88 261.97,241.55 256.65,241.55 256.65,241.55 256.65,238.23 251.33,238.23 251.33,238.23 251.33,234.9 246.01,234.9 246.01,234.9 246.01,231.58 240.69,231.58 240.69,231.58 240.69,228.25 240.69,228.25" fill="none" stroke="#a8a29e" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="3,2"/>
+<rect x="214.0" y="260.5" width="117.6" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="268.15" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#7c6f64" text-anchor="middle" font-weight="normal">24 級 × 17.5 cm · 2 跑</text>
+<rect x="211.83" y="276.125" width="121.94" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="272.8" y="283.35" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#555" text-anchor="middle" font-weight="normal">樓高 4.2 m · 天花淨高 3.58 m</text>
+<rect x="82.8" y="228.25" width="157.89" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="228.25" width="4.75" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<text x="71.4" y="222.55" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#111" text-anchor="end" font-weight="bold">RF</text>
+<text x="71.4" y="235.85" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#555" text-anchor="end" font-weight="normal">+28.20</text>
+<rect x="287.05" y="133.25" width="57.0" height="659.3" fill="none" fill-opacity="1" stroke="#5b6b7f" stroke-width="1.2" stroke-dasharray="6,4" rx="0" />
+<rect x="284.65000000000003" y="771.6" width="61.8" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="315.55" y="779.25" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#5b6b7f" text-anchor="middle" font-weight="normal">電梯底坑 1.5 m</text>
+<rect x="279.07" y="138.9" width="72.96" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="315.55" y="146.55" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#5b6b7f" text-anchor="middle" font-weight="normal">機房／緩衝頂 1.4 m</text>
+<rect x="275.35" y="453.45" width="80.4" height="12.0" fill="#fff" fill-opacity="0.82" transform="rotate(-90 315.55 461.95)"/>
+<text x="315.55" y="461.95" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10" fill="#5b6b7f" text-anchor="middle" font-weight="normal" transform="rotate(-90 315.55 461.95)">電梯A／B 井道（投影）</text>
+<rect x="202.69" y="159.85" width="146.11" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="82.8" y="764.05" width="266.0" height="6.08" fill="#6b7280" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="202.69" y="165.93" width="3.8" height="598.12" fill="#55595f" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<rect x="344.05" y="159.85" width="4.75" height="632.7" fill="#3b3f45" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
+<line x1="79.0" y1="764.05" x2="356.4" y2="764.05" stroke="#111" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
+<line x1="424" y1="20" x2="424" y2="881" stroke="#ccc"/>
+<text x="442" y="96" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="14" font-weight="bold">圖例</text>
+<line x1="442" y1="123" x2="464" y2="123" stroke="#7c6f64" stroke-width="3"/>
+<text x="474" y="128" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12">西梯段（剖切）</text>
+<line x1="442" y1="145" x2="464" y2="145" stroke="#a8a29e" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="474" y="150" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12">東梯段（投影）</text>
+<rect x="442" y="161" width="22" height="12" fill="#6b7280" stroke="#333" stroke-width="0.5"/>
+<text x="474" y="172" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12">樓板 320 mm</text>
+<line x1="442" y1="189" x2="464" y2="189" stroke="#5b6b7f" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="474" y="194" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12">電梯井（投影）</text>
+<line x1="442" y1="211" x2="464" y2="211" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="474" y="216" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12">天花板</text>
+<text x="442" y="246" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">1F 樓高 6.0 m：同一樓梯間內雙 U 四跑（每跑 </text>
+<text x="442" y="263" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">9 級），中途平台 +3.00 m；不把住宅層樓梯直接拉長。</text>
+<text x="442" y="286" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">梯井以 1.0 m 玻璃欄杆分隔（非全高牆），1F </text>
+<text x="442" y="303" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">雙 U 平台上方淨高不受上層影響。</text>
+<text x="442" y="326" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">1F 梯段／平台頭部淨高：2.55 m（≥2.2）</text>
+<text x="442" y="349" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">2F 梯段／平台頭部淨高：4.034 m（≥2.2）</text>
+<text x="442" y="372" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">3F 梯段／平台頭部淨高：4.05 m（≥2.2）</text>
+<text x="442" y="395" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">4F 梯段／平台頭部淨高：3.733 m（≥2.2）</text>
+<text x="442" y="418" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">5F 梯段／平台頭部淨高：3.75 m（≥2.2）</text>
+<text x="442" y="441" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">6F 梯段／平台頭部淨高：3.455 m（≥2.2）</text>
+<rect x="442" y="831" width="95" height="6" fill="none" stroke="#111"/>
+<rect x="442" y="831" width="19" height="6" fill="#111"/>
+<rect x="480" y="831" width="19" height="6" fill="#111"/>
+<rect x="518" y="831" width="19" height="6" fill="#111"/>
+<text x="442" y="853" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11">0　　1　　2　　3　　4　　5 m（比例尺：19 px = 1 m）</text>
+<text x="442" y="877" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10.5" fill="#666">AI Green Tower V3.1 · V3.1-PH2-2026-12-03 · 由 blueprints/*.json 生成</text>
+</svg>

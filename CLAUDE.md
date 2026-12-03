@@ -1,45 +1,93 @@
-# AI Green Tower — 給 AI 代理的工作守則
+# AI Green Tower V3.1 — Claude Session 開發入口
 
-這份守則寫給在本專案工作的 AI 代理（Claude Code、Codex 等）。`AGENTS.md` 內容相同，指向本檔。
+## 專案目標
 
-## 專案是什麼
+精品垂直 AI 園區（Boutique Vertical AI Campus），由以下三部分組成：
 
-- 程序化生成的 8 層 AI 綠建築辦公大樓（Blender 5.x Python 腳本）。
-- 一個網頁 3D 檢視器（`web/`，GitHub Pages）。
-- AI 工作狀態監看（`tools/ai_monitor.py`）。
+- **建築模型**：18 × 14 m 小型大樓，樓層數隨專案數與員工數動態增減，用 Blender Python 腳本程序化建模。
+- **網頁 3D 檢視**：在網頁上檢視這棟大樓。
+- **AI Agent 工作狀態**：把 Agent 的真實工作狀態呈現在大樓中。
 
-## 目前階段：Campus Architecture v2 — 第一階段（待使用者驗收）
+最高規格是 `specifications/AI_GREEN_TOWER_V3_MASTER_SPEC.md`，有衝突時以它為準。不要把整份規格書複製到這裡。
 
-- **已完成：** 寫實植栽樣板，以及 F4 無柱標準層。全棟結構已無柱化（52 支室內柱全數取消）。
-- **未完成：** F4 以外樓層的植栽置換、平面細修，以及網頁模型重新匯出（`EXPORT_WEB=False`）。
-- **規則：** 使用者驗收通過前，**不得**把同一套規範套用到整棟（規格書 E4）。
+## 目前階段
 
-## 鐵則
+**Phase 2 已完成，停在 Gate A（建築格局驗收），等待使用者確認。**
 
-1. **不得偷偷降級。**
-   - 寫實資產取得失敗時，標記 BLOCKED，記入 `blueprints/_build_records.json` 的 `blocked` 與 `blueprints/VegetationManifest.json`，並告知使用者。
-   - 不得用球體、圓柱或程序化幾何冒充。
-2. **付費資產或外掛**：先提供費用、授權與理由，等使用者同意後才能購買或安裝。
-3. **不得用改變相機角度的方式遮住柱子。** 室內柱數量以 `blender/validate_v2.py` 的幾何偵測為準，必須為 0。
-4. **不得以縮小房間、降低樓高或改變用途的方式通過驗證。** 淨寬不足時移動隔間或家具，並重新驗證。
-5. **核心筒 CORE、樓梯、電梯、設備管道在每一層位置都相同**（常數在 `blender/campus_v2.py`）。
-6. 所有第三方資產都要記錄來源與授權（`validation/ASSET_LICENSE_REPORT.md`）。
-7. **隱私：**
-   - 公開 repo 不得包含使用者的電子郵件或真實 Claude Code 工作階段資料。
+- Gate 未獲使用者明確批准前，不得進入 Phase 3（Golden Floor 精細建模）。
+- 使用者說「繼續」不等於批准 Gate。
+- 等待期間只可修正 Phase 2 的問題、整理文件。
+
+## 最高優先級規則（摘要，完整見規格書 §03、§58）
+
+1. 人員動線優先；淨寬不足時移動隔間或家具，**不得**縮減住宅面積、樓梯尺寸或降低驗收標準。
+2. 樓梯固定在最左側，兩部電梯固定在正中央並排。
+   - 兩者每層上下對齊，座標只來自 `blueprints/VerticalCoreBlueprint.json`。
+3. 室內不得有獨立柱。每層要有完整四面外牆、隔間、門洞與天花板。
+4. 每層住宅 2 戶，每戶室內淨面積 ≥ 20 坪（66.12 m²）。
+5. 單一資料來源（SSOT）是 `scripts/blueprint_v3.py`。
+   - 它產生 `blueprints/*.json`；模型、圖面、驗證都只讀 JSON。
+   - **改尺寸只改這個檔**，不要在建模或繪圖腳本裡寫死數字。
+6. 測試結果只能是 PASS、FAIL、BLOCKED、NOT TESTED、INCONCLUSIVE。不得把未測說成通過。
+7. 不得用 AI 生圖冒充 Blender 成果。付費資產或服務須先取得使用者同意。
+8. Git 規則：
+   - 不得覆蓋 GitHub Pages 正式版（`main`）。
+   - 不推送，除非使用者要求。
    - commit 使用 noreply 身分。
+   - 不得放入使用者 email 或真實 Session 資料。
+9. 一律用繁體中文（台灣用語）回覆使用者。
 
-## 建置流程（在 Blender 內，透過 MCP 執行）
+## 文件索引
 
-1. `blender/vegetation_library.py`：從 Poly Haven 匯入的資產建立 `blender/assets/vegetation_library.blend`。
-   - 這個檔案不進 Git，約 536 MB。
-2. `blender/build_office.py`：建出整棟大樓，並儲存 `blender/ai_green_tower.blend`。
-   - 會依序 exec `interior.py` 與 `campus_v2.py`。
-   - 會寫出 `blueprints/_build_records.json`。
-3. `blender/validate_v2.py`：產生 `validation/phase1_validation.json` 與動線分析圖。
-4. `blender/floor_views.py`、`blender/structure_views.py`、`blender/vegetation_samples.py`：產生 Cycles 渲染，輸出到 `renders/phase1/`。
-5. `python tools/phase1_reports.py`：產生藍圖 JSON 與 `validation/*.md` 報告（純 Python，不需 Blender）。
+| 檔案 | 內容 |
+|---|---|
+| `REQUIREMENTS.md` | 需求 ID |
+| `DESIGN.md` | 建築與樓層設計 |
+| `ARCHITECTURE.md` | 技術架構與資料流 |
+| `DECISIONS.md` | 設計決策 |
+| `PROGRESS.md` | 進度 |
+| `ROADMAP.md` | 階段規劃 |
+| `ACCEPTANCE.md` | Gate 驗收清單 |
+| `HANDOFF.md` | 交接 |
+| `AGENTS.md` | 分工與檔案所有權 |
+| `specifications/` | 各子系統規格 |
+| `validation/` | 稽核、差異、追溯矩陣、各驗證報告 |
+| `drawings/INDEX.json` | 正式圖集索引 |
 
-## 規格
+## 建置與測試命令
 
-- `specifications/VEGETATION_ASSET_SPEC.md`
-- `specifications/COLUMN_FREE_ARCHITECTURE_SPEC.md`
+Blender 端在 Blender 5.3 內執行，透過 MCP 的 `execute_blender_code` 呼叫：
+
+```python
+exec(open(r"C:\video\素材\ai-office-building\scripts\<檔名>.py", encoding="utf-8").read(), {"__name__": "__main__"})
+```
+
+依序執行：
+
+1. `python scripts/blueprint_v3.py`（系統 Python）
+   - 產生 `blueprints/*.json`。
+2. Blender：`build_architecture.py`
+   - 建出整棟 graybox。
+   - 存檔 `blender/master/ai_green_tower_v3_graybox.blend`。
+3. Blender：`validate_geometry.py`、`validate_clearance.py`、`validate_navigation.py`
+   - 輸出 `validation/*_results.json`。
+   - 導航約需 20 秒。
+4. Blender：`render_previews.py`
+   - 先設定 `VIEWS = [...]` 與 `SAMPLES`。
+   - 輸出到 `renders/phase2/`。
+   - 單次 MCP 呼叫建議少於 180 秒。
+5. `python scripts/generate_floor_plans.py`
+   - 產生 `drawings/` 的 SVG 與 PNG（PNG 由 headless Chrome 轉檔）。
+6. `python scripts/phase2_reports.py`
+   - 產生 `validation/*.md` 報告。
+
+輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
+
+## Session 恢復流程
+
+1. 讀 `HANDOFF.md`。
+2. 讀 `PROGRESS.md`。
+3. 讀 `ACCEPTANCE.md`，確認 Gate 狀態。
+4. `git status`、`git log --oneline -5`。目前分支應為 `v3-boutique-campus`。
+5. 用 `get_scene_info` 確認 Blender 開的是 `ai_green_tower_v3_graybox.blend`，若不是就重跑建置。
+6. 只做目前 Phase 允許的工作。

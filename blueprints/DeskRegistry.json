@@ -1,0 +1,392 @@
+{
+ "version": "V3.1-PH2-2026-12-03",
+ "per_office_floor": [
+  {
+   "id": "DSK.N1",
+   "role": "lead",
+   "rect": [
+    1.5,
+    -3.4,
+    2.9,
+    -2.7
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.N1",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      2.2,
+      -2.3
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "lead_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.N1.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      2.2,
+      -1.55
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.S1",
+   "role": "lead",
+   "rect": [
+    1.5,
+    -4.1,
+    2.9,
+    -3.4
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.S1",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      2.2,
+      -4.5
+     ],
+     "rot": 90,
+     "room": "OPEN",
+     "interaction": "lead_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.S1.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      2.2,
+      -5.25
+     ],
+     "rot": 90,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.N2",
+   "role": "agent",
+   "rect": [
+    2.9,
+    -3.4,
+    4.3,
+    -2.7
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.N2",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      3.6,
+      -2.3
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "agent_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.N2.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      3.6,
+      -1.55
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.S2",
+   "role": "agent",
+   "rect": [
+    2.9,
+    -4.1,
+    4.3,
+    -3.4
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.S2",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      3.6,
+      -4.5
+     ],
+     "rot": 90,
+     "room": "OPEN",
+     "interaction": "agent_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.S2.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      3.6,
+      -5.25
+     ],
+     "rot": 90,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.N3",
+   "role": "agent",
+   "rect": [
+    4.3,
+    -3.4,
+    5.7,
+    -2.7
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.N3",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      5.0,
+      -2.3
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "agent_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.N3.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      5.0,
+      -1.55
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.S3",
+   "role": "agent",
+   "rect": [
+    4.3,
+    -4.1,
+    5.7,
+    -3.4
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.S3",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      5.0,
+      -4.5
+     ],
+     "rot": 90,
+     "room": "OPEN",
+     "interaction": "agent_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.S3.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      5.0,
+      -5.25
+     ],
+     "rot": 90,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.V1",
+   "role": "visitor",
+   "rect": [
+    -2.9,
+    -3.4,
+    -1.5,
+    -2.7
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.V1",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      -2.2,
+      -2.3
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "visitor_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.V1.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      -2.2,
+      -1.55
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  },
+  {
+   "id": "DSK.V2",
+   "role": "visitor",
+   "rect": [
+    -1.5,
+    -3.4,
+    -0.1,
+    -2.7
+   ],
+   "anchors": [
+    {
+     "id": "ANC.DSK.V2",
+     "type": "ANCHOR_DESK",
+     "pos": [
+      -0.8,
+      -2.3
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "visitor_work",
+     "required_clearance": 1.2,
+     "capacity": 1
+    },
+    {
+     "id": "ANC.DSK.V2.STAND",
+     "type": "ANCHOR_CHAIR",
+     "pos": [
+      -0.8,
+      -1.55
+     ],
+     "rot": 270,
+     "room": "OPEN",
+     "interaction": "stand_up",
+     "required_clearance": 0.6,
+     "capacity": 1
+    }
+   ],
+   "states": [
+    "Assigned",
+    "Temporary",
+    "Visitor",
+    "Shared",
+    "Reserved",
+    "Occupied",
+    "Available"
+   ]
+  }
+ ],
+ "capacity": {
+  "lead": 2,
+  "agent": 4,
+  "visitor": 2,
+  "total": 8,
+  "configurable": true
+ },
+ "lobby_temporary": [
+  "TMP.DESK1",
+  "TMP.DESK2"
+ ]
+}
