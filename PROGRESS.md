@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 5 網頁渲染與智慧剖切已完成（2026-12-03），**停在 Gate C，等待使用者驗收**。Gate B 已批准（4517001），Gate A 已批准（883d89b）
+- **Phase：** 5 網頁渲染與智慧剖切已完成，**Gate C 已由使用者批准**（2026-12-03，驗收版本 861500f）；可進入 Phase 6。Gate B 已批准（4517001），Gate A 已批准（883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -62,7 +62,7 @@
 7. 渲染 `scripts/render_golden.py`：規格 §45 的 16 類共 28 張 Preview（1920×1080、64 spp）→ `renders/phase3/`；4 張 Final 4K（3840×2160、256 spp，每張 67–132 秒）→ `renders/phase3/final/`（不進 Git）
 8. GLB 匯出測試 `scripts/export_golden_glb.py`：兩層 PASS → `validation/GLB_EXPORT_TEST.md`
 
-## Phase 5：網頁渲染與智慧剖切已完成（等待 Gate C）
+## Phase 5：網頁渲染與智慧剖切已完成（Gate C 已批准）
 
 頁面 `web/v3/`（v1 不動）：
 
@@ -137,4 +137,4 @@
 
 ## 下一步
 
-**Phase 5 完成（2026-12-03），停在 Gate C 等待使用者驗收**（清單見 ACCEPTANCE.md）。Gate C 批准前不得進入 Phase 6。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：屋頂模組 GLB 251 MB（3 棵實體化樹木約 400 萬面），網頁需在 Phase 5 做 LOD。
+**Gate C 已批准（2026-12-03，861500f）。** 下一步 Phase 6（NavMesh、Collision、電梯 Runtime、樓梯導航、避障、門扇與家具互動、多人行為，見 ROADMAP.md）；Phase 6 之後沒有 Gate，Gate D 在 Phase 7 完成後。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（Phase 8）；屋頂層網頁 1.8 M 面，植栽距離 LOD 留待 Phase 8。

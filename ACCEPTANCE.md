@@ -4,7 +4,7 @@
 |---|---|---|
 | Gate A：建築格局驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 883d89b） | 使用者 |
 | Gate B：美術品質驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 4517001） | 使用者 |
-| Gate C：網頁視覺及互動驗收 | **待使用者驗收**（Phase 5 完成，2026-12-03） | — |
+| Gate C：網頁視覺及互動驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 861500f） | 使用者 |
 | Gate D：完整功能驗收 | 未開始 | — |
 
 AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
@@ -152,7 +152,9 @@ Preview 預設：1920×1080、64 spp、OptiX 降噪。檔案在 `renders/phase3/
 - 模組清單 → `blueprints/ModuleManifest.json`；組裝外觀 → `renders/phase4/`
 - 影響已批准 Gate B 畫面的錯誤修正（會議椅方向、茶几尺寸）見 D-24，請使用者過目
 
-## Gate C 驗收清單（Phase 5）
+## Gate C 驗收清單（Phase 5）— **已由使用者批准（2026-12-03）**
+
+狀態：使用者於 2026-12-03 回覆「批准 Gate C」（驗收版本 commit 861500f）。可進入 Phase 6。
 
 本機網頁：launch 設定 `ai-tower` → `http://localhost:8765/v3/index.html`。
 
