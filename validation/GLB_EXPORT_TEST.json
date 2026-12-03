@@ -1,0 +1,108 @@
+{
+ "blender": "5.3.0",
+ "floors": [
+  {
+   "floor": "FL-OFF-P001",
+   "file": "exports/golden/FL-OFF-P001.glb",
+   "size_mb": 46.99,
+   "export_s": 56.4,
+   "source": {
+    "objects": 142,
+    "meshes": 87,
+    "instances": 5,
+    "lights": 50,
+    "punctual_lights": 42,
+    "area_lights": 8,
+    "triangles": 518567,
+    "materials": 45,
+    "procedural_materials": [
+     "GF_metal_dark",
+     "GF_paint_ceiling",
+     "GF_paint_wall",
+     "GF_screen_on",
+     "GF_steel",
+     "PL_fiberstone_charcoal",
+     "PL_fiberstone_sand"
+    ]
+   },
+   "reimport": {
+    "objects": 176,
+    "meshes": 110,
+    "lights": 42,
+    "triangles": 518567,
+    "materials": 53,
+    "textures": 72,
+    "bbox_m": [
+     -9.0,
+     -9.4,
+     10.48,
+     9.62,
+     6.91,
+     14.98
+    ],
+    "import_s": 1.3
+   },
+   "triangles_match": true,
+   "lights_match": true,
+   "status": "PASS"
+  },
+  {
+   "floor": "FL-RES-001",
+   "file": "exports/golden/FL-RES-001.glb",
+   "size_mb": 44.67,
+   "export_s": 47.0,
+   "source": {
+    "objects": 207,
+    "meshes": 125,
+    "instances": 7,
+    "lights": 75,
+    "punctual_lights": 66,
+    "area_lights": 9,
+    "triangles": 393149,
+    "materials": 49,
+    "procedural_materials": [
+     "GF_art_A.ART.BED",
+     "GF_art_A.ART.LIV",
+     "GF_art_B.ART.BED",
+     "GF_art_B.ART.LIV",
+     "GF_brass",
+     "GF_metal_dark",
+     "GF_paint_ceiling",
+     "GF_paint_wall",
+     "GF_screen_on",
+     "GF_steel",
+     "PL_ceramic_matte_white",
+     "PL_fiberstone_charcoal",
+     "PL_fiberstone_sand"
+    ]
+   },
+   "reimport": {
+    "objects": 261,
+    "meshes": 160,
+    "lights": 66,
+    "triangles": 393149,
+    "materials": 56,
+    "textures": 63,
+    "bbox_m": [
+     -9.0,
+     -9.4,
+     19.48,
+     11.4,
+     6.75,
+     23.68
+    ],
+    "import_s": 1.5
+   },
+   "triangles_match": true,
+   "lights_match": true,
+   "status": "PASS"
+  }
+ ],
+ "known_differences": [
+  "程序化材質（牆面漆 noise bump、壁畫 noise 色塊）無法以 glTF 表達：匯出後只保留底色／粗糙度，凹凸與色塊消失。",
+  "燈光：glTF KHR_lights_punctual 只支援點光／聚光／平行光；面光（Area：辦公線型燈、廚房櫃下燈、浴鏡燈）不會匯出，網頁端需以點光或 RectAreaLight 補回；瓦數換算為 cd，亮度需在網頁端重新校正。",
+  "Cycles 的 AgX、白平衡、HDRI 世界光不隨 GLB 匯出，網頁端需自行設定環境貼圖與色調映射。",
+  "植栽以 collection instance 放置：匯出時展開為實體網格（檔案較大），網頁端可再改用 instancing。",
+  "貼圖以 WebP（品質 85，EXT_texture_webp）內嵌；檔案大小見上表。正式網頁版仍需降面數（植栽）、貼圖降至 1k 或 KTX2，並拆分樓層／延遲載入。"
+ ]
+}

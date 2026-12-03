@@ -65,7 +65,13 @@
 <rect x="774.0" y="352.0" width="36.0" height="54.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <text x="792.0" y="382.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">水槽</text>
 <rect x="774.0" y="406.0" width="36.0" height="48.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<rect x="642.0" y="514.0" width="24.0" height="24.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
+<circle cx="594.0" cy="181.0" r="18.0" fill="#4f9a57" fill-opacity="0.35" stroke="#4f9a57" stroke-width="1"/>
+<circle cx="321.0" cy="508.0" r="18.0" fill="#4f9a57" fill-opacity="0.35" stroke="#4f9a57" stroke-width="1"/>
+<rect x="399.0" y="652.0" width="120.0" height="30.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
+<text x="459.0" y="670.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">陽台植栽槽</text>
+<rect x="645.0" y="652.0" width="120.0" height="30.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
+<text x="705.0" y="670.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">陽台植栽槽</text>
+<rect x="633.0" y="505.0" width="42.0" height="42.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="129.0" y="442.0" width="90.0" height="51.0" fill="#38bdf8" fill-opacity="0.15" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="3,2" rx="0" />
 <rect x="129.0" y="298.0" width="90.0" height="48.0" fill="#38bdf8" fill-opacity="0.15" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="3,2" rx="0" />
 <rect x="219.0" y="346.0" width="60.0" height="96.0" fill="#38bdf8" fill-opacity="0.15" stroke="#0284c7" stroke-width="0.6" stroke-dasharray="3,2" rx="0" />
@@ -80,19 +86,18 @@
 <rect x="295.46" y="80.775" width="27.08" height="10.2" fill="#fff" fill-opacity="0.82"/>
 <text x="309.0" y="88.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#a0703c" text-anchor="middle" font-weight="normal">1.20</text>
 <rect x="99.0" y="153.4" width="216.0" height="12.0" fill="#55595f" fill-opacity="1" stroke="#55595f" stroke-width="0.3" rx="0" />
-<rect x="84.0" y="529.0" width="48.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
-<rect x="186.0" y="529.0" width="189.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
+<rect x="84.0" y="529.0" width="24.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
+<rect x="108.0" y="529.0" width="162.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
+<rect x="270.0" y="529.0" width="105.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
 <rect x="420.0" y="529.0" width="120.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
 <rect x="540.0" y="529.0" width="3.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
 <rect x="771.0" y="529.0" width="3.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
 <rect x="774.0" y="529.0" width="222.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
-<rect x="1092.0" y="529.0" width="72.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
-<rect x="132.0" y="529.0" width="54.0" height="15.0" fill="#ffffff" fill-opacity="1" stroke="#3b3f45" stroke-width="0.8" rx="0" />
-<line x1="132.0" y1="536.5" x2="186.0" y2="536.5" stroke="#6fb3d2" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="1044.0" y="529.0" width="120.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
 <rect x="375.0" y="529.0" width="45.0" height="15.0" fill="#ffffff" fill-opacity="1" stroke="#3b3f45" stroke-width="0.8" rx="0" />
 <line x1="375.0" y1="536.5" x2="420.0" y2="536.5" stroke="#6fb3d2" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
-<rect x="996.0" y="529.0" width="96.0" height="15.0" fill="#ffffff" fill-opacity="1" stroke="#3b3f45" stroke-width="0.8" rx="0" />
-<line x1="996.0" y1="536.5" x2="1092.0" y2="536.5" stroke="#6fb3d2" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<rect x="996.0" y="529.0" width="48.0" height="15.0" fill="#ffffff" fill-opacity="1" stroke="#3b3f45" stroke-width="0.8" rx="0" />
+<line x1="996.0" y1="536.5" x2="1044.0" y2="536.5" stroke="#6fb3d2" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
 <rect x="643.46" y="548.475" width="27.08" height="10.2" fill="#fff" fill-opacity="0.82"/>
 <text x="657.0" y="555.7" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#a0703c" text-anchor="middle" font-weight="normal">3.80</text>
 <rect x="84.0" y="-296.0" width="1080.0" height="15.0" fill="#3b3f45" fill-opacity="1" stroke="#3b3f45" stroke-width="0.3" rx="0" />
@@ -177,11 +182,11 @@
 <circle cx="780.0" cy="-44.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <rect x="763.12" y="44.775" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 787.2 52.0)"/>
 <text x="787.2" y="52.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal" transform="rotate(-90 787.2 52.0)">3.20≥1.0</text>
-<line x1="426.0" y1="214.0" x2="618.0" y2="214.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
-<circle cx="426.0" cy="214.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<circle cx="618.0" cy="214.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<rect x="497.92" y="199.57500000000002" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
-<text x="522.0" y="206.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">3.20≥1.2</text>
+<line x1="426.0" y1="196.0" x2="576.0" y2="196.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="426.0" cy="196.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="576.0" cy="196.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="476.92" y="181.57500000000002" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="501.0" y="188.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">2.50≥1.2</text>
 <line x1="618.0" y1="331.0" x2="618.0" y2="214.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
 <circle cx="618.0" cy="331.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <circle cx="618.0" cy="214.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
@@ -292,16 +297,16 @@
 <circle cx="1134.0" cy="112.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <rect x="1117.1200000000001" y="284.775" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 1141.2 292.0)"/>
 <text x="1141.2" y="292.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal" transform="rotate(-90 1141.2 292.0)">6.00≥1.2</text>
-<line x1="396.0" y1="676.0" x2="774.0" y2="676.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
-<circle cx="396.0" cy="676.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<circle cx="774.0" cy="676.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<rect x="560.92" y="661.5749999999999" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
-<text x="585.0" y="668.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">6.30≥1.2</text>
-<line x1="1278.0" y1="466.0" x2="1278.0" y2="118.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
-<circle cx="1278.0" cy="466.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<circle cx="1278.0" cy="118.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<rect x="1261.1200000000001" y="284.775" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 1285.2 292.0)"/>
-<text x="1285.2" y="292.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal" transform="rotate(-90 1285.2 292.0)">5.80≥1.2</text>
+<line x1="396.0" y1="640.0" x2="774.0" y2="640.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="396.0" cy="640.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="774.0" cy="640.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="560.92" y="625.5749999999999" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="585.0" y="632.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">6.30≥1.2</text>
+<line x1="1200.0" y1="466.0" x2="1200.0" y2="118.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="1200.0" cy="466.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="1200.0" cy="118.0" r="3.0" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="1183.1200000000001" y="284.775" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 1207.2 292.0)"/>
+<text x="1207.2" y="292.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal" transform="rotate(-90 1207.2 292.0)">5.80≥1.2</text>
 <line x1="99.0" y1="127.0" x2="810.0" y2="127.0" stroke="#c2410c" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
 <line x1="99.0" y1="134.2" x2="99.0" y2="119.8" stroke="#c2410c" stroke-width="1" stroke-opacity="1" stroke-linecap="butt"/>
 <line x1="99.0" y1="160.0" x2="99.0" y2="127.0" stroke="#c2410c" stroke-width="0.5" stroke-opacity="1" stroke-linecap="butt" stroke-dasharray="2,2"/>

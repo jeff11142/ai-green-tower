@@ -607,6 +607,10 @@
 <polygon points="1123.75,966.3 1123.64,965.33 1123.32,964.42 1122.81,963.59 1122.12,962.91 1121.3,962.39 1120.38,962.07 1119.41,961.96 1118.45,962.07 1117.53,962.39 1116.71,962.91 1116.02,963.59 1115.5,964.42 1115.18,965.33 1115.07,966.3 1115.18,967.27 1115.5,968.18 1116.02,969.01 1116.71,969.69 1117.53,970.21 1118.45,970.53 1119.41,970.64 1120.38,970.53 1121.3,970.21 1122.12,969.69 1122.81,969.01 1123.32,968.18 1123.64,967.27" fill="none" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1" stroke-linejoin="round"/>
 <line x1="1111.35" y1="966.3" x2="1127.47" y2="966.3" stroke="#4b5563" stroke-width="0.5" stroke-opacity="1"/>
 <line x1="1119.41" y1="974.36" x2="1119.41" y2="958.24" stroke="#4b5563" stroke-width="0.5" stroke-opacity="1"/>
+<polygon points="414.1,1143.0 538.1,1143.0 538.1,1112.0 414.1,1112.0" fill="#ffffff" stroke="#4b5563" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round"/>
+<polygon points="668.3,1143.0 792.3,1143.0 792.3,1112.0 668.3,1112.0" fill="#ffffff" stroke="#4b5563" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round"/>
+<polygon points="1316.2,913.6 1347.2,913.6 1347.2,789.6 1316.2,789.6" fill="#ffffff" stroke="#4b5563" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round"/>
+<polygon points="1316.2,671.8 1347.2,671.8 1347.2,566.4 1316.2,566.4" fill="#ffffff" stroke="#4b5563" stroke-width="1.0" stroke-opacity="1" stroke-linejoin="round"/>
 <rect x="314.9" y="569.5" width="12.4" height="39.68" fill="#43484e" fill-opacity="1" stroke="#43484e" stroke-width="0.3"/>
 <rect x="314.9" y="566.4" width="12.4" height="3.1" fill="#43484e" fill-opacity="1" stroke="#43484e" stroke-width="0.3"/>
 <rect x="314.9" y="488.9" width="12.4" height="3.1" fill="#43484e" fill-opacity="1" stroke="#43484e" stroke-width="0.3"/>
@@ -632,22 +636,20 @@
 <rect x="411.0" y="333.9" width="37.2" height="12.4" fill="#43484e" fill-opacity="1" stroke="#43484e" stroke-width="0.3"/>
 <line x1="358.3" y1="346.3" x2="358.3" y2="395.9" stroke="#4b5563" stroke-width="1.6" stroke-opacity="1"/>
 <polyline points="407.9,346.3 407.75,350.19 407.29,354.06 406.53,357.88 405.47,361.63 404.12,365.28 402.49,368.82 400.59,372.22 398.43,375.45 396.02,378.51 393.37,381.37 390.51,384.02 387.45,386.43 384.22,388.59 380.82,390.49 377.28,392.12 373.63,393.47 369.88,394.53 366.06,395.29 362.19,395.75 358.3,395.9" fill="none" stroke="#4b5563" stroke-width="0.8" stroke-opacity="1" stroke-linejoin="round" stroke-dasharray="5,3"/>
-<rect x="88.6" y="984.9" width="49.6" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
-<rect x="194.0" y="984.9" width="195.3" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
+<rect x="88.6" y="984.9" width="24.8" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
+<rect x="113.4" y="984.9" width="167.4" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
+<rect x="280.8" y="984.9" width="108.5" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="435.8" y="984.9" width="124.0" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="559.8" y="984.9" width="3.1" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="798.5" y="984.9" width="3.1" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="801.6" y="984.9" width="229.4" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
-<rect x="1130.2" y="984.9" width="74.4" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
-<rect x="138.2" y="984.9" width="55.8" height="15.5" fill="#ffffff" fill-opacity="1" stroke="#4a4f55" stroke-width="0.7"/>
-<line x1="138.2" y1="995.75" x2="194.0" y2="995.75" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
-<line x1="138.2" y1="989.55" x2="194.0" y2="989.55" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
+<rect x="1080.6" y="984.9" width="124.0" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="389.3" y="984.9" width="46.5" height="15.5" fill="#ffffff" fill-opacity="1" stroke="#4a4f55" stroke-width="0.7"/>
 <line x1="389.3" y1="995.75" x2="435.8" y2="995.75" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
 <line x1="389.3" y1="989.55" x2="435.8" y2="989.55" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
-<rect x="1031.0" y="984.9" width="99.2" height="15.5" fill="#ffffff" fill-opacity="1" stroke="#4a4f55" stroke-width="0.7"/>
-<line x1="1031.0" y1="995.75" x2="1130.2" y2="995.75" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
-<line x1="1031.0" y1="989.55" x2="1130.2" y2="989.55" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
+<rect x="1031.0" y="984.9" width="49.6" height="15.5" fill="#ffffff" fill-opacity="1" stroke="#4a4f55" stroke-width="0.7"/>
+<line x1="1031.0" y1="995.75" x2="1080.6" y2="995.75" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
+<line x1="1031.0" y1="989.55" x2="1080.6" y2="989.55" stroke="#4b5563" stroke-width="0.6" stroke-opacity="1"/>
 <rect x="88.6" y="132.4" width="1116.0" height="15.5" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="88.6" y="147.9" width="15.5" height="837.0" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>
 <rect x="1189.1" y="926.0" width="15.5" height="58.9" fill="#4a4f55" fill-opacity="1" stroke="#4a4f55" stroke-width="0.3"/>

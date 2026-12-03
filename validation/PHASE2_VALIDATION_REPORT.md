@@ -90,7 +90,7 @@
 | 5F.H.A_DOOR | A戶住宅入口 | 1.0 | 1.0 | PASS |
 | 5F.H.B_DOOR | B戶住宅入口 | 1.0 | 1.0 | PASS |
 | 5F.H.B_DOOR_APPROACH | B戶入口前走廊側淨寬 | 1.0 | 3.2 | PASS |
-| 5F.A.PATH | A戶玄關→客廳通道 | 1.2 | 3.2 | PASS |
+| 5F.A.PATH | A戶玄關→客廳通道 | 1.2 | 2.5 | PASS |
 | 5F.A.LIVING | A戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.95 | PASS |
 | 5F.A.HALL_W | A戶臥室／衛浴前通道 | 1.2 | 1.4 | PASS |
 | 5F.A.BED_DOOR | A戶主臥入口 | 0.9 | 0.9 | PASS |
@@ -124,7 +124,7 @@
 | 6F.H.A_DOOR | A戶住宅入口 | 1.0 | 1.0 | PASS |
 | 6F.H.B_DOOR | B戶住宅入口 | 1.0 | 1.0 | PASS |
 | 6F.H.B_DOOR_APPROACH | B戶入口前走廊側淨寬 | 1.0 | 3.2 | PASS |
-| 6F.A.PATH | A戶玄關→客廳通道 | 1.2 | 3.2 | PASS |
+| 6F.A.PATH | A戶玄關→客廳通道 | 1.2 | 2.5 | PASS |
 | 6F.A.LIVING | A戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.95 | PASS |
 | 6F.A.HALL_W | A戶臥室／衛浴前通道 | 1.2 | 1.4 | PASS |
 | 6F.A.BED_DOOR | A戶主臥入口 | 0.9 | 0.9 | PASS |
@@ -178,20 +178,20 @@
 | ENV.2F.CEILING | 2F 天花板 | 1 件，淨高 4.08 m | PASS |
 | ENV.3F.FRONT | 3F FRONT 外牆（實牆＋窗）存在 | 實牆 27.1 m²（立面 75.2 m² 的 36%），窗 2 樘 | PASS |
 | ENV.3F.BACK | 3F BACK 外牆（實牆＋窗）存在 | 實牆 71.7 m²（立面 75.2 m² 的 95%），窗 1 樘 | PASS |
-| ENV.3F.LEFT | 3F LEFT 外牆（實牆＋窗）存在 | 實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘 | PASS |
+| ENV.3F.LEFT | 3F LEFT 外牆（實牆＋窗）存在 | 實牆 51.9 m²（立面 56.4 m² 的 92%），窗 2 樘 | PASS |
 | ENV.3F.RIGHT | 3F RIGHT 外牆（實牆＋窗）存在 | 實牆 34.5 m²（立面 56.4 m² 的 61%），窗 1 樘 | PASS |
 | ENV.3F.CEILING | 3F 天花板 | 1 件，淨高 3.68 m | PASS |
 | ENV.4F.FRONT | 4F FRONT 外牆（實牆＋窗）存在 | 實牆 27.1 m²（立面 75.2 m² 的 36%），窗 2 樘 | PASS |
 | ENV.4F.BACK | 4F BACK 外牆（實牆＋窗）存在 | 實牆 71.7 m²（立面 75.2 m² 的 95%），窗 1 樘 | PASS |
-| ENV.4F.LEFT | 4F LEFT 外牆（實牆＋窗）存在 | 實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘 | PASS |
+| ENV.4F.LEFT | 4F LEFT 外牆（實牆＋窗）存在 | 實牆 51.9 m²（立面 56.4 m² 的 92%），窗 2 樘 | PASS |
 | ENV.4F.RIGHT | 4F RIGHT 外牆（實牆＋窗）存在 | 實牆 34.5 m²（立面 56.4 m² 的 61%），窗 1 樘 | PASS |
 | ENV.4F.CEILING | 4F 天花板 | 1 件，淨高 3.68 m | PASS |
-| ENV.5F.FRONT | 5F FRONT 外牆（實牆＋窗）存在 | 實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘 | PASS |
+| ENV.5F.FRONT | 5F FRONT 外牆（實牆＋窗）存在 | 實牆 50.5 m²（立面 69.8 m² 的 72%），窗 3 樘 | PASS |
 | ENV.5F.BACK | 5F BACK 外牆（實牆＋窗）存在 | 實牆 69.8 m²（立面 69.8 m² 的 100%），窗 0 樘 | PASS |
 | ENV.5F.LEFT | 5F LEFT 外牆（實牆＋窗）存在 | 實牆 52.4 m²（立面 52.4 m² 的 100%），窗 0 樘 | PASS |
 | ENV.5F.RIGHT | 5F RIGHT 外牆（實牆＋窗）存在 | 實牆 26.3 m²（立面 52.4 m² 的 50%），窗 2 樘 | PASS |
 | ENV.5F.CEILING | 5F 天花板 | 1 件，淨高 3.58 m | PASS |
-| ENV.6F.FRONT | 6F FRONT 外牆（實牆＋窗）存在 | 實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘 | PASS |
+| ENV.6F.FRONT | 6F FRONT 外牆（實牆＋窗）存在 | 實牆 50.5 m²（立面 69.8 m² 的 72%），窗 3 樘 | PASS |
 | ENV.6F.BACK | 6F BACK 外牆（實牆＋窗）存在 | 實牆 69.8 m²（立面 69.8 m² 的 100%），窗 0 樘 | PASS |
 | ENV.6F.LEFT | 6F LEFT 外牆（實牆＋窗）存在 | 實牆 52.4 m²（立面 52.4 m² 的 100%），窗 0 樘 | PASS |
 | ENV.6F.RIGHT | 6F RIGHT 外牆（實牆＋窗）存在 | 實牆 26.3 m²（立面 52.4 m² 的 50%），窗 2 樘 | PASS |

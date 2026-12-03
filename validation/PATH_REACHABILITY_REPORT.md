@@ -324,7 +324,7 @@
 | ANC.A.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 
-核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 83.0 m²。除錯圖：`renders/phase2/nav/5F_nav_debug.png`
+核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 81.7 m²。除錯圖：`renders/phase2/nav/5F_nav_debug.png`
 
 ## 6F（FL-RES-002）
 
@@ -382,7 +382,7 @@
 | ANC.A.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 
-核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 83.0 m²。除錯圖：`renders/phase2/nav/6F_nav_debug.png`
+核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 81.7 m²。除錯圖：`renders/phase2/nav/6F_nav_debug.png`
 
 ## RF（FL-ROOF）
 

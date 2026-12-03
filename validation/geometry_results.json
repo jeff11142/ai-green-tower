@@ -667,7 +667,7 @@
    "id": "ENV.3F.LEFT",
    "name": "3F LEFT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘",
+   "measured": "實牆 51.9 m²（立面 56.4 m² 的 92%），窗 2 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -712,7 +712,7 @@
    "id": "ENV.4F.LEFT",
    "name": "4F LEFT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘",
+   "measured": "實牆 51.9 m²（立面 56.4 m² 的 92%），窗 2 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -739,7 +739,7 @@
    "id": "ENV.5F.FRONT",
    "name": "5F FRONT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘",
+   "measured": "實牆 50.5 m²（立面 69.8 m² 的 72%），窗 3 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -784,7 +784,7 @@
    "id": "ENV.6F.FRONT",
    "name": "6F FRONT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘",
+   "measured": "實牆 50.5 m²（立面 69.8 m² 的 72%），窗 3 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -941,7 +941,7 @@
    "id": "PLANT.5F",
    "name": "5F 植栽占位落地（無浮空／穿透）",
    "status": "PASS",
-   "measured": "0 盆，0 異常",
+   "measured": "3 盆，0 異常",
    "required": "0 異常",
    "where": "",
    "note": ""
@@ -950,7 +950,7 @@
    "id": "PLANT.6F",
    "name": "6F 植栽占位落地（無浮空／穿透）",
    "status": "PASS",
-   "measured": "0 盆，0 異常",
+   "measured": "3 盆，0 異常",
    "required": "0 異常",
    "where": "",
    "note": ""

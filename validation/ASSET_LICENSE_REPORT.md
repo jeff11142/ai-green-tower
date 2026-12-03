@@ -38,3 +38,31 @@
 
 - 垂吊藤蔓（常春藤類）：Poly Haven 無寫實垂吊藤蔓；需 Botaniq / Maxtree 等外部資產。處置：此樓層不放置（不以簡易模型替代）
 - Sansevieria 虎尾蘭：Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權。處置：以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換
+
+## Phase 3 Golden Floor 資產（2026-12-03）
+
+以 `scripts/fetch_golden_assets.py` 經 Poly Haven 公開 API 下載到 `blender/assets/golden/`（約 121.5 MB，不在 Git）。清單：`blueprints/GoldenAssetManifest.json`。全部 **CC0 1.0**，未購買任何付費資產。
+
+| 資產 ID | 名稱 | 作者 | 類型 | 用途 | 來源 |
+|---|---|---|---|---|---|
+| `oak_veneer_01` | Oak Veneer 01 | Jenelle van Heerden | 貼圖 2k | 家具木皮（淺橡木） | https://polyhaven.com/a/oak_veneer_01 |
+| `smoked_walnut_veneer` | Smoked Walnut Veneer | Jenelle van Heerden | 貼圖 2k | 家具木皮（深胡桃） | https://polyhaven.com/a/smoked_walnut_veneer |
+| `marble_01` | Marble 01 | Rob Tuytel | 貼圖 2k | 米白大理石（衛浴、檯面） | https://polyhaven.com/a/marble_01 |
+| `grey_cartago_02` | Grey Cartago 02 | Jenelle van Heerden, Lucas Sánchez Ros | 貼圖 2k | 灰色石材地磚（公共走廊、茶水間） | https://polyhaven.com/a/grey_cartago_02 |
+| `poly_wool_herringbone` | Poly Wool Herringbone | colormass, Rico Cilliers | 貼圖 2k | 沙發布（灰色人字紋） | https://polyhaven.com/a/poly_wool_herringbone |
+| `cotton_jersey` | Cotton Jersey | colormass, Rico Cilliers | 貼圖 2k | 床品、抱枕（米色針織） | https://polyhaven.com/a/cotton_jersey |
+| `rough_linen` | Rough Linen | colormass, Rico Cilliers | 貼圖 2k | 窗簾、地毯（亞麻） | https://polyhaven.com/a/rough_linen |
+| `laminate_floor_02` | Laminate Floor 02 | Dario Barresi, Charlotte Baglioni | 貼圖 2k | 住宅木地板 | https://polyhaven.com/a/laminate_floor_02 |
+| `herringbone_parquet` | Herringbone Parquet | Jenelle van Heerden, Sergej Majboroda | 貼圖 2k | 人字拼木地板（候選） | https://polyhaven.com/a/herringbone_parquet |
+| `laminate_floor_03` | Laminate Floor 03 | Dario Barresi, Charlotte Baglioni | 貼圖 2k | 辦公木地板（候選） | https://polyhaven.com/a/laminate_floor_03 |
+| `white_plaster_02` | White Plaster 02 | Rob Tuytel | 貼圖 2k | 室內白色塗料牆 | https://polyhaven.com/a/white_plaster_02 |
+| `beige_wall_001` | Beige Wall 001 | Dimitrios Savva, Rico Cilliers | 貼圖 2k | 米白石材外牆／主題牆 | https://polyhaven.com/a/beige_wall_001 |
+| `concrete_wall_008` | Concrete Wall 008 | Dario Barresi, Charlotte Baglioni | 貼圖 2k | 清水混凝土（候選） | https://polyhaven.com/a/concrete_wall_008 |
+| `wood_floor_deck` | Wood Floor Deck | Dimitrios Savva | 貼圖 2k | 露台木棧板 | https://polyhaven.com/a/wood_floor_deck |
+| `modern_arm_chair_01` | Modern Arm Chair 01 | Vibrant Nordic | 模型 glTF 2k | 現代扶手椅（住宅客廳、辦公休憩區） | https://polyhaven.com/a/modern_arm_chair_01 |
+| `modern_coffee_table_01` | Modern Coffee Table 01 | Amin | 模型 glTF 2k | 現代茶几（石材面＋木框） | https://polyhaven.com/a/modern_coffee_table_01 |
+| `modern_ceiling_lamp_01` | Modern Ceiling Lamp 01 | James Ray Cock | 模型 glTF 2k | 現代吊燈（霧面玻璃球） | https://polyhaven.com/a/modern_ceiling_lamp_01 |
+| `dining_chair_02` | Dining Chair 02 | James Ray Cock | 模型 glTF 2k | 會議椅（皮革＋深色木腳） | https://polyhaven.com/a/dining_chair_02 |
+
+Phase 3 自建內容：家具（`scripts/golden_furniture.py`）、壁畫（程序化色塊，`build_golden_floor.py`）、門窗框、踢腳板、燈具、牆面漆材質，皆為本專案原創程式建模。
+替代紀錄：辦公層「虎尾蘭」「橡膠樹」沒有 CC0 模型，暫以 `IND_Variegated_Terracotta`、`IND_FloorPlant_Terracotta` 代替（見 `validation/golden_build_report.json` 的 substitutions）。

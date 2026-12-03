@@ -1,0 +1,1072 @@
+{
+ "summary": {
+  "total": 177,
+  "passed": 177,
+  "fails": 0,
+  "other": 0
+ },
+ "results": [
+  {
+   "id": "GF.FL-OFF-P001.DSK.N1.BOUNDS",
+   "name": "組長座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [1.5, -3.4, 2.9, -2.7] ／ rect [1.5, -3.4, 2.9, -2.7]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N1.HEIGHT",
+   "name": "組長座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N1.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [1.895, -2.615, 2.505, -2.001] ／ rect [1.9, -2.6, 2.5, -2.0]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N1.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S1.BOUNDS",
+   "name": "組長座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [1.5, -4.1, 2.9, -3.4] ／ rect [1.5, -4.1, 2.9, -3.4]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S1.HEIGHT",
+   "name": "組長座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S1.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [1.895, -4.799, 2.505, -4.185] ／ rect [1.9, -4.8, 2.5, -4.2]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S1.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N2.BOUNDS",
+   "name": "組員座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.9, -3.4, 4.3, -2.7] ／ rect [2.9, -3.4, 4.3, -2.7]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N2.HEIGHT",
+   "name": "組員座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N2.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.295, -2.615, 3.905, -2.001] ／ rect [3.3, -2.6, 3.9, -2.0]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N2.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S2.BOUNDS",
+   "name": "組員座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.9, -4.1, 4.3, -3.4] ／ rect [2.9, -4.1, 4.3, -3.4]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S2.HEIGHT",
+   "name": "組員座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S2.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.295, -4.799, 3.905, -4.185] ／ rect [3.3, -4.8, 3.9, -4.2]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S2.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N3.BOUNDS",
+   "name": "組員座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.3, -3.4, 5.7, -2.7] ／ rect [4.3, -3.4, 5.7, -2.7]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N3.HEIGHT",
+   "name": "組員座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N3.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.695, -2.615, 5.305, -2.001] ／ rect [4.7, -2.6, 5.3, -2.0]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.N3.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S3.BOUNDS",
+   "name": "組員座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.3, -4.1, 5.7, -3.4] ／ rect [4.3, -4.1, 5.7, -3.4]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S3.HEIGHT",
+   "name": "組員座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S3.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.695, -4.799, 5.305, -4.185] ／ rect [4.7, -4.8, 5.3, -4.2]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.S3.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V1.BOUNDS",
+   "name": "跨專案訪客座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-2.9, -3.4, -1.5, -2.7] ／ rect [-2.9, -3.4, -1.5, -2.7]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V1.HEIGHT",
+   "name": "跨專案訪客座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V1.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-2.505, -2.615, -1.895, -2.001] ／ rect [-2.5, -2.6, -1.9, -2.0]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V1.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V2.BOUNDS",
+   "name": "跨專案訪客座位 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-1.5, -3.4, -0.1, -2.7] ／ rect [-1.5, -3.4, -0.1, -2.7]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V2.HEIGHT",
+   "name": "跨專案訪客座位 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V2.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-1.105, -2.615, -0.495, -2.001] ／ rect [-1.1, -2.6, -0.5, -2.0]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.DSK.V2.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.MEET.TABLE.BOUNDS",
+   "name": "6 人會議桌 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-7.7, -5.2, -5.7, -4.2] ／ rect [-7.7, -5.2, -5.7, -4.2]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.MEET.TABLE.HEIGHT",
+   "name": "6 人會議桌 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.767 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.MEET.SCREEN.BOUNDS",
+   "name": "會議螢幕 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.75, -5.4, -8.699, -4.0] ／ rect [-8.75, -5.4, -8.6, -4.0]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.MEET.SCREEN.HEIGHT",
+   "name": "會議螢幕 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.792…1.612 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FOCUS.DESK.BOUNDS",
+   "name": "專注工作桌 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.75, -2.41, -7.35, -1.7] ／ rect [-8.75, -2.4, -7.35, -1.7]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FOCUS.DESK.HEIGHT",
+   "name": "專注工作桌 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.302 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.LNG.SOFA.BOUNDS",
+   "name": "休憩沙發 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-2.9, -6.6, -0.7, -5.75] ／ rect [-2.9, -6.6, -0.7, -5.75]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.LNG.SOFA.HEIGHT",
+   "name": "休憩沙發 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.892 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.LNG.TABLE.BOUNDS",
+   "name": "茶几 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-1.912, -5.2, -1.688, -4.75] ／ rect [-2.3, -5.2, -1.3, -4.75]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.LNG.TABLE.HEIGHT",
+   "name": "茶几 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.158 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.COL.TABLE.BOUNDS",
+   "name": "協作高桌＋白板 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [5.0, 0.0, 7.0, 0.8] ／ rect [5.0, 0.0, 7.0, 0.8]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.COL.TABLE.HEIGHT",
+   "name": "協作高桌＋白板 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.162 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.COL.BOARD.BOUNDS",
+   "name": "白板 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.4, -0.45, 4.6, -0.37] ／ rect [3.4, -0.45, 4.6, -0.35]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.COL.BOARD.HEIGHT",
+   "name": "白板 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.892…1.912 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PANTRY.COUNTER.BOUNDS",
+   "name": "茶水間流理台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [5.8, 6.15, 8.75, 6.75] ／ rect [5.8, 6.15, 8.75, 6.75]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PANTRY.COUNTER.HEIGHT",
+   "name": "茶水間流理台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.WC.FIX.BOUNDS",
+   "name": "洗手台＋馬桶 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.6, 6.08, 5.4, 6.75] ／ rect [3.4, 5.9, 5.4, 6.75]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.WC.FIX.HEIGHT",
+   "name": "洗手台＋馬桶 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.872 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PRINT.BOUNDS",
+   "name": "事務機 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [7.95, -1.65, 8.7, -0.95] ／ rect [7.9, -1.7, 8.75, -0.9]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PRINT.HEIGHT",
+   "name": "事務機 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.022 m／天花 3.68 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PLT.OF.1.PLANT_ZONE",
+   "name": "植栽占位（虎尾蘭） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.551, 0.588] m／區域 0.6×0.6 m；產品 IND_Variegated_Terracotta"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PLT.OF.2.PLANT_ZONE",
+   "name": "植栽占位（橡膠樹） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.573, 0.619] m／區域 0.8×0.8 m；產品 IND_FloorPlant_Terracotta"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PLT.OF.3.PLANT_ZONE",
+   "name": "植栽占位（金錢樹） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.492, 0.588] m／區域 0.6×0.6 m；產品 IND_MoneyTree_S"
+  },
+  {
+   "id": "GF.FL-OFF-P001.TER.PLANTER.1.PLANT_ZONE",
+   "name": "露台植栽槽（灌木＋觀賞草） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.49, 1.948] m／區域 2.0×0.5 m；產品 IND_Trough_2m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.TER.PLANTER.2.PLANT_ZONE",
+   "name": "露台植栽槽（灌木＋觀賞草） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.49, 1.948] m／區域 2.0×0.5 m；產品 IND_Trough_2m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FL-OFF-P001.GF.MEET.CHAIR.0.ROOM",
+   "name": "會議椅位於會議室內",
+   "status": "PASS",
+   "detail": "bbox [-7.567, -5.888, -7.133, -5.312]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FL-OFF-P001.GF.MEET.CHAIR.1.ROOM",
+   "name": "會議椅位於會議室內",
+   "status": "PASS",
+   "detail": "bbox [-6.917, -5.888, -6.483, -5.312]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FL-OFF-P001.GF.MEET.CHAIR.2.ROOM",
+   "name": "會議椅位於會議室內",
+   "status": "PASS",
+   "detail": "bbox [-6.267, -5.888, -5.833, -5.312]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FL-OFF-P001.GF.MEET.CHAIR.3.ROOM",
+   "name": "會議椅位於會議室內",
+   "status": "PASS",
+   "detail": "bbox [-7.567, -4.088, -7.133, -3.512]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FL-OFF-P001.GF.MEET.CHAIR.4.ROOM",
+   "name": "會議椅位於會議室內",
+   "status": "PASS",
+   "detail": "bbox [-6.917, -4.088, -6.483, -3.512]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FL-OFF-P001.GF.MEET.CHAIR.5.ROOM",
+   "name": "會議椅位於會議室內",
+   "status": "PASS",
+   "detail": "bbox [-6.267, -4.088, -5.833, -3.512]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.W.F1.VIEW",
+   "name": "窗 W.F1 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.0 m；檢查高度 1.5–3.0 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-OFF-P001.W.F2.VIEW",
+   "name": "窗 W.F2 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.0 m；檢查高度 1.5–3.0 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-OFF-P001.W.B1.VIEW",
+   "name": "窗 W.B1 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 1.2 m；檢查高度 1.55–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-OFF-P001.W.L1.VIEW",
+   "name": "窗 W.L1 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.45 m；檢查高度 0.8–2.9 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-OFF-P001.W.L2.VIEW",
+   "name": "窗 W.L2 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.45 m；檢查高度 0.8–2.9 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-OFF-P001.W.R1.VIEW",
+   "name": "窗 W.R1 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.0 m；檢查高度 1.5–3.0 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-OFF-P001.PROXY_HIDDEN",
+   "name": "Graybox 家具占位已隱藏",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "GF.FL-OFF-P001.LIGHTS",
+   "name": "燈具位於樓層內且有色溫",
+   "status": "PASS",
+   "detail": "52 盞；超出：[]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.CLO.HANG.BOUNDS",
+   "name": "吊掛衣櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.75, -2.6, -8.0, -0.8] ／ rect [-8.75, -2.6, -8.0, -0.8]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.CLO.HANG.HEIGHT",
+   "name": "吊掛衣櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.CLO.CAB.BOUNDS",
+   "name": "收納櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-6.6, -2.6, -6.15, -0.8] ／ rect [-6.6, -2.6, -6.15, -0.8]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.CLO.CAB.HEIGHT",
+   "name": "收納櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.232 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BATH.SHOWER.BOUNDS",
+   "name": "淋浴 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-6.03, -1.59, -5.13, -0.69] ／ rect [-6.03, -1.59, -5.13, -0.69]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BATH.SHOWER.HEIGHT",
+   "name": "淋浴 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.174 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BATH.WC.BOUNDS",
+   "name": "馬桶 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-6.03, -2.1, -5.36, -1.7] ／ rect [-6.03, -2.1, -5.33, -1.7]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BATH.WC.HEIGHT",
+   "name": "馬桶 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BATH.VANITY.BOUNDS",
+   "name": "洗手台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-4.4, -1.05, -3.5, -0.6] ／ rect [-4.4, -1.05, -3.5, -0.6]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BATH.VANITY.HEIGHT",
+   "name": "洗手台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.392…1.872 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.BED.BOUNDS",
+   "name": "雙人床 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.75, -5.3, -6.75, -3.7] ／ rect [-8.75, -5.3, -6.75, -3.7]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.BED.HEIGHT",
+   "name": "雙人床 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.192 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.NS1.BOUNDS",
+   "name": "床頭櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.73, -3.69, -8.262, -3.26] ／ rect [-8.75, -3.7, -8.25, -3.25]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.NS1.HEIGHT",
+   "name": "床頭櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.942 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.NS2.BOUNDS",
+   "name": "床頭櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.73, -5.74, -8.262, -5.31] ／ rect [-8.75, -5.75, -8.25, -5.3]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.NS2.HEIGHT",
+   "name": "床頭櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.942 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.WARD1.BOUNDS",
+   "name": "衣櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-8.75, -6.75, -7.25, -6.153] ／ rect [-8.75, -6.75, -7.25, -6.15]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.WARD1.HEIGHT",
+   "name": "衣櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.WARD2.BOUNDS",
+   "name": "衣櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-7.25, -6.75, -5.75, -6.153] ／ rect [-7.25, -6.75, -5.75, -6.15]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.BED.WARD2.HEIGHT",
+   "name": "衣櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.SHOE.BOUNDS",
+   "name": "鞋櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-2.15, -1.0, -0.95, -0.6] ／ rect [-2.15, -1.0, -0.95, -0.6]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.SHOE.HEIGHT",
+   "name": "鞋櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.162…1.352 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.LIV.SOFA.BOUNDS",
+   "name": "沙發 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-0.1, -1.5, 2.9, -0.6] ／ rect [-0.1, -1.5, 2.9, -0.6]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.LIV.SOFA.HEIGHT",
+   "name": "沙發 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.892 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.LIV.CHAISE.BOUNDS",
+   "name": "躺椅段 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.0, -2.2, 2.9, -1.5] ／ rect [2.0, -2.2, 2.9, -1.5]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.LIV.CHAISE.HEIGHT",
+   "name": "躺椅段 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.542 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.LIV.TV.BOUNDS",
+   "name": "電視櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-1.55, -3.85, 0.65, -3.45] ／ rect [-1.55, -3.85, 0.65, -3.45]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.LIV.TV.HEIGHT",
+   "name": "電視櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.532 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.DIN.DESK.BOUNDS",
+   "name": "書桌＋單椅×2 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-3.95, -6.25, -3.17, -4.25] ／ rect [-3.95, -6.25, -3.15, -4.25]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.DIN.DESK.HEIGHT",
+   "name": "書桌＋單椅×2 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.192 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.DIN.CAB.BOUNDS",
+   "name": "收納櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-4.5, -6.1, -4.05, -4.3] ／ rect [-4.5, -6.1, -4.05, -4.3]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.DIN.CAB.HEIGHT",
+   "name": "收納櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.232 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.FRIDGE.BOUNDS",
+   "name": "冰箱 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.5, -3.19, 3.1, -2.51] ／ rect [2.5, -3.2, 3.1, -2.5]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.FRIDGE.HEIGHT",
+   "name": "冰箱 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.912 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.TALL.BOUNDS",
+   "name": "高櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.5, -3.8, 3.1, -3.2] ／ rect [2.5, -3.8, 3.1, -3.2]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.TALL.HEIGHT",
+   "name": "高櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.SINK.BOUNDS",
+   "name": "水槽 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.5, -4.7, 3.1, -3.8] ／ rect [2.5, -4.7, 3.1, -3.8]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.SINK.HEIGHT",
+   "name": "水槽 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.COOK.BOUNDS",
+   "name": "爐台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [2.5, -5.5, 3.1, -4.7] ／ rect [2.5, -5.5, 3.1, -4.7]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.KIT.COOK.HEIGHT",
+   "name": "爐台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.CLO.HANG.BOUNDS",
+   "name": "吊掛衣櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.2, 6.0, 5.0, 6.75] ／ rect [3.2, 6.0, 5.0, 6.75]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.CLO.HANG.HEIGHT",
+   "name": "吊掛衣櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.CLO.CAB.BOUNDS",
+   "name": "收納櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.2, 4.15, 5.0, 4.6] ／ rect [3.2, 4.15, 5.0, 4.6]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.CLO.CAB.HEIGHT",
+   "name": "收納櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.232 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BATH.SHOWER.BOUNDS",
+   "name": "淋浴 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.3, 3.03, 4.2, 3.93] ／ rect [3.3, 3.03, 4.2, 3.93]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BATH.SHOWER.HEIGHT",
+   "name": "淋浴 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.174 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BATH.WC.BOUNDS",
+   "name": "馬桶 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.45, 3.26, 4.85, 3.93] ／ rect [4.45, 3.23, 4.85, 3.93]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BATH.WC.HEIGHT",
+   "name": "馬桶 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BATH.VANITY.BOUNDS",
+   "name": "洗手台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.3, 2.05, 3.75, 2.95] ／ rect [3.3, 2.05, 3.75, 2.95]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BATH.VANITY.HEIGHT",
+   "name": "洗手台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.392…1.872 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.SHOE.BOUNDS",
+   "name": "鞋櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.3, 1.429, 4.5, 1.83] ／ rect [3.3, 1.43, 4.5, 1.83]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.SHOE.HEIGHT",
+   "name": "鞋櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.162…1.352 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.BED.BOUNDS",
+   "name": "雙人床 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [6.05, 4.75, 7.65, 6.75] ／ rect [6.05, 4.75, 7.65, 6.75]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.BED.HEIGHT",
+   "name": "雙人床 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.192 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.NS1.BOUNDS",
+   "name": "床頭櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [5.61, 6.262, 6.04, 6.73] ／ rect [5.6, 6.25, 6.05, 6.75]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.NS1.HEIGHT",
+   "name": "床頭櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.942 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.NS2.BOUNDS",
+   "name": "床頭櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [7.66, 6.262, 8.09, 6.73] ／ rect [7.65, 6.25, 8.1, 6.75]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.NS2.HEIGHT",
+   "name": "床頭櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.942 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.WARD.BOUNDS",
+   "name": "衣櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [7.25, 2.92, 8.75, 3.517] ／ rect [7.25, 2.92, 8.75, 3.52]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.BED.WARD.HEIGHT",
+   "name": "衣櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.CAB.BOUNDS",
+   "name": "收納櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [6.95, 2.35, 8.75, 2.8] ／ rect [6.95, 2.35, 8.75, 2.8]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.CAB.HEIGHT",
+   "name": "收納櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.232 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.DESK.BOUNDS",
+   "name": "書桌＋單椅×2 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [6.6, 1.47, 8.6, 2.25] ／ rect [6.6, 1.45, 8.6, 2.25]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.DESK.HEIGHT",
+   "name": "書桌＋單椅×2 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.192 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.SOFA.BOUNDS",
+   "name": "沙發 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [3.3, -3.9, 4.2, -0.9] ／ rect [3.3, -3.9, 4.2, -0.9]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.SOFA.HEIGHT",
+   "name": "沙發 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.892 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.CHAISE.BOUNDS",
+   "name": "躺椅段 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.2, -3.9, 4.9, -3.0] ／ rect [4.2, -3.9, 4.9, -3.0]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.CHAISE.HEIGHT",
+   "name": "躺椅段 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.542 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.TV.BOUNDS",
+   "name": "電視櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [5.6, -2.9, 6.0, -0.7] ／ rect [5.6, -2.9, 6.0, -0.7]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.LIV.TV.HEIGHT",
+   "name": "電視櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.532 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.FRIDGE.BOUNDS",
+   "name": "冰箱 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [4.86, -6.75, 5.54, -6.15] ／ rect [4.85, -6.75, 5.55, -6.15]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.FRIDGE.HEIGHT",
+   "name": "冰箱 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.912 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.TALL.BOUNDS",
+   "name": "高櫃 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [5.55, -6.75, 6.15, -6.15] ／ rect [5.55, -6.75, 6.15, -6.15]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.TALL.HEIGHT",
+   "name": "高櫃 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.SINK.BOUNDS",
+   "name": "水槽 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [6.15, -6.75, 7.05, -6.15] ／ rect [6.15, -6.75, 7.05, -6.15]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.SINK.HEIGHT",
+   "name": "水槽 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.512 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.COOK.BOUNDS",
+   "name": "爐台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [7.05, -6.75, 7.85, -6.15] ／ rect [7.05, -6.75, 7.85, -6.15]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.KIT.COOK.HEIGHT",
+   "name": "爐台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…2.212 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.PLT.LIV.PLANT_ZONE",
+   "name": "植栽占位（琴葉榕） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.544, 0.588] m／區域 0.6×0.6 m；產品 IND_FloorPlant_Terracotta"
+  },
+  {
+   "id": "GF.FL-RES-001.A.PLT.BED.PLANT_ZONE",
+   "name": "植栽占位（龜背芋） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.531, 0.588] m／區域 0.6×0.6 m；產品 IND_Anthurium_Pot"
+  },
+  {
+   "id": "GF.FL-RES-001.B.PLT.LIV.PLANT_ZONE",
+   "name": "植栽占位（天堂鳥） 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.492, 0.588] m／區域 0.6×0.6 m；產品 IND_MoneyTree_S"
+  },
+  {
+   "id": "GF.FL-RES-001.A.TER.PLANTER.1.PLANT_ZONE",
+   "name": "陽台植栽槽 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.49, 1.948] m／區域 2.0×0.5 m；產品 IND_Trough_2m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.TER.PLANTER.2.PLANT_ZONE",
+   "name": "陽台植栽槽 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.49, 1.948] m／區域 2.0×0.5 m；產品 IND_Trough_2m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.TER.PLANTER.1.PLANT_ZONE",
+   "name": "陽台植栽槽 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.49, 1.948] m／區域 0.5×2.0 m；產品 IND_Trough_2m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.TER.PLANTER.2.PLANT_ZONE",
+   "name": "陽台植栽槽 盆器在種植區內",
+   "status": "PASS",
+   "detail": "盆器 [0.419, 1.666] m／區域 0.5×1.7 m；產品 IND_Trough_2m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.TER.MARK.BOUNDS",
+   "name": "陽台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [0.2, -7.0, 0.8, -6.4] ／ rect [0.15, -7.05, 0.85, -6.35]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.TER.MARK.HEIGHT",
+   "name": "陽台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.612 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.B.TER.MARK.BOUNDS",
+   "name": "陽台 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [8.3, -3.1, 8.9, -2.5] ／ rect [8.25, -3.15, 8.95, -2.45]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.TER.MARK.HEIGHT",
+   "name": "陽台 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…0.612 m／天花 3.58 m"
+  },
+  {
+   "id": "GF.FL-RES-001.A.ART.LIV.BOUNDS",
+   "name": "壁面裝飾位置與高度",
+   "status": "PASS",
+   "detail": "bbox [0.6, -0.63, 21.05, 2.2, -0.6, 21.75]"
+  },
+  {
+   "id": "GF.FL-RES-001.A.ART.BED.BOUNDS",
+   "name": "壁面裝飾位置與高度",
+   "status": "PASS",
+   "detail": "bbox [-8.75, -5.0, 21.25, -8.72, -4.0, 21.85]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.ART.LIV.BOUNDS",
+   "name": "壁面裝飾位置與高度",
+   "status": "PASS",
+   "detail": "bbox [3.3, -3.2, 21.1, 3.33, -1.6, 21.75]"
+  },
+  {
+   "id": "GF.FL-RES-001.B.ART.BED.BOUNDS",
+   "name": "壁面裝飾位置與高度",
+   "status": "PASS",
+   "detail": "bbox [6.35, 6.72, 21.25, 7.35, 6.75, 21.85]"
+  },
+  {
+   "id": "GF.FL-RES-001.W.A.BED.VIEW",
+   "name": "窗 W.A.BED 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 2.3 m；檢查高度 2.65–3.1 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.A.DIN.VIEW",
+   "name": "窗 W.A.DIN 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.9 m；檢查高度 1.25–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.B.KIT.VIEW",
+   "name": "窗 W.B.KIT 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 1.1 m；檢查高度 1.45–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.B.DESK.VIEW",
+   "name": "窗 W.B.DESK 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.9 m；檢查高度 1.25–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.B.BED.VIEW",
+   "name": "窗 W.B.BED 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.9 m；檢查高度 1.25–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.A.LOG1.VIEW",
+   "name": "窗 W.A.LOG1 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.0 m；檢查高度 1.5–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.A.LOG2.VIEW",
+   "name": "窗 W.A.LOG2 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.0 m；檢查高度 1.5–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.W.B.LOG1.VIEW",
+   "name": "窗 W.B.LOG1 未被家具遮擋",
+   "status": "PASS",
+   "detail": "窗台 0.0 m；檢查高度 1.5–2.6 m；遮擋：無"
+  },
+  {
+   "id": "GF.FL-RES-001.PROXY_HIDDEN",
+   "name": "Graybox 家具占位已隱藏",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "id": "GF.FL-RES-001.LIGHTS",
+   "name": "燈具位於樓層內且有色溫",
+   "status": "PASS",
+   "detail": "77 盞；超出：[]"
+  },
+  {
+   "id": "GF.MAT.SLOTS",
+   "name": "Golden 網格皆有材質",
+   "status": "PASS",
+   "detail": "缺材質：[]"
+  },
+  {
+   "id": "GF.MAT.TEXTURES",
+   "name": "材質使用的貼圖檔皆存在",
+   "status": "PASS",
+   "detail": "缺檔：[]"
+  },
+  {
+   "id": "GF.SUBSTITUTIONS",
+   "name": "替代資產已記錄",
+   "status": "PASS",
+   "detail": "FL-OFF-P001 PLT.OF.1 虎尾蘭: CC0 stand-in IND_Variegated_Terracotta；FL-OFF-P001 PLT.OF.2 橡膠樹: CC0 stand-in IND_FloorPlant_Terracotta"
+  }
+ ]
+}

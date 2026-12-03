@@ -1,0 +1,610 @@
+{
+ "01_exterior_day": {
+  "file": "renders/phase3/01_exterior_day.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": null,
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   40.0,
+   -58.0,
+   30.0
+  ],
+  "camera_type": "PERSP",
+  "seconds": 4.9
+ },
+ "02_cut_res_front": {
+  "file": "renders/phase3/02_cut_res_front.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   27.21,
+   -46.251,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 6.7
+ },
+ "03_cut_res_back": {
+  "file": "renders/phase3/03_cut_res_back.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -24.81,
+   43.851,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 6.1
+ },
+ "04_cut_res_left": {
+  "file": "renders/phase3/04_cut_res_left.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -43.851,
+   -27.21,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 6.3
+ },
+ "05_cut_res_right": {
+  "file": "renders/phase3/05_cut_res_right.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   46.251,
+   24.81,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 6.3
+ },
+ "02b_cut_off_front": {
+  "file": "renders/phase3/02b_cut_off_front.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   27.21,
+   -46.251,
+   58.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.6
+ },
+ "03b_cut_off_back": {
+  "file": "renders/phase3/03b_cut_off_back.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -24.81,
+   43.851,
+   58.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.3
+ },
+ "04b_cut_off_left": {
+  "file": "renders/phase3/04b_cut_off_left.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -43.851,
+   -27.21,
+   58.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.4
+ },
+ "05b_cut_off_right": {
+  "file": "renders/phase3/05b_cut_off_right.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   46.251,
+   24.81,
+   58.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.2
+ },
+ "06_top_res": {
+  "file": "renders/phase3/06_top_res.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   1.2,
+   -1.2,
+   59.8
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.7
+ },
+ "06b_top_off": {
+  "file": "renders/phase3/06b_top_off.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   1.2,
+   -1.2,
+   50.8
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 4.7
+ },
+ "07_fp_a_living_day": {
+  "file": "renders/phase3/07_fp_a_living_day.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -1.05,
+   -3.05,
+   21.25
+  ],
+  "camera_type": "PERSP",
+  "seconds": 10.6
+ },
+ "07b_fp_a_bedroom": {
+  "file": "renders/phase3/07b_fp_a_bedroom.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -4.85,
+   -3.15,
+   21.3
+  ],
+  "camera_type": "PERSP",
+  "seconds": 9.8
+ },
+ "07c_fp_b_living": {
+  "file": "renders/phase3/07c_fp_b_living.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   4.55,
+   -0.55,
+   21.3
+  ],
+  "camera_type": "PERSP",
+  "seconds": 9.3
+ },
+ "07d_fp_office_open": {
+  "file": "renders/phase3/07d_fp_office_open.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   8.2,
+   -5.2,
+   12.35
+  ],
+  "camera_type": "PERSP",
+  "seconds": 9.7
+ },
+ "07e_fp_office_meeting": {
+  "file": "renders/phase3/07e_fp_office_meeting.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -4.95,
+   -2.95,
+   12.3
+  ],
+  "camera_type": "PERSP",
+  "seconds": 8.4
+ },
+ "08_corridor_res": {
+  "file": "renders/phase3/08_corridor_res.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -4.75,
+   0.85,
+   21.4
+  ],
+  "camera_type": "PERSP",
+  "seconds": 10.5
+ },
+ "09_lift_lobby_off": {
+  "file": "renders/phase3/09_lift_lobby_off.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   2.6,
+   -0.1,
+   12.4
+  ],
+  "camera_type": "PERSP",
+  "seconds": 9.8
+ },
+ "10_stairwell": {
+  "file": "renders/phase3/10_stairwell.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -8.2,
+   -0.25,
+   21.45
+  ],
+  "camera_type": "PERSP",
+  "seconds": 9.8
+ },
+ "11_clay_res": {
+  "file": "renders/phase3/11_clay_res.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "clay",
+  "camera": [
+   27.21,
+   -46.251,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.1
+ },
+ "12_wire_res": {
+  "file": "renders/phase3/12_wire_res.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "wire",
+  "camera": [
+   27.21,
+   -46.251,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 4.1
+ },
+ "13_mat_kitchen": {
+  "file": "renders/phase3/13_mat_kitchen.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   1.45,
+   -4.05,
+   21.4
+  ],
+  "camera_type": "PERSP",
+  "seconds": 10.7
+ },
+ "13b_mat_bath": {
+  "file": "renders/phase3/13b_mat_bath.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -3.6,
+   -2.35,
+   21.4
+  ],
+  "camera_type": "PERSP",
+  "seconds": 10.8
+ },
+ "14_day_a_living": {
+  "file": "renders/phase3/14_day_a_living.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -2.9,
+   -1.25,
+   21.35
+  ],
+  "camera_type": "PERSP",
+  "seconds": 10.3
+ },
+ "15_night_a_living": {
+  "file": "renders/phase3/15_night_a_living.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "night",
+  "style": "beauty",
+  "camera": [
+   -2.9,
+   -1.25,
+   21.35
+  ],
+  "camera_type": "PERSP",
+  "seconds": 10.7
+ },
+ "15b_exterior_night": {
+  "file": "renders/phase3/15b_exterior_night.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": null,
+  "mode": "night",
+  "style": "beauty",
+  "camera": [
+   40.0,
+   -58.0,
+   30.0
+  ],
+  "camera_type": "PERSP",
+  "seconds": 5.0
+ },
+ "16_nav_debug_res": {
+  "file": "renders/phase3/16_nav_debug_res.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "debug",
+  "camera": [
+   1.2,
+   -1.2,
+   59.8
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 6.7
+ },
+ "16b_nav_debug_off": {
+  "file": "renders/phase3/16b_nav_debug_off.png",
+  "preset": "preview",
+  "samples": 64,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "debug",
+  "camera": [
+   1.2,
+   -1.2,
+   50.8
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 5.6
+ },
+ "final/02_cut_res_front": {
+  "file": "renders/phase3/final/02_cut_res_front.png",
+  "preset": "final",
+  "samples": 256,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   27.21,
+   -46.251,
+   67.439
+  ],
+  "camera_type": "ORTHO",
+  "seconds": 67.0
+ },
+ "final/07b_fp_a_bedroom": {
+  "file": "renders/phase3/final/07b_fp_a_bedroom.png",
+  "preset": "final",
+  "samples": 256,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "floor": "FL-RES-001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   -4.85,
+   -3.15,
+   21.3
+  ],
+  "camera_type": "PERSP",
+  "seconds": 116.4
+ },
+ "final/07d_fp_office_open": {
+  "file": "renders/phase3/final/07d_fp_office_open.png",
+  "preset": "final",
+  "samples": 256,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "floor": "FL-OFF-P001",
+  "mode": "day",
+  "style": "beauty",
+  "camera": [
+   8.2,
+   -5.2,
+   12.35
+  ],
+  "camera_type": "PERSP",
+  "seconds": 117.5
+ },
+ "final/15_night_a_living": {
+  "file": "renders/phase3/final/15_night_a_living.png",
+  "preset": "final",
+  "samples": 256,
+  "resolution": [
+   3840,
+   2160
+  ],
+  "floor": "FL-RES-001",
+  "mode": "night",
+  "style": "beauty",
+  "camera": [
+   -2.9,
+   -1.25,
+   21.35
+  ],
+  "camera_type": "PERSP",
+  "seconds": 131.9
+ }
+}

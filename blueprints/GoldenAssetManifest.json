@@ -1,0 +1,293 @@
+{
+ "source": "Poly Haven (https://polyhaven.com)",
+ "license": "CC0 1.0",
+ "resolution": "2k",
+ "textures": {
+  "oak_veneer_01": {
+   "use": "家具木皮（淺橡木）",
+   "name": "Oak Veneer 01",
+   "authors": [
+    "Jenelle van Heerden"
+   ],
+   "size_m": [
+    1830.0000429153442,
+    1830.0000429153442
+   ],
+   "url": "https://polyhaven.com/a/oak_veneer_01",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/oak_veneer_01_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/oak_veneer_01_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/oak_veneer_01_rough_2k.jpg"
+   }
+  },
+  "smoked_walnut_veneer": {
+   "use": "家具木皮（深胡桃）",
+   "name": "Smoked Walnut Veneer",
+   "authors": [
+    "Jenelle van Heerden"
+   ],
+   "size_m": [
+    1000,
+    1000
+   ],
+   "url": "https://polyhaven.com/a/smoked_walnut_veneer",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/smoked_walnut_veneer_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/smoked_walnut_veneer_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/smoked_walnut_veneer_rough_2k.jpg"
+   }
+  },
+  "marble_01": {
+   "use": "米白大理石（衛浴、檯面）",
+   "name": "Marble 01",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "size_m": [
+    1500,
+    1500
+   ],
+   "url": "https://polyhaven.com/a/marble_01",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/marble_01_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/marble_01_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/marble_01_rough_2k.jpg"
+   }
+  },
+  "grey_cartago_02": {
+   "use": "灰色石材地磚（公共走廊、茶水間）",
+   "name": "Grey Cartago 02",
+   "authors": [
+    "Jenelle van Heerden",
+    "Lucas Sánchez Ros"
+   ],
+   "size_m": [
+    1700.0000476837158,
+    1700.0000476837158
+   ],
+   "url": "https://polyhaven.com/a/grey_cartago_02",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/grey_cartago_02_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/grey_cartago_02_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/grey_cartago_02_rough_2k.jpg"
+   }
+  },
+  "poly_wool_herringbone": {
+   "use": "沙發布（灰色人字紋）",
+   "name": "Poly Wool Herringbone",
+   "authors": [
+    "colormass",
+    "Rico Cilliers"
+   ],
+   "size_m": [
+    270.0788548673393,
+    275.70000290870667
+   ],
+   "url": "https://polyhaven.com/a/poly_wool_herringbone",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/poly_wool_herringbone_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/poly_wool_herringbone_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/poly_wool_herringbone_rough_2k.jpg"
+   }
+  },
+  "cotton_jersey": {
+   "use": "床品、抱枕（米色針織）",
+   "name": "Cotton Jersey",
+   "authors": [
+    "colormass",
+    "Rico Cilliers"
+   ],
+   "size_m": [
+    263.6027473872483,
+    263.7999951839447
+   ],
+   "url": "https://polyhaven.com/a/cotton_jersey",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/cotton_jersey_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/cotton_jersey_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/cotton_jersey_rough_2k.jpg"
+   }
+  },
+  "rough_linen": {
+   "use": "窗簾、地毯（亞麻）",
+   "name": "Rough Linen",
+   "authors": [
+    "colormass",
+    "Rico Cilliers"
+   ],
+   "size_m": [
+    270.7081392676629,
+    271.29998803138733
+   ],
+   "url": "https://polyhaven.com/a/rough_linen",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/rough_linen_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/rough_linen_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/rough_linen_rough_2k.jpg"
+   }
+  },
+  "laminate_floor_02": {
+   "use": "住宅木地板",
+   "name": "Laminate Floor 02",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "size_m": [
+    1699.9999284744263,
+    1700.0000476837158
+   ],
+   "url": "https://polyhaven.com/a/laminate_floor_02",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/laminate_floor_02_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/laminate_floor_02_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/laminate_floor_02_rough_2k.jpg"
+   }
+  },
+  "herringbone_parquet": {
+   "use": "人字拼木地板（候選）",
+   "name": "Herringbone Parquet",
+   "authors": [
+    "Jenelle van Heerden",
+    "Sergej Majboroda"
+   ],
+   "size_m": [
+    3400.0000953674316,
+    3400.0000953674316
+   ],
+   "url": "https://polyhaven.com/a/herringbone_parquet",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/herringbone_parquet_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/herringbone_parquet_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/herringbone_parquet_rough_2k.jpg"
+   }
+  },
+  "laminate_floor_03": {
+   "use": "辦公木地板（候選）",
+   "name": "Laminate Floor 03",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "size_m": [
+    2079.9996852874756,
+    2079.9996852874756
+   ],
+   "url": "https://polyhaven.com/a/laminate_floor_03",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/laminate_floor_03_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/laminate_floor_03_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/laminate_floor_03_rough_2k.jpg"
+   }
+  },
+  "white_plaster_02": {
+   "use": "室內白色塗料牆",
+   "name": "White Plaster 02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "size_m": [
+    1000,
+    1000
+   ],
+   "url": "https://polyhaven.com/a/white_plaster_02",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/white_plaster_02_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/white_plaster_02_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/white_plaster_02_rough_2k.jpg"
+   }
+  },
+  "beige_wall_001": {
+   "use": "米白石材外牆／主題牆",
+   "name": "Beige Wall 001",
+   "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "size_m": [
+    3000,
+    3000.000238418579
+   ],
+   "url": "https://polyhaven.com/a/beige_wall_001",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/beige_wall_001_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/beige_wall_001_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/beige_wall_001_rough_2k.jpg"
+   }
+  },
+  "concrete_wall_008": {
+   "use": "清水混凝土（候選）",
+   "name": "Concrete Wall 008",
+   "authors": [
+    "Dario Barresi",
+    "Charlotte Baglioni"
+   ],
+   "size_m": [
+    2710.0000381469727,
+    2710.0000381469727
+   ],
+   "url": "https://polyhaven.com/a/concrete_wall_008",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/concrete_wall_008_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/concrete_wall_008_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/concrete_wall_008_rough_2k.jpg"
+   }
+  },
+  "wood_floor_deck": {
+   "use": "露台木棧板",
+   "name": "Wood Floor Deck",
+   "authors": [
+    "Dimitrios Savva"
+   ],
+   "size_m": [
+    1799.9999523162842,
+    1799.9999523162842
+   ],
+   "url": "https://polyhaven.com/a/wood_floor_deck",
+   "maps": {
+    "Diffuse": "blender/assets/golden/textures/wood_floor_deck_diff_2k.jpg",
+    "nor_gl": "blender/assets/golden/textures/wood_floor_deck_nor_gl_2k.jpg",
+    "Rough": "blender/assets/golden/textures/wood_floor_deck_rough_2k.jpg"
+   }
+  }
+ },
+ "models": {
+  "modern_arm_chair_01": {
+   "use": "現代扶手椅（住宅客廳、辦公休憩區）",
+   "name": "Modern Arm Chair 01",
+   "authors": [
+    "Vibrant Nordic"
+   ],
+   "url": "https://polyhaven.com/a/modern_arm_chair_01",
+   "gltf": "blender/assets/golden/models/modern_arm_chair_01/modern_arm_chair_01_2k.gltf"
+  },
+  "modern_coffee_table_01": {
+   "use": "現代茶几（石材面＋木框）",
+   "name": "Modern Coffee Table 01",
+   "authors": [
+    "Amin"
+   ],
+   "url": "https://polyhaven.com/a/modern_coffee_table_01",
+   "gltf": "blender/assets/golden/models/modern_coffee_table_01/modern_coffee_table_01_2k.gltf"
+  },
+  "modern_ceiling_lamp_01": {
+   "use": "現代吊燈（霧面玻璃球）",
+   "name": "Modern Ceiling Lamp 01",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
+   "gltf": "blender/assets/golden/models/modern_ceiling_lamp_01/modern_ceiling_lamp_01_2k.gltf"
+  },
+  "dining_chair_02": {
+   "use": "會議椅（皮革＋深色木腳）",
+   "name": "Dining Chair 02",
+   "authors": [
+    "James Ray Cock"
+   ],
+   "url": "https://polyhaven.com/a/dining_chair_02",
+   "gltf": "blender/assets/golden/models/dining_chair_02/dining_chair_02_2k.gltf"
+  }
+ },
+ "total_mb": 121.5
+}

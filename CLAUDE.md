@@ -12,7 +12,7 @@
 
 ## 目前階段
 
-**Phase 2 已完成，Gate A（建築格局驗收）已由使用者批准（2026-12-03）。下一步：Phase 3 Golden Floor，完成後停在 Gate B。**
+**Phase 3 Golden Floor 已完成，停在 Gate B（美術品質驗收），等待使用者批准。** Gate A 已於 2026-12-03 批准。
 
 - Gate B 未獲使用者明確批准前，不得進入 Phase 4。
 - 使用者說「繼續」不等於批准 Gate。
@@ -80,6 +80,15 @@ exec(open(r"C:\video\素材\ai-office-building\scripts\<檔名>.py", encoding="u
    - 產生 `drawings/` 的 SVG 與 PNG（PNG 由 headless Chrome 轉檔）。
 6. `python scripts/phase2_reports.py`
    - 產生 `validation/*.md` 報告。
+
+Phase 3 Golden Floor（在上面全部 PASS 之後）：
+
+7. `python scripts/fetch_golden_assets.py`（只在 `blender/assets/golden/` 不存在時需要）
+8. Blender：`build_golden_floor.py` → `blender/master/ai_green_tower_v3_golden.blend`
+9. Blender：`validate_golden.py` → `validation/golden_results.json`
+10. 渲染：背景執行最快（每張 5–10 秒）：
+    `blender.exe -b blender/master/ai_green_tower_v3_golden.blend --python scripts/render_golden_bg.py -- preview`（不列視角＝全部；`final` 為 4K／256 spp，可在後面列視角名稱）。
+11. Blender：`export_golden_glb.py` → `exports/golden/*.glb`、`validation/GLB_EXPORT_TEST.md`
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 

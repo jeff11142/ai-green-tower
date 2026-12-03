@@ -2,10 +2,10 @@
 
 ## 現在在哪
 
-- **Phase 2 完成，Gate A 已由使用者批准（2026-12-03，commit 883d89b）。** Gate 狀態以 `ACCEPTANCE.md` 為準。
-- 下一步：Phase 3 Golden Floor；完成後停在 Gate B，等待使用者確認。
-  - 範圍：一層辦公、一戶 A 戶。
-  - Gate A 後可平行的工作見 `AGENTS.md`。
+- **Phase 3 Golden Floor 完成，停在 Gate B，等待使用者驗收。** Gate 狀態以 `ACCEPTANCE.md` 為準。不得自行批准 Gate B，也不得進入 Phase 4。
+  - Golden 範圍：`FL-OFF-P001`（辦公）＋`FL-RES-001`（A／B 兩戶）。
+  - 使用者若對美術提出修改：家具外觀改 `scripts/golden_furniture.py`、材質改 `scripts/golden_lib.py`、燈光／擺設改 `scripts/build_golden_floor.py`；位置與尺寸仍只改 `scripts/blueprint_v3.py`。
+  - 改完依 `CLAUDE.md` 步驟 1–11 重跑，`validate_golden.py` 全 PASS 再重算圖。
 - 使用者若要求修改格局：
   1. 只改 `scripts/blueprint_v3.py`。
   2. 依 `CLAUDE.md` 的命令順序重跑全套（藍圖 → 建置 → 三支驗證 → 渲染 → 圖集 → 報告）。
@@ -15,7 +15,8 @@
 
 - Windows 11；工作目錄 `C:\video\素材\ai-office-building`。
 - Git 分支 `v3-boutique-campus`。不要推送；`main` 是線上正式版。
-- Blender 5.3 透過 MCP 控制。目前場景應為 `blender/master/ai_green_tower_v3_graybox.blend`，約 856 個物件。
+- Blender 5.3 透過 MCP 控制。Phase 3 場景為 `blender/master/ai_green_tower_v3_golden.blend`（不在 Git，用 `build_golden_floor.py` 重建；需先有 `blender/assets/golden/`）。
+- 大量渲染用背景 Blender（`blender.exe -b`），GPU OptiX 每張 Preview 約 5–10 秒；MCP 內的互動 Blender 算同一張要 45–75 秒。
 - 系統 Python 3.12，沒有 numpy、PIL。輸出中文要加 `PYTHONIOENCODING=utf-8`。
 - PNG 轉檔用 Chrome headless（`generate_floor_plans.py` 已內建）。
 - commit 身分（不得使用使用者的真實 email）：

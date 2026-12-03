@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 2 已完成，**Gate A 已由使用者批准**（2026-12-03，驗收版本 883d89b）；可進入 Phase 3 Golden Floor
+- **Phase：** 3 Golden Floor 已完成，**停在 Gate B，等待使用者驗收**（Gate A 已於 2026-12-03 批准，版本 883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -47,6 +47,21 @@
 9. Blender 實際渲染：外觀前後、5 個樓層剖切、住宅俯視、樓梯／核心剖面 → `renders/phase2/`
 10. 報告 → `validation/*.md`
 
+## Phase 3：Golden Floor 已完成（等待 Gate B）
+
+範圍：標準辦公層 `FL-OFF-P001`（3F）＋雙戶住宅層 `FL-RES-001`（5F）。其他樓層維持 graybox（外牆、窗框已換正式材質）。
+
+1. 資產：`scripts/fetch_golden_assets.py` 從 Poly Haven API 下載 14 組 2k PBR 貼圖＋4 個 glTF 模型（CC0，121.5 MB，不在 Git）→ `blueprints/GoldenAssetManifest.json`
+2. 材質與共用工具：`scripts/golden_lib.py`（PBR 貼圖材質、公尺 UV、Kit 程序建模、色溫）
+3. 家具：`scripts/golden_furniture.py`，34 種家具建模器，嚴格畫在藍圖家具範圍內；66 件家具、12 株植栽／植栽槽、4 幅壁畫
+4. 建置：`scripts/build_golden_floor.py` → `blender/master/ai_green_tower_v3_golden.blend`
+   - 立面材質、窗框分隔、地坪、踢腳板、門片與門框、玻璃隔間、陽台玻璃欄杆
+   - 129 盞燈（嵌燈、辦公線型燈、吊燈、櫃下燈、浴鏡燈、檯燈、樓梯燈），住宅 3000K、衛浴 3500K、辦公 3800K
+5. 藍圖小修（D-19）：A 主臥高窗、會議室窗拆兩段、B 廚房窗縮到水槽上方、植栽與壁畫位置；全套重跑後幾何 110、淨寬 244、導航 317 全 PASS
+6. Golden 驗證 `scripts/validate_golden.py`：177／177 PASS → `validation/golden_results.json`
+7. 渲染 `scripts/render_golden.py`：規格 §45 的 16 類共 28 張 Preview（1920×1080、64 spp）→ `renders/phase3/`；4 張 Final 4K（3840×2160、256 spp，每張 67–132 秒）→ `renders/phase3/final/`（不進 Git）
+8. GLB 匯出測試 `scripts/export_golden_glb.py`：兩層 PASS → `validation/GLB_EXPORT_TEST.md`
+
 ## 新增或修改的檔案
 
 - 新增腳本：
@@ -69,7 +84,7 @@
 
 ## 尚未完成（屬後續 Phase）
 
-- Phase 3–8 全部內容（見 ROADMAP.md）
+- Phase 4–8 全部內容（見 ROADMAP.md）
 - specifications/ 中的以下檔案，會在對應 Phase 補齊：
   - BUILDING_CUTAWAY_SPEC
   - MATERIAL_SPEC
@@ -83,4 +98,4 @@
 
 ## 下一步
 
-**Gate A 已批准（2026-12-03）。** 下一步為 Phase 3 Golden Floor，完成後送 Gate B（美術品質驗收）。
+**Phase 3 完成，等待使用者驗收 Gate B（清單見 `ACCEPTANCE.md`）。** Gate B 批准前不得進入 Phase 4。

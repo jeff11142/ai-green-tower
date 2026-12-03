@@ -3,7 +3,7 @@
 | Gate | 狀態 | 批准者／日期 |
 |---|---|---|
 | Gate A：建築格局驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 883d89b） | 使用者 |
-| Gate B：美術品質驗收 | 未開始 | — |
+| Gate B：美術品質驗收 | **等待使用者驗收**（Phase 3 已完成，清單見下方） | — |
 | Gate C：網頁視覺及互動驗收 | 未開始 | — |
 | Gate D：完整功能驗收 | 未開始 | — |
 
@@ -91,6 +91,58 @@ Phase 3 Golden Floor 只做兩個空間，用於 Gate B 驗收：
 - GLB 匯出測試
 
 ---
+
+## Gate B 驗收清單（Phase 3 Golden Floor）— **等待使用者驗收**
+
+狀態：Phase 3 已完成，停在 Gate B。**Gate B 只能由使用者批准**；未批准前不得進入 Phase 4。
+
+範圍：標準辦公層 `FL-OFF-P001`（3F）＋ 雙戶住宅層 `FL-RES-001`（5F，A／B 兩戶，各 ≥ 20 坪）。
+模型：`blender/master/ai_green_tower_v3_golden.blend`（由 `scripts/build_golden_floor.py` 從 graybox 重建）。
+
+### A. 規格書 §45 渲染清單（全部是 Blender Cycles 實際算圖，非 AI 生圖）
+
+Preview 預設：1920×1080、64 spp、OptiX 降噪。檔案在 `renders/phase3/`，相機與參數記錄在 `renders/phase3/render_log.json`。
+
+| # | 項目 | 檔案 | 狀態 |
+|---|---|---|---|
+| 1 | 全棟外觀 | `01_exterior_day.png` | PASS（已出圖） |
+| 2–5 | 45° 等角剖切 前／後／左／右（住宅層） | `02_cut_res_front` `03_cut_res_back` `04_cut_res_left` `05_cut_res_right` | PASS |
+| 2b–5b | 45° 等角剖切 前／後／左／右（辦公層） | `02b…05b_cut_off_*` | PASS |
+| 6 | 俯視 | `06_top_res` `06b_top_off` | PASS |
+| 7 | 室內第一人稱 | `07_fp_a_living_day` `07b_fp_a_bedroom` `07c_fp_b_living` `07d_fp_office_open` `07e_fp_office_meeting` | PASS |
+| 8 | 走廊第一人稱 | `08_corridor_res` | PASS |
+| 9 | 電梯廳 | `09_lift_lobby_off` | PASS |
+| 10 | 樓梯間 | `10_stairwell` | PASS |
+| 11 | 白模（Clay） | `11_clay_res` | PASS |
+| 12 | 線框 | `12_wire_res` | PASS |
+| 13 | 材質特寫 | `13_mat_kitchen` `13b_mat_bath` | PASS |
+| 14 | 白天 | `14_day_a_living`（＋所有 day 圖） | PASS |
+| 15 | 夜間 | `15_night_a_living` `15b_exterior_night` | PASS |
+| 16 | 碰撞／NavMesh 除錯 | `16_nav_debug_res` `16b_nav_debug_off`（紅＝碰撞體、紫＝門扇迴轉、藍＝人員、綠＝通行淨空） | PASS |
+| — | Final 預設（3840×2160、256 spp） | `renders/phase3/final/`：`02_cut_res_front` `07b_fp_a_bedroom` `07d_fp_office_open` `15_night_a_living`（不進 Git，見 D-20） | PASS（4 張已出圖） |
+
+### B. 驗證
+
+| 項目 | 結果 | 證據 |
+|---|---|---|
+| Graybox 幾何（藍圖修正後重跑） | PASS 110／110 | `validation/geometry_results.json` |
+| 通行淨寬 | PASS 244／244 | `validation/clearance_results.json` |
+| 導航路徑（3 種人物半徑） | PASS 317／317 | `validation/navigation_results.json` |
+| Golden 模型對藍圖（家具在範圍內、高度、植栽盆器在種植區、壁畫位置、窗不被擋、燈具、材質、貼圖） | PASS 177／177 | `validation/golden_results.json`（`scripts/validate_golden.py`） |
+| GLB 匯出測試（兩層各自匯出再匯回，三角面一致、點／聚光燈一致） | PASS 2／2 | `validation/GLB_EXPORT_TEST.md` |
+
+### C. 已知差異與限制
+
+- 辦公「虎尾蘭」「橡膠樹」沒有 CC0 模型，暫以觀葉盆栽代替（D-21，待確認是否購買付費植栽）。
+- GLB：面光源（辦公線型燈、櫃下燈、浴鏡燈，共 17 盞）不屬於 glTF 規格，未匯出；程序化材質（牆面漆凹凸、壁畫色塊）匯出後只剩底色；單層 GLB 約 45–47 MB，網頁版需再減面、降貼圖（Phase 4 以後處理）。
+- 渲染的暖色調：住宅 3000K、辦公 3800K，室內圖用 AgX＋白平衡校正；若希望更白／更暖，請告知。
+- 只有 Golden 兩層做了精細模型，其他樓層仍是 graybox 立面＋材質（符合 Phase 3 範圍）。
+
+### D. 需要使用者決定
+
+1. **是否批准 Gate B。**
+2. D-19 藍圖小修（高窗、會議室窗、B 廚房窗、植栽與壁畫位置）是否接受。
+3. D-21 是否要購買付費植栽資產以取得指定物種（需另行同意）。
 
 ## 其他 Gate 驗收標準
 

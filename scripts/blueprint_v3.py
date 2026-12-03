@@ -318,7 +318,7 @@ def layout_office():
     W = core_walls("OFFICE") + ext_walls(
         front=[window("W.F1", -8.5, -4.8, 0.0, 3.0), window("W.F2", -4.4, 6.9, 0.0, 3.0),
                door("D.TERRACE", 7.8, 1.2, swing="slide", head=2.6, room_from="OPEN", room_to="TERRACE")],
-        back=[window("W.B1", 6.0, 8.5, 1.2, 2.6)], left=[window("W.L1", -6.4, -3.2, 0.45, 2.9)],
+        back=[window("W.B1", 6.0, 8.5, 1.2, 2.6)], left=[window("W.L1", -6.4, -5.55, 0.45, 2.9), window("W.L2", -3.85, -2.85, 0.45, 2.9)],
         right=[window("W.R1", -6.4, 0.9, 0.0, 3.0)])
     w2, r2 = wc_block(rooms=(("WC", "公共衛浴（無障礙）", 4.4), ("PANTRY", "茶水間", 7.2)))
     W += w2 + [
@@ -371,7 +371,9 @@ def layout_office():
           furn("PRINT", "PRINTER", [7.9, -1.7, 8.75, -0.9], 1.1, "OPEN", "事務機"),
           plant("PLT.OF.1", -4.0, -6.25, 0.3, 1.2, "OPEN", "虎尾蘭"),
           plant("PLT.OF.2", 6.4, -6.3, 0.4, 1.8, "OPEN", "橡膠樹"),
-          plant("PLT.OF.3", -0.35, -6.35, 0.3, 1.4, "LOUNGE", "金錢樹")]
+          plant("PLT.OF.3", -0.35, -6.35, 0.3, 1.4, "LOUNGE", "金錢樹"),
+          furn("TER.PLANTER.1", "PLANTER", [2.2, -9.3, 4.2, -8.8], 0.45, "TERRACE", "露台植栽槽（灌木＋觀賞草）"),
+          furn("TER.PLANTER.2", "PLANTER", [6.4, -9.3, 8.4, -8.8], 0.45, "TERRACE", "露台植栽槽（灌木＋觀賞草）")]
     C = core_checks("OFFICE") + [
         check("O.HALL", "公共主走廊（電梯廳前）", "public_corridor", 2.4, "y", 1.0, (-4.8, 2.9)),
         check("O.CORR_E", "東側公共走廊", "public_corridor", 2.4, "y", 2.6, (3.4, 8.4)),
@@ -422,9 +424,9 @@ B_LOG = [7.95, -5.8, OUTER[2], 0.2]       # B balcony, recessed part on the righ
 B_LOG_OUT = [OUTER[2], -5.8, 11.4, 0.2]   # B balcony, part extended outward
 def layout_res():
     W = core_walls("RES") + ext_walls(
-        front=[window("W.A.BED", -8.2, -7.3, 0.9, 2.6), window("W.A.DIN", -4.15, -3.4, 0.9, 2.6),
+        front=[window("W.A.BED", -8.6, -5.9, 2.3, 3.1), window("W.A.DIN", -4.15, -3.4, 0.9, 2.6),
                door("D.A.LOGGIA.OPEN", (A_LOG[0] + A_LOG[2])/2, A_LOG[2] - A_LOG[0] - 0.1, swing="none", kind="opening", head=4.2),
-               window("W.B.KIT", 6.2, 7.8, 1.1, 2.6)],
+               window("W.B.KIT", 6.2, 7.0, 1.1, 2.6)],
         back=[],
         left=[],
         right=[door("D.B.LOGGIA.OPEN", (B_LOG[1] + B_LOG[3])/2, B_LOG[3] - B_LOG[1] - 0.1, swing="none", kind="opening", head=4.2),
@@ -542,9 +544,16 @@ def layout_res():
          dict(id="B.TERRACE", name="B戶 陽台", rect=Bo, rects=[B_LOG, Bo], rail_h=1.1, door="D.B.TERRACE", unit="B", recessed=True,
               rails=[[Bo[2] - 0.08, Bo[1], Bo[2], Bo[3]], [Bo[0], Bo[1], Bo[2], Bo[1] + 0.08], [Bo[0], Bo[3] - 0.08, Bo[2], Bo[3]]])]
     for t in T: R.append(room(t["id"], t["name"], t["rects"], "terrace", t["unit"], 6.0))
-    F += [furn("A.TER.MARK", "TERRACE_SPOT", [0.3, -6.9, 0.7, -6.5], 0.0, "A.TERRACE", "陽台", collide=False,
+    F += [plant("A.PLT.LIV", -0.5, -0.95, 0.3, 1.3, "A.LIVING", "琴葉榕"),
+          plant("A.PLT.BED", -5.05, -6.4, 0.3, 1.1, "A.BED", "龜背芋"),
+          plant("B.PLT.LIV", 7.5, -0.35, 0.3, 1.3, "B.LIVING", "天堂鳥"),
+          furn("A.TER.PLANTER.1", "PLANTER", [-3.75, -9.3, -1.75, -8.8], 0.45, "A.TERRACE", "陽台植栽槽"),
+          furn("A.TER.PLANTER.2", "PLANTER", [0.35, -9.3, 2.35, -8.8], 0.45, "A.TERRACE", "陽台植栽槽"),
+          furn("B.TER.PLANTER.1", "PLANTER", [10.8, -5.6, 11.3, -3.6], 0.45, "B.TERRACE", "陽台植栽槽"),
+          furn("B.TER.PLANTER.2", "PLANTER", [10.8, -1.7, 11.3, 0.0], 0.45, "B.TERRACE", "陽台植栽槽"),
+          furn("A.TER.MARK", "TERRACE_SPOT", [0.15, -7.05, 0.85, -6.35], 0.0, "A.TERRACE", "陽台", collide=False,
                anchors=[anchor("ANC.A.TERRACE", "ANCHOR_CHAIR", (0.5, -6.6), 270, "A.TERRACE", "rest")]),
-          furn("B.TER.MARK", "TERRACE_SPOT", [8.4, -3.0, 8.8, -2.6], 0.0, "B.TERRACE", "陽台", collide=False,
+          furn("B.TER.MARK", "TERRACE_SPOT", [8.25, -3.15, 8.95, -2.45], 0.0, "B.TERRACE", "陽台", collide=False,
                anchors=[anchor("ANC.B.TERRACE", "ANCHOR_CHAIR", (8.6, -2.8), 0, "B.TERRACE", "rest")])]
     C = core_checks("RES") + [
         check("H.HALL", "住宅公共走廊（電梯廳前）", "res_corridor", 2.4, "y", 1.0, (-4.9, 2.9)),
@@ -574,8 +583,8 @@ def layout_res():
         check("B.KITCHEN", "B戶廚房操作通道（廚具前）", "kitchen", 1.2, "y", -5.5, (5.0, 7.6)),
         check("A.TERRACE", "A戶陽台通行（長向）", "terrace", 1.2, "x", 0.5, (-6.6, -6.2)),
         check("B.TERRACE", "B戶陽台通行（長向）", "terrace", 1.2, "y", -2.8, (8.5, 8.7)),
-        check("A.TERRACE_OUT", "A戶外伸陽台通行", "terrace", 1.2, "x", -2.0, (-9.2, -8.9)),
-        check("B.TERRACE_OUT", "B戶外伸陽台通行", "terrace", 1.2, "y", -2.8, (10.9, 11.2))]
+        check("A.TERRACE_OUT", "A戶外伸陽台通行", "terrace", 1.2, "x", -2.0, (-8.6, -7.6)),
+        check("B.TERRACE_OUT", "B戶外伸陽台通行", "terrace", 1.2, "y", -2.8, (9.6, 10.5))]
     P = [("電梯→A戶", "ELEVATOR_A_EXIT", "A.ENTRY"), ("電梯→B戶", "ELEVATOR_B_EXIT", "B.ENTRY"),
          ("樓梯→A戶", "STAIR_EXIT", "A.ENTRY"), ("樓梯→B戶", "STAIR_EXIT", "B.ENTRY"),
          ("A 玄關→客廳", "A.ENTRY", "A.LIVING"), ("A 客廳→衛浴", "A.LIVING", "A.BATH"), ("A 客廳→主臥", "A.LIVING", "A.BED"),
@@ -593,6 +602,10 @@ def layout_res():
                 entry_arrows=[dict(unit="A", label="A 戶入口", label_at=[-2.75, 2.3], pts=[[-2.75, 2.0], [-2.75, -0.15]]),
                               dict(unit="B", label="B 戶入口", label_at=[1.5, 0.95], pts=[[0.7, 1.95], [1.75, 1.95], [1.75, 0.6], [3.05, 0.6]])],
                 furniture_sizes=FURN_SIZE,
+                decor=[dict(id="A.ART.LIV", type="ART", rect=[0.6, -0.63, 2.2, -0.6], z=[1.25, 1.95], back="N", room="A.LIVING"),
+                       dict(id="A.ART.BED", type="ART", rect=[-8.75, -5.0, -8.72, -4.0], z=[1.45, 2.05], back="W", room="A.BED"),
+                       dict(id="B.ART.LIV", type="ART", rect=[3.3, -3.2, 3.33, -1.6], z=[1.3, 1.95], back="W", room="B.LIVING"),
+                       dict(id="B.ART.BED", type="ART", rect=[6.35, 6.72, 7.35, 6.75], z=[1.45, 2.05], back="N", room="B.BED")],
                 labels=[dict(text="A 戶主臥", x=-5.7, y=-4.6), dict(text="更衣間", x=-7.35, y=-1.75), dict(text="衛浴", x=-4.75, y=-1.55),
                         dict(text="玄關", x=-2.4, y=-1.45), dict(text="A 戶客廳", x=0.9, y=-2.75),
                         dict(text="廚房", x=1.85, y=-4.1), dict(text="陽台", x=-0.65, y=-8.2), dict(text="書桌", x=-2.75, y=-5.9),
