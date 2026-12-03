@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 綠建築辦公大樓</title>
+<title>AI 監看大樓</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,13 +92,44 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-body); over
 #bar { width: 180px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 #bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
 
+/* AI monitor: state colours are fixed so a status reads the same in both themes */
+.st-working { --c: #18b6c9; } .st-waiting { --c: #f0a63a; } .st-error { --c: #e5484d; }
+.st-idle { --c: #5fae7b; } .st-offline { --c: #9aa5a0; }
+.dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--c, #9aa5a0); flex: none; }
+.st-working.dot, .st-error.dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent); }
+#status { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+#status .dot { width: 0.5em; height: 0.5em; }
+#legend { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.75rem; margin-top: 4px; }
+#legend span { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+#legend b { font-family: var(--f-mono); font-weight: 500; }
+#crowd { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px;
+  font: 400 0.72rem var(--f-body); padding: 3px 10px; cursor: pointer; justify-self: start; margin-top: 6px; }
+#crowd[aria-pressed="true"] { color: var(--fg); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.fl { grid-template-columns: 2.4em minmax(0, 7.5em) auto; align-items: center; }
+.fl .tm { font-size: 0.74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl .ds { display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-mono); font-size: 0.7rem; color: var(--muted); min-width: 2.2em; justify-content: flex-end; }
+.fl[aria-pressed="true"] .tm, .fl[aria-pressed="true"] .ds { color: inherit; opacity: 0.85; }
+.fl.alert .dot { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+#c-acts li { display: block; }
+#c-acts .row { appearance: none; border: 0; background: transparent; color: var(--fg); width: 100%; cursor: pointer; text-align: left;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 6px; font: 400 0.84rem var(--f-body); }
+#c-acts .row:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+#c-acts .row span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#c-acts .row span:last-child { font-family: var(--f-body); color: var(--muted); font-size: 0.75rem; }
+#agent-box { display: grid; gap: 8px; }
+#agent-box .v { font-size: 0.86rem; line-height: 1.55; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#agent-box .meta { font-size: 0.75rem; color: var(--muted); font-family: var(--f-mono); }
+#a-state { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+
 @media (max-width: 720px) {
   #hint { display: none; }
+  .fl .tm, #legend, #crowd { display: none; }
+  .fl { grid-template-columns: 2em auto; }
+  #agent-box .v { -webkit-line-clamp: 2; }
   #title h1 { font-size: 1.05rem; }
   #lift { top: auto; transform: none; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 6px; gap: 2px; }
   .fl { padding: 4px 8px; font-size: 0.8rem; }
-  .fl small { display: none; }
-  .fl { grid-template-columns: 1fr; }
   #card { width: calc(100% - 32px - 92px); padding: 12px; gap: 6px; }
   #card p { display: none; }
   #c-acts { max-height: 4.6em; }
@@ -110,8 +141,10 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-body); over
 <div id="stage"></div>
 
 <header id="title" class="panel">
-  <h1>AI 綠建築辦公大樓</h1>
-  <p>地上 8 層・高 35 m・退縮綠化露台</p>
+  <h1>AI 監看大樓</h1>
+  <div id="status"><span class="dot st-offline"></span><span id="status-text">連線中…</span></div>
+  <div id="legend"></div>
+  <button id="crowd" type="button" aria-pressed="true">背景人物：顯示</button>
 </header>
 
 <nav id="lift" class="panel" aria-label="樓層">
@@ -129,14 +162,20 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-body); over
     <div><dt id="c-k2">樓層數</dt><dd id="c-v2">8F + RF</dd></div>
     <div><dt id="c-k3">在場員工</dt><dd id="c-v3">—</dd></div>
   </dl>
+  <div id="agent-box" hidden>
+    <div><div class="acts-cap">狀態</div><div class="v"><span id="a-state"></span></div></div>
+    <div><div class="acts-cap">目前動作</div><div class="v" id="a-doing"></div></div>
+    <div><div class="acts-cap">最近的指令</div><div class="v" id="a-task"></div></div>
+    <div class="meta" id="a-meta"></div>
+  </div>
   <div id="acts-wrap" hidden>
-    <div class="acts-cap">現在正在做的事</div>
+    <div class="acts-cap" id="acts-cap">需要注意</div>
     <ul id="c-acts"></ul>
   </div>
   <button class="btn" id="btn-back" type="button" hidden>回到外觀</button>
 </section>
 
-<div id="hint" class="panel">滾輪縮放・拖曳旋轉・右鍵平移・點擊樓層進入</div>
+<div id="hint" class="panel">滾輪縮放・拖曳旋轉・點樓層看團隊・點員工看他在做什麼</div>
 <div id="tip" hidden></div>
 <div id="loading"><div><span id="load-text">正在載入建築模型…</span><div id="bar"><i></i></div></div></div>
 
@@ -304,6 +343,7 @@ function buildPeople(data) {
     const shirt = SHIRTS[(Math.random() * SHIRTS.length) | 0], pants = PANTS[(Math.random() * PANTS.length) | 0];
     const skin = SKIN[(Math.random() * SKIN.length) | 0], hair = HAIR[(Math.random() * HAIR.length) | 0];
     const set = (p, c) => people.meshes[p].setColorAt(i, col.set(c));
+    P.shirt = shirt;
     set('torso', shirt); set('armL', shirt); set('armR', shirt);
     set('thighL', pants); set('thighR', pants); set('shinL', pants); set('shinR', pants);
     set('head', skin); set('hair', hair);
@@ -315,20 +355,32 @@ function buildPeople(data) {
 
 // joint positions in the person's local frame (+z forward, +y up)
 const J = {}; for (const k of ['hip', 'neck', 'head', 'shL', 'shR', 'haL', 'haR', 'hpL', 'hpR', 'knL', 'knR', 'ftL', 'ftR']) J[k] = new THREE.Vector3();
+// an AI agent sitting at a desk acts out its state
+const AGENT_POSE = { working: 'type', waiting: 'hand', error: 'alarm', idle: 'rest', offline: 'rest' };
+const SEATED = new Set(['type', 'talk', 'hand', 'alarm', 'rest']);
 function pose(P, t) {
   const ph = P.ph, s = P.seat ?? 0.52;
-  if (P.pose === 'type' || P.pose === 'talk') {
+  const pz = P.agent ? AGENT_POSE[P.agent.state] : P.pose;
+  if (SEATED.has(pz)) {
     const hy = s + 0.05;
     J.hip.set(0, hy, -0.06); J.hpL.set(0.1, hy, -0.04); J.hpR.set(-0.1, hy, -0.04);
     const fy = Math.max(0.06, hy + 0.02 - 0.47);
     J.knL.set(0.11, hy + 0.03, 0.36); J.knR.set(-0.11, hy + 0.03, 0.36);
     J.ftL.set(0.11, fy, 0.42); J.ftR.set(-0.11, fy, 0.42);
-    const lean = P.pose === 'type' ? 0.05 : Math.sin(t * 0.6 + ph) * 0.04;
+    const lean = pz === 'type' ? 0.05 : pz === 'rest' ? -0.09 : pz === 'alarm' ? 0.08 + Math.sin(t * 9 + ph) * 0.025
+      : Math.sin(t * 0.6 + ph) * 0.04;
     J.neck.set(0, hy + 0.56, lean); J.head.set(0, hy + 0.71, lean + 0.02 + Math.sin(t * 0.9 + ph) * 0.01);
     J.shL.set(0.19, hy + 0.5, lean - 0.02); J.shR.set(-0.19, hy + 0.5, lean - 0.02);
-    if (P.pose === 'type') {
+    if (pz === 'type') {
       J.haL.set(0.15, 0.78 + Math.max(0, Math.sin(t * 17 + ph)) * 0.018, 0.4);
       J.haR.set(-0.15, 0.78 + Math.max(0, Math.sin(t * 17 + ph + 1.7)) * 0.018, 0.4);
+    } else if (pz === 'hand') {           // waving for attention
+      J.haL.set(0.15, hy + 0.12, 0.26);
+      J.haR.set(-0.26 + Math.sin(t * 5 + ph) * 0.09, hy + 1.02, 0.1);
+    } else if (pz === 'alarm') {          // hands on head
+      J.haL.set(0.13, hy + 0.78, lean + 0.02); J.haR.set(-0.13, hy + 0.78, lean + 0.02);
+    } else if (pz === 'rest') {           // leaning back, hands in lap
+      J.haL.set(0.12, hy + 0.1, 0.22); J.haR.set(-0.12, hy + 0.1, 0.22);
     } else {
       const g = Math.sin(t * 0.8 + ph);
       J.haL.set(0.15, hy + 0.12, 0.26);
@@ -370,7 +422,8 @@ function updatePeople(t) {
   const M = people.meshes;
   people.list.forEach((P, i) => {
     const vis = groups[P.f] ? groups[P.f].visible : true;
-    if (!vis) { for (const p of PARTS) M[p].setMatrixAt(i, ZERO); return; }
+    const hide = !vis || (P.agent ? P.agent.state === 'offline' : !mon.showCrowd);
+    if (hide) { for (const p of PARTS) M[p].setMatrixAt(i, ZERO); return; }
     if (P.pts) {
       let s = ((t + P.off) * 0.9 * (P.speed ?? 1)) % (2 * P.len); let dir = 1;
       if (s > P.len) { s = 2 * P.len - s; dir = -1; }
@@ -433,7 +486,9 @@ const onLoad = async (gltf) => {
     boxes[f.id] = new THREE.Box3().setFromObject(glass || g);
   }
   document.getElementById('loading').hidden = true;
+  buildBands();
   applyHash();
+  poll();
 };
 const onProgress = (e) => { if (e.total) barEl.style.width = (100 * e.loaded / e.total).toFixed(0) + '%'; };
 const onFail = (err) => { document.getElementById('load-text').textContent = '模型載入失敗，請重新整理頁面再試一次。'; console.error(err); };
@@ -449,41 +504,353 @@ if (embGltf) {
   });
 }
 
+// ---------- AI monitor: data
+// Each Claude Code session is an employee; the folder it works in is its team, and each team gets a floor.
+const ST = {
+  working: { label: '工作中', c: '#18b6c9' }, waiting: { label: '等你處理', c: '#f0a63a' },
+  error: { label: '錯誤', c: '#e5484d' }, idle: { label: '待命', c: '#5fae7b' }, offline: { label: '下班', c: '#9aa5a0' },
+};
+const RANK = { error: 4, waiting: 3, working: 2, idle: 1, offline: 0 };
+const TEAM_FLOORS = ['F2', 'F4', 'F5', 'F6', 'F7', 'F3', 'F8', 'F1'];
+const mon = { mode: null, agents: [], byId: new Map(), teamFloor: new Map(), floorTeam: {}, worst: {},
+  seats: {}, seatOf: new Map(), sel: null, updated: 0, showCrowd: true, wasLive: false };
+// remember which floor each team got, so teams don't move around between visits
+const FLOOR_KEY = 'ai-tower-team-floors';
+try { mon.teamFloor = new Map(JSON.parse(localStorage.getItem(FLOOR_KEY) || '[]')); } catch { /* storage blocked */ }
+
+function normalize(list) {
+  return (Array.isArray(list) ? list : []).filter(a => a && a.id).map(a => ({
+    id: String(a.id), parent: a.parent ? String(a.parent) : null, team: String(a.team ?? 'default'),
+    teamName: String(a.teamName ?? a.team ?? '未分組'), title: String(a.title || '未命名'), kind: String(a.kind || 'session'),
+    state: ST[a.state] ? a.state : 'idle', doing: String(a.doing || ''), task: String(a.task || ''),
+    tokens: +a.tokens || 0, cost: a.cost == null ? null : +a.cost, model: String(a.model || ''),
+    started: +a.started || 0, last: +a.last || 0, active: +a.active || 0, seat: null,
+  }));
+}
+
+// demo data for the public site (GitHub Pages / offline file), where no local monitor is running
+const DEMO = [
+  ['mkt', '行銷文案組', [['秋季新品貼文', '幫我寫三篇 IG 貼文，主打秋季新品'], ['電子報改版', '把十月電子報改成條列重點版'], ['品牌口號發想', '給我 10 個品牌口號，語氣輕鬆一點']],
+    ['WebSearch：競品秋季活動', 'Write：ig-post-02.md', 'Read：品牌語氣指南.pdf', 'Edit：newsletter.html']],
+  ['video', '影片剪輯組', [['旅遊 Vlog 字幕', '幫花蓮 Vlog 上中英字幕'], ['開箱影片腳本', '寫一支 60 秒的耳機開箱腳本'], ['精華片段挑選', '從 3 小時直播挑出 5 段精華']],
+    ['Bash：ffmpeg 擷取音訊', 'Write：subtitle.srt', 'Read：直播逐字稿.txt']],
+  ['3d', '3D 建模組', [['綠建築大樓模型', '做一棟綠建築辦公大樓'], ['產品渲染圖', '把耳機模型算成白底商品圖']],
+    ['blender：套用 PBR 貼圖', 'blender：匯出 glTF', 'Bash：壓縮貼圖']],
+  ['web', '前端開發組', [['官網改版', '首頁改成新的設計稿'], ['結帳流程修正', '修好優惠碼會被套用兩次的問題'], ['營收儀表板', '加一張月營收折線圖'], ['無障礙檢查', '檢查表單能不能只用鍵盤操作']],
+    ['Edit：checkout.ts', 'Bash：npm test', 'Grep：applyCoupon', 'Read：Dashboard.tsx']],
+  ['data', '資料分析組', [['月營收報表', '整理十一月營收並和去年同期比較'], ['用戶留存分析', '算出 30 天留存率並找出流失原因']],
+    ['Bash：python retention.py', 'Read：orders_2026_11.csv', 'Write：report.md']],
+  ['cs', '客服 Bot 組', [['常見問題整理', '把上個月的客服信整理成 FAQ'], ['客訴分類', '把客訴分成 6 類並統計數量']],
+    ['Read：客服信匯出.json', 'Write：faq.md', 'Grep：退款']],
+];
+const DEMO_SUBS = [['Explore', '找出所有 API 呼叫點'], ['web-fetch', '讀取競品官網'], ['general-purpose', '比對三份報表數字']];
+function hash(n) { n = (n ^ 61) ^ (n >>> 16); n = Math.imul(n, 9); n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; }
+function demoStatus() {
+  const now = Date.now() / 1000, out = [];
+  let k = 0;
+  for (const [team, teamName, sessions, tools] of DEMO) {
+    sessions.forEach(([title, task], j) => {
+      k++;
+      const id = `${team}-${j}`, slot = Math.floor((now + hash(k) * 40) / 25);   // each agent may change state every ~25 s
+      const r = hash(k * 7919 + slot);
+      const state = r < 0.5 ? 'working' : r < 0.72 ? 'idle' : r < 0.86 ? 'waiting' : r < 0.93 ? 'error' : 'offline';
+      const doing = state === 'working' ? tools[Math.floor(hash(slot + k) * tools.length)]
+        : state === 'waiting' ? (hash(k + slot * 3) < 0.5 ? '等你回答問題' : '等待權限核准')
+        : state === 'error' ? 'API 錯誤：伺服器忙碌，稍後重試' : state === 'idle' ? '回合結束，等待下一個指令' : '';
+      const started = now - 3600 * (1 + hash(k * 13) * 6);
+      const a = { id, team, teamName, title, task, state, doing, started,
+        last: state === 'working' ? now - 4 : now - 60 - hash(k + slot) * 3000,
+        tokens: Math.round(40000 + (now - started) * (20 + hash(k) * 60)),
+        cost: +((now - started) * 0.0004 * (1 + hash(k))).toFixed(2),
+        active: Math.round((now - started) * 0.55), model: 'claude-opus-5-5' };
+      out.push(a);
+      if (state === 'working' && hash(k * 31) < 0.45) {
+        const [kind, t] = DEMO_SUBS[k % DEMO_SUBS.length];
+        out.push({ ...a, id: id + '-sub', parent: id, kind, title: t, task: t, doing: tools[(k + 1) % tools.length],
+          tokens: Math.round(a.tokens * 0.08), cost: null, active: 120 });
+      }
+    });
+  }
+  return { generated: now, source: 'demo', agents: out };
+}
+
+// live data comes from tools/ai_monitor.py on this computer; anywhere else the page falls back to the demo
+const API = new URLSearchParams(location.search).get('api') || 'api/status';
+async function poll() {
+  let data = null;
+  if (location.protocol !== 'file:') {
+    try {
+      const r = await fetch(API, { cache: 'no-store' });
+      if (r.ok && (r.headers.get('content-type') || '').includes('json')) data = await r.json();
+    } catch { /* no monitor running */ }
+  }
+  if (data) { mon.mode = 'live'; mon.wasLive = true; applyStatus(data); }
+  else if (mon.wasLive) { mon.mode = 'lost'; renderAll(); }        // keep the last real picture rather than inventing one
+  else { mon.mode = 'demo'; applyStatus(demoStatus()); }
+  setTimeout(poll, mon.mode === 'demo' ? 5000 : 3000);
+}
+
+function seatsFor(fid) {
+  if (mon.seats[fid]) return mon.seats[fid];
+  const idx = people.list.map((P, i) => [P, i]).filter(([P]) => P.f === fid && !P.pts && SEATED.has(P.pose));
+  idx.sort((a, b) => (a[0].pose === 'type' ? 0 : 1) - (b[0].pose === 'type' ? 0 : 1));
+  return (mon.seats[fid] = idx.map(([, i]) => i));
+}
+function floorAgents(fid) {
+  const keys = new Set((mon.floorTeam[fid] || []).map(t => t.key));
+  const list = mon.agents.filter(a => keys.has(a.team));
+  const main = list.filter(a => !a.parent || !mon.byId.has(a.parent)).sort((a, b) => a.started - b.started);
+  const out = [];
+  for (const m of main) out.push(m, ...list.filter(a => a.parent === m.id));
+  return out;
+}
+const floorOf = a => a.seat != null ? people.list[a.seat].f : mon.teamFloor.get(a.team);
+
+function applyStatus(data) {
+  const agents = normalize(data.agents);
+  mon.agents = agents; mon.byId = new Map(agents.map(a => [a.id, a])); mon.updated = Date.now();
+  // teams -> floors: keep earlier assignments; newcomers take the next free floor, most recently active first
+  const teams = new Map();
+  for (const a of agents) {
+    const t = teams.get(a.team) || { key: a.team, name: a.teamName, last: 0 };
+    t.last = Math.max(t.last, a.last); teams.set(a.team, t);
+  }
+  const used = new Set([...mon.teamFloor].filter(([k]) => teams.has(k)).map(([, f]) => f));
+  [...teams.values()].sort((a, b) => b.last - a.last).forEach((t, i) => {
+    if (mon.teamFloor.has(t.key)) return;
+    const f = TEAM_FLOORS.find(x => !used.has(x)) ?? TEAM_FLOORS[i % TEAM_FLOORS.length];
+    for (const [k, v] of mon.teamFloor) if (v === f && !teams.has(k)) mon.teamFloor.delete(k);
+    mon.teamFloor.set(t.key, f); used.add(f);
+  });
+  try { localStorage.setItem(FLOOR_KEY, JSON.stringify([...mon.teamFloor].slice(-40))); } catch { /* storage blocked */ }
+  mon.floorTeam = {};
+  for (const t of teams.values()) (mon.floorTeam[mon.teamFloor.get(t.key)] ||= []).push(t);
+  // seat agents at desks; an agent keeps its desk between updates
+  for (const P of people.list) P.agent = null;
+  for (const f of FLOORS) {
+    const list = floorAgents(f.id), seats = seatsFor(f.id), taken = new Set(), rest = [];
+    for (const a of list) {
+      const s = mon.seatOf.get(a.id);
+      if (s != null && seats.includes(s) && !taken.has(s)) { a.seat = s; taken.add(s); } else rest.push(a);
+    }
+    for (const a of rest) {
+      const s = seats.find(x => !taken.has(x)); if (s == null) break;
+      a.seat = s; taken.add(s); mon.seatOf.set(a.id, s);
+    }
+    for (const a of list) if (a.seat != null) people.list[a.seat].agent = a;
+    mon.worst[f.id] = list.reduce((w, a) => RANK[a.state] > RANK[w] ? a.state : w, 'offline');
+    if (!list.length) mon.worst[f.id] = null;
+  }
+  recolor(); syncBeacons(); renderAll();
+}
+
+// ---------- AI monitor: 3D markers
+const _c = new THREE.Color();
+function recolor() {
+  if (!people.n) return;
+  const M = people.meshes;
+  people.list.forEach((P, i) => {
+    const c = P.agent ? ST[P.agent.state].c : P.shirt;
+    for (const p of ['torso', 'armL', 'armR']) M[p].setColorAt(i, _c.set(c));
+  });
+  for (const p of ['torso', 'armL', 'armR']) M[p].instanceColor.needsUpdate = true;
+}
+const beaconTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.38, 'rgba(255,255,255,1)');
+  gr.addColorStop(0.5, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+const beacons = new Map();
+function syncBeacons() {
+  const keep = new Set();
+  for (const a of mon.agents) {
+    if (a.seat == null) continue;
+    keep.add(a.id);
+    let s = beacons.get(a.id);
+    if (!s) {
+      s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beaconTex, transparent: true, depthWrite: false,
+        sizeAttenuation: false, fog: false }));
+      s.renderOrder = 3; scene.add(s); beacons.set(a.id, s);
+    }
+    const P = people.list[a.seat];
+    s.position.setFromMatrixPosition(P.base); s.position.y += 1.95 * P.tall;
+    s.userData = { agent: a, f: P.f };
+    s.material.color.set(ST[a.state].c).multiplyScalar(1.5);
+  }
+  for (const [id, s] of beacons) if (!keep.has(id)) { scene.remove(s); s.material.dispose(); beacons.delete(id); }
+}
+// LED band under each floor's ceiling: shows the most urgent state on that floor from outside
+const bands = {};
+function buildBands() {
+  for (const f of FLOORS) {
+    const b = boxes[f.id]; if (!b || f.id === 'Roof') continue;
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false, fog: false });
+    const g = new THREE.Group(), s = new THREE.Vector3(), c = new THREE.Vector3(); b.getSize(s); b.getCenter(c);
+    const y = b.max.y - 0.45, t = 0.16, h = 0.4, pad = 0.18;
+    const add = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); g.add(m); };
+    add(s.x + 2 * pad, t, c.x, b.min.z - pad); add(s.x + 2 * pad, t, c.x, b.max.z + pad);
+    add(t, s.z + 2 * pad, b.min.x - pad, c.z); add(t, s.z + 2 * pad, b.max.x + pad, c.z);
+    g.visible = false; scene.add(g); bands[f.id] = { g, mat };
+  }
+}
+const selRing = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.62, 48),
+  new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+selRing.rotation.x = -Math.PI / 2; selRing.visible = false; selRing.renderOrder = 3; scene.add(selRing);
+function updateMonitor(t) {
+  for (const s of beacons.values()) {
+    const a = s.userData.agent;
+    const vis = groups[s.userData.f]?.visible !== false && a.state !== 'offline';
+    s.visible = vis; if (!vis) continue;
+    s.material.depthTest = !!current;   // from outside, show every agent through walls and plants (x-ray)
+    const base = (mon.sel === a.id ? 0.03 : 0.02) * (a.parent ? 0.75 : 1);
+    const k = a.state === 'working' ? 1 + 0.18 * Math.sin(t * 5 + a.seat) : a.state === 'waiting' ? 1 + 0.35 * Math.max(0, Math.sin(t * 3)) : 1;
+    s.scale.setScalar(base * k);
+    s.material.opacity = a.state === 'error' ? (Math.sin(t * 8) > 0 ? 1 : 0.2) : 0.95;
+  }
+  for (const f of FLOORS) {
+    const b = bands[f.id]; if (!b) continue;
+    const w = mon.worst[f.id];
+    const show = !current && (w === 'error' || w === 'waiting' || w === 'working');
+    b.g.visible = show; if (!show) continue;
+    b.mat.color.set(ST[w].c).multiplyScalar(1.3);
+    b.mat.opacity = w === 'error' ? (Math.sin(t * 6) > 0 ? 0.95 : 0.3) : w === 'waiting' ? 0.6 + 0.3 * Math.sin(t * 2.5) : 0.7;
+  }
+  const a = mon.sel && mon.byId.get(mon.sel);
+  selRing.visible = !!(a && a.seat != null && groups[people.list[a.seat].f]?.visible);
+  if (selRing.visible) {
+    selRing.position.setFromMatrixPosition(people.list[a.seat].base); selRing.position.y += 0.04;
+    selRing.material.color.set(ST[a.state].c);
+    selRing.scale.setScalar(1 + 0.08 * Math.sin(t * 4));
+  }
+}
+
 // ---------- UI
+const fmtTok = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+const fmtDur = s => s >= 3600 ? `${Math.floor(s / 3600)} 小時 ${Math.round((s % 3600) / 60)} 分` : `${Math.max(1, Math.round(s / 60))} 分鐘`;
+const fmtAgo = ts => {
+  if (!ts) return '—';
+  const s = Date.now() / 1000 - ts;
+  return s < 60 ? '剛剛' : s < 3600 ? `${Math.floor(s / 60)} 分鐘前` : s < 86400 ? `${Math.floor(s / 3600)} 小時前` : `${Math.floor(s / 86400)} 天前`;
+};
+const dot = st => { const d = document.createElement('span'); d.className = `dot st-${st}`; return d; };
+
 const floorsEl = document.getElementById('floors');
 for (const f of FLOORS) {
   const b = document.createElement('button');
   b.className = 'fl'; b.type = 'button'; b.dataset.id = f.id; b.setAttribute('aria-pressed', 'false');
-  b.innerHTML = `<b>${f.code}</b><small>EL+${f.el.toFixed(1)}</small>`;
-  b.title = `${f.code} ${f.name}`;
-  b.addEventListener('click', () => go(f.id));
+  b.innerHTML = `<b>${f.code}</b><span class="tm"></span><span class="ds"></span>`;
+  b.querySelector('.tm').textContent = f.name;
+  b.addEventListener('click', () => { mon.sel = null; go(f.id); });
   floorsEl.appendChild(b);
 }
-document.getElementById('btn-ext').addEventListener('click', () => go(null));
-document.getElementById('btn-back').addEventListener('click', () => go(null));
+document.getElementById('btn-ext').addEventListener('click', () => { mon.sel = null; go(null); });
+document.getElementById('btn-back').addEventListener('click', () => { if (mon.sel) selectAgent(null); else go(null); });
+const crowdBtn = document.getElementById('crowd');
+crowdBtn.addEventListener('click', () => {
+  mon.showCrowd = !mon.showCrowd;
+  crowdBtn.setAttribute('aria-pressed', String(mon.showCrowd));
+  crowdBtn.textContent = `背景人物：${mon.showCrowd ? '顯示' : '隱藏'}`;
+});
 
+const $ = id => document.getElementById(id);
 const card = {
-  code: document.getElementById('c-code'), name: document.getElementById('c-name'), desc: document.getElementById('c-desc'),
-  k1: document.getElementById('c-k1'), v1: document.getElementById('c-v1'), k2: document.getElementById('c-k2'), v2: document.getElementById('c-v2'),
-  back: document.getElementById('btn-back'),
+  code: $('c-code'), name: $('c-name'), desc: $('c-desc'), back: $('btn-back'),
+  k: [$('c-k1'), $('c-k2'), $('c-k3')], v: [$('c-v1'), $('c-v2'), $('c-v3')],
 };
-const EXT_TEXT = { code: 'EXTERIOR', name: '建築外觀', desc: card.desc.textContent };
-
+const agentBox = $('agent-box'), actsWrap = $('acts-wrap'), actsEl = $('c-acts');
 let current = null;
 let totalPeople = 0;
 // portrait phones see a much narrower slice horizontally: back the camera off so the building fits
 function fitScale() { return camera.aspect < 1 ? Math.min(2.4, 0.95 / camera.aspect) : 1; }
-const actsWrap = document.getElementById('acts-wrap'), actsEl = document.getElementById('c-acts');
-const v3 = document.getElementById('c-v3');
-function renderActs(list) {
-  actsEl.replaceChildren(...list.map(([a, n]) => {
-    const li = document.createElement('li');
-    const s1 = document.createElement('span'); s1.textContent = a;
-    const s2 = document.createElement('span'); s2.textContent = `${n} 人`;
-    li.append(s1, s2); return li;
+
+function setStats(pairs) { pairs.forEach(([k, v], i) => { card.k[i].textContent = k; card.v[i].textContent = v; }); }
+function stats(list) {
+  setStats([['工作中', String(list.filter(a => a.state === 'working').length)],
+    ['需要處理', String(list.filter(a => a.state === 'waiting' || a.state === 'error').length)],
+    ['Tokens', fmtTok(list.reduce((s, a) => s + a.tokens, 0))]]);
+}
+function renderList(cap, list, withFloor) {
+  $('acts-cap').textContent = cap;
+  actsEl.replaceChildren(...list.map(a => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'row';
+    const t = document.createElement('span'); t.textContent = (a.parent ? '↳ ' : '') + a.title;
+    const r = document.createElement('span'); r.textContent = (withFloor ? (byId[floorOf(a)]?.code ?? '') + '・' : '') + ST[a.state].label;
+    b.append(dot(a.state), t, r);
+    b.addEventListener('click', () => selectAgent(a.id));
+    li.append(b); return li;
   }));
   actsWrap.hidden = list.length === 0;
 }
+function renderTitle() {
+  const n = mon.agents.filter(a => a.state !== 'offline').length;
+  const time = new Date(mon.updated).toLocaleTimeString('zh-TW', { hour12: false });
+  const [st, text] = mon.mode === 'live' ? ['working', `即時・${n} 個 AI 上線・${time} 更新`]
+    : mon.mode === 'lost' ? ['error', `和監看程式的連線中斷，顯示 ${time} 的資料`]
+    : ['waiting', '示範資料・在電腦執行 ai_monitor.py 可看真實狀態'];
+  $('status').firstElementChild.className = `dot st-${st}`;
+  $('status-text').textContent = text;
+  $('legend').replaceChildren(...Object.keys(ST).map(k => {
+    const s = document.createElement('span'), b = document.createElement('b');
+    b.textContent = mon.agents.filter(a => a.state === k).length;
+    s.append(dot(k), document.createTextNode(ST[k].label), b); return s;
+  }));
+}
+function renderLift() {
+  for (const b of floorsEl.children) {
+    const f = byId[b.dataset.id], teams = mon.floorTeam[f.id] || [], list = floorAgents(f.id), w = mon.worst[f.id];
+    b.querySelector('.tm').textContent = teams.length ? teams.map(t => t.name).join('、') : f.name;
+    const ds = b.querySelector('.ds'); ds.replaceChildren();
+    if (w) ds.append(dot(w), document.createTextNode(String(list.filter(a => a.state !== 'offline').length)));
+    b.classList.toggle('alert', w === 'error' || w === 'waiting');
+    b.title = `${f.code} ${teams.length ? teams.map(t => t.name).join('、') : f.name}` + (w ? `・${list.length} 個 AI` : '');
+  }
+}
+function renderCard() {
+  let a = mon.sel && mon.byId.get(mon.sel);
+  if (mon.sel && !a) { mon.sel = null; a = null; }
+  agentBox.hidden = !a; card.desc.hidden = !!a;
+  if (a) {
+    const f = byId[floorOf(a)];
+    card.code.textContent = `${f?.code ?? ''} · ${a.teamName}`;
+    card.name.textContent = (a.parent ? '子代理・' : '') + a.title;
+    $('a-state').replaceChildren(dot(a.state), document.createTextNode(ST[a.state].label + (a.state === 'offline' ? `（${fmtAgo(a.last)}）` : '')));
+    $('a-doing').textContent = a.doing || '—';
+    $('a-task').textContent = a.task || '—';
+    $('a-meta').textContent = [a.kind !== 'session' ? a.kind : '', a.model, '最後活動 ' + fmtAgo(a.last)].filter(Boolean).join(' · ');
+    setStats([['Tokens', fmtTok(a.tokens)], ['費用', a.cost != null ? '$' + a.cost.toFixed(2) : '—'], ['工作時間', fmtDur(a.active)]]);
+    actsWrap.hidden = true;
+    card.back.hidden = false; card.back.textContent = '回到樓層';
+    return;
+  }
+  if (!current) {
+    const all = mon.agents, ns = all.filter(x => !x.parent).length, nsub = all.length - ns;
+    card.code.textContent = mon.mode === 'live' ? 'LIVE · CLAUDE CODE' : mon.mode === 'lost' ? 'OFFLINE · 最後資料' : 'DEMO · 示範資料';
+    card.name.textContent = 'AI 工作總覽';
+    card.desc.textContent = all.length
+      ? `${ns} 個工作階段${nsub ? `、${nsub} 個子代理` : ''}，分布在 ${Object.keys(mon.floorTeam).length} 個樓層。每位穿彩色上衣的員工就是一個 AI，頭上的燈號是它的狀態。`
+      : '目前沒有 AI 工作階段。在 Claude Code 開始工作後，員工就會出現在大樓裡。';
+    stats(all);
+    const list = all.filter(x => x.state !== 'offline').sort((x, y) => RANK[y.state] - RANK[x.state] || y.last - x.last).slice(0, 12);
+    renderList(list.some(x => RANK[x.state] >= 3) ? '需要注意' : '正在進行', list, true);
+    card.back.hidden = true;
+    return;
+  }
+  const f = byId[current], teams = mon.floorTeam[current] || [], list = floorAgents(current);
+  card.code.textContent = `${f.code} · ${f.name}`;
+  card.name.textContent = teams.length ? teams.map(t => t.name).join('、') : f.name;
+  card.desc.textContent = teams.length
+    ? `${list.filter(x => !x.parent).length} 個工作階段・最後活動 ${fmtAgo(Math.max(...list.map(x => x.last)))}。點員工或下面的清單看細節。`
+    : `${f.desc} 這層目前沒有 AI 團隊進駐。`;
+  stats(list);
+  renderList('這層的 AI', list, false);
+  card.back.hidden = false; card.back.textContent = '回到外觀';
+}
+function renderAll() { renderTitle(); renderLift(); renderCard(); }
+
 function go(id) {
   const hash = id ? '#' + id.toLowerCase() : '';
   if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
@@ -498,35 +865,25 @@ addEventListener('hashchange', applyHash);
 
 function setFloor(id, instant = false) {
   current = id;
+  const sa = mon.sel && mon.byId.get(mon.sel);
+  if (sa && floorOf(sa) !== id) mon.sel = null;
   for (const b of floorsEl.children) b.setAttribute('aria-pressed', String(b.dataset.id === id));
-  document.getElementById('btn-ext').setAttribute('aria-pressed', String(!id));
+  $('btn-ext').setAttribute('aria-pressed', String(!id));
   // isolate: only the chosen floor stays; exterior shows everything
   for (const f of FLOORS) if (groups[f.id]) groups[f.id].visible = !id || f.id === id;
   if (groups.Site) groups.Site.visible = !id;
   for (const m of glassMats) m.opacity = id ? 0.1 : 0.28;
   scene.fog.near = (id ? 400 : 160) * fitScale(); scene.fog.far = 420 * fitScale();
   hl.visible = false;
+  renderCard();
   if (!id) {
     plinth.visible = false;
-    card.code.textContent = EXT_TEXT.code; card.name.textContent = EXT_TEXT.name; card.desc.textContent = EXT_TEXT.desc;
-    card.k1.textContent = '建築高度'; card.v1.textContent = '35.0 m'; card.k2.textContent = '樓層數'; card.v2.textContent = '8F + RF';
-    v3.textContent = totalPeople ? `${totalPeople} 人` : '—';
-    const all = {}; for (const f of FLOORS) for (const [a, n] of f.acts || []) all[a] = (all[a] || 0) + n;
-    renderActs(Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 5));
-    card.back.hidden = true;
     controls.minDistance = 18; controls.maxDistance = 320;
     const home = HOME.target.clone().add(HOME.pos.clone().sub(HOME.target).multiplyScalar(fitScale()));
     flyTo(home, HOME.target, instant);
     return;
   }
   const f = byId[id];
-  card.code.textContent = `${f.code} · EL +${f.el.toFixed(2)} m`;
-  card.name.textContent = f.name; card.desc.textContent = f.desc;
-  card.k1.textContent = '樓層標高'; card.v1.textContent = `+${f.el.toFixed(2)} m`;
-  card.k2.textContent = '室內面積'; card.v2.textContent = `${f.area} m²`;
-  v3.textContent = `${f.count ?? 0} 人`;
-  renderActs(f.acts || []);
-  card.back.hidden = false;
   controls.minDistance = 3; controls.maxDistance = 140;
   const [x0, y0, x1, y1] = f.rect;
   // Blender (x, y, z) -> three (x, z, -y)
@@ -537,6 +894,17 @@ function setFloor(id, instant = false) {
   const d = (Math.max(x1 - x0, y1 - y0) * 0.7 + 4) * fitScale();
   const pos = tgt.clone().add(new THREE.Vector3(0.5 * d, 0.78 * d, 0.72 * d));
   flyTo(pos, tgt, instant);
+}
+function selectAgent(id) {
+  const a = id && mon.byId.get(id);
+  if (!a) { mon.sel = null; if (current) setFloor(current); else renderCard(); return; }
+  mon.sel = id;
+  const fid = floorOf(a);
+  if (fid !== current) go(fid); else renderCard();
+  if (a.seat == null) return;
+  const tgt = new THREE.Vector3().setFromMatrixPosition(people.list[a.seat].base).add(new THREE.Vector3(0, 1, 0));
+  const d = 10 * fitScale();
+  flyTo(tgt.clone().add(new THREE.Vector3(0.55 * d, 0.62 * d, 0.6 * d)), tgt);
 }
 
 // ---------- camera tween
@@ -595,16 +963,19 @@ renderer.domElement.addEventListener('pointermove', (e) => {
     tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
     tip.style.top = (e.clientY + 16) + 'px';
   };
-  if (person) {
-    const f = byId[person.f];
-    tip.innerHTML = `<span class="who">${f.code} 員工</span>`;
-    tip.append(document.createTextNode(person.act));
+  const a = person?.agent;
+  if (a) {
+    const who = document.createElement('span'); who.className = 'who'; who.textContent = a.title;
+    tip.replaceChildren(dot(a.state), document.createTextNode(' '), who,
+      document.createTextNode(ST[a.state].label + (a.doing ? '：' + a.doing.slice(0, 60) : '')));
     place();
     if (person.f !== current) showHighlight(person.f); else hl.visible = false;
-    renderer.domElement.style.cursor = person.f !== current ? 'pointer' : '';
+    renderer.domElement.style.cursor = 'pointer';
   } else if (id && id !== current) {
-    const f = byId[id];
-    tip.innerHTML = `<b>${f.code}</b>${f.name}・${f.count ?? 0} 人・點擊進入`;
+    const f = byId[id], teams = mon.floorTeam[id] || [], n = floorAgents(id).length;
+    const b = document.createElement('b'); b.textContent = f.code;
+    tip.replaceChildren(b, document.createTextNode(
+      `${teams.length ? teams.map(t => t.name).join('、') : f.name}・${n ? n + ' 個 AI' : '沒有 AI'}・點擊進入`));
     place();
     showHighlight(id);
     renderer.domElement.style.cursor = 'pointer';
@@ -618,8 +989,10 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
   if (moved > 6) return;
   const { floor, person } = pick(e);
+  tip.hidden = true;
+  if (person?.agent) { selectAgent(person.agent.id); return; }
   const id = person ? person.f : floor;
-  if (id && id !== current) { tip.hidden = true; go(id); }
+  if (id && id !== current) { mon.sel = null; go(id); }
 });
 controls.addEventListener('start', () => { tween = null; });
 
@@ -642,6 +1015,7 @@ renderer.setAnimationLoop(() => {
   stepTween(dt);
   controls.update();
   updatePeople(reduceMotion ? 0 : clock.elapsedTime);
+  updateMonitor(clock.elapsedTime);
   composer.render();
 });
 </script>
