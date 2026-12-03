@@ -287,9 +287,10 @@ def vanity(K, P, f):
     K.cyl(W/2, 0.06, 0.85, 0.02, 0.3, P["chrome"], seg=16)
     K.cyl(W/2, 0.06, 1.13, 0.01, 0.13, P["chrome"], seg=12, axis="v")
     mw = min(W * 0.9, 0.8)
-    K.box(W/2 - mw/2 - 0.01, 0.0, 1.04, W/2 + mw/2 + 0.01, 0.012, 1.86, P["led_bath"], bev=0)
-    K.box(W/2 - mw/2, 0.012, 1.05, W/2 + mw/2, 0.03, 1.85, P["mirror"], bev=0.004)
-    K.light("area", W/2, 0.06, 1.45, power=14, size=(mw, 0.6), k=3500, face=True, group="bath")
+    if not win_over(f, getattr(K, "u0", 0.0), getattr(K, "u0", 0.0) + W, 1.86):   # window behind: daylight, no mirror
+        K.box(W/2 - mw/2 - 0.01, 0.0, 1.04, W/2 + mw/2 + 0.01, 0.012, 1.86, P["led_bath"], bev=0)
+        K.box(W/2 - mw/2, 0.012, 1.05, W/2 + mw/2, 0.03, 1.85, P["mirror"], bev=0.004)
+        K.light("area", W/2, 0.06, 1.45, power=14, size=(mw, 0.6), k=3500, face=True, group="bath")
     vase(K, P, W * 0.12, D * 0.5, 0.85, h=0.14, r=0.035, mat="charcoal")
 
 def shower(K, P, f):
@@ -321,6 +322,16 @@ def task_chair(K, P, f):
         u = cu + s * 0.27
         K.box(u - 0.015, cv - 0.06, 0.45, u + 0.015, cv - 0.02, 0.66, P["charcoal"], bev=0.006)
         K.box(u - 0.035, cv - 0.15, 0.66, u + 0.035, cv + 0.12, 0.69, P["rubber"], bev=0.012, seg=3)
+
+def win_over(f, u0, u1, below):
+    """Any window behind f overlapping local u-range [u0, u1] whose sill is below `below` (m above the floor)."""
+    return any(a < u1 and b > u0 and sill < below for a, b, sill, head in f.get("_windows", []))
+
+def laptop(K, P, cu, v, z):
+    K.box(cu - 0.17, v - 0.12, z, cu + 0.17, v + 0.11, z + 0.015, P["metal_dark"], bev=0.004)
+    K.hexa([(cu - 0.17, v - 0.12, z + 0.015), (cu + 0.17, v - 0.12, z + 0.015), (cu + 0.17, v - 0.11, z + 0.015), (cu - 0.17, v - 0.11, z + 0.015),
+            (cu - 0.17, v - 0.17, z + 0.23), (cu + 0.17, v - 0.17, z + 0.23), (cu + 0.17, v - 0.16, z + 0.23), (cu - 0.17, v - 0.16, z + 0.23)],
+           P["metal_dark"], bev=0.002)
 
 def monitor(K, P, cu, v, z):
     K.box(cu - 0.12, v - 0.08, z, cu + 0.12, v + 0.08, z + 0.012, P["metal_dark"], bev=0.004)
@@ -423,6 +434,279 @@ def terrace_chair(K, P, f):
         K.box(cu - s + 0.05, cv - s + 0.02 + i * 0.1, 0.3, cu + s - 0.05, cv - s + 0.09 + i * 0.1, 0.33, P["deck"], bev=0.004)
     K.box(cu - s + 0.06, cv - s + 0.04, 0.33, cu + s - 0.06, cv + s - 0.02, 0.42, P["linen"], bev=0.035, seg=4)
 
+# ------------------------------------------------------------------ lobby (Phase 4)
+def reception_desk(K, P, f):
+    """Boutique reception counter: stone front, walnut guest ledge, backlit plinth, staff worktop behind (v = 0 = staff side)."""
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0.0, 0.0, 0.0, W, D, 0.08, P["black"], bev=0.002)
+    K.box(0.02, 0.18, 0.08, W - 0.02, D - 0.02, h - 0.06, P["marble"], bev=0.004)
+    K.box(0.0, D - 0.26, h - 0.06, W, D, h, P["walnut"], bev=0.006)
+    K.box(0.02, 0.0, 0.72, W - 0.02, D - 0.26, 0.76, P["oak"], bev=0.004)
+    K.box(0.02, 0.0, 0.08, 0.06, D - 0.26, 0.72, P["walnut"]); K.box(W - 0.06, 0.0, 0.08, W - 0.02, D - 0.26, 0.72, P["walnut"])
+    K.box(0.06, D - 0.03, 0.085, W - 0.06, D - 0.015, 0.1, P["led_res"], bev=0)
+    K.light("area", W/2, D - 0.03, 0.09, power=10, size=(W - 0.15, 0.03), k=3000, down=True, group="cove")
+    for cu in (W * 0.3, W * 0.7): monitor(K, P, cu, 0.2, 0.76)
+    K.box(W * 0.45, D - 0.2, h, W * 0.55, D - 0.06, h + 0.012, P["brass"], bev=0.003)
+    vase(K, P, W - 0.25, D - 0.13, h, h=0.32, r=0.07, mat="ceramic")
+
+def checkin_kiosk(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(W/2 - 0.18, D/2 - 0.12, 0, W/2 + 0.18, D/2 + 0.12, 0.02, P["metal_dark"], bev=0.004)
+    K.box(W/2 - 0.06, D/2 - 0.05, 0.02, W/2 + 0.06, D/2 + 0.05, 0.95, P["metal_dark"], bev=0.006)
+    K.box(W/2 - 0.2, D/2 - 0.025, 0.95, W/2 + 0.2, D/2 + 0.025, h, P["black"], bev=0.006)
+    K.box(W/2 - 0.18, D/2 + 0.025, 1.0, W/2 + 0.18, D/2 + 0.027, h - 0.05, P["screen_on"], bev=0)
+
+def service_counter(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0, 0, 0, W, D, 0.08, P["black"])
+    K.box(0, 0, 0.08, W, D - 0.03, h - 0.04, P["walnut"], bev=0.004)
+    for i in range(1, 4): groove_u(K, P, i * W / 4, D - 0.03, 0.1, h - 0.06)
+    K.box(0, 0, h - 0.04, W, D, h, P["marble"], bev=0.004)
+    for cu in (W * 0.3, W * 0.7):
+        (laptop if win_over(f, 0, W, 2.0) else monitor)(K, P, cu, 0.25 if not win_over(f, 0, W, 2.0) else 0.35, h)
+    K.box(W * 0.45, D - 0.3, h, W * 0.6, D - 0.08, h + 0.01, P["paper"], bev=0.002)
+
+# ------------------------------------------------------------------ recreation (Phase 4)
+def billiard_table(K, P, f):
+    """Pool table filling the blueprint rect; cue clearance is a blueprint check. Pendant hangs from the ceiling."""
+    W, D, h = K.W, K.D, f["h"]
+    r = 0.11
+    for u in (0.18, W - 0.18):
+        for v in (0.16, D - 0.16): K.box(u - 0.07, v - 0.07, 0, u + 0.07, v + 0.07, h - 0.17, P["walnut"], bev=0.01)
+    K.box(0.06, 0.06, h - 0.2, W - 0.06, D - 0.06, h - 0.06, P["walnut"], bev=0.01)
+    K.box(r, r, h - 0.07, W - r, D - r, h - 0.045, P["felt"], bev=0.002)
+    K.box(0, 0, h - 0.07, W, r, h, P["walnut"], bev=0.012); K.box(0, D - r, h - 0.07, W, D, h, P["walnut"], bev=0.012)
+    K.box(0, r, h - 0.07, r, D - r, h, P["walnut"], bev=0.012); K.box(W - r, r, h - 0.07, W, D - r, h, P["walnut"], bev=0.012)
+    for (u, v) in ((r, r), (W/2, r * 0.75), (W - r, r), (r, D - r), (W/2, D - r * 0.75), (W - r, D - r)):
+        K.cyl(u, v, h - 0.072, 0.055, 0.075, P["black"], seg=20)
+    cols = ["paint_white", "terracotta", "sage", "charcoal", "brass", "linen_dark", "leather"]
+    for i in range(7):
+        row = int((math.sqrt(8 * i + 1) - 1) / 2); k = i - row * (row + 1) // 2
+        K.cyl(W * 0.72 + row * 0.05, D/2 + (k - row / 2) * 0.058, h - 0.045, 0.028, 0.056, P[cols[i]], seg=16)
+    K.cyl(W * 0.25, D/2, h - 0.045, 0.028, 0.056, P["paint_white"], seg=16)
+    K.box(W * 0.1, D * 0.22, h + 0.002, W * 0.85, D * 0.235, h + 0.016, P["oak"], bev=0.004)
+    hz = f.get("_ceiling", 3.6)
+    K.box(W * 0.15, D/2 - 0.04, h + 0.9, W * 0.85, D/2 + 0.04, h + 0.95, P["metal_dark"], bev=0.004)
+    for u in (W * 0.15 + 0.05, W * 0.85 - 0.05): K.cyl(u, D/2, h + 0.95, 0.002, hz - h - 0.95, P["steel"], seg=6)
+    for u in (W * 0.25, W * 0.5, W * 0.75):
+        K.cyl(u, D/2, h + 0.72, 0.17, 0.18, P["metal_dark"], seg=32, r2=0.06)
+        K.cyl(u, D/2, h + 0.715, 0.15, 0.006, P["led_res"], seg=32)
+        K.light("spot", u, D/2, h + 0.7, power=25, k=3000, size=1.4, group="pendant")
+
+def coffee_counter(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0, 0, 0.1, W, D - 0.02, h - 0.03, P["walnut"], bev=0.003)
+    K.box(0, 0, 0, W, D - 0.07, 0.1, P["black"])
+    for i in range(1, 5): groove_u(K, P, i * W / 5, D - 0.02, 0.12, h - 0.05)
+    K.box(0, 0, h - 0.03, W, D, h, P["marble"], bev=0.003)
+    K.box(0.2, 0.05, h, 0.75, 0.48, h + 0.45, P["steel"], bev=0.02, seg=3)
+    K.box(0.25, 0.42, h + 0.18, 0.7, 0.5, h + 0.22, P["chrome"], bev=0.005)
+    K.cyl(0.95, 0.25, h, 0.09, 0.32, P["black"], seg=24)
+    K.cyl(0.95, 0.25, h + 0.32, 0.07, 0.12, P["glass_tint"], seg=24, r2=0.05)
+    K.box(W - 0.75, 0.05, h, W - 0.35, 0.4, h + 0.5, P["paint_white"], bev=0.01)
+    K.box(W - 0.7, 0.38, h + 0.12, W - 0.4, 0.41, h + 0.3, P["black"], bev=0.004)
+    for i in range(6): K.cyl(1.25 + i * 0.1, 0.3, h, 0.04, 0.09, P["ceramic"], seg=20)
+    K.box(1.95, 0.08, h, 2.25, 0.35, h + 0.008, P["walnut"], bev=0.003)
+    K.box(0.1, 0, 1.55, W - 0.1, 0.25, 1.59, P["oak"], bev=0.004)
+    K.box(0.15, 0.17, 1.545, W - 0.15, 0.2, 1.55, P["led_res"], bev=0)
+    K.light("area", W/2, 0.18, 1.54, power=12, size=(W - 0.3, 0.03), k=3000, down=True, group="kitchen")
+    for i in range(5): vase(K, P, 0.4 + i * 0.5, 0.12, 1.59, h=0.18, r=0.05, mat=["ceramic", "terracotta", "charcoal"][i % 3])
+
+def tv_unit(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0, 0.02, 0.18, W, D, h - 0.05, P["oak"], bev=0.004)
+    K.box(0.05, 0.05, 0.17, W - 0.05, 0.08, 0.18, P["led_res"], bev=0)
+    for i in (1, 2): groove_u(K, P, i * W / 3, D, 0.19, h - 0.06)
+    tw = min(0.98, W/2 - 0.02); z0 = 1.0
+    if win_over(f, 0, W, 0.3):                         # glazing behind: TV stands on the console, top under 1.45 m
+        z0 = h + 0.06; tw = min(tw, (1.45 - z0) / 1.15)
+        K.box(W/2 - 0.15, 0.08, h - 0.05, W/2 + 0.15, 0.24, h - 0.04 + 0.012, P["metal_dark"], bev=0.004)
+        K.box(W/2 - 0.03, 0.12, h - 0.04, W/2 + 0.03, 0.15, z0 + 0.1, P["metal_dark"], bev=0.004)
+        K.box(W/2 - tw, 0.15, z0, W/2 + tw, 0.19, z0 + tw * 1.15, P["black"], bev=0.004)
+        K.box(W/2 - tw + 0.01, 0.1895, z0 + 0.01, W/2 + tw - 0.01, 0.191, z0 + tw * 1.15 - 0.01, P["screen_off"], bev=0)
+    else:
+        K.box(W/2 - tw, 0.0, z0, W/2 + tw, 0.04, z0 + tw * 1.15, P["black"], bev=0.004)
+        K.box(W/2 - tw + 0.01, 0.0395, z0 + 0.01, W/2 + tw - 0.01, 0.041, z0 + tw * 1.15 - 0.01, P["screen_off"], bev=0)
+    K.box(W * 0.2, D * 0.25, h - 0.05, W * 0.2 + 0.3, D * 0.25 + 0.2, h + 0.03, P["paint_white"], bev=0.01)
+    for du in (0.0, 0.18): K.box(W * 0.65 + du, D * 0.35, h - 0.05, W * 0.65 + du + 0.15, D * 0.35 + 0.1, h - 0.01, P["charcoal"], bev=0.015, seg=3)
+
+def arcade(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0.03, 0.03, 0, W - 0.03, D - 0.05, 0.9, P["charcoal"], bev=0.01)
+    K.hexa([(0.03, 0.03, 0.9), (W - 0.03, 0.03, 0.9), (W - 0.03, D - 0.05, 0.9), (0.03, D - 0.05, 0.9),
+            (0.03, 0.03, h - 0.25), (W - 0.03, 0.03, h - 0.25), (W - 0.03, D * 0.45, h - 0.25), (0.03, D * 0.45, h - 0.25)],
+           P["charcoal"], bev=0.008)
+    K.box(0.03, 0.03, h - 0.25, W - 0.03, D * 0.45, h, P["charcoal"], bev=0.008)
+    K.box(0.06, D * 0.45, h - 0.22, W - 0.06, D * 0.452, h - 0.03, P["led_office"], bev=0)
+    K.hexa([(0.06, D - 0.06, 0.95), (W - 0.06, D - 0.06, 0.95), (W - 0.06, D - 0.058, 0.95), (0.06, D - 0.058, 0.95),
+            (0.06, D * 0.47, h - 0.3), (W - 0.06, D * 0.47, h - 0.3), (W - 0.06, D * 0.472, h - 0.3), (0.06, D * 0.472, h - 0.3)],
+           P["screen_on"], bev=0)
+    K.box(0.02, D - 0.24, 0.85, W - 0.02, D - 0.01, 0.92, P["black"], bev=0.008)
+    for u in (0.18, W - 0.22):
+        K.cyl(u, D - 0.12, 0.92, 0.008, 0.06, P["chrome"], seg=8); K.cyl(u, D - 0.12, 0.98, 0.022, 0.03, P["terracotta"], seg=16)
+        for k in range(3): K.cyl(u + 0.07 + k * 0.035 - (0.2 if u > W/2 else 0), D - 0.14, 0.92, 0.014, 0.012, P["brass"], seg=12)
+
+def bistro_table(K, P, f):
+    W, D, h = K.W, K.D, f["h"]; cu, cv = W/2, D/2
+    K.cyl(cu, cv, 0, 0.2, 0.02, P["metal_dark"], seg=32)
+    K.cyl(cu, cv, 0.02, 0.025, h - 0.05, P["metal_dark"], seg=16)
+    K.cyl(cu, cv, h - 0.03, min(W, D) * 0.3, 0.03, P["marble"], seg=40)
+    for (du, dv) in ((-1, -1), (1, 1)):
+        su, sv = cu + du * (W/2 - 0.14), cv + dv * (D/2 - 0.14)
+        K.cyl(su, sv, 0, 0.12, 0.015, P["metal_dark"], seg=24); K.cyl(su, sv, 0.015, 0.018, 0.43, P["metal_dark"], seg=12)
+        K.cyl(su, sv, 0.44, 0.12, 0.04, P["leather"], seg=28)
+    K.cyl(cu - 0.05, cv, h, 0.04, 0.09, P["ceramic"], seg=20); K.cyl(cu + 0.08, cv + 0.05, h, 0.08, 0.012, P["ceramic"], seg=24)
+
+def treadmill(K, P, f):
+    """Running direction along the long side; console at the end nearest the back wall (v = 0)."""
+    W, D, h = K.W, K.D, f["h"]
+    if W > D:
+        K.box(0.15, 0.08, 0, W - 0.05, D - 0.08, 0.2, P["charcoal"], bev=0.02, seg=3)
+        K.box(0.25, 0.14, 0.2, W - 0.12, D - 0.14, 0.215, P["rubber"], bev=0.004)
+        for v in (0.1, D - 0.12): K.box(0.05, v - 0.02, 0, 0.12, v + 0.02, 1.15, P["metal_dark"], bev=0.006)
+        K.box(0.0, 0.08, 1.1, 0.2, D - 0.08, h - 0.02, P["black"], bev=0.01); K.box(0.2, 0.2, 1.15, 0.201, D - 0.2, h - 0.08, P["screen_on"], bev=0)
+        return
+    K.box(0.08, 0.15, 0, W - 0.08, D - 0.05, 0.2, P["charcoal"], bev=0.02, seg=3)
+    K.box(0.14, 0.25, 0.2, W - 0.14, D - 0.12, 0.215, P["rubber"], bev=0.004)
+    for u in (0.1, W - 0.12): K.box(u - 0.02, 0.05, 0, u + 0.02, 0.12, 1.15, P["metal_dark"], bev=0.006)
+    for u in (0.1, W - 0.12): K.box(u - 0.02, 0.12, 0.95, u + 0.02, 0.55, 1.0, P["metal_dark"], bev=0.006)
+    K.box(0.08, 0.0, 1.1, W - 0.08, 0.2, h - 0.02, P["black"], bev=0.01)
+    K.box(0.18, 0.2, 1.15, W - 0.18, 0.201, h - 0.08, P["screen_on"], bev=0)
+
+def spin_bike(K, P, f):
+    W, D, h = K.W, K.D, f["h"]; cu = W/2
+    if W > D:   # draw along v regardless: use the longer side for the bike length
+        pass
+    L = max(W, D)
+    for v in (0.12, D - 0.12): K.box(cu - 0.24, v - 0.04, 0, cu + 0.24, v + 0.04, 0.05, P["metal_dark"], bev=0.008)
+    K.cyl(cu - 0.025, D * 0.28, 0.32, 0.24, 0.05, P["chrome"], seg=40, axis="u")
+    K.box(cu - 0.03, D * 0.15, 0.05, cu + 0.03, D * 0.85, 0.11, P["charcoal"], bev=0.01)
+    K.hexa([(cu - 0.03, D * 0.6, 0.05), (cu + 0.03, D * 0.6, 0.05), (cu + 0.03, D * 0.66, 0.05), (cu - 0.03, D * 0.66, 0.05),
+            (cu - 0.03, D * 0.66, 0.85), (cu + 0.03, D * 0.66, 0.85), (cu + 0.03, D * 0.72, 0.85), (cu - 0.03, D * 0.72, 0.85)], P["charcoal"], bev=0.01)
+    K.box(cu - 0.1, D * 0.6, 0.85, cu + 0.1, D * 0.86, 0.92, P["black"], bev=0.03, seg=3)
+    K.hexa([(cu - 0.03, D * 0.26, 0.3), (cu + 0.03, D * 0.26, 0.3), (cu + 0.03, D * 0.32, 0.3), (cu - 0.03, D * 0.32, 0.3),
+            (cu - 0.03, D * 0.14, 0.98), (cu + 0.03, D * 0.14, 0.98), (cu + 0.03, D * 0.2, 0.98), (cu - 0.03, D * 0.2, 0.98)], P["charcoal"], bev=0.01)
+    K.box(cu - 0.22, D * 0.06, 0.98, cu + 0.22, D * 0.2, h - 0.02, P["rubber"], bev=0.02, seg=3)
+    K.box(cu - 0.07, D * 0.11, h - 0.04, cu + 0.07, D * 0.14, h, P["screen_on"], bev=0.004)
+    for s in (-1, 1): K.box(cu + s * 0.1 - 0.04, D * 0.4, 0.3 + s * 0.08, cu + s * 0.1 + 0.04, D * 0.48, 0.32 + s * 0.08, P["black"], bev=0.006)
+
+def dumbbell_rack(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    for u in (0.04, W - 0.08):
+        K.box(u, 0.05, 0, u + 0.04, D - 0.05, 0.04, P["metal_dark"], bev=0.004)
+        K.hexa([(u, D * 0.2, 0.04), (u + 0.04, D * 0.2, 0.04), (u + 0.04, D * 0.8, 0.04), (u, D * 0.8, 0.04),
+                (u, D * 0.35, h), (u + 0.04, D * 0.35, h), (u + 0.04, D * 0.65, h), (u, D * 0.65, h)], P["metal_dark"], bev=0.004)
+    n = max(3, int((W - 0.2) / 0.24))
+    for tier, (z, v) in enumerate(((0.42, D * 0.6), (0.78, D * 0.42))):
+        K.box(0.08, v - 0.08, z - 0.03, W - 0.08, v + 0.08, z, P["metal_dark"], bev=0.004)
+        for i in range(n):
+            u = 0.2 + i * (W - 0.4) / max(1, n - 1); r = max(0.035, 0.07 - 0.004 * i - tier * 0.012)
+            for sgn in (-1, 1): K.cyl(u + sgn * 0.06 - 0.02, v, z + r, r, 0.04, P["black"], seg=20, axis="u")
+            K.cyl(u - 0.06, v, z + r, 0.014, 0.12, P["chrome"], seg=10, axis="u")
+
+def weight_bench(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    for u in (0.1, W - 0.1): K.box(u - 0.03, 0.02, 0, u + 0.03, D - 0.02, 0.04, P["metal_dark"], bev=0.004)
+    for u in (0.15, W - 0.15): K.box(u - 0.025, D/2 - 0.025, 0.04, u + 0.025, D/2 + 0.025, h - 0.08, P["metal_dark"], bev=0.004)
+    K.box(0.02, 0.06, h - 0.08, W - 0.02, D - 0.06, h - 0.06, P["metal_dark"], bev=0.004)
+    K.box(0.0, 0.04, h - 0.06, W, D - 0.04, h, P["black"], bev=0.025, seg=3)
+
+def bookshelf(K, P, f):
+    W, D, h = K.W, K.D, f["h"]; t = 0.025
+    K.box(0, 0, 0, t, D, h, P["oak"]); K.box(W - t, 0, 0, W, D, h, P["oak"]); K.box(t, 0, 0, W - t, 0.012, h, P["oak"])
+    n = 5
+    for i in range(n + 1):
+        z = min(h - t, i * (h - t) / n); K.box(t, 0, z, W - t, D, z + t, P["oak"], bev=0.002)
+    for i in range(n):
+        z = i * (h - t) / n + t
+        u = t + 0.02
+        while u < W - t - 0.3:
+            k = int(u * 37 + i * 11) % 5
+            if k == 4:
+                vase(K, P, u + 0.08, D * 0.5, z, h=0.18, r=0.05, mat="ceramic"); u += 0.22; continue
+            books(K, P, u, 0.03, z, n=3 + k % 3, w=0.22 + 0.03 * (k % 2)); u += 0.16 + 0.03 * k
+
+def side_table(K, P, f):
+    W, D, h = K.W, K.D, f["h"]; cu, cv = W/2, D/2; r = min(W, D) / 2 - 0.01
+    K.cyl(cu, cv, 0, r * 0.55, 0.02, P["brass"], seg=32); K.cyl(cu, cv, 0.02, 0.02, h - 0.04, P["brass"], seg=12)
+    K.cyl(cu, cv, h - 0.02, r, 0.02, P["walnut"], seg=40)
+    table_lamp(K, P, cu, cv, h, k=2700)
+
+def lockers(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0, 0, 0, W, D - 0.05, 0.1, P["black"])
+    n = max(2, int(W / 0.4))
+    for i in range(n):
+        u0, u1 = i * W / n + 0.004, (i + 1) * W / n - 0.004
+        sills = [sill for a, b, sill, head in f.get("_windows", []) if a < u1 + 0.3 and b > u0 - 0.3 and sill < h]
+        top = min([h] + [s - 0.05 for s in sills])     # under (and 0.3 m beside) a window: low locker, window stays clear
+        K.box(u0, 0, 0.1, u1, D - 0.012, top, P["sage"] if i % 2 else P["oak"], bev=0.003)
+        groove_z(K, P, 0.1 + (top - 0.1) / 2, D - 0.012, u0 + 0.01, u1 - 0.01)
+        for z in (0.1 + (top - 0.1) * 0.25, 0.1 + (top - 0.1) * 0.75):
+            K.box(u1 - 0.06, D - 0.012, z - 0.04, u1 - 0.045, D, z + 0.04, P["brass"], bev=0.002)
+
+# ------------------------------------------------------------------ roof garden (Phase 4)
+def water_feature(K, P, f):
+    W, D, h = K.W, K.D, f["h"]; e = 0.12
+    K.box(0, 0, 0, W, e, h, P["stone"], bev=0.01); K.box(0, D - e, 0, W, D, h, P["stone"], bev=0.01)
+    K.box(0, e, 0, e, D - e, h, P["stone"], bev=0.01); K.box(W - e, e, 0, W, D - e, h, P["stone"], bev=0.01)
+    K.box(e, e, 0, W - e, D - e, 0.05, P["black"], bev=0)
+    K.box(e, e, 0.05, W - e, D - e, h - 0.06, P["water"], bev=0)
+    K.box(W/2 - 0.25, D - e - 0.06, h - 0.03, W/2 + 0.25, D - e + 0.02, h - 0.01, P["steel"], bev=0.002)   # weir lip
+    for u in (W * 0.25, W * 0.75): K.light("point", u, D/2, 0.1, power=6, radius=0.04, k=3000, group="landscape")
+
+def bench(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    for u in (0.15, W - 0.35): K.box(u, 0.03, 0, u + 0.2, D - 0.03, h - 0.06, P["concrete"], bev=0.008)
+    n = 6
+    for i in range(n):
+        v0 = 0.01 + i * (D - 0.02) / n; K.box(0, v0 + 0.004, h - 0.06, W, v0 + (D - 0.02) / n - 0.004, h, P["deck"], bev=0.004)
+    K.box(0.4, 0.03, 0.02, W - 0.4, 0.05, 0.04, P["led_res"], bev=0)
+    K.light("area", W/2, 0.06, 0.03, power=4, size=(W - 0.8, 0.02), k=2700, down=True, group="landscape")
+
+def pavilion_roof(K, P, f):
+    """Pergola roof only (beams + louvres in the top 0.35 m); the four posts are separate PAVILION_POST items."""
+    W, D, h = K.W, K.D, f["h"]; z0 = h - 0.35
+    for v in (0.0, D - 0.12): K.box(0, v, z0, W, v + 0.12, h, P["metal_dark"], bev=0.006)
+    for u in (0.0, W - 0.12): K.box(u, 0, z0, u + 0.12, D, h, P["metal_dark"], bev=0.006)
+    n = int(W / 0.22)
+    for i in range(1, n):
+        u = i * W / n; K.box(u - 0.025, 0.12, z0 + 0.08, u + 0.025, D - 0.12, h - 0.02, P["deck"], bev=0.004)
+    K.box(W/2 - 0.3, D/2 - 0.3, z0 - 0.04, W/2 + 0.3, D/2 + 0.3, z0, P["metal_dark"], bev=0.01)
+    K.cyl(W/2, D/2, z0 - 0.045, 0.2, 0.005, P["led_res"], seg=32)
+    K.light("area", W/2, D/2, z0 - 0.05, power=40, size=(0.5, 0.5), k=2700, down=True, group="landscape")
+
+def pavilion_post(K, P, f):
+    W, D, h = K.W, K.D, f["h"]
+    K.box(0, 0, 0.06, W, D, h - 0.35, P["metal_dark"], bev=0.006)
+    K.box(0, 0, 0, W, D, 0.06, P["concrete"], bev=0.004)
+
+def outdoor_set(K, P, f):
+    """Outdoor sofa (teak frame, linen cushions) along the back + low table in front."""
+    W, D, h = K.W, K.D, f["h"]
+    sd = min(0.75, D * 0.62)
+    K.box(0, 0, 0, W, sd, 0.1, P["deck"], bev=0.006)
+    K.box(0, 0, 0.1, 0.08, sd, 0.6, P["deck"], bev=0.006); K.box(W - 0.08, 0, 0.1, W, sd, 0.6, P["deck"], bev=0.006)
+    K.box(0.08, 0, 0.1, W - 0.08, 0.1, h, P["deck"], bev=0.006)
+    n = 3; cw = (W - 0.16) / n
+    for i in range(n):
+        u0 = 0.08 + i * cw + 0.005; u1 = u0 + cw - 0.01
+        K.box(u0, 0.1, 0.1, u1, sd - 0.02, 0.26, P["linen"], bev=0.04, seg=4)
+        K.hexa([(u0, 0.1, 0.26), (u1, 0.1, 0.26), (u1, 0.28, 0.26), (u0, 0.28, 0.26),
+                (u0, 0.1, h - 0.04), (u1, 0.1, h - 0.04), (u1, 0.22, h - 0.04), (u0, 0.22, h - 0.04)], P["linen"], bev=0.05, seg=4)
+    tv0 = sd + 0.06
+    if D - tv0 > 0.2:
+        K.box(W * 0.3, tv0, 0.0, W * 0.7, D, 0.38, P["deck"], bev=0.006)
+        K.box(W * 0.3, tv0, 0.38, W * 0.7, D, 0.4, P["stone"], bev=0.004)
+        vase(K, P, W * 0.6, (tv0 + D) / 2, 0.4, h=0.2, r=0.06, mat="terracotta")
+
+def planter_box(K, P, f):
+    """Planter shell (fibre-stone) + soil; the plants are vegetation instances placed by the floor builder."""
+    W, D, h = K.W, K.D, f["h"]; t = 0.05
+    K.box(0, 0, 0, W, t, h, P["fiberstone"], bev=0.006); K.box(0, D - t, 0, W, D, h, P["fiberstone"], bev=0.006)
+    K.box(0, t, 0, t, D - t, h, P["fiberstone"], bev=0.006); K.box(W - t, t, 0, W, D - t, h, P["fiberstone"], bev=0.006)
+    K.box(t, t, 0, W - t, D - t, h - 0.06, P["soil"], bev=0)
+
 BUILDERS = {
     "BED_DOUBLE": bed_double, "NIGHTSTAND": nightstand, "WARDROBE": wardrobe, "HANGING_CLOSET": hanging_closet,
     "STORAGE_CABINET": storage_cabinet, "SHOE_CABINET": shoe_cabinet, "SOFA_MAIN": sofa_main, "SOFA_CHAISE": sofa_chaise,
@@ -431,4 +715,10 @@ BUILDERS = {
     "DESK": office_desk, "CHAIR": task_chair, "MEETING_TABLE": meeting_table, "DISPLAY": display, "SOFA": sofa_main,
     "COFFEE_TABLE": coffee_table_fallback, "HIGH_TABLE": high_table, "WHITEBOARD": whiteboard,
     "KITCHEN_COUNTER": kitchen_counter, "WC_FIXTURES": wc_fixtures, "PRINTER": printer, "TERRACE_SPOT": terrace_chair,
+    "RECEPTION_DESK": reception_desk, "CHECKIN_KIOSK": checkin_kiosk, "SERVICE_COUNTER": service_counter,
+    "BILLIARD_TABLE": billiard_table, "COFFEE_COUNTER": coffee_counter, "TV_UNIT": tv_unit, "ARCADE": arcade,
+    "BISTRO_TABLE": bistro_table, "TREADMILL": treadmill, "SPIN_BIKE": spin_bike, "DUMBBELL_RACK": dumbbell_rack,
+    "WEIGHT_BENCH": weight_bench, "BOOKSHELF": bookshelf, "SIDE_TABLE": side_table, "LOCKERS": lockers,
+    "WATER_FEATURE": water_feature, "BENCH": bench, "PAVILION_POSTS": pavilion_roof, "PAVILION_POST": pavilion_post,
+    "OUTDOOR_SET": outdoor_set, "PLANTER_BOX": planter_box,
 }

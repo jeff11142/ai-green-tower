@@ -66,3 +66,10 @@
 
 Phase 3 自建內容：家具（`scripts/golden_furniture.py`）、壁畫（程序化色塊，`build_golden_floor.py`）、門窗框、踢腳板、燈具、牆面漆材質，皆為本專案原創程式建模。
 替代紀錄：辦公層「虎尾蘭」「橡膠樹」沒有 CC0 模型，暫以 `IND_Variegated_Terracotta`、`IND_FloorPlant_Terracotta` 代替（見 `validation/golden_build_report.json` 的 substitutions）。
+
+## Phase 4 全棟精細建模資產（2026-12-03）
+
+- 新增使用 `vegetation_library.blend` 的 CC0 植栽（Poly Haven）：IND_MoneyTree_L／M、IND_Fern_Bowl、OUT_Tree_Burkea、OUT_Shrub_Lanceolate_b／d、OUT_Shrub_Searsia_d／e、OUT_Grass_large_a／b、OUT_Grass_tall_a／b、OUT_Grass_mid_a、OUT_Flower_Gazania_f／h、OUT_Flower_Periwinkle_01／03。
+- 新增 Poly Haven 模型使用：`modern_arm_chair_01`（大廳、閱讀區單椅）。均已在 `GoldenAssetManifest.json`。
+- 其餘 22 種家具、花台、涼亭、水景為本專案程序建模（`scripts/golden_furniture.py`），無外部授權。
+- 植栽替代品清單：`validation/golden_build_report.json` › substitutions（D-21）。未購買任何付費資產。

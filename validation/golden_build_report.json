@@ -1,9 +1,41 @@
 {
  "floors": [
+  "FL-LOBBY",
+  "FL-REC",
   "FL-OFF-P001",
-  "FL-RES-001"
+  "FL-RES-001",
+  "FL-ROOF"
  ],
  "furniture": {
+  "FL-LOBBY.RCP.DESK": "RECEPTION_DESK",
+  "FL-LOBBY.RCP.KIOSK1": "CHECKIN_KIOSK",
+  "FL-LOBBY.WAIT.SOFA": "SOFA",
+  "FL-LOBBY.WAIT.CHAIR1": "ARMCHAIR(modern_arm_chair_01)",
+  "FL-LOBBY.TMP.DESK1": "DESK",
+  "FL-LOBBY.TMP.DESK2": "DESK",
+  "FL-LOBBY.TMP.CHAIR1": "CHAIR",
+  "FL-LOBBY.TMP.CHAIR2": "CHAIR",
+  "FL-LOBBY.PRM.COUNTER": "SERVICE_COUNTER",
+  "FL-LOBBY.PRM.BENCH1": "SOFA",
+  "FL-LOBBY.PRM.SCREEN": "DISPLAY",
+  "FL-LOBBY.WC1.FIX": "WC_FIXTURES",
+  "FL-LOBBY.WC2.FIX": "WC_FIXTURES",
+  "FL-REC.BIL.TABLE": "BILLIARD_TABLE",
+  "FL-REC.CAFE.COUNTER": "COFFEE_COUNTER",
+  "FL-REC.LNG.SOFA": "SOFA",
+  "FL-REC.LNG.TV": "TV_UNIT",
+  "FL-REC.LNG.ARCADE1": "ARCADE",
+  "FL-REC.LNG.BISTRO1": "BISTRO_TABLE",
+  "FL-REC.GYM.TREAD": "TREADMILL",
+  "FL-REC.GYM.BIKE": "SPIN_BIKE",
+  "FL-REC.GYM.RACK": "DUMBBELL_RACK",
+  "FL-REC.GYM.BENCH": "WEIGHT_BENCH",
+  "FL-REC.READ.SHELF": "BOOKSHELF",
+  "FL-REC.READ.CHAIR1": "ARMCHAIR(modern_arm_chair_01)",
+  "FL-REC.READ.TABLE": "SIDE_TABLE",
+  "FL-REC.READ.CHAIR2": "ARMCHAIR(modern_arm_chair_01)",
+  "FL-REC.WC.FIX": "WC_FIXTURES",
+  "FL-REC.CHANGE.LOCKER": "LOCKERS",
   "FL-OFF-P001.DSK.N1": "DESK",
   "FL-OFF-P001.DSK.N1.CHAIR": "CHAIR",
   "FL-OFF-P001.DSK.S1": "DESK",
@@ -69,9 +101,34 @@
   "FL-RES-001.B.KIT.SINK": "SINK_COUNTER",
   "FL-RES-001.B.KIT.COOK": "COOKTOP_COUNTER",
   "FL-RES-001.A.TER.MARK": "TERRACE_SPOT",
-  "FL-RES-001.B.TER.MARK": "TERRACE_SPOT"
+  "FL-RES-001.B.TER.MARK": "TERRACE_SPOT",
+  "FL-ROOF.RF.PLANTER.W": "PLANTER_BOX",
+  "FL-ROOF.RF.POOL": "WATER_FEATURE",
+  "FL-ROOF.RF.PLANTER.E": "PLANTER_BOX",
+  "FL-ROOF.RF.BENCH1": "BENCH",
+  "FL-ROOF.RF.BENCH2": "BENCH",
+  "FL-ROOF.RF.PAV.POSTS": "PAVILION_POSTS",
+  "FL-ROOF.RF.PAV.SOFA": "OUTDOOR_SET",
+  "FL-ROOF.RF.BED.E1": "PLANTER_BOX",
+  "FL-ROOF.RF.BED.E2": "PLANTER_BOX",
+  "FL-ROOF.RF.PAV.POST0": "PAVILION_POST",
+  "FL-ROOF.RF.PAV.POST1": "PAVILION_POST",
+  "FL-ROOF.RF.PAV.POST2": "PAVILION_POST",
+  "FL-ROOF.RF.PAV.POST3": "PAVILION_POST"
  },
  "models": {
+  "FL-LOBBY.GF.WAIT.TABLE": "modern_coffee_table_01",
+  "FL-LOBBY.GF.WAIT.CHAIR1": "modern_arm_chair_01",
+  "FL-LOBBY.GF.PENDANT.-4.9_-2.3": "modern_ceiling_lamp_01",
+  "FL-LOBBY.GF.PENDANT.-4.1_-2.3": "modern_ceiling_lamp_01",
+  "FL-LOBBY.GF.PENDANT.-3.3_-2.3": "modern_ceiling_lamp_01",
+  "FL-LOBBY.GF.PENDANT.-7.3_-4.8": "modern_ceiling_lamp_01",
+  "FL-REC.GF.LNG.TABLE": "modern_coffee_table_01",
+  "FL-REC.GF.READ.CHAIR1": "modern_arm_chair_01",
+  "FL-REC.GF.READ.CHAIR2": "modern_arm_chair_01",
+  "FL-REC.GF.PENDANT.-7.6_-1.8": "modern_ceiling_lamp_01",
+  "FL-REC.GF.PENDANT.-6.1_-1.8": "modern_ceiling_lamp_01",
+  "FL-REC.GF.PENDANT.-2.2_-5.1": "modern_ceiling_lamp_01",
   "FL-OFF-P001.GF.LNG.TABLE": "modern_coffee_table_01",
   "FL-OFF-P001.GF.MEET.CHAIR.0": "dining_chair_02",
   "FL-OFF-P001.GF.MEET.CHAIR.1": "dining_chair_02",
@@ -86,10 +143,146 @@
  },
  "plants": [
   {
+   "id": "PLT.F1.1",
+   "floor": "FL-LOBBY",
+   "product": "IND_MoneyTree_L",
+   "scale": 0.91,
+   "kind": "pot",
+   "height": 2.18,
+   "species": "大型室內觀葉",
+   "footprint": [
+    0.882,
+    0.802
+   ],
+   "rect": [
+    -8.65,
+    -1.65,
+    -7.75,
+    -0.75
+   ]
+  },
+  {
+   "id": "PLT.F1.2",
+   "floor": "FL-LOBBY",
+   "product": "IND_MoneyTree_L",
+   "scale": 1.112,
+   "kind": "pot",
+   "height": 2.66,
+   "species": "琴葉榕",
+   "footprint": [
+    1.078,
+    0.98
+   ],
+   "rect": [
+    2.05,
+    -6.7,
+    3.15,
+    -5.6
+   ]
+  },
+  {
+   "id": "PLT.F1.3",
+   "floor": "FL-LOBBY",
+   "product": "IND_FloorPlant_Terracotta",
+   "scale": 1.568,
+   "kind": "pot",
+   "height": 2.1,
+   "species": "天堂鳥",
+   "footprint": [
+    0.917,
+    0.991
+   ],
+   "rect": [
+    -2.9,
+    -6.7,
+    -1.8,
+    -5.6
+   ]
+  },
+  {
+   "id": "PLT.F1.4",
+   "floor": "FL-LOBBY",
+   "product": "IND_MoneyTree_M",
+   "scale": 0.906,
+   "kind": "pot",
+   "height": 1.41,
+   "species": "橄欖樹",
+   "footprint": [
+    0.88,
+    0.882
+   ],
+   "rect": [
+    7.7,
+    -0.05,
+    8.6,
+    0.85
+   ]
+  },
+  {
+   "id": "PLT.F2.1",
+   "floor": "FL-REC",
+   "product": "IND_Anthurium_Pot",
+   "scale": 1.165,
+   "kind": "pot",
+   "height": 0.98,
+   "species": "龜背芋",
+   "footprint": [
+    0.882,
+    0.797
+   ],
+   "rect": [
+    -2.85,
+    -6.7,
+    -1.95,
+    -5.8
+   ]
+  },
+  {
+   "id": "PLT.F2.2",
+   "floor": "FL-REC",
+   "product": "IND_MoneyTree_S",
+   "scale": 0.981,
+   "kind": "pot",
+   "height": 1.56,
+   "species": "棕櫚",
+   "footprint": [
+    0.656,
+    0.784
+   ],
+   "rect": [
+    2.25,
+    -3.8,
+    3.05,
+    -3.0
+   ]
+  },
+  {
+   "id": "PLT.F2.3",
+   "floor": "FL-REC",
+   "product": "IND_Fern_Bowl",
+   "scale": 0.733,
+   "kind": "pot",
+   "height": 0.51,
+   "species": "蕨類",
+   "footprint": [
+    0.686,
+    0.616
+   ],
+   "rect": [
+    -5.05,
+    -2.25,
+    -4.35,
+    -1.55
+   ]
+  },
+  {
    "id": "PLT.OF.1",
    "floor": "FL-OFF-P001",
    "product": "IND_Variegated_Terracotta",
    "scale": 0.839,
+   "kind": "pot",
+   "height": 0.7,
+   "species": "虎尾蘭",
    "footprint": [
     0.588,
     0.551
@@ -105,10 +298,13 @@
    "id": "PLT.OF.2",
    "floor": "FL-OFF-P001",
    "product": "IND_FloorPlant_Terracotta",
-   "scale": 0.98,
+   "scale": 1.241,
+   "kind": "pot",
+   "height": 1.66,
+   "species": "橡膠樹",
    "footprint": [
-    0.573,
-    0.619
+    0.726,
+    0.784
    ],
    "rect": [
     6.0,
@@ -122,6 +318,9 @@
    "floor": "FL-OFF-P001",
    "product": "IND_MoneyTree_S",
    "scale": 0.736,
+   "kind": "pot",
+   "height": 1.17,
+   "species": "金錢樹",
    "footprint": [
     0.492,
     0.588
@@ -138,6 +337,9 @@
    "floor": "FL-OFF-P001",
    "product": "IND_Trough_2m",
    "scale": 0.974,
+   "kind": "pot",
+   "height": 0.85,
+   "species": null,
    "footprint": [
     1.948,
     0.49
@@ -154,6 +356,9 @@
    "floor": "FL-OFF-P001",
    "product": "IND_Trough_2m",
    "scale": 0.974,
+   "kind": "pot",
+   "height": 0.85,
+   "species": null,
    "footprint": [
     1.948,
     0.49
@@ -170,6 +375,9 @@
    "floor": "FL-RES-001",
    "product": "IND_FloorPlant_Terracotta",
    "scale": 0.93,
+   "kind": "pot",
+   "height": 1.25,
+   "species": "琴葉榕",
    "footprint": [
     0.544,
     0.588
@@ -186,6 +394,9 @@
    "floor": "FL-RES-001",
    "product": "IND_Anthurium_Pot",
    "scale": 0.777,
+   "kind": "pot",
+   "height": 0.65,
+   "species": "龜背芋",
    "footprint": [
     0.588,
     0.531
@@ -202,6 +413,9 @@
    "floor": "FL-RES-001",
    "product": "IND_MoneyTree_S",
    "scale": 0.736,
+   "kind": "pot",
+   "height": 1.17,
+   "species": "天堂鳥",
    "footprint": [
     0.492,
     0.588
@@ -218,6 +432,9 @@
    "floor": "FL-RES-001",
    "product": "IND_Trough_2m",
    "scale": 0.974,
+   "kind": "pot",
+   "height": 0.85,
+   "species": null,
    "footprint": [
     1.948,
     0.49
@@ -234,6 +451,9 @@
    "floor": "FL-RES-001",
    "product": "IND_Trough_2m",
    "scale": 0.974,
+   "kind": "pot",
+   "height": 0.85,
+   "species": null,
    "footprint": [
     1.948,
     0.49
@@ -250,6 +470,9 @@
    "floor": "FL-RES-001",
    "product": "IND_Trough_2m",
    "scale": 0.974,
+   "kind": "pot",
+   "height": 0.85,
+   "species": null,
    "footprint": [
     1.948,
     0.49
@@ -266,6 +489,9 @@
    "floor": "FL-RES-001",
    "product": "IND_Trough_2m",
    "scale": 0.833,
+   "kind": "pot",
+   "height": 0.73,
+   "species": null,
    "footprint": [
     1.666,
     0.419
@@ -276,14 +502,118 @@
     11.3,
     0.0
    ]
+  },
+  {
+   "id": "RF.TREE1",
+   "floor": "FL-ROOF",
+   "product": "OUT_Tree_Burkea",
+   "scale": 0.88,
+   "kind": "tree",
+   "heading_deg": 135,
+   "removed_faces": 0.0,
+   "height": 4.39,
+   "species": "景觀樹",
+   "footprint": [
+    0.189,
+    0.173
+   ],
+   "rect": [
+    -4.6,
+    -4.3,
+    -3.4,
+    -3.1
+   ],
+   "zone": [
+    -6.6,
+    -4.6,
+    -1.5,
+    -3.1
+   ]
+  },
+  {
+   "id": "RF.TREE2",
+   "floor": "FL-ROOF",
+   "product": "OUT_Tree_Burkea",
+   "scale": 0.88,
+   "kind": "tree",
+   "heading_deg": 135,
+   "removed_faces": 0.0,
+   "height": 4.39,
+   "species": "景觀樹",
+   "footprint": [
+    0.189,
+    0.173
+   ],
+   "rect": [
+    3.4,
+    -4.3,
+    4.6,
+    -3.1
+   ],
+   "zone": [
+    1.5,
+    -4.6,
+    6.6,
+    -3.1
+   ]
+  },
+  {
+   "id": "RF.TREE3",
+   "floor": "FL-ROOF",
+   "product": "OUT_Tree_Burkea",
+   "scale": 0.77,
+   "kind": "tree",
+   "heading_deg": 270,
+   "removed_faces": 0.408,
+   "height": 3.5,
+   "species": "景觀樹",
+   "footprint": [
+    0.223,
+    0.215
+   ],
+   "rect": [
+    7.6,
+    5.8,
+    8.6,
+    6.8
+   ],
+   "zone": [
+    7.6,
+    5.8,
+    8.6,
+    6.8
+   ]
   }
  ],
- "lights": 129,
+ "lights": 240,
  "substitutions": [
-  "FL-OFF-P001 PLT.OF.1 虎尾蘭: CC0 stand-in IND_Variegated_Terracotta",
-  "FL-OFF-P001 PLT.OF.2 橡膠樹: CC0 stand-in IND_FloorPlant_Terracotta"
+  "FL-LOBBY PLT.F1.2 琴葉榕: CC0 替代品 IND_MoneyTree_L（發財樹（大型））",
+  "FL-LOBBY PLT.F1.3 天堂鳥: CC0 替代品 IND_FloorPlant_Terracotta（扇葉觀葉植物（陶製高腳盆））",
+  "FL-LOBBY PLT.F1.4 橄欖樹: CC0 替代品 IND_MoneyTree_M（發財樹（中型））",
+  "FL-REC PLT.F2.1 龜背芋: CC0 替代品 IND_Anthurium_Pot（花燭（白瓷盆））",
+  "FL-REC PLT.F2.2 棕櫚: CC0 替代品 IND_MoneyTree_S（發財樹（小型））",
+  "FL-OFF-P001 PLT.OF.1 虎尾蘭: CC0 替代品 IND_Variegated_Terracotta（斑葉心形葉植物（陶盆））",
+  "FL-OFF-P001 PLT.OF.2 橡膠樹: CC0 替代品 IND_FloorPlant_Terracotta（扇葉觀葉植物（陶製高腳盆））",
+  "FL-OFF-P001 PLT.OF.3 金錢樹: CC0 替代品 IND_MoneyTree_S（發財樹（小型））",
+  "FL-RES-001 A.PLT.LIV 琴葉榕: CC0 替代品 IND_FloorPlant_Terracotta（扇葉觀葉植物（陶製高腳盆））",
+  "FL-RES-001 A.PLT.BED 龜背芋: CC0 替代品 IND_Anthurium_Pot（花燭（白瓷盆））",
+  "FL-RES-001 B.PLT.LIV 天堂鳥: CC0 替代品 IND_MoneyTree_S（發財樹（小型））"
  ],
  "hidden_graybox": [
+  "FL-ROOF.RF.PAV.POSTS.ROOF",
+  "FL-ROOF.RING_PATH",
+  "FL-LOBBY.D.MAIN",
+  "FL-LOBBY.D.MEP",
+  "FL-LOBBY.D.STAIR",
+  "FL-LOBBY.D.WC1",
+  "FL-LOBBY.D.WC2",
+  "FL-REC.D.CHANGE",
+  "FL-REC.D.GYM",
+  "FL-REC.D.MEP",
+  "FL-REC.D.STAIR",
+  "FL-REC.D.TERRACE",
+  "FL-REC.D.WC",
+  "FL-REC.TERRACE.RAIL",
   "FL-OFF-P001.D.FOCUS",
   "FL-OFF-P001.D.MEET",
   "FL-OFF-P001.D.MEP",
@@ -304,7 +634,15 @@
   "FL-RES-001.D.MEP",
   "FL-RES-001.D.STAIR",
   "FL-RES-001.A.TERRACE.RAIL",
-  "FL-RES-001.B.TERRACE.RAIL"
+  "FL-RES-001.B.TERRACE.RAIL",
+  "FL-ROOF.D.MEP",
+  "FL-ROOF.D.PH.E",
+  "FL-ROOF.D.PH.S",
+  "FL-ROOF.D.STAIR",
+  "FL-ROOF.RAIL.0",
+  "FL-ROOF.RAIL.1",
+  "FL-ROOF.RAIL.2",
+  "FL-ROOF.RAIL.3"
  ],
  "decor": [
   {
@@ -361,6 +699,56 @@
    "z": [
     1.45,
     2.05
+   ]
+  }
+ ],
+ "beds": [
+  {
+   "id": "RF.PLANTER.W",
+   "floor": "FL-ROOF",
+   "shrubs": 3,
+   "ground": 38,
+   "rect": [
+    -6.6,
+    -4.6,
+    -1.5,
+    -3.1
+   ]
+  },
+  {
+   "id": "RF.PLANTER.E",
+   "floor": "FL-ROOF",
+   "shrubs": 2,
+   "ground": 46,
+   "rect": [
+    1.5,
+    -4.6,
+    6.6,
+    -3.1
+   ]
+  },
+  {
+   "id": "RF.BED.E1",
+   "floor": "FL-ROOF",
+   "shrubs": 4,
+   "ground": 18,
+   "rect": [
+    3.4,
+    2.6,
+    4.3,
+    6.6
+   ]
+  },
+  {
+   "id": "RF.BED.E2",
+   "floor": "FL-ROOF",
+   "shrubs": 1,
+   "ground": 14,
+   "rect": [
+    5.0,
+    -0.7,
+    6.6,
+    0.5
    ]
   }
  ]

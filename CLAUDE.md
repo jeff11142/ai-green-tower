@@ -12,7 +12,7 @@
 
 ## 目前階段
 
-**Phase 3 Golden Floor 已完成，Gate B（美術品質驗收）已由使用者批准（2026-12-03）。下一步：Phase 4，完成後停在 Gate C。**
+**Phase 4 全棟精細建模已完成（2026-12-03）。下一步：Phase 5 網頁，完成後停在 Gate C。** Gate A、Gate B 已由使用者批准。
 
 - Gate C 未獲使用者明確批准前，不得進入下一個 Phase。
 - 使用者說「繼續」不等於批准 Gate。
@@ -89,6 +89,14 @@ Phase 3 Golden Floor（在上面全部 PASS 之後）：
 10. 渲染：背景執行最快（每張 5–10 秒）：
     `blender.exe -b blender/master/ai_green_tower_v3_golden.blend --python scripts/render_golden_bg.py -- preview`（不列視角＝全部；`final` 為 4K／256 spp，可在後面列視角名稱）。
 11. Blender：`export_golden_glb.py` → `exports/golden/*.glb`、`validation/GLB_EXPORT_TEST.md`
+
+Phase 4（背景 Blender；`B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"`）：
+
+12. `"$B" -b --python scripts/build_golden_floor.py`（五種樓層精細化；第 8 步同一支）
+13. `"$B" -b blender/master/ai_green_tower_v3_golden.blend --python scripts/validate_golden.py`
+14. `"$B" -b blender/master/ai_green_tower_v3_golden.blend --python scripts/build_modules.py` → `ai_green_tower_v3_modules.blend`、`exports/modules/*.glb`、`blueprints/ModuleManifest.json`
+15. `"$B" -b blender/master/ai_green_tower_v3_modules.blend --python scripts/assemble_tower.py -- render` → `ai_green_tower_v3_assembled.blend`、`blueprints/assembly/`、`validation/ASSEMBLY_TEST.md`、`renders/phase4/`
+16. （選用）`"$B" -b --factory-startup --python scripts/export_plant_preview.py` → `web/plants/`，用 launch 設定 `ai-tower` 開 `/plants/`
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 

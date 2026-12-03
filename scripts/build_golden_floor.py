@@ -14,7 +14,7 @@ from mathutils import Vector
 ROOT = r"C:\video\素材\ai-office-building"
 SRC = os.path.join(ROOT, "blender", "master", "ai_green_tower_v3_graybox.blend")
 DST = os.path.join(ROOT, "blender", "master", "ai_green_tower_v3_golden.blend")
-GOLDEN = ["FL-OFF-P001", "FL-RES-001"]
+GOLDEN = ["FL-LOBBY", "FL-REC", "FL-OFF-P001", "FL-RES-001", "FL-ROOF"]   # one representative floor per type (Phase 4)
 VEG_LIB = os.path.join(ROOT, "blender", "assets", "vegetation_library.blend")
 
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -31,15 +31,27 @@ OUTER = BB["body"]["outer"]; INNER = BB["body"]["inner"] if "inner" in BB["body"
 HIDE_ALWAYS = ["PROXY_HUMAN", "DOOR_SWEEP", "NAV_CLEARANCE", "NAV_OBSTACLES", "NAV_WALKABLE", "COLLISION",
                "CORE_MAIN_CORRIDOR", "CORE_ELEVATOR_LOBBY", "CORE_FLOOR_OPENINGS", "ASSET_ANCHORS"]
 HIDE_GOLDEN = ["PROXY_FURNITURE"]
-# blueprint plant id -> vegetation_library product. "sub" = the blueprint species has no CC0 model; the closest
-# available potted plant stands in and the swap is written to the build report (no silent substitution).
-PLANT_FOR = {"PLT.OF.1": ("IND_Variegated_Terracotta", "sub"),   # 虎尾蘭 (Sansevieria: BLOCKED, see VegetationManifest.blocked)
-             "PLT.OF.2": ("IND_FloorPlant_Terracotta", "sub"),   # 橡膠樹
-             "PLT.OF.3": ("IND_MoneyTree_S", "ok"),              # 金錢樹（馬拉巴栗）
-             "A.PLT.LIV": ("IND_FloorPlant_Terracotta", "ok"),
-             "A.PLT.BED": ("IND_Anthurium_Pot", "ok"),
-             "B.PLT.LIV": ("IND_MoneyTree_S", "ok")}
+# Blueprint species -> vegetation_library product (all CC0). A product counts as the species only when it IS that
+# plant (EXACT); every other placement is a stand-in and is written to REPORT["substitutions"] — no silent swaps.
+SPECIES = {"虎尾蘭": "IND_Variegated_Terracotta", "橡膠樹": "IND_FloorPlant_Terracotta", "金錢樹": "IND_MoneyTree_S",
+           "琴葉榕": "IND_MoneyTree_L", "天堂鳥": "IND_FloorPlant_Terracotta", "橄欖樹": "IND_MoneyTree_M",
+           "大型室內觀葉": "IND_MoneyTree_L", "龜背芋": "IND_Anthurium_Pot", "棕櫚": "IND_MoneyTree_S", "蕨類": "IND_Fern_Bowl",
+           "景觀樹": "TREE"}
+# per-id choices kept from the Gate B review (residential units): small slots, so the smaller product is used
+PLANT_ID = {"A.PLT.LIV": "IND_FloorPlant_Terracotta", "B.PLT.LIV": "IND_MoneyTree_S"}
+# what each product really is (Pachira aquatica = 馬拉巴栗／發財樹; 金錢樹 in Taiwan is usually Zamioculcas, so not exact)
+EXACT = {"IND_MoneyTree_S": {"馬拉巴栗", "發財樹", "大型室內觀葉"}, "IND_MoneyTree_M": {"馬拉巴栗", "發財樹", "大型室內觀葉"},
+         "IND_MoneyTree_L": {"馬拉巴栗", "發財樹", "大型室內觀葉"}, "IND_Fern_Bowl": {"蕨類"},
+         "OUT_Tree_Burkea": {"景觀樹"}, "OUT_Tree_Coastal": {"景觀樹"}}
+TREES = ["OUT_Tree_Burkea", "OUT_Tree_Coastal"]       # candidates for 景觀樹; the build picks product + heading per slot
 PLANTER_PRODUCT = "IND_Trough_2m"                                 # every 2.0 x 0.5 m terrace planter
+BED_PLANTS = dict(shrub=["OUT_Shrub_Lanceolate_d", "OUT_Shrub_Searsia_e", "OUT_Shrub_Lanceolate_b", "OUT_Shrub_Searsia_d"],
+                  grass=["OUT_Grass_large_a", "OUT_Grass_tall_a", "OUT_Grass_mid_a", "OUT_Grass_large_b", "OUT_Grass_tall_b"],
+                  flower=["OUT_Flower_Gazania_h", "OUT_Flower_Periwinkle_01", "OUT_Flower_Gazania_f", "OUT_Flower_Periwinkle_03"])
+CANOPY_CLEAR = 2.2        # m above the walking surface: tree canopy outside its own bed must stay above this (crown lifting)
+def plant_product(f):
+    if f["id"] in PLANT_ID: return PLANT_ID[f["id"]]
+    return SPECIES.get(f.get("species"), "IND_FloorPlant_Terracotta")
 REPORT = dict(floors=GOLDEN, furniture={}, models={}, plants=[], lights=0, substitutions=[], hidden_graybox=[], decor=[])
 
 # ------------------------------------------------------------------ helpers
@@ -80,7 +92,7 @@ def classify_wall_faces(ob, P, floor_rooms, terr_rects, golden):
     mats = [P["plaster"], P["facade"], P["marble"], P["stone"], P["walnut"]]
     me.materials.clear()
     for m in mats: me.materials.append(m)
-    wet = [r for rid, rs in floor_rooms.items() if rid.endswith(("BATH", "WC")) for r in rs]
+    wet = [r for rid, rs in floor_rooms.items() if rid.endswith("BATH") or "WC" in rid or rid == "CHANGE" for r in rs]
     for p in me.polygons:
         c = ob.matrix_world @ p.center; n = p.normal; idx = 0
         if abs(n.z) > 0.9: idx = 0
@@ -135,11 +147,33 @@ def windows_pass(P):
         K.finish()
         ob.data.materials.clear(); ob.data.materials.append(P["glass_tint"]); GL.metre_uv(ob.data)
 
+def graybox_finish(P):
+    """Phase 4: remaining whole-building graybox pieces get real finishes (or give way to their golden replacement)."""
+    for name, m in (("FL-LOBBY.CANOPY", "concrete"), ("RF.PENTHOUSE.ROOF", "concrete"),
+                    ("CORE.LIFT.OVERRUN", "concrete"), ("CORE.LIFT.PIT", "concrete")):
+        ob = bpy.data.objects.get(name)
+        if ob: GL.metre_uv(ob.data); ob.data.materials.clear(); ob.data.materials.append(P[m])
+    for name, why in (("FL-ROOF.RF.PAV.POSTS.ROOF", "replaced by golden pergola (PAVILION_POSTS)"),
+                      ("FL-ROOF.RING_PATH", "replaced by golden deck finish")):
+        ob = bpy.data.objects.get(name)
+        if ob: hide(ob, why)
+
 # ------------------------------------------------------------------ golden floor architecture
 FLOOR_MAT = {"RES": lambda r: ("marble" if r["id"].endswith("BATH") else "deck" if r["use"] == "terrace" else
                                "stone" if r["use"] == "public" else "wood_floor" if r["use"] == "residence" else None),
              "OFFICE": lambda r: ("marble" if r["use"] == "wc" else "deck" if r["use"] == "terrace" else
-                                  "stone" if r["use"] in ("public", "service") else "office_floor" if r["use"] in ("office", "meeting", "focus") else None)}
+                                  "stone" if r["use"] in ("public", "service") else "office_floor" if r["use"] in ("office", "meeting", "focus") else None),
+             # Phase 4: lobby = marble public floor + oak in the seated / work corners
+             "LOBBY": lambda r: ("wood_floor" if r["id"] in ("WAITING", "TEMP_WORK") else "marble" if r["use"] in ("public", "wc") else None),
+             # recreation: rubber in the gym, oak in the lounges, stone in circulation, marble in wc / changing, deck outside
+             "REC": lambda r: ("gym_floor" if r["id"] == "GYM" else "wood_floor" if r["use"] == "recreation" else
+                               "marble" if r["use"] in ("wc", "service") else "deck" if r["use"] == "terrace" else
+                               "stone" if r["use"] == "public" else None),
+             # roof: timber deck on the walking ring / east garden, stone in the hall and under the landscape island
+             "ROOF": lambda r: ("deck" if r["id"] in ("RING", "EAST_GARDEN") else "stone" if r["use"] in ("public", "garden") else None)}
+
+# open floor between rooms that no blueprint room covers (REC: between billiard, cafe and hall) — same finish as its neighbours
+FINISH_FILL = {"REC": [([-5.15, -2.3, -2.9, -0.5], "wood_floor")]}
 
 def floor_finishes(fid, L, Z, P, col):
     K = world_kit(f"{fid}.GF.FLOOR_FINISH", col, dict(floor_id=fid, golden_part="floor_finish", walkable=True))
@@ -148,6 +182,8 @@ def floor_finishes(fid, L, Z, P, col):
         if not m: continue
         for rc in r["rects"]:
             K.box(rc[0], rc[1], Z + 0.0005 + i * 0.0002, rc[2], rc[3], Z + 0.012 + i * 0.0002, P[m], bev=0.0)
+    for rc, m in FINISH_FILL.get(L_type(fid), []):
+        K.box(rc[0], rc[1], Z + 0.0003, rc[2], rc[3], Z + 0.0118, P[m], bev=0.0)
     K.finish()
 
 def L_type(fid): return STACK[fid]["type"]
@@ -180,7 +216,7 @@ def baseboards(fid, L, Z, P, col):
     K = world_kit(f"{fid}.GF.BASEBOARD", col, dict(floor_id=fid, golden_part="baseboard"))
     t, h = 0.012, 0.08
     for r in L["rooms"]:
-        if r["use"] in ("core", "terrace", "wc") or r["id"].endswith("BATH"): continue
+        if r["use"] in ("core", "terrace", "wc", "garden") or r["id"].endswith("BATH") or r["id"] == "CHANGE": continue
         for rc in r["rects"]:
             x0, y0, x1, y1 = rc
             for (axis, e, a0, a1, inward) in (("y", y0, x0, x1, +1), ("y", y1, x0, x1, -1), ("x", x0, y0, y1, +1), ("x", x1, y0, y1, -1)):
@@ -299,17 +335,23 @@ def terraces(fid, L, Z, P, col):
     K.finish()
 
 # ------------------------------------------------------------------ furniture
+def nearest(f, cands, max_d=1.6):
+    cx, cy = (f["rect"][0] + f["rect"][2]) / 2, (f["rect"][1] + f["rect"][3]) / 2
+    best = min(cands, key=lambda g: math.hypot((g["rect"][0] + g["rect"][2]) / 2 - cx, (g["rect"][1] + g["rect"][3]) / 2 - cy), default=None)
+    if best and math.hypot((best["rect"][0] + best["rect"][2]) / 2 - cx, (best["rect"][1] + best["rect"][3]) / 2 - cy) <= max_d: return best
+    return None
+
 def infer_back(f, L, by_id):
     if f.get("back"): return f["back"]
     t, fid = f["type"], f["id"]
     x0, y0, x1, y1 = f["rect"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     if t == "CHAIR":
-        d = by_id.get(fid.rsplit(".", 1)[0])
+        d = by_id.get(fid.rsplit(".", 1)[0]) or nearest(f, [g for g in by_id.values() if g["type"] == "DESK" and g.get("room") == f.get("room")])
         if d:
             dx, dy = (d["rect"][0] + d["rect"][2]) / 2 - cx, (d["rect"][1] + d["rect"][3]) / 2 - cy
             return ("W" if dx > 0 else "E") if abs(dx) > abs(dy) else ("S" if dy > 0 else "N")
     if t == "DESK":
-        c = by_id.get(fid + ".CHAIR")
+        c = by_id.get(fid + ".CHAIR") or nearest(f, [g for g in by_id.values() if g["type"] == "CHAIR" and g.get("room") == f.get("room")])
         if c:
             dx, dy = (c["rect"][0] + c["rect"][2]) / 2 - cx, (c["rect"][1] + c["rect"][3]) / 2 - cy
             return ("W" if dx > 0 else "E") if abs(dx) > abs(dy) else ("S" if dy > 0 else "N")
@@ -375,6 +417,7 @@ def load_models():
 
 def place_model(M, mid, name, col, loc, rot_z, scale=1.0, props=None):
     src = M[mid]["ob"]; o = src.copy(); o.name = name
+    o.rotation_mode = "XYZ"                                  # glTF imports come in as QUATERNION
     o.location = loc; o.rotation_euler = (0, 0, rot_z); o.scale = (scale, scale, scale)
     col.objects.link(o)
     for k, v in (props or {}).items(): o[k] = v
@@ -388,41 +431,210 @@ def load_plants(names):
 
 VEG = json.load(open(os.path.join(ROOT, "blueprints", "VegetationManifest.json"), encoding="utf-8"))
 
-def place_plant(PL, prod, f, Z, col, rot=0.0):
-    x0, y0, x1, y1 = f["rect"]; fp = VEG["products"][prod]["footprint_m"]
+def place_plant(PL, prod, f, Z, col, rot=0.0, z_off=0.012):
+    """Potted plant / trough in its blueprint slot. The pot must fit the slot (scale <= slot / footprint); a plant may grow
+    toward the blueprint height (proxy h) up to 1.6x, never shrink below what the slot allows."""
+    x0, y0, x1, y1 = f["rect"]; pr = VEG["products"][prod]; fp = pr["footprint_m"]
     w, d = x1 - x0, y1 - y0
     if (w < d) != (fp[0] < fp[1]) and max(fp) / min(fp) > 1.5:   # long product in a rotated slot (e.g. trough along y)
         rot = math.pi / 2; w, d = d, w
     elif max(fp) / min(fp) > 1.5: rot = 0.0
-    s = min(1.0, w / fp[0], d / fp[1]) * 0.98
+    grow = max(1.0, f.get("h", 0) / pr["height_m"]) if pr["category"] != "trough" else 1.0
+    s = min(w / fp[0], d / fp[1], grow, 1.6) * 0.98
     e = bpy.data.objects.new(f"{f['_floor']}.GF.{f['id']}", None)
     e.instance_type = "COLLECTION"; e.instance_collection = PL[prod]
-    e.location = ((x0 + x1) / 2, (y0 + y1) / 2, Z + 0.012); e.rotation_euler.z = rot; e.scale = (s, s, s)
+    e.location = ((x0 + x1) / 2, (y0 + y1) / 2, Z + z_off); e.rotation_euler.z = rot; e.scale = (s, s, s)
     e["element_id"] = f["id"]; e["product"] = prod; e["floor_id"] = f["_floor"]; e["golden_part"] = "plant"
     col.objects.link(e)
-    REPORT["plants"].append(dict(id=f["id"], floor=f["_floor"], product=prod, scale=round(s, 3),
+    REPORT["plants"].append(dict(id=f["id"], floor=f["_floor"], product=prod, scale=round(s, 3), kind="pot",
+                                 height=round(pr["height_m"] * s, 2), species=f.get("species"),
                                  footprint=[round(fp[0] * s, 3), round(fp[1] * s, 3)], rect=f["rect"]))
+    return e
+
+def log_species(fid, f, prod):
+    sp = f.get("species")
+    if sp and sp not in EXACT.get(prod, set()):
+        REPORT["substitutions"].append(f"{fid} {f['id']} {sp}: CC0 替代品 {prod}（{VEG['products'][prod]['zh']}）")
+
+# ------------------------------------------------------------------ trees (roof): realised + crown-lifted copies
+def _product_points(coll):
+    """World-space (product-local) vertex arrays of every mesh inside a vegetation product collection (nested instances)."""
+    import numpy as np
+    from mathutils import Matrix
+    out = []
+    def walk(c, PM):
+        for o in c.all_objects:
+            M = PM @ o.matrix_world
+            if o.type == "EMPTY" and o.instance_collection:
+                walk(o.instance_collection, M @ Matrix.Translation(-o.instance_collection.instance_offset))
+            elif o.type == "MESH": out.append((o, M.copy()))
+    walk(coll, Matrix())
+    return out
+
+def tree_keep_mask(cx, cy, z, Z, zone, blockers, slot=None):
+    """True where tree geometry may stay: inside the building, and outside its own bed only above CANOPY_CLEAR,
+    never inside another object's volume (pavilion, walls, furniture)."""
+    import numpy as np
+    keep = (cx > OUTER[0] + 0.15) & (cx < OUTER[2] - 0.15) & (cy > OUTER[1] + 0.15) & (cy < OUTER[3] - 0.15)
+    inzone = (cx >= zone[0]) & (cx <= zone[2]) & (cy >= zone[1]) & (cy <= zone[3])
+    keep &= inzone | (z >= Z + CANOPY_CLEAR)
+    own = ((cx >= slot[0]) & (cx <= slot[2]) & (cy >= slot[1]) & (cy <= slot[3])) if slot else False   # the trunk column
+    for (bx0, by0, bx1, by1, zlo, zhi) in blockers:
+        keep &= own | ~((cx > bx0 - 0.1) & (cx < bx1 + 0.1) & (cy > by0 - 0.1) & (cy < by1 + 0.1) &
+                        (z > Z + zlo - 0.15) & (z < Z + zhi + 0.15))
+    return keep
+
+def _np_verts(o, M, step=1):
+    import numpy as np
+    co = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3)[::step]
+    Mn = np.array(M); return co @ Mn[:3, :3].T + Mn[:3, 3]
+
+def place_tree(PL, f, Z, col, zone, blockers, zb=0.012):
+    """Pick the tree product and heading that keep the most canopy, scale to the blueprint height, then realise a copy and
+    delete the faces that would hang into the walkway / leave the building (crown lifting, as done for real roof gardens)."""
+    import numpy as np, bmesh
+    from mathutils import Matrix
+    x0, y0, x1, y1 = f["rect"]; tx, ty = (x0 + x1) / 2, (y0 + y1) / 2
+    best = None
+    for prod in TREES:
+        pr = VEG["products"][prod]; s = min(1.15, f["h"] / pr["height_m"])
+        parts = _product_points(PL[prod])
+        P = np.concatenate([_np_verts(o, M, 25) for o, M in parts]) * s
+        for k in range(8):
+            a = k * math.pi / 4; ca, sa = math.cos(a), math.sin(a)
+            cx = tx + P[:, 0] * ca - P[:, 1] * sa; cy = ty + P[:, 0] * sa + P[:, 1] * ca
+            kept = tree_keep_mask(cx, cy, Z + zb + P[:, 2], Z, zone, blockers, f["rect"]).mean()
+            score = kept * (1.0 if prod == "OUT_Tree_Burkea" else 0.97)     # Burkea: higher crown base, preferred on ties
+            if best is None or score > best[0]: best = (score, prod, a, s)
+    _, prod, a, s = best
+    # realise: one mesh with the product's materials, in world space
+    me = bpy.data.meshes.new(f"{f['_floor']}.GF.{f['id']}"); bm = bmesh.new()
+    W = Matrix.Translation((tx, ty, Z + zb)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Scale(s, 4)
+    mats = []
+    for o, M in _product_points(PL[prod]):
+        tmp = o.data.copy(); tmp.transform(W @ M)
+        off = len(mats)
+        for m in tmp.materials:
+            mats.append(m)
+        for p in tmp.polygons: p.material_index += off
+        bm.from_mesh(tmp); bpy.data.meshes.remove(tmp)
+    bm.verts.ensure_lookup_table(); bm.verts.index_update(); bm.faces.ensure_lookup_table()
+    vco = np.array([v.co[:] for v in bm.verts])
+    vkeep = tree_keep_mask(vco[:, 0], vco[:, 1], vco[:, 2], Z, zone, blockers, f["rect"])
+    dead = [fc for fc in bm.faces if not all(vkeep[v.index] for v in fc.verts)]
+    removed = len(dead) / max(1, len(bm.faces))
+    bmesh.ops.delete(bm, geom=dead, context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.to_mesh(me); bm.free()
+    for m in mats: me.materials.append(m)
+    ob = bpy.data.objects.new(me.name, me); col.objects.link(ob)
+    for pz in me.polygons: pz.use_smooth = True
+    ob["element_id"] = f["id"]; ob["product"] = prod; ob["floor_id"] = f["_floor"]; ob["golden_part"] = "plant"
+    ob["crown_lift_m"] = CANOPY_CLEAR; ob["zone"] = list(zone)
+    vs = np.array([v.co[:] for v in me.vertices])
+    base = vs[vs[:, 2] < Z + 0.9]
+    tfp = [round(float(np.ptp(base[:, 0])), 3), round(float(np.ptp(base[:, 1])), 3)] if len(base) else [0, 0]
+    REPORT["plants"].append(dict(id=f["id"], floor=f["_floor"], product=prod, scale=round(s, 3), kind="tree",
+                                 heading_deg=round(math.degrees(a)), removed_faces=round(removed, 3),
+                                 height=round(float(vs[:, 2].max() - Z), 2), species=f.get("species"),
+                                 footprint=tfp, rect=f["rect"], zone=list(zone)))
+    return ob
+
+def scatter_bed(PL, f, Z, col, keepout):
+    """Fill a landscape bed (planter_box) with shrubs on the centre line and grasses / flowers around them.
+    Deterministic (seeded by the bed id); every instance stays inside the bed's soil area."""
+    import random
+    rnd = random.Random(f["id"])
+    x0, y0, x1, y1 = f["rect"]; t = 0.08
+    sx0, sy0, sx1, sy1 = x0 + t, y0 + t, x1 - t, y1 - t
+    zs = Z + f["h"] - 0.06
+    along_x = (sx1 - sx0) >= (sy1 - sy0)
+    L = (sx1 - sx0) if along_x else (sy1 - sy0); Wd = (sy1 - sy0) if along_x else (sx1 - sx0)
+    used = []                                             # (x, y, r)
+    def free(x, y, r):
+        if any(k[0] - r < x < k[2] + r and k[1] - r < y < k[3] + r for k in keepout): return False
+        return all(math.hypot(x - a, y - b) > r + c for a, b, c in used)
+    def put(prod, x, y, s, kind):
+        e = bpy.data.objects.new(f"{f['_floor']}.GF.{f['id']}.{kind}{len(used):03d}", None)
+        e.instance_type = "COLLECTION"; e.instance_collection = PL[prod]
+        e.location = (x, y, zs); e.rotation_euler.z = rnd.uniform(0, 2 * math.pi); e.scale = (s, s, s)
+        e["element_id"] = f"{f['id']}.{kind}"; e["product"] = prod; e["floor_id"] = f["_floor"]; e["golden_part"] = "bed_plant"
+        col.objects.link(e)
+    n_sh = 0
+    if Wd >= 0.7:                                       # shrubs on the centre line
+        pos = 0.0
+        while pos < L:
+            prod = BED_PLANTS["shrub"][n_sh % len(BED_PLANTS["shrub"])]; fp = max(VEG["products"][prod]["footprint_m"])
+            s = min(1.0, (Wd - 0.1) / fp); r = fp * s / 2
+            c = pos + r
+            if c + r > L: break
+            x, y = ((sx0 + c, (sy0 + sy1) / 2) if along_x else ((sx0 + sx1) / 2, sy0 + c))
+            if free(x, y, r * 0.8):
+                put(prod, x, y, s, "S"); used.append((x, y, r * 0.8)); n_sh += 1
+            pos = c + r * 0.85 + rnd.uniform(0.05, 0.35)
+    n_g = 0
+    step = 0.26
+    gx = sx0 + step / 2
+    while gx < sx1:
+        gy = sy0 + step / 2
+        while gy < sy1:
+            x = min(sx1 - 0.1, max(sx0 + 0.1, gx + rnd.uniform(-0.07, 0.07)))
+            y = min(sy1 - 0.1, max(sy0 + 0.1, gy + rnd.uniform(-0.07, 0.07)))
+            edge = min(x - sx0, sx1 - x, y - sy0, sy1 - y) < 0.22
+            group = "flower" if edge or rnd.random() < 0.3 else "grass"
+            prod = rnd.choice(BED_PLANTS[group]); fp = max(VEG["products"][prod]["footprint_m"])
+            s = (1.5 if group == "grass" else 1.25) * rnd.uniform(0.85, 1.15)
+            r = min(fp * s / 2, min(x - sx0, sx1 - x, y - sy0, sy1 - y))
+            if free(x, y, 0.09):
+                put(prod, x, y, s, "G"); used.append((x, y, 0.09)); n_g += 1
+            gy += step
+        gx += step
+    REPORT.setdefault("beds", []).append(dict(id=f["id"], floor=f["_floor"], shrubs=n_sh, ground=n_g, rect=f["rect"]))
 
 def furniture(fid, L, Z, P, col, M, PL, LIGHTS):
     by_id = {f["id"]: f for f in L["furniture"]}
+    t_floor = L_type(fid)
+    beds = [f for f in L["furniture"] if f["type"] == "PLANTER"]
+    trees = [f for f in L["furniture"] if f["type"] == "PLANT_PROXY" and SPECIES.get(f.get("species")) == "TREE"]
+    # obstacle volumes (rect, z from, z to) the canopy must not enter; the pergola is only its roof band (open below)
+    blockers = [(*w["rect"], 0.0, 9.0) for w in L["walls"]] + \
+               [(*f["rect"], (f["h"] - 0.35) if f["type"] == "PAVILION_POSTS" else 0.0, f["h"] + 0.1)
+                for f in L["furniture"] if f["type"] not in ("PLANTER", "PLANT_PROXY")]
     for f in L["furniture"]:
         f = dict(f); f["_floor"] = fid; t = f["type"]
         if t == "PLANT_PROXY":
-            prod, st = PLANT_FOR.get(f["id"], ("IND_FloorPlant_Terracotta", "sub"))
-            if st == "sub": REPORT["substitutions"].append(f"{fid} {f['id']} {f.get('species')}: CC0 stand-in {prod}")
+            prod = plant_product(f)
+            if prod == "TREE":
+                bed = next((b for b in beds if inside(((f["rect"][0] + f["rect"][2]) / 2, (f["rect"][1] + f["rect"][3]) / 2), b["rect"])), None)
+                zone = bed["rect"] if bed else f["rect"]
+                ob = place_tree(PL, f, Z, col, zone, blockers, zb=(bed["h"] - 0.06 + 0.012) if bed else 0.012)
+                log_species(fid, f, ob["product"]); continue
+            log_species(fid, f, prod)
             place_plant(PL, prod, f, Z, col, rot=sum(map(ord, f["id"])) % 628 / 100); continue
         if t == "PLANTER":
-            place_plant(PL, PLANTER_PRODUCT, f, Z, col); continue
+            x0, y0, x1, y1 = f["rect"]; dims = sorted((x1 - x0, y1 - y0))
+            if dims[0] < 0.6 and dims[1] <= 2.06:          # terrace trough (2.0 x 0.5; shorter slots get a scaled trough)
+                place_plant(PL, PLANTER_PRODUCT, f, Z, col); continue
+            K = GL.Kit(f"{fid}.GF.{f['id']}", f["rect"], "S", Z + 0.012, col,
+                       dict(element_id=f["id"], floor_id=fid, golden_part="furniture", furniture_type="PLANTER_BOX", rect=f["rect"]))
+            GF.planter_box(K, P, f); K.finish()
+            REPORT["furniture"][f"{fid}.{f['id']}"] = "PLANTER_BOX"
+            scatter_bed(PL, f, Z, col, keepout=[tr["rect"] for tr in trees])
+            continue
         back = infer_back(f, L, by_id)
         if t == "TV_CONSOLE": f["_against_wall"] = against_wall(f, back, L)
+        if t == "BILLIARD_TABLE": f["_ceiling"] = FT[t_floor]["ceiling_z"] - 0.012 - 0.02   # kit z0 = floor + 0.012
         f["_windows"] = back_windows(f, back, L)
         if t == "COFFEE_TABLE" and "modern_coffee_table_01" in M:
             x0, y0, x1, y1 = f["rect"]; sz = M["modern_coffee_table_01"]["size"]
-            w, d = x1 - x0, y1 - y0; rot = 0.0 if w >= d else math.pi / 2
-            s = min(max(w, d) / sz.x, min(w, d) / sz.y)
+            w, d = x1 - x0, y1 - y0
+            rot = 0.0 if (w >= d) == (sz.x >= sz.y) else math.pi / 2       # model long side along the rect's long side
+            s = min(max(w, d) / max(sz.x, sz.y), min(w, d) / min(sz.x, sz.y))
             place_model(M, "modern_coffee_table_01", f"{fid}.GF.{f['id']}", col, ((x0 + x1) / 2, (y0 + y1) / 2, Z + 0.012), rot, s,
                         dict(element_id=f["id"], floor_id=fid, golden_part="furniture", rect=f["rect"]))
             continue
+        if t == "ARMCHAIR" and "modern_arm_chair_01" in M:
+            armchair(f, L, Z, col, M); continue
         b = GF.BUILDERS.get(t)
         if not b:
             REPORT["substitutions"].append(f"{fid} {f['id']} {t}: no builder, graybox proxy kept"); continue
@@ -432,6 +644,24 @@ def furniture(fid, L, Z, P, col, M, PL, LIGHTS):
         LIGHTS += [dict(l, owner=f["id"], floor=fid) for l in K.lights]
         K.finish()
         REPORT["furniture"][f"{fid}.{f['id']}"] = t
+
+def armchair(f, L, Z, col, M):
+    """Poly Haven modern_arm_chair_01 (faces -Y after import). Faces its anchor direction if the blueprint gives one,
+    otherwise the nearest table in the same room. Scaled down only if the model is larger than the blueprint rect."""
+    x0, y0, x1, y1 = f["rect"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    anc = next((a for a in f.get("anchors", []) if "rot" in a), None)
+    if anc: ang = math.radians(anc["rot"])
+    else:
+        tbl = [g for g in L["furniture"] if g["room"] == f["room"] and g["type"] in ("COFFEE_TABLE", "SIDE_TABLE", "BISTRO_TABLE")]
+        g = min(tbl, key=lambda g: math.hypot((g["rect"][0] + g["rect"][2]) / 2 - cx, (g["rect"][1] + g["rect"][3]) / 2 - cy)) if tbl else None
+        ang = math.atan2((g["rect"][1] + g["rect"][3]) / 2 - cy, (g["rect"][0] + g["rect"][2]) / 2 - cx) if g else math.pi / 2
+    sz = M["modern_arm_chair_01"]["size"]
+    ca, sa = abs(math.cos(ang + math.pi / 2)), abs(math.sin(ang + math.pi / 2))
+    ex, ey = sz.x * ca + sz.y * sa, sz.x * sa + sz.y * ca          # rotated footprint
+    s = min(1.0, (x1 - x0) / ex, (y1 - y0) / ey) * 0.98
+    place_model(M, "modern_arm_chair_01", f"{f['_floor']}.GF.{f['id']}", col, (cx, cy, Z + 0.012), ang + math.pi / 2, s,
+                dict(element_id=f["id"], floor_id=f["_floor"], golden_part="furniture", rect=f["rect"]))
+    REPORT["furniture"][f"{f['_floor']}.{f['id']}"] = "ARMCHAIR(modern_arm_chair_01)"
 
 def meeting_chairs(fid, L, Z, col, M):
     if "dining_chair_02" not in M: return
@@ -449,7 +679,9 @@ def meeting_chairs(fid, L, Z, col, M):
                     dict(element_id=a.name, floor_id=fid, golden_part="seat_at_anchor"))
 
 def rugs(fid, Z, P, col):
-    RUGS = {"FL-RES-001": [("A.RUG.LIVING", [-0.35, -3.15, 2.45, -1.6]), ("A.RUG.BED", [-7.4, -5.75, -5.3, -3.25]),
+    RUGS = {"FL-LOBBY": [("WAIT.RUG", [-8.4, -5.6, -5.6, -4.0])],
+            "FL-REC": [("LNG.RUG", [-1.5, -4.8, 1.5, -3.0])],
+            "FL-RES-001": [("A.RUG.LIVING", [-0.35, -3.15, 2.45, -1.6]), ("A.RUG.BED", [-7.4, -5.75, -5.3, -3.25]),
                            ("B.RUG.LIVING", [4.3, -2.85, 5.45, -0.95]), ("B.RUG.BED", [5.75, 3.6, 7.95, 5.2])],
             "FL-OFF-P001": [("LNG.RUG", [-2.85, -5.6, -0.75, -4.45])]}
     K = world_kit(f"{fid}.GF.RUGS", col, dict(floor_id=fid, golden_part="rug", walkable=True))
@@ -495,13 +727,25 @@ def decor(fid, L, Z, P, col):
         REPORT["decor"].append(dict(id=d["id"], floor=fid, rect=d["rect"], z=d["z"]))
 
 # ------------------------------------------------------------------ ceiling lights
+CEIL_SPEC = {   # spacing (m), downlight power (W) — power grows with ceiling height (5.4 m lobby)
+    "RES": (1.6, 22), "OFFICE": (2.0, 30), "LOBBY": (2.2, 70), "REC": (2.0, 40)}
+PEND = {   # (x, y, why, bottom above floor or None = hang from the ceiling at the lamp's own height)
+    "FL-RES-001": [(-3.55, -5.25, "A desk pendant", None), (7.6, 1.85, "B desk pendant", None)],
+    "FL-OFF-P001": [(-7.2, -4.7, "meeting", None), (-6.2, -4.7, "meeting", None)],
+    "FL-LOBBY": [(-4.9, -2.28, "reception", 2.55), (-4.1, -2.28, "reception", 2.55), (-3.3, -2.28, "reception", 2.55),
+                 (-7.35, -4.75, "waiting", 2.3)],
+    "FL-REC": [(-7.6, -1.75, "cafe", 2.3), (-6.1, -1.75, "cafe", 2.3), (-2.2, -5.1, "bistro", 1.75)]}
+
 def ceiling_lights(fid, L, Z, P, col, M, LIGHTS):
-    t = L_type(fid); cz = Z + FT[t]["ceiling_z"]
+    t = L_type(fid)
+    if FT[t]["ceiling_z"] is None:
+        roof_lights(fid, L, Z, P, col, LIGHTS); return
+    cz = Z + FT[t]["ceiling_z"]
     K = world_kit(f"{fid}.GF.CEILING_FIXTURES", col, dict(floor_id=fid, golden_part="light_fixture"))
-    res = t == "RES"
+    res = t == "RES"; sp, pw = CEIL_SPEC[t]
     desks = [f for f in L["furniture"] if f["type"] == "DESK"]
     linear = []
-    if not res:                                           # suspended linear luminaires, one per facing desk pair
+    if t == "OFFICE":                                     # suspended linear luminaires, one per facing desk pair
         pairs = {}
         for d in desks:
             key = round((d["rect"][0] + d["rect"][2]) / 2, 2); pairs.setdefault(key, []).append(d)
@@ -515,21 +759,25 @@ def ceiling_lights(fid, L, Z, P, col, M, LIGHTS):
             LIGHTS.append(dict(kind="area", pos=(cxk, cy, lz - 0.01), size=(1.15, 0.05), power=110, k=3800, down=True,
                                group="office", floor=fid, owner="LIN"))
     for r in L["rooms"]:
-        if r["use"] in ("core", "terrace"): continue
-        bath = r["id"].endswith(("BATH",)) or r["use"] == "wc"
-        k = 3500 if bath else (3000 if res else (3000 if r["use"] in ("public", "service") else 3800))
+        if r["use"] in ("core", "terrace", "garden"): continue
+        bath = r["id"].endswith(("BATH",)) or r["use"] == "wc" or r["id"] == "CHANGE"
+        if bath: k = 3500
+        elif res: k = 3000
+        elif t == "OFFICE": k = 3000 if r["use"] in ("public", "service") else 3800
+        elif r["id"] == "GYM": k = 4000
+        else: k = 3000
         for rc in r["rects"]:
             x0, y0, x1, y1 = rc; w, d = x1 - x0, y1 - y0
             if w < 0.7 or d < 0.7: continue
-            sp = 1.6 if res else 2.0
             nx, ny = max(1, round(w / sp)), max(1, round(d / sp))
             for i in range(nx):
                 for j in range(ny):
                     x, y = x0 + (i + 0.5) * w / nx, y0 + (j + 0.5) * d / ny
                     if any(abs(x - a) < 1.0 and abs(y - b) < 0.9 for a, b in linear): continue
+                    if any(abs(x - q[0]) < 0.45 and abs(y - q[1]) < 0.45 for q in PEND.get(fid, [])): continue
                     K.cyl(x, y, cz - 0.004, 0.055, 0.004, P["paint_white"], seg=32)
                     K.cyl(x, y, cz - 0.006, 0.038, 0.002, P["led_bath"] if bath else (P["led_res"] if res else P["led_office"]), seg=24)
-                    LIGHTS.append(dict(kind="spot", pos=(x, y, cz - 0.02), power=(22 if res else 30), k=k, size=1.9,
+                    LIGHTS.append(dict(kind="spot", pos=(x, y, cz - 0.02), power=(pw * 0.7 if bath else pw), k=k, size=1.9,
                                        group=("bath" if bath else "res" if res else "office"), floor=fid, owner=r["id"]))
     # stair core: ceiling light over the front landing + one over the flights (core rooms are skipped above)
     VC = json.load(open(os.path.join(ROOT, "blueprints", "VerticalCoreBlueprint.json"), encoding="utf-8"))["stair"]
@@ -537,16 +785,42 @@ def ceiling_lights(fid, L, Z, P, col, M, LIGHTS):
     for (x, y) in (((fl[0] + fl[2]) / 2, (fl[1] + fl[3]) / 2), ((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2 + 1.0)):
         K.cyl(x, y, cz - 0.004, 0.055, 0.004, P["paint_white"], seg=32)
         K.cyl(x, y, cz - 0.006, 0.038, 0.002, P["led_bath"], seg=24)
-        LIGHTS.append(dict(kind="spot", pos=(x, y, cz - 0.02), power=40, k=3500, size=2.2, group="core", floor=fid, owner="STAIR"))
-    # pendants
-    PEND = {"FL-RES-001": [(-3.55, -5.25, "A desk pendant"), (7.6, 1.85, "B desk pendant")],
-            "FL-OFF-P001": [(-7.2, -4.7, "meeting"), (-6.2, -4.7, "meeting")]}
+        LIGHTS.append(dict(kind="spot", pos=(x, y, cz - 0.02), power=40 * max(1.0, (cz - Z) / 3.6) ** 2, k=3500, size=2.2,
+                           group="core", floor=fid, owner="STAIR"))
+    # pendants (high ceilings: dropped on a cable to a human scale)
     if "modern_ceiling_lamp_01" in M:
         h = M["modern_ceiling_lamp_01"]["size"].z
-        for (x, y, why) in PEND.get(fid, []):
-            place_model(M, "modern_ceiling_lamp_01", f"{fid}.GF.PENDANT.{x:.1f}_{y:.1f}", col, (x, y, cz - h), 0.0, 1.0,
+        for (x, y, why, bot) in PEND.get(fid, []):
+            zb = cz - h if bot is None else Z + bot
+            place_model(M, "modern_ceiling_lamp_01", f"{fid}.GF.PENDANT.{x:.1f}_{y:.1f}", col, (x, y, zb), 0.0, 1.0,
                         dict(floor_id=fid, golden_part="pendant"))
-            LIGHTS.append(dict(kind="point", pos=(x, y, cz - h + 0.18), power=25, radius=0.08, k=2700, group="pendant", floor=fid, owner=why))
+            if bot is not None and zb + h < cz - 0.02:
+                K.cyl(x, y, zb + h - 0.005, 0.0018, cz - (zb + h) + 0.005, P["metal_dark"], seg=6)
+                K.cyl(x, y, cz - 0.012, 0.045, 0.012, P["metal_dark"], seg=24)
+            LIGHTS.append(dict(kind="point", pos=(x, y, zb + 0.18), power=25, radius=0.08, k=2700, group="pendant", floor=fid, owner=why))
+    K.finish()
+
+def roof_lights(fid, L, Z, P, col, LIGHTS):
+    """Open roof: no ceiling. Low bollards inside the beds (off the walking ring) and tree up-lights."""
+    K = world_kit(f"{fid}.GF.LANDSCAPE_LIGHTS", col, dict(floor_id=fid, golden_part="light_fixture"))
+    for f in L["furniture"]:
+        if f["type"] != "PLANTER": continue
+        x0, y0, x1, y1 = f["rect"]; zt = Z + f["h"] - 0.06
+        long_x = (x1 - x0) >= (y1 - y0)
+        ends = ([(x0 + 0.25, (y0 + y1) / 2), (x1 - 0.25, (y0 + y1) / 2)] if long_x else [((x0 + x1) / 2, y0 + 0.25), ((x0 + x1) / 2, y1 - 0.25)])
+        for (x, y) in ends:
+            K.cyl(x, y, zt, 0.05, 0.55, P["metal_dark"], seg=20)
+            K.cyl(x, y, zt + 0.45, 0.046, 0.06, P["led_res"], seg=20)
+            K.cyl(x, y, zt + 0.55, 0.06, 0.02, P["metal_dark"], seg=20)
+            LIGHTS.append(dict(kind="point", pos=(x, y, zt + 0.48), power=6, radius=0.04, k=2700, group="landscape", floor=fid, owner=f["id"]))
+    for f in L["furniture"]:
+        if f["type"] == "PLANT_PROXY" and SPECIES.get(f.get("species")) == "TREE":
+            x0, y0, x1, y1 = f["rect"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            for dx in (0.42, -0.42):
+                K.cyl(cx + dx, cy, Z + 0.39, 0.05, 0.08, P["metal_dark"], seg=20)
+                K.cyl(cx + dx, cy, Z + 0.47, 0.04, 0.003, P["led_res"], seg=20)
+                LIGHTS.append(dict(kind="spot", pos=(cx + dx, cy, Z + 0.5), power=35, k=3000, size=0.9, up=True,
+                                   group="landscape", floor=fid, owner=f["id"]))
     K.finish()
 
 def make_lights(LIGHTS):
@@ -562,6 +836,8 @@ def make_lights(LIGHTS):
         ob = bpy.data.objects.new(ld.name, ld); col.objects.link(ob); ob.location = L["pos"]
         if L.get("face"):
             ob.rotation_euler = (math.radians(90), 0, 0)
+        if L.get("up"):
+            ob.rotation_euler = (math.pi, 0, 0)
         ob["base_power"] = L["power"]; ob["light_group"] = L.get("group", ""); ob["floor_id"] = L["floor"]; ob["kelvin"] = L["k"]
     REPORT["lights"] = len(LIGHTS)
 
@@ -594,8 +870,10 @@ def main():
     hide_overlays()
     facade_pass(P)
     windows_pass(P)
+    graybox_finish(P)
     M = load_models()
-    PL = load_plants({p for p, _ in PLANT_FOR.values()} | {PLANTER_PRODUCT, "IND_FloorPlant_Terracotta"})
+    PL = load_plants({p for p in SPECIES.values() if p != "TREE"} | set(PLANT_ID.values()) | set(TREES) | {PLANTER_PRODUCT}
+                     | {p for g in BED_PLANTS.values() for p in g})
     LIGHTS = []
     for fid in GOLDEN:
         L = LAY[L_type(fid)]; Z = STACK[fid]["z"]

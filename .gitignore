@@ -16,3 +16,7 @@ exports/
 blender/master/ai_green_tower_v3_golden.blend
 renders/phase3/final/
 __pycache__/
+
+# Phase 4: module / assembled masters (~137 MB each, rebuilt by build_modules.py / assemble_tower.py)
+blender/master/ai_green_tower_v3_modules.blend
+blender/master/ai_green_tower_v3_assembled.blend

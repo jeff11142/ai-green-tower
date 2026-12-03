@@ -171,6 +171,11 @@ def materials():
         led_bath=flat_mat("GF_led_3500K", (1, 1, 1), rough=0.5, emit=6.0, emit_k=3500),
         led_office=flat_mat("GF_led_3800K", (1, 1, 1), rough=0.5, emit=8.0, emit_k=3800),
         lampshade=flat_mat("GF_lampshade", (0.95, 0.9, 0.8), rough=0.7, transmission=0.0, emit=1.5, emit_k=2700),
+        # Phase 4 (lobby / recreation / roof)
+        felt=tex_mat("GF_felt", "poly_wool_herringbone", tint=(0.22, 0.42, 0.34), sheen=0.8, size=0.4, sat=1.6),
+        water=flat_mat("GF_water", (0.55, 0.68, 0.7), rough=0.02, transmission=0.9, ior=1.33),
+        fiberstone=paint_mat("GF_fiberstone", (0.34, 0.33, 0.31), rough=0.8),
+        gym_floor=paint_mat("GF_gym_rubber", (0.11, 0.115, 0.12), rough=0.85),
     )
     return P
 

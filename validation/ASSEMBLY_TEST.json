@@ -1,0 +1,549 @@
+{
+ "summary": {
+  "total": 77,
+  "passed": 71,
+  "failed": 0,
+  "not_tested": 6
+ },
+ "results": [
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.OFFICE_MIN",
+   "name": "最少一層辦公室",
+   "status": "PASS",
+   "detail": "1 層"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.RES_MIN",
+   "name": "最少一層住宅",
+   "status": "PASS",
+   "detail": "1 層"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.RES_TWO_UNITS",
+   "name": "每層住宅固定兩戶（模組含 Unit A／B）",
+   "status": "PASS",
+   "detail": "不符：無"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.OFFICE_BELOW_RES",
+   "name": "辦公樓層位於住宅下方",
+   "status": "PASS",
+   "detail": "辦公 idx [2]／住宅 idx [3]"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.ROOF_TOP",
+   "name": "屋頂永遠位於最上方",
+   "status": "PASS",
+   "detail": "RooftopModule"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.ELEVATIONS",
+   "name": "樓層標高正確（樓高累加＝登錄表 z）",
+   "status": "PASS",
+   "detail": "累加錯：無；實例錯：無"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.CORE_XY",
+   "name": "樓梯與雙電梯水平位置不變、樓板開口一致",
+   "status": "PASS",
+   "detail": "不一致：無"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.SHAFT_CONTINUOUS",
+   "name": "電梯井逐層延伸（每層模組含電梯井，底坑＋機頂）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.STAIR_CONTINUOUS",
+   "name": "樓梯段逐層延伸",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.NAV_DATA",
+   "name": "每層都有導航資料（模組 nav mesh＋路徑）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.NO_GEOMETRY_COPY",
+   "name": "組裝只用集合實例（共用 Mesh），未複製幾何",
+   "status": "PASS",
+   "detail": "9 個實例"
+  },
+  {
+   "scenario": "S0_empty",
+   "id": "ASM.RIDERS_SAFE",
+   "name": "重新配置時搭乘電梯／使用樓梯的人員不落入不存在樓層",
+   "status": "NOT TESTED",
+   "detail": "需執行期 Agent 模擬（Phase 5／6）"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.OFFICE_MIN",
+   "name": "最少一層辦公室",
+   "status": "PASS",
+   "detail": "1 層"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.RES_MIN",
+   "name": "最少一層住宅",
+   "status": "PASS",
+   "detail": "1 層"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.RES_TWO_UNITS",
+   "name": "每層住宅固定兩戶（模組含 Unit A／B）",
+   "status": "PASS",
+   "detail": "不符：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.OFFICE_BELOW_RES",
+   "name": "辦公樓層位於住宅下方",
+   "status": "PASS",
+   "detail": "辦公 idx [2]／住宅 idx [3]"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.ROOF_TOP",
+   "name": "屋頂永遠位於最上方",
+   "status": "PASS",
+   "detail": "RooftopModule"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.ELEVATIONS",
+   "name": "樓層標高正確（樓高累加＝登錄表 z）",
+   "status": "PASS",
+   "detail": "累加錯：無；實例錯：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.CORE_XY",
+   "name": "樓梯與雙電梯水平位置不變、樓板開口一致",
+   "status": "PASS",
+   "detail": "不一致：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.SHAFT_CONTINUOUS",
+   "name": "電梯井逐層延伸（每層模組含電梯井，底坑＋機頂）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.STAIR_CONTINUOUS",
+   "name": "樓梯段逐層延伸",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.NAV_DATA",
+   "name": "每層都有導航資料（模組 nav mesh＋路徑）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.IDENTITY_STABLE",
+   "name": "既有樓層／專案／住宅分配身分保持一致（對照前一情境）",
+   "status": "PASS",
+   "detail": "變動：無"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.NO_GEOMETRY_COPY",
+   "name": "組裝只用集合實例（共用 Mesh），未複製幾何",
+   "status": "PASS",
+   "detail": "9 個實例"
+  },
+  {
+   "scenario": "S1_1p_1e",
+   "id": "ASM.RIDERS_SAFE",
+   "name": "重新配置時搭乘電梯／使用樓梯的人員不落入不存在樓層",
+   "status": "NOT TESTED",
+   "detail": "需執行期 Agent 模擬（Phase 5／6）"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.OFFICE_MIN",
+   "name": "最少一層辦公室",
+   "status": "PASS",
+   "detail": "2 層"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.RES_MIN",
+   "name": "最少一層住宅",
+   "status": "PASS",
+   "detail": "2 層"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.RES_TWO_UNITS",
+   "name": "每層住宅固定兩戶（模組含 Unit A／B）",
+   "status": "PASS",
+   "detail": "不符：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.OFFICE_BELOW_RES",
+   "name": "辦公樓層位於住宅下方",
+   "status": "PASS",
+   "detail": "辦公 idx [2, 3]／住宅 idx [4, 5]"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.ROOF_TOP",
+   "name": "屋頂永遠位於最上方",
+   "status": "PASS",
+   "detail": "RooftopModule"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.ELEVATIONS",
+   "name": "樓層標高正確（樓高累加＝登錄表 z）",
+   "status": "PASS",
+   "detail": "累加錯：無；實例錯：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.CORE_XY",
+   "name": "樓梯與雙電梯水平位置不變、樓板開口一致",
+   "status": "PASS",
+   "detail": "不一致：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.SHAFT_CONTINUOUS",
+   "name": "電梯井逐層延伸（每層模組含電梯井，底坑＋機頂）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.STAIR_CONTINUOUS",
+   "name": "樓梯段逐層延伸",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.NAV_DATA",
+   "name": "每層都有導航資料（模組 nav mesh＋路徑）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.IDENTITY_STABLE",
+   "name": "既有樓層／專案／住宅分配身分保持一致（對照前一情境）",
+   "status": "PASS",
+   "detail": "變動：無"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.NO_GEOMETRY_COPY",
+   "name": "組裝只用集合實例（共用 Mesh），未複製幾何",
+   "status": "PASS",
+   "detail": "11 個實例"
+  },
+  {
+   "scenario": "S2_2p_4e",
+   "id": "ASM.RIDERS_SAFE",
+   "name": "重新配置時搭乘電梯／使用樓梯的人員不落入不存在樓層",
+   "status": "NOT TESTED",
+   "detail": "需執行期 Agent 模擬（Phase 5／6）"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.OFFICE_MIN",
+   "name": "最少一層辦公室",
+   "status": "PASS",
+   "detail": "3 層"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.RES_MIN",
+   "name": "最少一層住宅",
+   "status": "PASS",
+   "detail": "3 層"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.RES_TWO_UNITS",
+   "name": "每層住宅固定兩戶（模組含 Unit A／B）",
+   "status": "PASS",
+   "detail": "不符：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.OFFICE_BELOW_RES",
+   "name": "辦公樓層位於住宅下方",
+   "status": "PASS",
+   "detail": "辦公 idx [2, 3, 4]／住宅 idx [5, 6, 7]"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.ROOF_TOP",
+   "name": "屋頂永遠位於最上方",
+   "status": "PASS",
+   "detail": "RooftopModule"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.ELEVATIONS",
+   "name": "樓層標高正確（樓高累加＝登錄表 z）",
+   "status": "PASS",
+   "detail": "累加錯：無；實例錯：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.CORE_XY",
+   "name": "樓梯與雙電梯水平位置不變、樓板開口一致",
+   "status": "PASS",
+   "detail": "不一致：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.SHAFT_CONTINUOUS",
+   "name": "電梯井逐層延伸（每層模組含電梯井，底坑＋機頂）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.STAIR_CONTINUOUS",
+   "name": "樓梯段逐層延伸",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.NAV_DATA",
+   "name": "每層都有導航資料（模組 nav mesh＋路徑）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.IDENTITY_STABLE",
+   "name": "既有樓層／專案／住宅分配身分保持一致（對照前一情境）",
+   "status": "PASS",
+   "detail": "變動：無"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.NO_GEOMETRY_COPY",
+   "name": "組裝只用集合實例（共用 Mesh），未複製幾何",
+   "status": "PASS",
+   "detail": "13 個實例"
+  },
+  {
+   "scenario": "S3_3p_5e",
+   "id": "ASM.RIDERS_SAFE",
+   "name": "重新配置時搭乘電梯／使用樓梯的人員不落入不存在樓層",
+   "status": "NOT TESTED",
+   "detail": "需執行期 Agent 模擬（Phase 5／6）"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.OFFICE_MIN",
+   "name": "最少一層辦公室",
+   "status": "PASS",
+   "detail": "5 層"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.RES_MIN",
+   "name": "最少一層住宅",
+   "status": "PASS",
+   "detail": "5 層"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.RES_TWO_UNITS",
+   "name": "每層住宅固定兩戶（模組含 Unit A／B）",
+   "status": "PASS",
+   "detail": "不符：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.OFFICE_BELOW_RES",
+   "name": "辦公樓層位於住宅下方",
+   "status": "PASS",
+   "detail": "辦公 idx [2, 3, 4, 5, 6]／住宅 idx [7, 8, 9, 10, 11]"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.ROOF_TOP",
+   "name": "屋頂永遠位於最上方",
+   "status": "PASS",
+   "detail": "RooftopModule"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.ELEVATIONS",
+   "name": "樓層標高正確（樓高累加＝登錄表 z）",
+   "status": "PASS",
+   "detail": "累加錯：無；實例錯：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.CORE_XY",
+   "name": "樓梯與雙電梯水平位置不變、樓板開口一致",
+   "status": "PASS",
+   "detail": "不一致：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.SHAFT_CONTINUOUS",
+   "name": "電梯井逐層延伸（每層模組含電梯井，底坑＋機頂）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.STAIR_CONTINUOUS",
+   "name": "樓梯段逐層延伸",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.NAV_DATA",
+   "name": "每層都有導航資料（模組 nav mesh＋路徑）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.IDENTITY_STABLE",
+   "name": "既有樓層／專案／住宅分配身分保持一致（對照前一情境）",
+   "status": "PASS",
+   "detail": "變動：無"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.NO_GEOMETRY_COPY",
+   "name": "組裝只用集合實例（共用 Mesh），未複製幾何",
+   "status": "PASS",
+   "detail": "17 個實例"
+  },
+  {
+   "scenario": "S5_5p_10e",
+   "id": "ASM.RIDERS_SAFE",
+   "name": "重新配置時搭乘電梯／使用樓梯的人員不落入不存在樓層",
+   "status": "NOT TESTED",
+   "detail": "需執行期 Agent 模擬（Phase 5／6）"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.OFFICE_MIN",
+   "name": "最少一層辦公室",
+   "status": "PASS",
+   "detail": "10 層"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.RES_MIN",
+   "name": "最少一層住宅",
+   "status": "PASS",
+   "detail": "13 層"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.RES_TWO_UNITS",
+   "name": "每層住宅固定兩戶（模組含 Unit A／B）",
+   "status": "PASS",
+   "detail": "不符：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.OFFICE_BELOW_RES",
+   "name": "辦公樓層位於住宅下方",
+   "status": "PASS",
+   "detail": "辦公 idx [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]／住宅 idx [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.ROOF_TOP",
+   "name": "屋頂永遠位於最上方",
+   "status": "PASS",
+   "detail": "RooftopModule"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.ELEVATIONS",
+   "name": "樓層標高正確（樓高累加＝登錄表 z）",
+   "status": "PASS",
+   "detail": "累加錯：無；實例錯：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.CORE_XY",
+   "name": "樓梯與雙電梯水平位置不變、樓板開口一致",
+   "status": "PASS",
+   "detail": "不一致：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.SHAFT_CONTINUOUS",
+   "name": "電梯井逐層延伸（每層模組含電梯井，底坑＋機頂）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.STAIR_CONTINUOUS",
+   "name": "樓梯段逐層延伸",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.NAV_DATA",
+   "name": "每層都有導航資料（模組 nav mesh＋路徑）",
+   "status": "PASS",
+   "detail": "缺：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.IDENTITY_STABLE",
+   "name": "既有樓層／專案／住宅分配身分保持一致（對照前一情境）",
+   "status": "PASS",
+   "detail": "變動：無"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.NO_GEOMETRY_COPY",
+   "name": "組裝只用集合實例（共用 Mesh），未複製幾何",
+   "status": "PASS",
+   "detail": "30 個實例"
+  },
+  {
+   "scenario": "S10_10p_25e",
+   "id": "ASM.RIDERS_SAFE",
+   "name": "重新配置時搭乘電梯／使用樓梯的人員不落入不存在樓層",
+   "status": "NOT TESTED",
+   "detail": "需執行期 Agent 模擬（Phase 5／6）"
+  }
+ ]
+}

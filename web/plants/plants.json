@@ -1,0 +1,451 @@
+{
+ "license": "CC0 1.0（Poly Haven）",
+ "note": "網頁預覽用；不含 200 萬面的兩棵大樹（野丁香）。",
+ "sources": {
+  "pachira_aquatica_01": {
+   "name": "Pachira aquatica（發財樹／馬拉巴栗）",
+   "author": "Rico Cilliers, Rob Tuytel",
+   "url": "https://polyhaven.com/a/pachira_aquatica_01",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "potted_plant_01": {
+   "name": "Potted Plant 01（扇形葉觀葉植物＋陶盆）",
+   "author": "Rico Cilliers",
+   "url": "https://polyhaven.com/a/potted_plant_01",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "potted_plant_02": {
+   "name": "Potted Plant 02（斑葉心形葉植物＋陶盆）",
+   "author": "Rico Cilliers",
+   "url": "https://polyhaven.com/a/potted_plant_02",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "tree_small_02": {
+   "name": "Burkea africana（野丁香小喬木）",
+   "author": "Rico Cilliers",
+   "url": "https://polyhaven.com/a/tree_small_02",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "island_tree_02": {
+   "name": "Coastal Island Tree 02（濱海小喬木）",
+   "author": "Rico Cilliers, Rob Tuytel",
+   "url": "https://polyhaven.com/a/island_tree_02",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "calathea_orbifolia_01": {
+   "name": "Calathea orbifolia（青蘋果竹芋）",
+   "author": "Rico Cilliers, Rob Tuytel",
+   "url": "https://polyhaven.com/a/calathea_orbifolia_01",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "anthurium_botany_01": {
+   "name": "Anthurium（觀葉花燭）",
+   "author": "Rico Cilliers, Rob Tuytel",
+   "url": "https://polyhaven.com/a/anthurium_botany_01",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "fern_02": {
+   "name": "Fern 02（蕨類）",
+   "author": "Rico Cilliers, Rob Tuytel",
+   "url": "https://polyhaven.com/a/fern_02",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "searsia_lucida": {
+   "name": "Searsia lucida（革葉漆樹灌木）",
+   "author": "James Ray Cock, Jenelle van Heerden",
+   "url": "https://polyhaven.com/a/searsia_lucida",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "shrub_02": {
+   "name": "Shrub 02（披針葉灌木）",
+   "author": "Rico Cilliers",
+   "url": "https://polyhaven.com/a/shrub_02",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "grass_medium_01": {
+   "name": "Grass Medium 01（觀賞草叢）",
+   "author": "Rico Cilliers, Rob Tuytel",
+   "url": "https://polyhaven.com/a/grass_medium_01",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "flower_gazania": {
+   "name": "Gazania（勳章菊）",
+   "author": "James Ray Cock, Jenelle van Heerden",
+   "url": "https://polyhaven.com/a/flower_gazania",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "periwinkle_plant": {
+   "name": "Periwinkle（長春花）",
+   "author": "Amal Kumar",
+   "url": "https://polyhaven.com/a/periwinkle_plant",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "wood_chips": {
+   "name": "Wood Chips 樹皮覆蓋貼圖",
+   "author": "eye-candy.xyz",
+   "url": "https://polyhaven.com/a/wood_chips",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  },
+  "farm_soil": {
+   "name": "Farm Soil 培養土貼圖",
+   "author": "Amal Kumar",
+   "url": "https://polyhaven.com/a/farm_soil",
+   "license": "CC0 1.0",
+   "resolution_downloaded": "2k",
+   "provider": "Poly Haven"
+  }
+ },
+ "items": [
+  {
+   "id": "IND_MoneyTree_L",
+   "name": "發財樹（大型）",
+   "group": "室內盆栽",
+   "category": "medium_indoor_pot",
+   "height_m": 2.394,
+   "footprint_m": [
+    0.969,
+    0.881
+   ],
+   "triangles": 28931,
+   "pos": [
+    -6.108,
+    0.0
+   ],
+   "used_in": []
+  },
+  {
+   "id": "IND_MoneyTree_M",
+   "name": "發財樹（中型）",
+   "group": "室內盆栽",
+   "category": "medium_indoor_pot",
+   "height_m": 1.554,
+   "footprint_m": [
+    0.972,
+    0.974
+   ],
+   "triangles": 21377,
+   "pos": [
+    -4.537,
+    0.0
+   ],
+   "used_in": []
+  },
+  {
+   "id": "IND_MoneyTree_S",
+   "name": "發財樹（小型）",
+   "group": "室內盆栽",
+   "category": "small_indoor_pot",
+   "height_m": 1.587,
+   "footprint_m": [
+    0.669,
+    0.799
+   ],
+   "triangles": 23993,
+   "pos": [
+    -3.05,
+    0.0
+   ],
+   "used_in": [
+    "FL-OFF-P001 PLT.OF.3",
+    "FL-RES-001 B.PLT.LIV"
+   ]
+  },
+  {
+   "id": "IND_FloorPlant_Terracotta",
+   "name": "扇葉觀葉植物（陶製高腳盆）",
+   "group": "室內盆栽",
+   "category": "medium_indoor_pot",
+   "height_m": 1.34,
+   "footprint_m": [
+    0.585,
+    0.632
+   ],
+   "triangles": 96030,
+   "pos": [
+    -1.735,
+    0.0
+   ],
+   "used_in": [
+    "FL-OFF-P001 PLT.OF.2",
+    "FL-RES-001 A.PLT.LIV"
+   ]
+  },
+  {
+   "id": "IND_Variegated_Terracotta",
+   "name": "斑葉心形葉植物（陶盆）",
+   "group": "室內盆栽",
+   "category": "small_indoor_pot",
+   "height_m": 0.831,
+   "footprint_m": [
+    0.701,
+    0.657
+   ],
+   "triangles": 69806,
+   "pos": [
+    -0.468,
+    0.0
+   ],
+   "used_in": [
+    "FL-OFF-P001 PLT.OF.1"
+   ]
+  },
+  {
+   "id": "IND_Calathea_Bowl",
+   "name": "青蘋果竹芋（矮缽）",
+   "group": "室內盆栽",
+   "category": "small_indoor_pot",
+   "height_m": 0.689,
+   "footprint_m": [
+    0.612,
+    0.618
+   ],
+   "triangles": 6730,
+   "pos": [
+    0.791,
+    0.0
+   ],
+   "used_in": []
+  },
+  {
+   "id": "IND_Anthurium_Pot",
+   "name": "花燭（白瓷盆）",
+   "group": "室內盆栽",
+   "category": "small_indoor_pot",
+   "height_m": 0.841,
+   "footprint_m": [
+    0.757,
+    0.684
+   ],
+   "triangles": 1785,
+   "pos": [
+    2.079,
+    0.0
+   ],
+   "used_in": [
+    "FL-RES-001 A.PLT.BED"
+   ]
+  },
+  {
+   "id": "IND_Fern_Bowl",
+   "name": "蕨類（矮缽）",
+   "group": "室內盆栽",
+   "category": "small_indoor_pot",
+   "height_m": 0.69,
+   "footprint_m": [
+    0.936,
+    0.841
+   ],
+   "triangles": 3210,
+   "pos": [
+    3.525,
+    0.0
+   ],
+   "used_in": []
+  },
+  {
+   "id": "IND_Trough_2m",
+   "name": "長型植栽槽 2 m（竹芋＋花燭＋蕨類）",
+   "group": "室內盆栽",
+   "category": "trough",
+   "height_m": 0.871,
+   "footprint_m": [
+    2.0,
+    0.503
+   ],
+   "triangles": 11280,
+   "pos": [
+    5.593,
+    0.0
+   ],
+   "used_in": [
+    "FL-OFF-P001 TER.PLANTER.1",
+    "FL-OFF-P001 TER.PLANTER.2",
+    "FL-RES-001 A.TER.PLANTER.1",
+    "FL-RES-001 A.TER.PLANTER.2",
+    "FL-RES-001 B.TER.PLANTER.1",
+    "FL-RES-001 B.TER.PLANTER.2"
+   ]
+  },
+  {
+   "id": "OUT_Tree_Coastal",
+   "name": "景觀小喬木（濱海樹形）",
+   "group": "戶外植栽",
+   "category": "outdoor_tree",
+   "height_m": 3.36,
+   "footprint_m": [
+    3.795,
+    4.012
+   ],
+   "triangles": 1072213,
+   "pos": [
+    -5.793,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Shrub_Searsia_c",
+   "name": "革葉灌木（綠籬用）",
+   "group": "戶外植栽",
+   "category": "shrub_hedge",
+   "height_m": 1.627,
+   "footprint_m": [
+    1.436,
+    1.189
+   ],
+   "triangles": 77603,
+   "pos": [
+    -2.469,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Shrub_Searsia_e",
+   "name": "革葉灌木（綠籬用）",
+   "group": "戶外植栽",
+   "category": "shrub_hedge",
+   "height_m": 1.012,
+   "footprint_m": [
+    1.012,
+    0.71
+   ],
+   "triangles": 27701,
+   "pos": [
+    -0.644,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Shrub_Lanceolate_a",
+   "name": "披針葉灌木",
+   "group": "戶外植栽",
+   "category": "shrub_hedge",
+   "height_m": 1.362,
+   "footprint_m": [
+    1.066,
+    1.333
+   ],
+   "triangles": 7590,
+   "pos": [
+    1.128,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Shrub_Lanceolate_c",
+   "name": "披針葉灌木",
+   "group": "戶外植栽",
+   "category": "shrub_hedge",
+   "height_m": 1.058,
+   "footprint_m": [
+    1.436,
+    1.857
+   ],
+   "triangles": 9234,
+   "pos": [
+    3.323,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Grass_large_a",
+   "name": "觀賞草叢",
+   "group": "戶外植栽",
+   "category": "grass_flower",
+   "height_m": 0.137,
+   "footprint_m": [
+    0.317,
+    0.327
+   ],
+   "triangles": 6422,
+   "pos": [
+    5.015,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Grass_tall_a",
+   "name": "觀賞草叢",
+   "group": "戶外植栽",
+   "category": "grass_flower",
+   "height_m": 0.313,
+   "footprint_m": [
+    0.161,
+    0.159
+   ],
+   "triangles": 290,
+   "pos": [
+    5.859,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Flower_Gazania_h",
+   "name": "勳章菊",
+   "group": "戶外植栽",
+   "category": "grass_flower",
+   "height_m": 0.156,
+   "footprint_m": [
+    0.338,
+    0.326
+   ],
+   "triangles": 3540,
+   "pos": [
+    6.708,
+    4.5
+   ],
+   "used_in": []
+  },
+  {
+   "id": "OUT_Flower_Periwinkle_01",
+   "name": "長春花",
+   "group": "戶外植栽",
+   "category": "grass_flower",
+   "height_m": 0.387,
+   "footprint_m": [
+    0.261,
+    0.321
+   ],
+   "triangles": 11252,
+   "pos": [
+    7.638,
+    4.5
+   ],
+   "used_in": []
+  }
+ ]
+}

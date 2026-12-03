@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 3 Golden Floor 已完成，**Gate B 已由使用者批准**（2026-12-03，驗收版本 4517001）；可進入 Phase 4（Gate A 已於同日批准，版本 883d89b）
+- **Phase：** 4 全棟精細建模已完成（2026-12-03）；Phase 4 後沒有 Gate，下一步 Phase 5（網頁）→ Gate C。Gate B 已批准（4517001），Gate A 已批准（883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -62,6 +62,21 @@
 7. 渲染 `scripts/render_golden.py`：規格 §45 的 16 類共 28 張 Preview（1920×1080、64 spp）→ `renders/phase3/`；4 張 Final 4K（3840×2160、256 spp，每張 67–132 秒）→ `renders/phase3/final/`（不進 Git）
 8. GLB 匯出測試 `scripts/export_golden_glb.py`：兩層 PASS → `validation/GLB_EXPORT_TEST.md`
 
+## Phase 4：全棟精細建模已完成
+
+範圍：五種樓層全部精細化（接待 `FL-LOBBY`、娛樂 `FL-REC`、辦公 `FL-OFF-P001`、住宅 `FL-RES-001`、屋頂 `FL-ROOF`），其餘同類樓層由模組實例組成。
+
+1. 建置 `build_golden_floor.py` 擴充到五種樓層：大廳大理石＋等候／臨時工作區木地板、娛樂層健身房橡膠地板、屋頂木平台；挑高吊燈（下垂到人體尺度）、屋頂花台步道燈與樹木投光燈；共 242 盞燈、108 件家具
+2. 家具 22 種新建模器（接待櫃檯、報到機、授權櫃台、撞球桌、咖啡吧台、電視櫃、街機、跑步機、飛輪、啞鈴架、書架、置物櫃、水景、戶外長椅、涼亭、戶外沙發、花台…）＋Poly Haven 單椅
+3. 植栽：依藍圖物種自動對應 CC0 產品，替代品 11 筆全部記錄（補上 Phase 3 漏記的 3 筆，D-21）；屋頂 3 棵景觀樹修枝提冠（D-22）；4 座花台撒佈灌木、觀賞草、花卉 126 株
+4. 藍圖修正 D-23（2F 西窗縮短）；全套重跑：幾何 110、淨寬 244、導航 317 全 PASS
+5. 錯誤修正 D-24（模型旋轉、茶几尺寸，影響 Gate B 畫面）
+6. Golden 驗證 301／301 PASS（新增：樹幹在花台內、樹冠步道淨高 ≥ 2.2 m、未超出建築、花台植栽、屋頂物件高度）
+7. 渲染：新增 14 張（大廳、娛樂層、屋頂剖切／室內／夜景）→ `renders/phase3/20_*`–`25c_*`；全部 Preview 重算
+8. 模組化 `scripts/build_modules.py`：5 個樓層模組＋電梯車廂、機頂、底坑；14 類子模組；每個模組有 Stable ID、原點、BBox、樓高、連接錨點（23 個）、碰撞與導航資料、資產清單 → `blueprints/ModuleManifest.json`、`exports/modules/*.glb`
+9. 動態組裝 `scripts/assemble_tower.py`：6 個情境（0–10 專案）→ `blueprints/assembly/*.json`、`validation/ASSEMBLY_TEST.md`：71 PASS／0 FAIL／6 NOT TESTED（乘客於重組時的安全需執行期模擬）；外觀 → `renders/phase4/`
+10. 植栽網頁預覽：`scripts/export_plant_preview.py` → `web/plants/`（GLB 不進 Git，需先執行腳本）
+
 ## 新增或修改的檔案
 
 - 新增腳本：
@@ -98,4 +113,4 @@
 
 ## 下一步
 
-**Gate B 已批准（2026-12-03）。** 下一步為 Phase 4（見 ROADMAP.md）；仍待確認：D-21 付費植栽、D-02 等待確認決策。
+**Phase 4 完成（2026-12-03）。** 下一步為 Phase 5（網頁），完成後停在 Gate C。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：屋頂模組 GLB 251 MB（3 棵實體化樹木約 400 萬面），網頁需在 Phase 5 做 LOD。

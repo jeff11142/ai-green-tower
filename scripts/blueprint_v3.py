@@ -245,7 +245,7 @@ def layout_rec():
     W = core_walls("REC") + ext_walls(
         front=[window("W.F1", -8.5, 1.5, 0.0, 3.6), door("D.TERRACE", 2.35, 1.6, swing="slide", leaves=2, head=2.6,
                                                          room_from="LOUNGE", room_to="TERRACE"), window("W.F2", 3.4, 8.5, 0.0, 3.6)],
-        back=[window("W.B1", 6.0, 8.5, 1.4, 2.6)], left=[window("W.L1", -6.4, -1.0, 0.45, 3.2)],
+        back=[window("W.B1", 6.0, 8.5, 1.4, 2.6)], left=[window("W.L1", -6.4, -1.45, 0.45, 3.2)],   # Phase 4: ends before the cafe counter (y -1.29)
         right=[window("W.R1", -6.4, -0.6, 0.0, 3.6)])
     w2, r2 = wc_block()
     W += w2 + [

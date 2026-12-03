@@ -1,0 +1,325 @@
+{
+ "scenario": "S10_10p_25e",
+ "input": {
+  "projects": [
+   "P001",
+   "P002",
+   "P003",
+   "P004",
+   "P005",
+   "P006",
+   "P007",
+   "P008",
+   "P009",
+   "P010"
+  ],
+  "employees": 25
+ },
+ "floors": [
+  {
+   "stable_id": "FL-LOBBY",
+   "module": "LobbyModule",
+   "module_id": "MOD.LOBBY",
+   "z": 0.0,
+   "height": 6.0,
+   "label": "1F",
+   "project_id": null,
+   "units": []
+  },
+  {
+   "stable_id": "FL-REC",
+   "module": "RecreationModule",
+   "module_id": "MOD.REC",
+   "z": 6.0,
+   "height": 4.8,
+   "label": "2F",
+   "project_id": null,
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P001",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 10.8,
+   "height": 4.5,
+   "label": "3F",
+   "project_id": "P001",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P002",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 15.3,
+   "height": 4.5,
+   "label": "4F",
+   "project_id": "P002",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P003",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 19.8,
+   "height": 4.5,
+   "label": "5F",
+   "project_id": "P003",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P004",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 24.3,
+   "height": 4.5,
+   "label": "6F",
+   "project_id": "P004",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P005",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 28.8,
+   "height": 4.5,
+   "label": "7F",
+   "project_id": "P005",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P006",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 33.3,
+   "height": 4.5,
+   "label": "8F",
+   "project_id": "P006",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P007",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 37.8,
+   "height": 4.5,
+   "label": "9F",
+   "project_id": "P007",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P008",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 42.3,
+   "height": 4.5,
+   "label": "10F",
+   "project_id": "P008",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P009",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 46.8,
+   "height": 4.5,
+   "label": "11F",
+   "project_id": "P009",
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-P010",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 51.3,
+   "height": 4.5,
+   "label": "12F",
+   "project_id": "P010",
+   "units": []
+  },
+  {
+   "stable_id": "FL-RES-001",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 55.8,
+   "height": 4.2,
+   "label": "13F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-002",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 60.0,
+   "height": 4.2,
+   "label": "14F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-003",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 64.2,
+   "height": 4.2,
+   "label": "15F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-004",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 68.4,
+   "height": 4.2,
+   "label": "16F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-005",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 72.6,
+   "height": 4.2,
+   "label": "17F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-006",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 76.8,
+   "height": 4.2,
+   "label": "18F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-007",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 81.0,
+   "height": 4.2,
+   "label": "19F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-008",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 85.2,
+   "height": 4.2,
+   "label": "20F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-009",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 89.4,
+   "height": 4.2,
+   "label": "21F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-010",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 93.6,
+   "height": 4.2,
+   "label": "22F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-011",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 97.8,
+   "height": 4.2,
+   "label": "23F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-012",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 102.0,
+   "height": 4.2,
+   "label": "24F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-RES-013",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 106.2,
+   "height": 4.2,
+   "label": "25F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-ROOF",
+   "module": "RooftopModule",
+   "module_id": "MOD.ROOF",
+   "z": 110.4,
+   "height": 3.6,
+   "label": "RF",
+   "project_id": null,
+   "units": []
+  }
+ ],
+ "core": {
+  "pit_z": 0.0,
+  "overrun_z": 110.4,
+  "cabins_parked": "FL-LOBBY"
+ },
+ "roof_top_z": 114.0
+}

@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import golden_view as GV; importlib.reload(GV)
 
 RES, OFF = "FL-RES-001", "FL-OFF-P001"
+LOB, REC, ROOF = "FL-LOBBY", "FL-REC", "FL-ROOF"   # Phase 4
 Z = {f["stable_id"]: f["z"] for f in GV.BB["graybox_stack"]}
 PRESETS = {"preview": ((1920, 1080), 64), "final": ((3840, 2160), 256)}
 SIDES = {"front": ("FRONT",), "back": ("BACK",), "left": ("LEFT",), "right": ("RIGHT",)}
@@ -54,6 +55,21 @@ V = {
     "15b_exterior_night":     dict(fid=None, mode="night", loc=(40, -58, 30), tgt=(0.5, 0, 15.0), lens=38, exp=1.5),
     "16_nav_debug_res":       dict(fid=RES, mode="day", top=True, style="debug", exp=0.0),
     "16b_nav_debug_off":      dict(fid=OFF, mode="day", top=True, style="debug", exp=0.0),
+    # Phase 4 — lobby, recreation, roof garden
+    "20_cut_lobby_front":     dict(fid=LOB, mode="day", iso="front", exp=0.0),
+    "20b_cut_lobby_back":     dict(fid=LOB, mode="day", iso="back", exp=0.0),
+    "21_cut_rec_front":       dict(fid=REC, mode="day", iso="front", exp=0.0),
+    "21b_cut_rec_back":       dict(fid=REC, mode="day", iso="back", exp=0.0),
+    "22_roof_iso":            dict(fid=ROOF, mode="day", iso="front", exp=0.0),
+    "22b_roof_iso_back":      dict(fid=ROOF, mode="day", iso="back", exp=0.0),
+    "23_fp_lobby_reception":  dict(fid=LOB, mode="day", inside=True, loc=P(LOB, 1.6, -4.6, 1.6), tgt=P(LOB, -4.1, -2.2, 1.3), lens=18, exp=1.3, wb=4800),
+    "23b_fp_lobby_waiting":   dict(fid=LOB, mode="day", inside=True, loc=P(LOB, -3.7, -2.9, 1.6), tgt=P(LOB, -7.4, -5.6, 0.8), lens=17, exp=1.3, wb=4800),
+    "24_fp_rec_lounge":       dict(fid=REC, mode="day", inside=True, loc=P(REC, 2.7, -1.2, 1.6), tgt=P(REC, -0.8, -6.0, 0.9), lens=17, exp=1.4, wb=4800),
+    "24b_fp_rec_billiard":    dict(fid=REC, mode="day", inside=True, loc=P(REC, -3.2, -2.5, 1.7), tgt=P(REC, -6.6, -5.2, 0.8), lens=17, exp=1.4, wb=4600),
+    "24c_fp_rec_gym":         dict(fid=REC, mode="day", inside=True, loc=P(REC, 3.7, -1.0, 1.7), tgt=P(REC, 7.6, -5.6, 0.8), lens=17, exp=1.4, wb=5000),
+    "25_roof_garden":         dict(fid=ROOF, mode="day", inside=True, loc=P(ROOF, -8.1, -1.3, 1.65), tgt=P(ROOF, 1.5, -4.6, 1.3), lens=20, exp=0.0, wb=5600),
+    "25b_roof_pavilion":      dict(fid=ROOF, mode="day", inside=True, loc=P(ROOF, 3.75, -0.4, 1.65), tgt=P(ROOF, 7.4, 5.4, 1.4), lens=20, exp=0.0, wb=5600),
+    "25c_roof_night":         dict(fid=ROOF, mode="night", inside=True, loc=P(ROOF, -8.1, -1.3, 1.65), tgt=P(ROOF, 1.5, -4.6, 1.3), lens=20, exp=1.5, wb=4000),
 }
 
 def camera(loc, tgt, lens=35, ortho=None):

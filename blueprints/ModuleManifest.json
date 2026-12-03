@@ -1,0 +1,2765 @@
+{
+ "version": "v3.1-phase4",
+ "spec": "§25",
+ "origin_rule": "floor modules: (0,0,0) = building grid origin at the slab top of that floor; stacking adds the floor z from FloorRegistry",
+ "modules": {
+  "LobbyModule": {
+   "stable_id": "MOD.LOBBY",
+   "floor_type": "LOBBY",
+   "template_floor": "FL-LOBBY",
+   "collection": "LobbyModule",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "floor_height": 6.0,
+   "ceiling_height": 5.38,
+   "bbox": [
+    -9.0,
+    -9.2,
+    -0.32,
+    9.0,
+    7.0,
+    7.0
+   ],
+   "objects": 109,
+   "connection_anchors": [
+    {
+     "id": "ANCHOR.FLOOR_BELOW",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "note": "this module's slab top sits on the floor below's top"
+    },
+    {
+     "id": "ANCHOR.FLOOR_ABOVE",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      6.0
+     ],
+     "note": "next module's origin"
+    },
+    {
+     "id": "ANCHOR.STAIR",
+     "kind": "vertical_core",
+     "rect": [
+      -8.75,
+      -0.49,
+      -5.35,
+      6.75
+     ],
+     "pos": [
+      -7.05,
+      3.13,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_A",
+     "kind": "vertical_core",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ],
+     "pos": [
+      -1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_B",
+     "kind": "vertical_core",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ],
+     "pos": [
+      1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.stair",
+     "kind": "slab_opening",
+     "rect": [
+      -8.75,
+      1.31,
+      -5.35,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_A",
+     "kind": "slab_opening",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_B",
+     "kind": "slab_opening",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.mep_riser",
+     "kind": "slab_opening",
+     "rect": [
+      -4.949999999999999,
+      4.0,
+      -3.4000000000000004,
+      6.55
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_LANDING",
+     "kind": "core_point",
+     "pos": [
+      -6.95,
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      -2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_EXIT",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_CAR",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_CAR",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.HALL_CENTER",
+     "kind": "core_point",
+     "pos": [
+      -0.8,
+      0.9,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.A",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      -2.25,
+      -0.95
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.B",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      0.95,
+      2.25
+     ]
+    }
+   ],
+   "collision": {
+    "mesh_objects": [
+     "FL-LOBBY.COLLISION.001"
+    ],
+    "furniture_colliders": 18,
+    "walls": 14,
+    "source": "FloorLayouts.json walls + furniture(collide)"
+   },
+   "navigation": {
+    "walkable_mesh": [
+     "FL-LOBBY.NAV_OBSTACLES.001"
+    ],
+    "rooms": [
+     "STAIR",
+     "LIFT_A",
+     "LIFT_B",
+     "MEP",
+     "LOBBY",
+     "LIFT_LOBBY",
+     "RECEPTION",
+     "WAITING",
+     "TEMP_WORK",
+     "PERMISSION",
+     "CORR_E",
+     "WC1",
+     "WC2"
+    ],
+    "paths": 8,
+    "points": 1,
+    "anchors": 10,
+    "source": "blueprints/NavigationSpec.json + FloorLayouts.json paths / points"
+   },
+   "asset_manifest": {
+    "materials": [
+     "GB_floor",
+     "GF_alu_frame",
+     "GF_black_matte",
+     "GF_brass",
+     "GF_ceramic",
+     "GF_charcoal",
+     "GF_chrome",
+     "GF_concrete",
+     "GF_fabric_beige",
+     "GF_fabric_grey",
+     "GF_facade_stone",
+     "GF_floor_oak",
+     "GF_glass",
+     "GF_glass_tint",
+     "GF_lacquer_white",
+     "GF_led_2700K",
+     "GF_led_3500K",
+     "GF_led_3800K",
+     "GF_linen_dark",
+     "GF_marble",
+     "GF_mesh_black",
+     "GF_metal_dark",
+     "GF_oak",
+     "GF_paint_ceiling",
+     "GF_paint_wall",
+     "GF_paint_white",
+     "GF_paper",
+     "GF_rubber",
+     "GF_rug",
+     "GF_screen_on",
+     "GF_steel",
+     "GF_stone_grey",
+     "GF_walnut",
+     "modern_arm_chair_01_legs",
+     "modern_arm_chair_01_pillow",
+     "modern_ceiling_globe",
+     "modern_ceiling_lamp_01",
+     "modern_ceiling_lamp_01_glass",
+     "modern_coffee_table_01"
+    ],
+    "textures": [
+     "beige_wall_001_diff_2k.jpg",
+     "beige_wall_001_nor_gl_2k.jpg",
+     "beige_wall_001_rough_2k.jpg",
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg",
+     "cotton_jersey_diff_2k.jpg",
+     "cotton_jersey_nor_gl_2k.jpg",
+     "cotton_jersey_rough_2k.jpg",
+     "grey_cartago_02_diff_2k.jpg",
+     "grey_cartago_02_nor_gl_2k.jpg",
+     "grey_cartago_02_rough_2k.jpg",
+     "laminate_floor_02_diff_2k.jpg",
+     "laminate_floor_02_nor_gl_2k.jpg",
+     "laminate_floor_02_rough_2k.jpg",
+     "marble_01_diff_2k.jpg",
+     "marble_01_nor_gl_2k.jpg",
+     "marble_01_rough_2k.jpg",
+     "modern_arm_chair_01_legs_arm_2k.jpg",
+     "modern_arm_chair_01_legs_diff_2k.jpg",
+     "modern_arm_chair_01_legs_nor_gl_2k.jpg",
+     "modern_arm_chair_01_pillow_arm_2k.jpg",
+     "modern_arm_chair_01_pillow_diff_2k.jpg",
+     "modern_arm_chair_01_pillow_nor_gl_2k.jpg",
+     "modern_ceiling_lamp_01_arm_2k.jpg",
+     "modern_ceiling_lamp_01_diff_2k.jpg",
+     "modern_ceiling_lamp_01_nor_gl_2k.jpg",
+     "modern_coffee_table_01_diff_2k.jpg",
+     "modern_coffee_table_01_nor_gl_2k.jpg",
+     "modern_coffee_table_01_rough_2k.jpg",
+     "oak_veneer_01_diff_2k.jpg",
+     "oak_veneer_01_nor_gl_2k.jpg",
+     "oak_veneer_01_rough_2k.jpg",
+     "poly_wool_herringbone_diff_2k.jpg",
+     "poly_wool_herringbone_nor_gl_2k.jpg",
+     "poly_wool_herringbone_rough_2k.jpg",
+     "rough_linen_diff_2k.jpg",
+     "rough_linen_nor_gl_2k.jpg",
+     "rough_linen_rough_2k.jpg",
+     "smoked_walnut_veneer_diff_2k.jpg",
+     "smoked_walnut_veneer_nor_gl_2k.jpg",
+     "smoked_walnut_veneer_rough_2k.jpg"
+    ],
+    "poly_haven_models": [
+     "modern_arm_chair_01",
+     "modern_ceiling_lamp_01",
+     "modern_coffee_table_01"
+    ],
+    "vegetation_products": [
+     "IND_FloorPlant_Terracotta",
+     "IND_MoneyTree_L",
+     "IND_MoneyTree_M"
+    ],
+    "triangles_own_meshes": 86464,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "submodules": {
+    "FacadeModule": {
+     "collection": "FacadeModule.LOBBY",
+     "objects": 5,
+     "bbox": [
+      -9.0,
+      -9.2,
+      0.0,
+      9.0,
+      7.0,
+      5.68
+     ]
+    },
+    "StructuralCoreModule": {
+     "collection": "StructuralCoreModule.LOBBY",
+     "objects": 5,
+     "bbox": [
+      -5.15,
+      3.55,
+      0.0,
+      3.2,
+      6.75,
+      5.68
+     ]
+    },
+    "StaircaseModule": {
+     "collection": "StaircaseModule.LOBBY",
+     "objects": 6,
+     "bbox": [
+      -8.75,
+      -0.69,
+      -0.133,
+      -5.15,
+      6.75,
+      7.0
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.LOBBY",
+     "objects": 2,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
+    "WindowModule": {
+     "collection": "WindowModule.LOBBY",
+     "objects": 10,
+     "bbox": [
+      -8.91,
+      -6.91,
+      0.0,
+      8.91,
+      6.91,
+      5.0
+     ]
+    },
+    "WallModule": {
+     "collection": "WallModule.LOBBY",
+     "objects": 3,
+     "bbox": [
+      3.2,
+      1.15,
+      0.0,
+      8.75,
+      6.75,
+      5.68
+     ]
+    },
+    "LightingModule": {
+     "collection": "LightingModule.LOBBY",
+     "objects": 46,
+     "bbox": [
+      -7.566,
+      -5.818,
+      0.102,
+      7.88,
+      5.435,
+      5.38
+     ]
+    },
+    "DoorModule": {
+     "collection": "DoorModule.LOBBY",
+     "objects": 5,
+     "bbox": [
+      -5.364,
+      -6.895,
+      0.0,
+      8.012,
+      4.024,
+      3.0
+     ]
+    },
+    "VegetationModule": {
+     "collection": "VegetationModule.LOBBY",
+     "objects": 4,
+     "bbox": [
+      -8.546,
+      -6.575,
+      0.012,
+      8.443,
+      0.693,
+      0.624
+     ]
+    },
+    "ElevatorShaftModule": {
+     "collection": "ElevatorShaftModule.LOBBY",
+     "objects": 4,
+     "bbox": [
+      -2.61,
+      3.51,
+      1.0,
+      2.61,
+      3.55,
+      2.65
+     ]
+    }
+   },
+   "glb": "exports/modules/LobbyModule.glb",
+   "glb_mb": 36.6
+  },
+  "RecreationModule": {
+   "stable_id": "MOD.REC",
+   "floor_type": "REC",
+   "template_floor": "FL-REC",
+   "collection": "RecreationModule",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "floor_height": 4.8,
+   "ceiling_height": 4.08,
+   "bbox": [
+    -9.0,
+    -9.4,
+    -0.32,
+    9.0,
+    7.0,
+    5.8
+   ],
+   "objects": 125,
+   "connection_anchors": [
+    {
+     "id": "ANCHOR.FLOOR_BELOW",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "note": "this module's slab top sits on the floor below's top"
+    },
+    {
+     "id": "ANCHOR.FLOOR_ABOVE",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      4.8
+     ],
+     "note": "next module's origin"
+    },
+    {
+     "id": "ANCHOR.STAIR",
+     "kind": "vertical_core",
+     "rect": [
+      -8.75,
+      -0.49,
+      -5.35,
+      6.75
+     ],
+     "pos": [
+      -7.05,
+      3.13,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_A",
+     "kind": "vertical_core",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ],
+     "pos": [
+      -1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_B",
+     "kind": "vertical_core",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ],
+     "pos": [
+      1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.stair",
+     "kind": "slab_opening",
+     "rect": [
+      -8.75,
+      1.31,
+      -5.35,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_A",
+     "kind": "slab_opening",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_B",
+     "kind": "slab_opening",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.mep_riser",
+     "kind": "slab_opening",
+     "rect": [
+      -4.949999999999999,
+      4.0,
+      -3.4000000000000004,
+      6.55
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_LANDING",
+     "kind": "core_point",
+     "pos": [
+      -6.95,
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      -2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_EXIT",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_CAR",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_CAR",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.HALL_CENTER",
+     "kind": "core_point",
+     "pos": [
+      -0.8,
+      0.9,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.A",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      -2.25,
+      -0.95
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.B",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      0.95,
+      2.25
+     ]
+    }
+   ],
+   "collision": {
+    "mesh_objects": [
+     "FL-REC.COLLISION.001"
+    ],
+    "furniture_colliders": 20,
+    "walls": 15,
+    "source": "FloorLayouts.json walls + furniture(collide)"
+   },
+   "navigation": {
+    "walkable_mesh": [
+     "FL-REC.NAV_OBSTACLES.001"
+    ],
+    "rooms": [
+     "STAIR",
+     "LIFT_A",
+     "LIFT_B",
+     "MEP",
+     "WC",
+     "CHANGE",
+     "CORR_E",
+     "HALL",
+     "BILLIARD",
+     "CAFE",
+     "LOUNGE",
+     "GYM",
+     "READING",
+     "TERRACE"
+    ],
+    "paths": 11,
+    "points": 0,
+    "anchors": 15,
+    "source": "blueprints/NavigationSpec.json + FloorLayouts.json paths / points"
+   },
+   "asset_manifest": {
+    "materials": [
+     "GB_floor",
+     "GF_alu_frame",
+     "GF_black_matte",
+     "GF_brass",
+     "GF_ceramic",
+     "GF_charcoal",
+     "GF_chrome",
+     "GF_concrete",
+     "GF_deck",
+     "GF_fabric_beige",
+     "GF_fabric_grey",
+     "GF_facade_stone",
+     "GF_felt",
+     "GF_floor_oak",
+     "GF_glass",
+     "GF_glass_tint",
+     "GF_gym_rubber",
+     "GF_lacquer_white",
+     "GF_lampshade",
+     "GF_leather_cognac",
+     "GF_led_2700K",
+     "GF_led_3500K",
+     "GF_led_3800K",
+     "GF_linen_dark",
+     "GF_marble",
+     "GF_metal_dark",
+     "GF_mirror",
+     "GF_oak",
+     "GF_paint_ceiling",
+     "GF_paint_sage",
+     "GF_paint_wall",
+     "GF_paint_white",
+     "GF_paper",
+     "GF_rubber",
+     "GF_rug",
+     "GF_screen_off",
+     "GF_screen_on",
+     "GF_steel",
+     "GF_stone_grey",
+     "GF_terracotta",
+     "GF_walnut",
+     "modern_arm_chair_01_legs",
+     "modern_arm_chair_01_pillow",
+     "modern_ceiling_globe",
+     "modern_ceiling_lamp_01",
+     "modern_ceiling_lamp_01_glass",
+     "modern_coffee_table_01"
+    ],
+    "textures": [
+     "beige_wall_001_diff_2k.jpg",
+     "beige_wall_001_nor_gl_2k.jpg",
+     "beige_wall_001_rough_2k.jpg",
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg",
+     "cotton_jersey_diff_2k.jpg",
+     "cotton_jersey_nor_gl_2k.jpg",
+     "cotton_jersey_rough_2k.jpg",
+     "grey_cartago_02_diff_2k.jpg",
+     "grey_cartago_02_nor_gl_2k.jpg",
+     "grey_cartago_02_rough_2k.jpg",
+     "laminate_floor_02_diff_2k.jpg",
+     "laminate_floor_02_nor_gl_2k.jpg",
+     "laminate_floor_02_rough_2k.jpg",
+     "marble_01_diff_2k.jpg",
+     "marble_01_nor_gl_2k.jpg",
+     "marble_01_rough_2k.jpg",
+     "modern_arm_chair_01_legs_arm_2k.jpg",
+     "modern_arm_chair_01_legs_diff_2k.jpg",
+     "modern_arm_chair_01_legs_nor_gl_2k.jpg",
+     "modern_arm_chair_01_pillow_arm_2k.jpg",
+     "modern_arm_chair_01_pillow_diff_2k.jpg",
+     "modern_arm_chair_01_pillow_nor_gl_2k.jpg",
+     "modern_ceiling_lamp_01_arm_2k.jpg",
+     "modern_ceiling_lamp_01_diff_2k.jpg",
+     "modern_ceiling_lamp_01_nor_gl_2k.jpg",
+     "modern_coffee_table_01_diff_2k.jpg",
+     "modern_coffee_table_01_nor_gl_2k.jpg",
+     "modern_coffee_table_01_rough_2k.jpg",
+     "oak_veneer_01_diff_2k.jpg",
+     "oak_veneer_01_nor_gl_2k.jpg",
+     "oak_veneer_01_rough_2k.jpg",
+     "poly_wool_herringbone_diff_2k.jpg",
+     "poly_wool_herringbone_nor_gl_2k.jpg",
+     "poly_wool_herringbone_rough_2k.jpg",
+     "rough_linen_diff_2k.jpg",
+     "rough_linen_nor_gl_2k.jpg",
+     "rough_linen_rough_2k.jpg",
+     "smoked_walnut_veneer_diff_2k.jpg",
+     "smoked_walnut_veneer_nor_gl_2k.jpg",
+     "smoked_walnut_veneer_rough_2k.jpg",
+     "wood_floor_deck_diff_2k.jpg",
+     "wood_floor_deck_nor_gl_2k.jpg",
+     "wood_floor_deck_rough_2k.jpg"
+    ],
+    "poly_haven_models": [
+     "modern_arm_chair_01",
+     "modern_ceiling_lamp_01",
+     "modern_coffee_table_01"
+    ],
+    "vegetation_products": [
+     "IND_Anthurium_Pot",
+     "IND_Fern_Bowl",
+     "IND_MoneyTree_S"
+    ],
+    "triangles_own_meshes": 107126,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "submodules": {
+    "StructuralCoreModule": {
+     "collection": "StructuralCoreModule.REC",
+     "objects": 5,
+     "bbox": [
+      -5.15,
+      3.55,
+      0.0,
+      3.2,
+      6.75,
+      4.48
+     ]
+    },
+    "StaircaseModule": {
+     "collection": "StaircaseModule.REC",
+     "objects": 6,
+     "bbox": [
+      -8.75,
+      -0.69,
+      -0.129,
+      -5.15,
+      6.75,
+      5.8
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.REC",
+     "objects": 2,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
+    "FacadeModule": {
+     "collection": "FacadeModule.REC",
+     "objects": 4,
+     "bbox": [
+      -9.0,
+      -7.0,
+      0.0,
+      9.0,
+      7.0,
+      4.48
+     ]
+    },
+    "WindowModule": {
+     "collection": "WindowModule.REC",
+     "objects": 10,
+     "bbox": [
+      -8.91,
+      -6.91,
+      0.0,
+      8.91,
+      6.91,
+      3.6
+     ]
+    },
+    "WallModule": {
+     "collection": "WallModule.REC",
+     "objects": 5,
+     "bbox": [
+      3.135,
+      -6.75,
+      0.0,
+      8.75,
+      6.75,
+      4.48
+     ]
+    },
+    "LightingModule": {
+     "collection": "LightingModule.REC",
+     "objects": 56,
+     "bbox": [
+      -7.83,
+      -5.763,
+      0.812,
+      8.033,
+      6.69,
+      4.08
+     ]
+    },
+    "DoorModule": {
+     "collection": "DoorModule.REC",
+     "objects": 6,
+     "bbox": [
+      -5.364,
+      -7.014,
+      0.0,
+      7.712,
+      4.024,
+      2.653
+     ]
+    },
+    "VegetationModule": {
+     "collection": "VegetationModule.REC",
+     "objects": 3,
+     "bbox": [
+      -5.02,
+      -6.652,
+      0.012,
+      2.904,
+      -1.58,
+      0.501
+     ]
+    },
+    "BalconyModule": {
+     "collection": "BalconyModule.REC",
+     "objects": 2,
+     "bbox": [
+      -8.6,
+      -9.4,
+      -0.32,
+      8.6,
+      -7.0,
+      1.1
+     ]
+    },
+    "ElevatorShaftModule": {
+     "collection": "ElevatorShaftModule.REC",
+     "objects": 4,
+     "bbox": [
+      -2.61,
+      3.51,
+      1.0,
+      2.61,
+      3.55,
+      2.65
+     ]
+    }
+   },
+   "glb": "exports/modules/RecreationModule.glb",
+   "glb_mb": 32.8
+  },
+  "OfficeModule": {
+   "stable_id": "MOD.OFFICE",
+   "floor_type": "OFFICE",
+   "template_floor": "FL-OFF-P001",
+   "collection": "OfficeModule",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "floor_height": 4.5,
+   "ceiling_height": 3.68,
+   "bbox": [
+    -9.0,
+    -9.4,
+    -0.32,
+    9.62,
+    7.0,
+    5.5
+   ],
+   "objects": 144,
+   "connection_anchors": [
+    {
+     "id": "ANCHOR.FLOOR_BELOW",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "note": "this module's slab top sits on the floor below's top"
+    },
+    {
+     "id": "ANCHOR.FLOOR_ABOVE",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      4.5
+     ],
+     "note": "next module's origin"
+    },
+    {
+     "id": "ANCHOR.STAIR",
+     "kind": "vertical_core",
+     "rect": [
+      -8.75,
+      -0.49,
+      -5.35,
+      6.75
+     ],
+     "pos": [
+      -7.05,
+      3.13,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_A",
+     "kind": "vertical_core",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ],
+     "pos": [
+      -1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_B",
+     "kind": "vertical_core",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ],
+     "pos": [
+      1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.stair",
+     "kind": "slab_opening",
+     "rect": [
+      -8.75,
+      1.31,
+      -5.35,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_A",
+     "kind": "slab_opening",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_B",
+     "kind": "slab_opening",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.mep_riser",
+     "kind": "slab_opening",
+     "rect": [
+      -4.949999999999999,
+      4.0,
+      -3.4000000000000004,
+      6.55
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_LANDING",
+     "kind": "core_point",
+     "pos": [
+      -6.95,
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      -2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_EXIT",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_CAR",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_CAR",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.HALL_CENTER",
+     "kind": "core_point",
+     "pos": [
+      -0.8,
+      0.9,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.A",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      -2.25,
+      -0.95
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.B",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      0.95,
+      2.25
+     ]
+    }
+   ],
+   "collision": {
+    "mesh_objects": [
+     "FL-OFF-P001.COLLISION.001"
+    ],
+    "furniture_colliders": 31,
+    "walls": 16,
+    "source": "FloorLayouts.json walls + furniture(collide)"
+   },
+   "navigation": {
+    "walkable_mesh": [
+     "FL-OFF-P001.NAV_OBSTACLES.001"
+    ],
+    "rooms": [
+     "STAIR",
+     "LIFT_A",
+     "LIFT_B",
+     "MEP",
+     "WC",
+     "PANTRY",
+     "CORR_E",
+     "HALL",
+     "MEETING",
+     "FOCUS",
+     "OPEN",
+     "COLLAB",
+     "LOUNGE",
+     "TERRACE"
+    ],
+    "paths": 58,
+    "points": 0,
+    "anchors": 27,
+    "source": "blueprints/NavigationSpec.json + FloorLayouts.json paths / points"
+   },
+   "asset_manifest": {
+    "materials": [
+     "GB_floor",
+     "GF_alu_frame",
+     "GF_black_matte",
+     "GF_ceramic",
+     "GF_charcoal",
+     "GF_chrome",
+     "GF_concrete",
+     "GF_deck",
+     "GF_fabric_beige",
+     "GF_fabric_grey",
+     "GF_facade_stone",
+     "GF_floor_office",
+     "GF_glass",
+     "GF_glass_tint",
+     "GF_lacquer_white",
+     "GF_led_2700K",
+     "GF_led_3500K",
+     "GF_led_3800K",
+     "GF_linen_dark",
+     "GF_marble",
+     "GF_mesh_black",
+     "GF_metal_dark",
+     "GF_mirror",
+     "GF_oak",
+     "GF_paint_ceiling",
+     "GF_paint_wall",
+     "GF_paint_white",
+     "GF_paper",
+     "GF_rubber",
+     "GF_rug",
+     "GF_screen_on",
+     "GF_steel",
+     "GF_stone_grey",
+     "GF_terracotta",
+     "GF_walnut",
+     "GF_whiteboard",
+     "dining_chair_02",
+     "modern_ceiling_globe",
+     "modern_ceiling_lamp_01",
+     "modern_ceiling_lamp_01_glass",
+     "modern_coffee_table_01"
+    ],
+    "textures": [
+     "beige_wall_001_diff_2k.jpg",
+     "beige_wall_001_nor_gl_2k.jpg",
+     "beige_wall_001_rough_2k.jpg",
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg",
+     "cotton_jersey_diff_2k.jpg",
+     "cotton_jersey_nor_gl_2k.jpg",
+     "cotton_jersey_rough_2k.jpg",
+     "dining_chair_02_arm_2k.jpg",
+     "dining_chair_02_diff_2k.jpg",
+     "dining_chair_02_nor_gl_2k.jpg",
+     "grey_cartago_02_diff_2k.jpg",
+     "grey_cartago_02_nor_gl_2k.jpg",
+     "grey_cartago_02_rough_2k.jpg",
+     "laminate_floor_03_diff_2k.jpg",
+     "laminate_floor_03_nor_gl_2k.jpg",
+     "laminate_floor_03_rough_2k.jpg",
+     "marble_01_diff_2k.jpg",
+     "marble_01_nor_gl_2k.jpg",
+     "marble_01_rough_2k.jpg",
+     "modern_ceiling_lamp_01_arm_2k.jpg",
+     "modern_ceiling_lamp_01_diff_2k.jpg",
+     "modern_ceiling_lamp_01_nor_gl_2k.jpg",
+     "modern_coffee_table_01_diff_2k.jpg",
+     "modern_coffee_table_01_nor_gl_2k.jpg",
+     "modern_coffee_table_01_rough_2k.jpg",
+     "oak_veneer_01_diff_2k.jpg",
+     "oak_veneer_01_nor_gl_2k.jpg",
+     "oak_veneer_01_rough_2k.jpg",
+     "poly_wool_herringbone_diff_2k.jpg",
+     "poly_wool_herringbone_nor_gl_2k.jpg",
+     "poly_wool_herringbone_rough_2k.jpg",
+     "rough_linen_diff_2k.jpg",
+     "rough_linen_nor_gl_2k.jpg",
+     "rough_linen_rough_2k.jpg",
+     "smoked_walnut_veneer_diff_2k.jpg",
+     "smoked_walnut_veneer_nor_gl_2k.jpg",
+     "smoked_walnut_veneer_rough_2k.jpg",
+     "wood_floor_deck_diff_2k.jpg",
+     "wood_floor_deck_nor_gl_2k.jpg",
+     "wood_floor_deck_rough_2k.jpg"
+    ],
+    "poly_haven_models": [
+     "dining_chair_02",
+     "modern_ceiling_lamp_01",
+     "modern_coffee_table_01"
+    ],
+    "vegetation_products": [
+     "IND_FloorPlant_Terracotta",
+     "IND_MoneyTree_S",
+     "IND_Trough_2m",
+     "IND_Variegated_Terracotta"
+    ],
+    "triangles_own_meshes": 225454,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "submodules": {
+    "StructuralCoreModule": {
+     "collection": "StructuralCoreModule.OFFICE",
+     "objects": 5,
+     "bbox": [
+      -5.15,
+      3.55,
+      0.0,
+      3.2,
+      6.75,
+      4.18
+     ]
+    },
+    "StaircaseModule": {
+     "collection": "StaircaseModule.OFFICE",
+     "objects": 6,
+     "bbox": [
+      -8.75,
+      -0.69,
+      -0.127,
+      -5.15,
+      6.75,
+      5.5
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.OFFICE",
+     "objects": 2,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
+    "FacadeModule": {
+     "collection": "FacadeModule.OFFICE",
+     "objects": 4,
+     "bbox": [
+      -9.0,
+      -7.0,
+      0.0,
+      9.0,
+      7.0,
+      4.18
+     ]
+    },
+    "WindowModule": {
+     "collection": "WindowModule.OFFICE",
+     "objects": 12,
+     "bbox": [
+      -8.91,
+      -6.91,
+      0.0,
+      8.91,
+      6.91,
+      3.0
+     ]
+    },
+    "WallModule": {
+     "collection": "WallModule.OFFICE",
+     "objects": 6,
+     "bbox": [
+      -8.75,
+      -6.75,
+      0.0,
+      8.75,
+      6.75,
+      4.18
+     ]
+    },
+    "LightingModule": {
+     "collection": "LightingModule.OFFICE",
+     "objects": 55,
+     "bbox": [
+      -8.65,
+      -5.782,
+      1.462,
+      8.625,
+      6.69,
+      3.68
+     ]
+    },
+    "DoorModule": {
+     "collection": "DoorModule.OFFICE",
+     "objects": 6,
+     "bbox": [
+      -5.364,
+      -7.014,
+      0.0,
+      9.62,
+      4.024,
+      2.653
+     ]
+    },
+    "VegetationModule": {
+     "collection": "VegetationModule.OFFICE",
+     "objects": 5,
+     "bbox": [
+      -0.561,
+      -9.294,
+      0.012,
+      8.374,
+      -6.139,
+      0.616
+     ]
+    },
+    "BalconyModule": {
+     "collection": "BalconyModule.OFFICE",
+     "objects": 2,
+     "bbox": [
+      2.0,
+      -9.4,
+      -0.32,
+      8.6,
+      -7.0,
+      1.1
+     ]
+    },
+    "ElevatorShaftModule": {
+     "collection": "ElevatorShaftModule.OFFICE",
+     "objects": 4,
+     "bbox": [
+      -2.61,
+      3.51,
+      1.0,
+      2.61,
+      3.55,
+      2.65
+     ]
+    }
+   },
+   "glb": "exports/modules/OfficeModule.glb",
+   "glb_mb": 47.0
+  },
+  "ResidentialModule": {
+   "stable_id": "MOD.RES",
+   "floor_type": "RES",
+   "template_floor": "FL-RES-001",
+   "collection": "ResidentialModule",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "floor_height": 4.2,
+   "ceiling_height": 3.58,
+   "bbox": [
+    -9.0,
+    -9.4,
+    -0.32,
+    11.4,
+    7.0,
+    5.2
+   ],
+   "objects": 208,
+   "connection_anchors": [
+    {
+     "id": "ANCHOR.FLOOR_BELOW",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "note": "this module's slab top sits on the floor below's top"
+    },
+    {
+     "id": "ANCHOR.FLOOR_ABOVE",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      4.2
+     ],
+     "note": "next module's origin"
+    },
+    {
+     "id": "ANCHOR.STAIR",
+     "kind": "vertical_core",
+     "rect": [
+      -8.75,
+      -0.49,
+      -5.35,
+      6.75
+     ],
+     "pos": [
+      -7.05,
+      3.13,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_A",
+     "kind": "vertical_core",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ],
+     "pos": [
+      -1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_B",
+     "kind": "vertical_core",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ],
+     "pos": [
+      1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.stair",
+     "kind": "slab_opening",
+     "rect": [
+      -8.75,
+      1.31,
+      -5.35,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_A",
+     "kind": "slab_opening",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_B",
+     "kind": "slab_opening",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.mep_riser",
+     "kind": "slab_opening",
+     "rect": [
+      -4.949999999999999,
+      4.0,
+      -3.4000000000000004,
+      6.55
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_LANDING",
+     "kind": "core_point",
+     "pos": [
+      -6.95,
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      -2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_EXIT",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_CAR",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_CAR",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.HALL_CENTER",
+     "kind": "core_point",
+     "pos": [
+      -0.8,
+      0.9,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.A",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      -2.25,
+      -0.95
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.B",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      0.95,
+      2.25
+     ]
+    }
+   ],
+   "collision": {
+    "mesh_objects": [
+     "FL-RES-001.COLLISION.001"
+    ],
+    "furniture_colliders": 44,
+    "walls": 30,
+    "source": "FloorLayouts.json walls + furniture(collide)"
+   },
+   "navigation": {
+    "walkable_mesh": [
+     "FL-RES-001.NAV_OBSTACLES.001"
+    ],
+    "rooms": [
+     "STAIR",
+     "LIFT_A",
+     "LIFT_B",
+     "MEP",
+     "HALL",
+     "A.ENTRY",
+     "A.LIVING",
+     "A.DINING",
+     "A.BED",
+     "A.CLOSET",
+     "A.BATH",
+     "B.CLOSET",
+     "B.BATH",
+     "B.BED",
+     "B.ENTRY",
+     "B.LIVING",
+     "B.KITCHEN",
+     "A.TERRACE",
+     "B.TERRACE"
+    ],
+    "paths": 30,
+    "points": 0,
+    "anchors": 10,
+    "source": "blueprints/NavigationSpec.json + FloorLayouts.json paths / points"
+   },
+   "asset_manifest": {
+    "materials": [
+     "GB_floor",
+     "GF_alu_frame",
+     "GF_art_A.ART.BED",
+     "GF_art_A.ART.LIV",
+     "GF_art_B.ART.BED",
+     "GF_art_B.ART.LIV",
+     "GF_black_matte",
+     "GF_brass",
+     "GF_ceramic",
+     "GF_charcoal",
+     "GF_chrome",
+     "GF_concrete",
+     "GF_deck",
+     "GF_fabric_beige",
+     "GF_fabric_grey",
+     "GF_facade_stone",
+     "GF_floor_oak",
+     "GF_glass",
+     "GF_glass_tint",
+     "GF_lacquer_white",
+     "GF_lampshade",
+     "GF_led_2700K",
+     "GF_led_3500K",
+     "GF_linen",
+     "GF_linen_dark",
+     "GF_marble",
+     "GF_metal_dark",
+     "GF_mirror",
+     "GF_oak",
+     "GF_paint_ceiling",
+     "GF_paint_sage",
+     "GF_paint_wall",
+     "GF_paint_white",
+     "GF_paper",
+     "GF_rug",
+     "GF_screen_off",
+     "GF_screen_on",
+     "GF_steel",
+     "GF_stone_grey",
+     "GF_terracotta",
+     "GF_walnut",
+     "modern_ceiling_globe",
+     "modern_ceiling_lamp_01",
+     "modern_ceiling_lamp_01_glass"
+    ],
+    "textures": [
+     "beige_wall_001_diff_2k.jpg",
+     "beige_wall_001_nor_gl_2k.jpg",
+     "beige_wall_001_rough_2k.jpg",
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg",
+     "cotton_jersey_diff_2k.jpg",
+     "cotton_jersey_nor_gl_2k.jpg",
+     "cotton_jersey_rough_2k.jpg",
+     "grey_cartago_02_diff_2k.jpg",
+     "grey_cartago_02_nor_gl_2k.jpg",
+     "grey_cartago_02_rough_2k.jpg",
+     "laminate_floor_02_diff_2k.jpg",
+     "laminate_floor_02_nor_gl_2k.jpg",
+     "laminate_floor_02_rough_2k.jpg",
+     "marble_01_diff_2k.jpg",
+     "marble_01_nor_gl_2k.jpg",
+     "marble_01_rough_2k.jpg",
+     "modern_ceiling_lamp_01_arm_2k.jpg",
+     "modern_ceiling_lamp_01_diff_2k.jpg",
+     "modern_ceiling_lamp_01_nor_gl_2k.jpg",
+     "oak_veneer_01_diff_2k.jpg",
+     "oak_veneer_01_nor_gl_2k.jpg",
+     "oak_veneer_01_rough_2k.jpg",
+     "poly_wool_herringbone_diff_2k.jpg",
+     "poly_wool_herringbone_nor_gl_2k.jpg",
+     "poly_wool_herringbone_rough_2k.jpg",
+     "rough_linen_diff_2k.jpg",
+     "rough_linen_nor_gl_2k.jpg",
+     "rough_linen_rough_2k.jpg",
+     "smoked_walnut_veneer_diff_2k.jpg",
+     "smoked_walnut_veneer_nor_gl_2k.jpg",
+     "smoked_walnut_veneer_rough_2k.jpg",
+     "wood_floor_deck_diff_2k.jpg",
+     "wood_floor_deck_nor_gl_2k.jpg",
+     "wood_floor_deck_rough_2k.jpg"
+    ],
+    "poly_haven_models": [
+     "modern_ceiling_lamp_01"
+    ],
+    "vegetation_products": [
+     "IND_Anthurium_Pot",
+     "IND_FloorPlant_Terracotta",
+     "IND_MoneyTree_S",
+     "IND_Trough_2m"
+    ],
+    "triangles_own_meshes": 129736,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "submodules": {
+    "WallModule": {
+     "collection": "WallModule.RES",
+     "objects": 14,
+     "bbox": [
+      -8.75,
+      -6.75,
+      0.0,
+      8.75,
+      6.75,
+      3.88
+     ]
+    },
+    "FacadeModule": {
+     "collection": "FacadeModule.RES",
+     "objects": 10,
+     "bbox": [
+      -9.0,
+      -7.0,
+      0.0,
+      9.0,
+      7.0,
+      4.2
+     ]
+    },
+    "WindowModule": {
+     "collection": "WindowModule.RES",
+     "objects": 16,
+     "bbox": [
+      -8.6,
+      -6.91,
+      0.0,
+      8.91,
+      6.5,
+      3.1
+     ]
+    },
+    "BalconyModule": {
+     "collection": "BalconyModule.RES",
+     "objects": 3,
+     "bbox": [
+      -3.9,
+      -9.4,
+      -0.32,
+      11.4,
+      0.2,
+      1.1
+     ]
+    },
+    "StructuralCoreModule": {
+     "collection": "StructuralCoreModule.RES",
+     "objects": 5,
+     "bbox": [
+      -5.15,
+      3.55,
+      0.0,
+      3.2,
+      6.75,
+      3.88
+     ]
+    },
+    "StaircaseModule": {
+     "collection": "StaircaseModule.RES",
+     "objects": 6,
+     "bbox": [
+      -8.75,
+      -0.69,
+      -0.125,
+      -5.15,
+      6.75,
+      5.2
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.RES",
+     "objects": 2,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
+    "VegetationModule": {
+     "collection": "VegetationModule.RES",
+     "objects": 7,
+     "bbox": [
+      -5.316,
+      -9.294,
+      0.012,
+      11.294,
+      -0.017,
+      0.616
+     ]
+    },
+    "LightingModule": {
+     "collection": "LightingModule.RES",
+     "objects": 79,
+     "bbox": [
+      -8.525,
+      -6.47,
+      0.162,
+      8.4,
+      6.525,
+      3.58
+     ]
+    },
+    "DoorModule": {
+     "collection": "DoorModule.RES",
+     "objects": 12,
+     "bbox": [
+      -7.712,
+      -5.914,
+      0.0,
+      7.964,
+      5.962,
+      2.653
+     ]
+    },
+    "ElevatorShaftModule": {
+     "collection": "ElevatorShaftModule.RES",
+     "objects": 4,
+     "bbox": [
+      -2.61,
+      3.51,
+      1.0,
+      2.61,
+      3.55,
+      2.65
+     ]
+    },
+    "ResidentialUnitA": {
+     "collection": "ResidentialUnitA.RES",
+     "objects": 77,
+     "bbox": [
+      -9.0,
+      -9.4,
+      -0.32,
+      11.4,
+      6.75,
+      4.2
+     ]
+    },
+    "ResidentialUnitB": {
+     "collection": "ResidentialUnitB.RES",
+     "objects": 72,
+     "bbox": [
+      -3.9,
+      -9.4,
+      -0.32,
+      11.4,
+      6.75,
+      4.2
+     ]
+    }
+   },
+   "glb": "exports/modules/ResidentialModule.glb",
+   "glb_mb": 44.7
+  },
+  "RooftopModule": {
+   "stable_id": "MOD.ROOF",
+   "floor_type": "ROOF",
+   "template_floor": "FL-ROOF",
+   "collection": "RooftopModule",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "floor_height": 3.6,
+   "ceiling_height": null,
+   "bbox": [
+    -9.0,
+    -7.0,
+    -0.32,
+    9.0,
+    7.0,
+    4.392
+   ],
+   "objects": 189,
+   "connection_anchors": [
+    {
+     "id": "ANCHOR.FLOOR_BELOW",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "note": "this module's slab top sits on the floor below's top"
+    },
+    {
+     "id": "ANCHOR.FLOOR_ABOVE",
+     "kind": "stack",
+     "pos": [
+      0,
+      0,
+      3.6
+     ],
+     "note": "next module's origin"
+    },
+    {
+     "id": "ANCHOR.STAIR",
+     "kind": "vertical_core",
+     "rect": [
+      -8.75,
+      -0.49,
+      -5.35,
+      6.75
+     ],
+     "pos": [
+      -7.05,
+      3.13,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_A",
+     "kind": "vertical_core",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ],
+     "pos": [
+      -1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.LIFT_B",
+     "kind": "vertical_core",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ],
+     "pos": [
+      1.6,
+      5.25,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.stair",
+     "kind": "slab_opening",
+     "rect": [
+      -8.75,
+      1.31,
+      -5.35,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_A",
+     "kind": "slab_opening",
+     "rect": [
+      -3.0,
+      3.75,
+      -0.2,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.lift_B",
+     "kind": "slab_opening",
+     "rect": [
+      0.2,
+      3.75,
+      3.0,
+      6.75
+     ]
+    },
+    {
+     "id": "ANCHOR.OPENING.mep_riser",
+     "kind": "slab_opening",
+     "rect": [
+      -4.949999999999999,
+      4.0,
+      -3.4000000000000004,
+      6.55
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -4.55,
+      0.6,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.STAIR_LANDING",
+     "kind": "core_point",
+     "pos": [
+      -6.95,
+      0.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      -2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_EXIT",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_QUEUE",
+     "kind": "core_point",
+     "pos": [
+      2.78,
+      2.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_ENTRY",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      3.3,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_EXIT",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      2.4,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_A_CAR",
+     "kind": "core_point",
+     "pos": [
+      -1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.ELEVATOR_B_CAR",
+     "kind": "core_point",
+     "pos": [
+      1.6,
+      5.05,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.HALL_CENTER",
+     "kind": "core_point",
+     "pos": [
+      -0.8,
+      0.9,
+      0
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.A",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      -2.25,
+      -0.95
+     ]
+    },
+    {
+     "id": "ANCHOR.D.LIFT.B",
+     "kind": "lift_landing",
+     "wall": "CORE.LIFT.S",
+     "span": [
+      0.95,
+      2.25
+     ]
+    }
+   ],
+   "collision": {
+    "mesh_objects": [
+     "FL-ROOF.COLLISION.001"
+    ],
+    "furniture_colliders": 15,
+    "walls": 15,
+    "source": "FloorLayouts.json walls + furniture(collide)"
+   },
+   "navigation": {
+    "walkable_mesh": [
+     "FL-ROOF.NAV_OBSTACLES.001"
+    ],
+    "rooms": [
+     "STAIR",
+     "LIFT_A",
+     "LIFT_B",
+     "MEP",
+     "HALL",
+     "RING",
+     "ISLAND",
+     "EAST_GARDEN"
+    ],
+    "paths": 9,
+    "points": 4,
+    "anchors": 3,
+    "source": "blueprints/NavigationSpec.json + FloorLayouts.json paths / points"
+   },
+   "asset_manifest": {
+    "materials": [
+     "GB_floor",
+     "GF_alu_frame",
+     "GF_black_matte",
+     "GF_charcoal",
+     "GF_concrete",
+     "GF_deck",
+     "GF_facade_stone",
+     "GF_fiberstone",
+     "GF_glass",
+     "GF_led_2700K",
+     "GF_linen",
+     "GF_marble",
+     "GF_metal_dark",
+     "GF_paint_wall",
+     "GF_paint_white",
+     "GF_screen_on",
+     "GF_soil",
+     "GF_steel",
+     "GF_stone_grey",
+     "GF_terracotta",
+     "GF_walnut",
+     "GF_water",
+     "tree_small_02_branches",
+     "tree_small_02_leaves",
+     "tree_small_02_trunk"
+    ],
+    "textures": [
+     "beige_wall_001_diff_2k.jpg",
+     "beige_wall_001_nor_gl_2k.jpg",
+     "beige_wall_001_rough_2k.jpg",
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg",
+     "grey_cartago_02_diff_2k.jpg",
+     "grey_cartago_02_nor_gl_2k.jpg",
+     "grey_cartago_02_rough_2k.jpg",
+     "marble_01_diff_2k.jpg",
+     "marble_01_nor_gl_2k.jpg",
+     "marble_01_rough_2k.jpg",
+     "rough_linen_diff_2k.jpg",
+     "rough_linen_nor_gl_2k.jpg",
+     "rough_linen_rough_2k.jpg",
+     "smoked_walnut_veneer_diff_2k.jpg",
+     "smoked_walnut_veneer_nor_gl_2k.jpg",
+     "smoked_walnut_veneer_rough_2k.jpg",
+     "tree_small_02_branch_diff_2k.png",
+     "tree_small_02_branch_nor_gl_2k.png",
+     "tree_small_02_branch_rough_2k.png",
+     "tree_small_02_diff_2k.jpg",
+     "tree_small_02_leaves_alpha_2k.png",
+     "tree_small_02_leaves_diff_2k.png",
+     "tree_small_02_leaves_nor_gl_2k.png",
+     "tree_small_02_leaves_rough_2k.png",
+     "tree_small_02_nor_gl_2k.exr",
+     "tree_small_02_rough_2k.exr",
+     "wood_floor_deck_diff_2k.jpg",
+     "wood_floor_deck_nor_gl_2k.jpg",
+     "wood_floor_deck_rough_2k.jpg"
+    ],
+    "poly_haven_models": [],
+    "vegetation_products": [
+     "OUT_Flower_Gazania_f",
+     "OUT_Flower_Gazania_h",
+     "OUT_Flower_Periwinkle_01",
+     "OUT_Flower_Periwinkle_03",
+     "OUT_Grass_large_a",
+     "OUT_Grass_large_b",
+     "OUT_Grass_mid_a",
+     "OUT_Grass_tall_a",
+     "OUT_Grass_tall_b",
+     "OUT_Shrub_Lanceolate_b",
+     "OUT_Shrub_Lanceolate_d",
+     "OUT_Shrub_Searsia_d",
+     "OUT_Shrub_Searsia_e",
+     "OUT_Tree_Burkea"
+    ],
+    "triangles_own_meshes": 5365190,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "submodules": {
+    "StructuralCoreModule": {
+     "collection": "StructuralCoreModule.ROOF",
+     "objects": 5,
+     "bbox": [
+      -5.15,
+      3.55,
+      0.0,
+      3.2,
+      6.75,
+      3.28
+     ]
+    },
+    "StaircaseModule": {
+     "collection": "StaircaseModule.ROOF",
+     "objects": 2,
+     "bbox": [
+      -8.75,
+      -0.69,
+      0.0,
+      -5.15,
+      6.75,
+      3.28
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.ROOF",
+     "objects": 2,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
+    "FacadeModule": {
+     "collection": "FacadeModule.ROOF",
+     "objects": 2,
+     "bbox": [
+      -9.0,
+      -0.69,
+      0.0,
+      3.2,
+      7.0,
+      3.28
+     ]
+    },
+    "DoorModule": {
+     "collection": "DoorModule.ROOF",
+     "objects": 4,
+     "bbox": [
+      -5.364,
+      -0.614,
+      0.0,
+      3.314,
+      3.764,
+      2.653
+     ]
+    },
+    "WallModule": {
+     "collection": "WallModule.ROOF",
+     "objects": 3,
+     "bbox": [
+      -5.15,
+      -0.605,
+      0.0,
+      3.305,
+      3.55,
+      3.28
+     ]
+    },
+    "LightingModule": {
+     "collection": "LightingModule.ROOF",
+     "objects": 20,
+     "bbox": [
+      -6.41,
+      -3.91,
+      0.042,
+      8.57,
+      6.41,
+      2.612
+     ]
+    },
+    "VegetationModule": {
+     "collection": "VegetationModule.ROOF",
+     "objects": 129,
+     "bbox": [
+      -5.613,
+      -4.525,
+      -0.007,
+      8.75,
+      6.8,
+      4.392
+     ]
+    },
+    "BalconyModule": {
+     "collection": "BalconyModule.ROOF",
+     "objects": 1,
+     "bbox": [
+      -9.0,
+      -7.0,
+      0.0,
+      9.0,
+      7.0,
+      1.2
+     ]
+    },
+    "ElevatorShaftModule": {
+     "collection": "ElevatorShaftModule.ROOF",
+     "objects": 4,
+     "bbox": [
+      -2.61,
+      3.51,
+      1.0,
+      2.61,
+      3.55,
+      2.65
+     ]
+    }
+   },
+   "glb": "exports/modules/RooftopModule.glb",
+   "glb_mb": 251.5
+  },
+  "ElevatorCabinModule.A": {
+   "stable_id": "MOD.ELEVATORCABINMODULE.A",
+   "collection": "ElevatorCabinModule.A",
+   "reference": "cabin floor",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "bbox": [
+    -2.65,
+    3.9,
+    0.0,
+    -0.55,
+    6.2,
+    2.7
+   ],
+   "asset_manifest": {
+    "materials": [
+     "GB_lift_car"
+    ],
+    "textures": [],
+    "poly_haven_models": [],
+    "vegetation_products": [],
+    "triangles_own_meshes": 96,
+    "licenses": [],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "glb": "exports/modules/ElevatorCabinModule.A.glb",
+   "glb_mb": 0.0
+  },
+  "ElevatorCabinModule.B": {
+   "stable_id": "MOD.ELEVATORCABINMODULE.B",
+   "collection": "ElevatorCabinModule.B",
+   "reference": "cabin floor",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "bbox": [
+    0.55,
+    3.9,
+    0.0,
+    2.65,
+    6.2,
+    2.7
+   ],
+   "asset_manifest": {
+    "materials": [
+     "GB_lift_car"
+    ],
+    "textures": [],
+    "poly_haven_models": [],
+    "vegetation_products": [],
+    "triangles_own_meshes": 96,
+    "licenses": [],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "glb": "exports/modules/ElevatorCabinModule.B.glb",
+   "glb_mb": 0.0
+  },
+  "LiftOverrun": {
+   "stable_id": "MOD.LIFTOVERRUN",
+   "collection": "LiftOverrun",
+   "reference": "roof slab top",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "bbox": [
+    -3.2,
+    3.55,
+    3.6,
+    3.2,
+    7.0,
+    5.25
+   ],
+   "asset_manifest": {
+    "materials": [
+     "GF_concrete"
+    ],
+    "textures": [
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg"
+    ],
+    "poly_haven_models": [],
+    "vegetation_products": [],
+    "triangles_own_meshes": 60,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "glb": "exports/modules/LiftOverrun.glb",
+   "glb_mb": 0.8
+  },
+  "LiftPit": {
+   "stable_id": "MOD.LIFTPIT",
+   "collection": "LiftPit",
+   "reference": "lobby slab top",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "bbox": [
+    -3.2,
+    3.55,
+    -1.82,
+    3.2,
+    7.0,
+    -0.32
+   ],
+   "asset_manifest": {
+    "materials": [
+     "GF_concrete"
+    ],
+    "textures": [
+     "concrete_wall_008_diff_2k.jpg",
+     "concrete_wall_008_nor_gl_2k.jpg",
+     "concrete_wall_008_rough_2k.jpg"
+    ],
+    "poly_haven_models": [],
+    "vegetation_products": [],
+    "triangles_own_meshes": 72,
+    "licenses": [
+     "CC0 1.0 (Poly Haven)"
+    ],
+    "procedural": "GF_* materials built in golden_lib.py"
+   },
+   "glb": "exports/modules/LiftPit.glb",
+   "glb_mb": 0.8
+  }
+ }
+}

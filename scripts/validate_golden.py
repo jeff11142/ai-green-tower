@@ -35,8 +35,32 @@ def inside(bb, rect, tol=TOL):
 
 def fmt(v): return [round(x, 3) for x in v]
 
+def tree_checks(fid, f, o, Z):
+    """Roof trees are realised, crown-lifted meshes. (a) trunk base inside its bed / slot; (b) no canopy outside the bed
+    below CANOPY_CLEAR (people walk there); (c) nothing outside the building outline."""
+    import numpy as np
+    zone = list(o["zone"]); clr = o["crown_lift_m"]
+    co = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+    mw = np.array(o.matrix_world); co = co @ mw[:3, :3].T + mw[:3, 3]
+    base = co[co[:, 2] < Z + 0.9]
+    okb = len(base) > 0 and base[:, 0].min() >= zone[0] - TOL and base[:, 0].max() <= zone[2] + TOL and \
+          base[:, 1].min() >= zone[1] - TOL and base[:, 1].max() <= zone[3] + TOL
+    res(f"GF.{fid}.{f['id']}.TRUNK", f"{f['label']} 樹幹位於花台內", "PASS" if okb else "FAIL",
+        f"樹基 bbox {fmt([base[:, 0].min(), base[:, 1].min(), base[:, 0].max(), base[:, 1].max()]) if len(base) else '無'}／花台 {zone}")
+    outz = ~((co[:, 0] >= zone[0]) & (co[:, 0] <= zone[2]) & (co[:, 1] >= zone[1]) & (co[:, 1] <= zone[3]))
+    low = co[outz & (co[:, 2] < Z + clr - 0.02)]
+    res(f"GF.{fid}.{f['id']}.CANOPY_CLEAR", f"{f['label']} 樹冠在步道上方淨高 ≥ {clr} m",
+        "PASS" if len(low) == 0 else "FAIL",
+        f"花台外最低點 {round(float(co[outz, 2].min() - Z), 2) if outz.any() else '—'} m；違規頂點 {len(low)}")
+    o_out = co[(co[:, 0] < OUTER[0]) | (co[:, 0] > OUTER[2]) | (co[:, 1] < OUTER[1]) | (co[:, 1] > OUTER[3])]
+    res(f"GF.{fid}.{f['id']}.IN_BUILDING", f"{f['label']} 未超出建築外緣", "PASS" if len(o_out) == 0 else "FAIL",
+        f"超出頂點 {len(o_out)}；高度 {round(float(co[:, 2].max() - Z), 2)} m")
+
+OUTER = BB["body"]["outer"]
 for fid in GOLDEN:
-    t = STACK[fid]["type"]; L = LAY[t]; Z = STACK[fid]["z"]; ceil = Z + FT[t]["ceiling_z"]
+    t = STACK[fid]["type"]; L = LAY[t]; Z = STACK[fid]["z"]
+    open_roof = FT[t]["ceiling_z"] is None
+    ceil = Z + (FT[t]["ceiling_z"] if not open_roof else 6.0)     # open roof: no ceiling; items are checked against their own h
     gob = {o.get("element_id"): o for o in bpy.data.objects
            if o.get("floor_id") == fid and o.get("golden_part") in ("furniture", "plant", "decor")}
     # 1. every blueprint furniture item has a golden counterpart, inside its rect, below the ceiling
@@ -47,6 +71,8 @@ for fid in GOLDEN:
         if o is None:
             res(f"GF.{fid}.{f['id']}.EXISTS", f"{f['label']} 有 Golden 模型", "FAIL", "找不到 Golden 物件"); continue
         bb = world_bbox(o)
+        if o.get("golden_part") == "plant" and o.type == "MESH":
+            tree_checks(fid, f, o, Z); continue
         if o.get("golden_part") == "plant":
             # foliage may overhang; the pot / trough footprint (product footprint x scale) must fit the planting zone
             pr = next((p for p in REP["plants"] if p["id"] == f["id"] and p["floor"] == fid), None)
@@ -61,9 +87,11 @@ for fid in GOLDEN:
         ok = inside(bb, f["rect"])
         res(f"GF.{fid}.{f['id']}.BOUNDS", f"{f['label']} 位於藍圖範圍內", "PASS" if ok else "FAIL",
             f"bbox {fmt(bb[:2] + bb[3:5])} ／ rect {f['rect']}")
-        okz = bb[5] <= ceil - 0.01 and bb[2] >= Z - 0.001
-        res(f"GF.{fid}.{f['id']}.HEIGHT", f"{f['label']} 介於樓板與天花之間", "PASS" if okz else "FAIL",
-            f"z {round(bb[2] - Z, 3)}…{round(bb[5] - Z, 3)} m／天花 {FT[t]['ceiling_z']} m")
+        top = (Z + f["h"] + 0.05) if open_roof else ceil - 0.01
+        okz = bb[5] <= top and bb[2] >= Z - 0.001
+        res(f"GF.{fid}.{f['id']}.HEIGHT", f"{f['label']} 介於樓板與" + ("藍圖高度" if open_roof else "天花") + "之間",
+            "PASS" if okz else "FAIL",
+            f"z {round(bb[2] - Z, 3)}…{round(bb[5] - Z, 3)} m／上限 {round(top - Z, 2)} m")
     # 2. meeting chairs at anchors stay inside the meeting room
     rooms = {r["id"]: r for r in L["rooms"]}
     for o in [o for o in bpy.data.objects if o.get("floor_id") == fid and o.get("golden_part") == "seat_at_anchor"]:
@@ -80,7 +108,16 @@ for fid in GOLDEN:
             f"bbox {fmt(bb)}")
     # 4. windows are not blocked: no golden furniture geometry inside the window's view zone (0.8 m deep in front of the
     #    glass, above sill + 0.35 m — a faucet or lamp below that is fine; full-height glazing (sill < 0.3): above 1.5 m)
-    meshes = [(f, gob[f["id"]]) for f in L["furniture"] if gob.get(f["id"]) is not None and gob[f["id"]].type == "MESH"]
+    meshes = [(f, gob[f["id"]]) for f in L["furniture"] if gob.get(f["id"]) is not None and gob[f["id"]].type == "MESH"
+              and gob[f["id"]].get("golden_part") != "plant"]
+    # 3b. landscape-bed plants: every instance stands on the soil of its own bed
+    for f in [f for f in L["furniture"] if f["type"] == "PLANTER"]:
+        inst = [o for o in bpy.data.objects if o.get("floor_id") == fid and o.get("golden_part") == "bed_plant"
+                and o.name.startswith(f"{fid}.GF.{f['id']}.")]
+        if not inst and gob.get(f["id"]) is not None and gob[f["id"]].type == "EMPTY": continue      # 2 m trough product
+        out = [o.name for o in inst if not (f["rect"][0] < o.location.x < f["rect"][2] and f["rect"][1] < o.location.y < f["rect"][3])]
+        res(f"GF.{fid}.{f['id']}.BED", f"{f['label']} 植栽種在花台內", "PASS" if inst and not out else "FAIL",
+            f"{len(inst)} 株；超出：{out[:4]}")
     for w in L["walls"]:
         for op in w["openings"]:
             if op["type"] != "window": continue

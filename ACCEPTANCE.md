@@ -144,6 +144,14 @@ Preview 預設：1920×1080、64 spp、OptiX 降噪。檔案在 `renders/phase3/
 2. D-19 藍圖小修：隨 Gate B 一併批准。
 3. D-21 是否要購買付費植栽資產以取得指定物種（需另行同意）。
 
+## Phase 4 完成紀錄（無 Gate；供 Gate C 參考）
+
+- Golden 驗證（五種樓層）301／301 PASS → `validation/golden_results.json`
+- Phase 2 全套重跑（D-23 藍圖修正後）：幾何 110、淨寬 244、導航 317 全 PASS
+- 動態樓層組裝（6 情境）71 PASS／0 FAIL／6 NOT TESTED → `validation/ASSEMBLY_TEST.md`
+- 模組清單 → `blueprints/ModuleManifest.json`；組裝外觀 → `renders/phase4/`
+- 影響已批准 Gate B 畫面的錯誤修正（會議椅方向、茶几尺寸）見 D-24，請使用者過目
+
 ## 其他 Gate 驗收標準
 
 見規格書 §50–§51、§45（Golden Floor 美術驗收）、§46（測試結果標準）。在對應 Phase 開始時展開為清單。

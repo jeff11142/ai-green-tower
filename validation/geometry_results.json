@@ -622,7 +622,7 @@
    "id": "ENV.2F.LEFT",
    "name": "2F LEFT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 45.6 m²（立面 60.5 m² 的 75%），窗 1 樘",
+   "measured": "實牆 46.9 m²（立面 60.5 m² 的 77%），窗 1 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""

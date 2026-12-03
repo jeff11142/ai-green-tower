@@ -1,0 +1,68 @@
+{
+ "scenario": "S0_empty",
+ "input": {
+  "projects": [],
+  "employees": 0
+ },
+ "floors": [
+  {
+   "stable_id": "FL-LOBBY",
+   "module": "LobbyModule",
+   "module_id": "MOD.LOBBY",
+   "z": 0.0,
+   "height": 6.0,
+   "label": "1F",
+   "project_id": null,
+   "units": []
+  },
+  {
+   "stable_id": "FL-REC",
+   "module": "RecreationModule",
+   "module_id": "MOD.REC",
+   "z": 6.0,
+   "height": 4.8,
+   "label": "2F",
+   "project_id": null,
+   "units": []
+  },
+  {
+   "stable_id": "FL-OFF-VACANT-01",
+   "module": "OfficeModule",
+   "module_id": "MOD.OFFICE",
+   "z": 10.8,
+   "height": 4.5,
+   "label": "3F",
+   "project_id": null,
+   "units": []
+  },
+  {
+   "stable_id": "FL-RES-001",
+   "module": "ResidentialModule",
+   "module_id": "MOD.RES",
+   "z": 15.3,
+   "height": 4.2,
+   "label": "4F",
+   "project_id": null,
+   "units": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "stable_id": "FL-ROOF",
+   "module": "RooftopModule",
+   "module_id": "MOD.ROOF",
+   "z": 19.5,
+   "height": 3.6,
+   "label": "RF",
+   "project_id": null,
+   "units": []
+  }
+ ],
+ "core": {
+  "pit_z": 0.0,
+  "overrun_z": 19.5,
+  "cabins_parked": "FL-LOBBY"
+ },
+ "roof_top_z": 23.1
+}

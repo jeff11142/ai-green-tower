@@ -2,8 +2,9 @@
 
 ## 現在在哪
 
-- **Phase 3 Golden Floor 完成，Gate B 已由使用者批准（2026-12-03，commit 4517001）。** 下一步 Phase 4（見 ROADMAP.md），完成後停在 Gate C。Gate 狀態以 `ACCEPTANCE.md` 為準。
-  - Golden 範圍：`FL-OFF-P001`（辦公）＋`FL-RES-001`（A／B 兩戶）。
+- **Phase 4 全棟精細建模完成（2026-12-03）。** 下一步 Phase 5（網頁），完成後停在 Gate C。Gate 狀態以 `ACCEPTANCE.md` 為準。
+  - 精細範圍：五種樓層各一代表層（`GOLDEN` 清單在 `build_golden_floor.py`）；其餘樓層由 `build_modules.py` 的模組 + `assemble_tower.py` 組裝。
+  - 背景 Blender 即可跑完整條：建置約 20 秒、驗證約 30 秒、模組約 3.5 分、組裝＋6 張外觀約 2 分。
   - 使用者若對美術提出修改：家具外觀改 `scripts/golden_furniture.py`、材質改 `scripts/golden_lib.py`、燈光／擺設改 `scripts/build_golden_floor.py`；位置與尺寸仍只改 `scripts/blueprint_v3.py`。
   - 改完依 `CLAUDE.md` 步驟 1–11 重跑，`validate_golden.py` 全 PASS 再重算圖。
 - 使用者若要求修改格局：

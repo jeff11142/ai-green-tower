@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植栽預覽</title>
+<style>
+  :root { --bg:#eef1ec; --panel:#ffffffee; --ink:#1f2a22; --mute:#6b766d; --line:#d8ded6; --acc:#2f7a4d; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font:14px/1.45 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  #view { position:fixed; inset:0; }
+  aside { position:fixed; top:12px; left:12px; bottom:12px; width:300px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; overflow:auto; padding:12px 12px 16px; backdrop-filter:blur(6px); }
+  h1 { font-size:16px; margin:0 0 2px; }
+  .sub { color:var(--mute); font-size:12px; margin-bottom:10px; }
+  h2 { font-size:12px; color:var(--mute); margin:14px 0 6px; letter-spacing:.05em; }
+  button.item { display:block; width:100%; text-align:left; border:1px solid transparent; background:none;
+    padding:6px 8px; border-radius:6px; cursor:pointer; color:inherit; font:inherit; }
+  button.item:hover { background:#f1f5f0; }
+  button.item.on { border-color:var(--acc); background:#e8f3ec; }
+  .item b { font-weight:600; }
+  .item small { display:block; color:var(--mute); font-size:11.5px; }
+  #info { position:fixed; right:12px; bottom:12px; width:320px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:12px; display:none; }
+  #info h3 { margin:0 0 6px; font-size:15px; }
+  #info dl { margin:0; display:grid; grid-template-columns:72px 1fr; gap:3px 8px; font-size:12.5px; }
+  #info dt { color:var(--mute); }
+  #load { position:fixed; inset:0; display:grid; place-items:center; font-size:15px; color:var(--mute); pointer-events:none; }
+  .hint { position:fixed; right:12px; top:12px; font-size:12px; color:var(--mute); background:var(--panel);
+    padding:6px 10px; border-radius:8px; border:1px solid var(--line); }
+  @media (max-width:700px) {
+    aside { top:auto; height:40%; width:auto; right:12px; }
+    #info { width:auto; left:12px; bottom:calc(40% + 20px); }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="load">載入植栽模型中…</div>
+<aside>
+  <h1>植栽預覽</h1>
+  <div class="sub" id="meta"></div>
+  <button class="item" id="all"><b>全部總覽</b></button>
+  <div id="list"></div>
+</aside>
+<div id="info"></div>
+<div class="hint">左鍵旋轉 · 右鍵平移 · 滾輪縮放 · 地面格線 1 m</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const el = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+el.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeef1ec);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 300);
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true;
+
+const sun = new THREE.DirectionalLight(0xfff4e5, 2.2);
+sun.position.set(8, 14, 10); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50 });
+sun.shadow.bias = -0.0004;
+scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x8a8f80, 0.5));
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0xdfe4dc, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const grid = new THREE.GridHelper(40, 40, 0xb7c0b4, 0xcfd6cc); grid.position.y = 0.002; scene.add(grid);
+
+// 1.7 m person-height reference post
+const ref = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.7, 12), new THREE.MeshStandardMaterial({ color: 0xc0392b }));
+ref.position.set(0, 0.85, 2.25); scene.add(ref);
+
+addEventListener("resize", () => {
+  cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+});
+
+const meta = await (await fetch("plants.json")).json();
+document.getElementById("meta").textContent = `${meta.items.length} 種 · 授權 ${meta.license} · ${meta.note}`;
+
+// Blender (x, y) -> three (x, -y)
+const P = it => new THREE.Vector3(it.pos[0], 0, -it.pos[1]);
+ref.position.set(Math.min(...meta.items.map(i => i.pos[0])) - 1.2, 0.85, -2.25);
+
+const groups = {};
+for (const it of meta.items) (groups[it.group] ??= []).push(it);
+const list = document.getElementById("list"), buttons = {};
+for (const [g, arr] of Object.entries(groups)) {
+  const h = document.createElement("h2"); h.textContent = g; list.appendChild(h);
+  for (const it of arr) {
+    const b = document.createElement("button"); b.className = "item";
+    b.innerHTML = `<b>${it.name}</b><small>${it.id} · 高 ${it.height_m} m</small>`;
+    b.onclick = () => focus(it); list.appendChild(b); buttons[it.id] = b;
+  }
+}
+
+let tween = null;
+function moveTo(target, pos) {
+  tween = { t: 0, ft: ctl.target.clone(), fp: cam.position.clone(), tt: target, tp: pos };
+}
+function overview() {
+  Object.values(buttons).forEach(b => b.classList.remove("on"));
+  document.getElementById("info").style.display = "none";
+  moveTo(new THREE.Vector3(-3.2, 0.6, -2.25), new THREE.Vector3(-1.5, 6.5, 10.5));
+}
+function focus(it) {
+  Object.values(buttons).forEach(b => b.classList.remove("on")); buttons[it.id].classList.add("on");
+  const c = P(it), h = it.height_m, d = Math.max(h, ...it.footprint_m) * 1.9 + 0.8;
+  moveTo(c.clone().setY(h * 0.5), c.clone().add(new THREE.Vector3(d * 0.35, h * 0.55 + d * 0.25, it.group === "戶外植栽" ? -d : d)));
+  const info = document.getElementById("info");
+  info.innerHTML = `<h3>${it.name}</h3><dl>
+    <dt>產品</dt><dd>${it.id}</dd>
+    <dt>分類</dt><dd>${it.group}／${it.category}</dd>
+    <dt>高度</dt><dd>${it.height_m} m</dd>
+    <dt>佔地</dt><dd>${it.footprint_m.map(v => v.toFixed(2)).join(" × ")} m</dd>
+    <dt>面數</dt><dd>${it.triangles.toLocaleString()}</dd>
+    <dt>使用位置</dt><dd>${it.used_in.length ? it.used_in.join("<br>") : "目前尚未擺放（Phase 4 會用到）"}</dd></dl>`;
+  info.style.display = "block";
+}
+document.getElementById("all").onclick = overview;
+
+new GLTFLoader().load("plants.glb", g => {
+  g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+    if (o.material.transparent || o.material.alphaTest) o.material.side = THREE.DoubleSide; } });
+  scene.add(g.scene);
+  document.getElementById("load").remove();
+}, e => { if (e.total) document.getElementById("load").textContent = `載入植栽模型中… ${Math.round(e.loaded / e.total * 100)}%`; },
+   err => { document.getElementById("load").textContent = "模型載入失敗：" + err.message; });
+
+cam.position.set(2, 9, 16); ctl.target.set(0, 0.8, -2.25); overview();
+renderer.setAnimationLoop(() => {
+  if (tween) {
+    tween.t = Math.min(1, tween.t + 0.04); const k = 1 - Math.pow(1 - tween.t, 3);
+    ctl.target.lerpVectors(tween.ft, tween.tt, k); cam.position.lerpVectors(tween.fp, tween.tp, k);
+    if (tween.t >= 1) tween = null;
+  }
+  ctl.update(); renderer.render(scene, cam);
+});
+</script>
+</body>
+</html>

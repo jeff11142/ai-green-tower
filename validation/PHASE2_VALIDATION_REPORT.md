@@ -173,7 +173,7 @@
 | ENV.1F.CEILING | 1F 天花板 | 1 件，淨高 5.38 m | PASS |
 | ENV.2F.FRONT | 2F FRONT 外牆（實牆＋窗）存在 | 實牆 22.1 m²（立面 80.6 m² 的 27%），窗 2 樘 | PASS |
 | ENV.2F.BACK | 2F BACK 外牆（實牆＋窗）存在 | 實牆 77.6 m²（立面 80.6 m² 的 96%），窗 1 樘 | PASS |
-| ENV.2F.LEFT | 2F LEFT 外牆（實牆＋窗）存在 | 實牆 45.6 m²（立面 60.5 m² 的 75%），窗 1 樘 | PASS |
+| ENV.2F.LEFT | 2F LEFT 外牆（實牆＋窗）存在 | 實牆 46.9 m²（立面 60.5 m² 的 77%），窗 1 樘 | PASS |
 | ENV.2F.RIGHT | 2F RIGHT 外牆（實牆＋窗）存在 | 實牆 39.6 m²（立面 60.5 m² 的 65%），窗 1 樘 | PASS |
 | ENV.2F.CEILING | 2F 天花板 | 1 件，淨高 4.08 m | PASS |
 | ENV.3F.FRONT | 3F FRONT 外牆（實牆＋窗）存在 | 實牆 27.1 m²（立面 75.2 m² 的 36%），窗 2 樘 | PASS |
