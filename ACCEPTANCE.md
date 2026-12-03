@@ -41,6 +41,22 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 
 ---
 
+## Phase 8 紀錄（2026-12-04；無 Gate，正式部署等 Gate D）
+
+| 項目（§50） | 結果 | 證據 |
+|---|---|---|
+| LOD | PASS | 遠距樓層合批＋屋頂植栽 LOD1；合批與否畫面差 0.136% 像素 |
+| 貼圖壓縮／資產最佳化 | PASS（WebP＋Draco）；KTX2／meshopt NOT TESTED | 無 toolchain |
+| FPS 測試 | PASS（RTX 4070：所有畫質與視角達 67 fps 上限）；行動裝置 NOT TESTED | `validation/PERF_PHASE8.md`、`PERF_before/after.json` |
+| 記憶體測試 | JS Heap 192–222 MB；GPU 記憶體不可測量 | 同上 |
+| 載入時間 | 本機冷載入 5.9 s（原 8.8 s）；網際網路 NOT TESTED | 同上 |
+| 完整回歸 | PASS | test_runtime、test_ecosystem 85 PASS、test_web 35 PASS（含 Pages 子路徑） |
+| GitHub Pages 部署 | NOT TESTED（等 Gate D 與使用者同意） | 部署包 `dist/pages`、`deploy/DEPLOY_V3.md` |
+| 部署後驗證 | NOT TESTED | 尚未部署 |
+| 可還原版本 | PASS | 正式版 `fc70661`＝遠端 tag `checkpoint/pre-vegetation-column-free`、本機 `legacy-v1-deployed` |
+
+---
+
 ## Phase 6 驗收紀錄（無 Gate；2026-12-04）
 
 - Headless：`node scripts/test_runtime.mjs` → `validation/RUNTIME_NAV_TEST.md`

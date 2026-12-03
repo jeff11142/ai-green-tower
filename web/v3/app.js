@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { Sim, lifeTask } from "./sim.js";
 import { syncAgents, drive } from "./behavior.js";
 import { STATUS_NAME, LIFE_NAME, REL_NAME, PROVIDERS } from "./ecosystem.js";
@@ -113,6 +114,19 @@ function prepTemplate(root, ft) {
   });
 }
 
+// Phase 8: distance LOD for large plants — export_runtime.py writes a decimated "<name>__LOD1" copy (extras lod_of)
+const PLANT_LOD_DIST = 90;                         // LOD1 thins the foliage visibly at 40 m → switch only when the tree is a few pixels tall
+function plantLOD(root) {
+  root.updateMatrixWorld(true);
+  const lows = []; root.traverse((o) => { if (o.userData.lod_of && o.parent?.userData.lod_of !== o.userData.lod_of) lows.push(o); });
+  for (const low of lows) {
+    const base = root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(low.userData.lod_of)); if (!base || !base.parent) continue;
+    const lod = new THREE.LOD(); lod.name = base.name + "_LOD"; lod.userData = { ...base.userData };
+    lod.position.copy(base.position); base.parent.add(lod); lod.updateMatrixWorld(true);
+    lod.attach(base); lod.attach(low); lod.addLevel(base, 0); lod.addLevel(low, PLANT_LOD_DIST);
+    perf.plant_lods = (perf.plant_lods || 0) + 1;
+  }
+}
 async function loadAll() {
   [RT, NAV] = await Promise.all([fetch("data/runtime.json").then((r) => r.json()), fetch("data/nav.json").then((r) => r.json())]);
   const draco = new DRACOLoader().setDecoderPath("https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/");
@@ -122,7 +136,7 @@ async function loadAll() {
   await Promise.all(names.map(async (n) => {
     const s = performance.now();
     const g = await loader.loadAsync(RT.modules[n].glb, (e) => { if (e.lengthComputable) { /* progress per file */ } });
-    prepTemplate(g.scene, RT.modules[n].floor_type); rigDoors(g.scene);
+    plantLOD(g.scene); prepTemplate(g.scene, RT.modules[n].floor_type); rigDoors(g.scene);
     templates[n] = g.scene; perf.load_ms[n] = Math.round(performance.now() - s); perf.glb_mb[n] = RT.modules[n].mb;
     got += RT.modules[n].mb; done++;
     $("#loadbar").style.width = (100 * got / total).toFixed(0) + "%";
@@ -134,6 +148,65 @@ async function loadAll() {
 // ---------------------------------------------------------------- tower assembly (FloorRegistry scenario)
 const b2t = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
 function buildTower(scn, keepSim) { buildTowerFrom(RT.scenarios[scn], keepSim); }
+const isDetailRoot = (o, ft) => { const k = o.userData._k, g = o.userData.golden_part;
+  return o.parent?.userData._k !== k && (k === "furn" || k === "door" || (k === "plant" && ft !== "ROOF") || ["rug", "baseboard", "decor"].includes(g)); };
+
+// ---- Phase 8: exterior far-floor batching. For every module, all static non-detail meshes with the same material are merged
+// once (template space) and drawn as ONE InstancedMesh across every floor of that module. Floors near the camera keep their full
+// per-element objects (furniture, doors, Smart Cutaway ids); single-floor views never use batches. Geometry is only re-packed,
+// never simplified (spec §40: do not degrade the model for polygon counts).
+const batchParts = {}; let batches = {};
+function makeBatchParts(name) {
+  if (batchParts[name]) return batchParts[name];
+  const root = templates[name], ft = RT.modules[name].floor_type, groups = new Map();
+  root.updateMatrixWorld(true);
+  const walk = (o) => {
+    if (!o.visible || isDetailRoot(o, ft)) return;
+    if (o.isMesh && !o.isSkinnedMesh) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      const ranges = Array.isArray(o.material) ? o.geometry.groups : [{ start: 0, count: Infinity, materialIndex: 0 }];
+      for (const r of ranges) {
+        const m = mats[r.materialIndex]; if (!m) continue;
+        let g = o.geometry.index ? o.geometry : o.geometry.clone().setIndex([...Array(o.geometry.attributes.position.count).keys()]);
+        const idx = g.index.array, end = Math.min(idx.length, r.start + r.count);
+        const part = new THREE.BufferGeometry();
+        for (const a of ["position", "normal", "uv"]) if (g.attributes[a]) part.setAttribute(a, g.attributes[a].clone());
+        if (!part.attributes.normal) part.computeVertexNormals();
+        if (!part.attributes.uv) part.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(part.attributes.position.count * 2), 2));
+        for (const a of ["position", "normal", "uv"]) { const at = part.attributes[a]; if (at.isInterleavedBufferAttribute || at.normalized || !(at.array instanceof Float32Array)) {
+          const n = at.count, sz = at.itemSize, f32 = new Float32Array(n * sz); for (let i = 0; i < n; i++) for (let c = 0; c < sz; c++) f32[i * sz + c] = at.getComponent(i, c); part.setAttribute(a, new THREE.BufferAttribute(f32, sz)); } }
+        part.setIndex(Array.from(idx.slice(r.start, end)));
+        part.applyMatrix4(o.matrixWorld);
+        const key = m.uuid + (o.castShadow ? "s" : "");
+        (groups.get(key) || groups.set(key, { mat: m, cast: o.castShadow, geos: [] }).get(key)).geos.push(part);
+      }
+    }
+    for (const c of o.isLOD ? [o.levels.at(-1).object] : o.children) walk(c);   // far batches use the lowest plant LOD
+  };
+  walk(root);
+  return (batchParts[name] = [...groups.values()].map((g) => ({ mat: g.mat, cast: g.cast, geom: mergeGeometries(g.geos, false) })).filter((x) => x.geom));
+}
+function buildBatches() {
+  batches = {};
+  for (const name of new Set(floors.map((f) => f.rec.module))) {
+    const fl = floors.filter((f) => f.rec.module === name); fl.forEach((f, i) => (f.bi = i));
+    const ims = makeBatchParts(name).map((p) => { const im = new THREE.InstancedMesh(p.geom, p.mat, fl.length);
+      im.castShadow = p.cast; im.receiveShadow = true; im.frustumCulled = false; im.userData.batch = name;
+      im.count = 0; im.visible = false; tower.add(im); return im; });
+    batches[name] = ims;
+  }
+  perf.batches = Object.values(batches).reduce((s, l) => s + l.length, 0); batchDirty = true;
+}
+function setBatch(f, on) { if (f._bat !== on) { f._bat = on; batchDirty = true; } }
+let batchDirty = true;
+function flushBatches() {                              // only the batched floors are packed in front: count = k (no hidden instances drawn)
+  if (!batchDirty) return; batchDirty = false;
+  const M = new THREE.Matrix4();
+  for (const [name, ims] of Object.entries(batches)) {
+    const on = floors.filter((f) => f.rec.module === name && f._bat);
+    for (const im of ims) { on.forEach((f, j) => im.setMatrixAt(j, M.makeTranslation(0, f.y, 0))); im.count = on.length; im.visible = on.length > 0; im.instanceMatrix.needsUpdate = true; }
+  }
+}
 function buildTowerFrom(S, keepSim) {                 // S = FloorRegistry scenario, or the live ecosystem stack (same format)
   tower.clear(); floors = []; cabins = {};
   S.floors.forEach((rec, idx) => {
@@ -143,11 +216,11 @@ function buildTowerFrom(S, keepSim) {                 // S = FloorRegistry scena
     obj.traverse((o) => {
       const k = o.userData._k;
       if (o.userData.rig) f.doorRig[o.userData.rig.id] = o;
+      if (o.isInstancedMesh) return;
       if (k === "ceil" && o.parent.userData._k !== "ceil") f.ceil.push(o);
       if (o.isMesh && (k === "wall" || k === "ext" || k === "furn")) f.coll.push(o);
       const g = o.userData.golden_part;                // interior detail: dropped on far floors in the exterior view (§40)
-      if (o.parent.userData._k !== k && (k === "furn" || k === "door" || (k === "plant" && f.type !== "ROOF") ||
-          ["rug", "baseboard", "decor"].includes(g))) f.detail.push(o);
+      if (isDetailRoot(o, f.type)) f.detail.push(o);
     });
     floors.push(f);
   });
@@ -161,6 +234,7 @@ function buildTowerFrom(S, keepSim) {                 // S = FloorRegistry scena
   const H = S.roof_top_z;
   sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = H + 10; sun.shadow.camera.bottom = -20;
   sun.shadow.camera.far = 300; sun.shadow.camera.updateProjectionMatrix();
+  buildBatches();
   renderFloorList(); if (state.source === "live") liveFloors(); else makeAgents(keepSim, S); navDbg.group.clear();
 }
 
@@ -234,21 +308,25 @@ function visibility() {
   }
   for (const o of tower.children) if (o.userData.core) o.visible = !one;
   ground.visible = plaza.visible = !one || state.floor === 0;
-  for (const f of floors) { f._det = true; for (const d of f.detail) d.visible = true; }
+  for (const f of floors) { f._det = true; for (const d of f.detail) d.visible = true; setBatch(f, false); }
+  flushBatches();
   detailT = 1e9;
   if (!one) for (const s in SIDES) { cutState[s].on = false; cutState[s].c = 1e5; planes[s].constant = 1e5; capU[s].value = 0; }
   outline.visible = m === "room";
 }
 // exterior LOD: interior detail only on floors near the camera (distance per quality level)
-const DETAIL_DIST = { low: 0, medium: 60, high: 95, ultra: Infinity };
+const DETAIL_DIST = { low: 0, medium: 60, high: 95, ultra: 140 };   // Phase 8: ultra was Infinity (15 fps on an RTX 4070 at 26 floors)
+let batchOK = !new URLSearchParams(location.search).has("nobatch");   // ?nobatch → Phase 5/6 behaviour (A/B comparison)
 let detailT = 0;
 function updateDetail(dt) {
   if (state.mode !== "exterior" || (detailT += dt) < 0.25) return; detailT = 0;
   const D = DETAIL_DIST[state.quality], c = camera.position;
-  for (const f of floors) {
+  for (const f of floors) {                           // near: full per-element floor; far: the shared instanced batch
     const v = Math.hypot(c.x, c.y - (f.y + f.h / 2), c.z) < D;
     if (f._det !== v) { f._det = v; for (const d of f.detail) d.visible = v; }
+    f.obj.visible = v || !batchOK; setBatch(f, !v && batchOK);
   }
+  flushBatches();
 }
 function setMode(m) {
   if (m === "fp" && state.floor < 0) state.floor = Math.min(2, floors.length - 1);
@@ -392,7 +470,7 @@ function makeAgents(keepSim, S = RT.scenarios[state.scenario]) {   // (re)build 
   if (!sim || !keepSim || sim.kind === "live") { sim = new Sim(NAV, S, { seed: 20261203 }); agents = []; agentGroup.clear(); }
   else sim.setFloors(fl);                             // floors added / removed at runtime: agents on removed floors → safe spawn (SPAWN event)
   const homes = sim.floors.map((f, i) => [f, i]).filter(([f]) => f.type === "RES").flatMap(([, i]) => [{ floor: i, unit: "A" }, { floor: i, unit: "B" }]);
-  const want = AG_COUNT[state.scenario] || 12;
+  const want = state.population ?? AG_COUNT[state.scenario] ?? 12;
   while (sim.agents.length > want) { const a = sim.agents.pop(); sim.respawn(a, 0, "removed"); agentGroup.remove(a.mesh); }
   for (let k = sim.agents.length; k < want; k++) {
     const n = k + 1, a = sim.addAgent({ id: `TEST-${String(n).padStart(2, "0")}`, name: `測試角色 ${String(n).padStart(2, "0")}`, floor: [0, 0, 1, 2][k % 4] % sim.floors.length,
@@ -422,7 +500,7 @@ function liveCfg() {
 }
 function setSource(src) {
   state.source = src; $("#source").value = src; $("#scenario").style.display = src === "live" ? "none" : "";   // live: floors come from the registry
-  $(".sub").textContent = src === "live" ? "Phase 7 即時 Agent（本機同步後端）· 工作狀態來自真實事件" : "Phase 6 導航與交通（本機）· 人物皆為測試角色";
+  $(".sub").textContent = src === "live" ? "即時 Agent（同步後端）· 工作狀態來自真實事件" : "測試模擬 · 人物皆為測試角色，非真實員工／Agent";
   live.ac?.abort(); live.ac = null; live.view = null; live.sig = ""; live.lastId = null; live.cardAgent = null; card("");
   for (const a of agents) agentGroup.remove(a.mesh); agents = []; sim = null; state.follow = null; live.chars = new Map();
   if (src === "live") { setConn("connecting"); liveConnect(); } else { setConn("off"); buildTower(state.scenario); }
@@ -840,6 +918,7 @@ function resize() {
 addEventListener("resize", resize);
 function loop() {
   const dt = Math.min(clock.getDelta(), 0.1); const fs = performance.now();
+  if (!perf.t_first_frame_ms) requestAnimationFrame(() => (perf.t_first_frame_ms = Math.round(performance.now() - t0)));
   stepAgents(dt);
   if (tween) {
     const k = ease(Math.min(1, (performance.now() - tween.t0) / 1000 / tween.dur));
@@ -870,7 +949,8 @@ function loop() {
     controls.update();
   }
   updateCutaway(dt); updateDetail(dt); assignLights(); updateLabels();
-  renderer.render(scene, camera);
+  const r0 = performance.now(); renderer.render(scene, camera);
+  if (!perf.first_render_ms) { perf.first_render_ms = Math.round(performance.now() - r0); perf.first_loop_ms = Math.round(performance.now() - fs); }
   const ft = performance.now() - fs;
   fpsEMA = fpsEMA * 0.95 + (1 / Math.max(dt, 1e-3)) * 0.05; frameEMA = frameEMA * 0.95 + ft * 0.05;
   perfT += dt;
@@ -882,7 +962,7 @@ function perfNow() {
   return { fps: +fpsEMA.toFixed(1), cpu_frame_ms: +frameEMA.toFixed(2), draw_calls: i.calls, triangles: i.triangles,
     geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures,
     js_heap_mb: mem ? +(mem.usedJSHeapSize / 1e6).toFixed(1) : "不可測量（瀏覽器未提供 performance.memory）",
-    gpu_memory: "不可測量（WebGL 未提供）", load_ms: perf.total_load_ms, quality: state.quality, floors: floors.length };
+    gpu_memory: "不可測量（WebGL 未提供）", load_ms: perf.total_load_ms, timeline_ms: { assets: perf.t_assets_ms, build: perf.t_build_ms, compiled: perf.t_compiled_ms, textures: perf.t_textures_ms, first_frame: perf.t_first_frame_ms }, textures: perf.textures, warm_render_ms: perf.warm_render_ms, first_render_ms: perf.first_render_ms, first_loop_ms: perf.first_loop_ms, batches: perf.batches, plant_lods: perf.plant_lods, quality: state.quality, floors: floors.length };
 }
 function showPerf() {
   const p = perfNow();
@@ -895,10 +975,20 @@ function showPerf() {
   try { await loadAll(); }
   catch (e) { $("#loadmsg").textContent = "載入失敗：" + e.message + "（請先執行 scripts/export_runtime.py）"; throw e; }
   initUI(); setQuality(matchMedia("(pointer:coarse)").matches ? "medium" : "high"); $("#quality").value = state.quality;
+  perf.t_assets_ms = Math.round(performance.now() - t0);
   buildTower(state.scenario); setNight(false);
+  perf.t_build_ms = Math.round(performance.now() - t0);
   const H = state.top; const tg = new THREE.Vector3(0, H * 0.45, 0);
   resize(); camera.position.copy(sph(tg, fitDist(H * 0.6, 15, 35), D2R(76), D2R(32))); controls.target.copy(tg); camera.lookAt(tg);
   setMode("exterior");
+  detailT = 1e9; updateDetail(0);                     // batches in their real state, so their instanced shader variants are compiled too
+  if (renderer.compileAsync) { $("#loadmsg").textContent = "準備著色器…"; await renderer.compileAsync(scene, camera); }   // Phase 8: no first-frame shader stall
+  { const tex = new Set(); scene.traverse((o) => { for (const m of [].concat(o.material || [])) for (const k in m) if (m[k]?.isTexture) tex.add(m[k]); });
+    $("#loadmsg").textContent = `上傳貼圖（${tex.size}）…`; await new Promise((r) => setTimeout(r));
+    for (const t of tex) renderer.initTexture(t); perf.textures = tex.size; perf.t_textures_ms = Math.round(performance.now() - t0); }   // Phase 8: upload before the first frame
+  $("#loadmsg").textContent = "準備第一個畫面…"; await new Promise((r) => setTimeout(r));
+  { const w0 = performance.now(); renderer.render(scene, camera); perf.warm_render_ms = Math.round(performance.now() - w0); }   // shadow-depth programs etc. compile here, behind the loading screen
+  perf.t_compiled_ms = Math.round(performance.now() - t0);
   $("#load").style.opacity = 0; setTimeout(() => $("#load").remove(), 450);
   shotFromURL();
   loop();
@@ -950,9 +1040,11 @@ async function shotLive(q) {                       // live evidence: wait for th
 }
 // test / validation hooks (Gate C / Phase 6 / Phase 7 evidence). They change only the view; the TEST characters are driven by sim.js alone.
 window.app = { state, camera, controls, busy: () => !!tween || !!fp.anim, setMode, gotoFloor, gotoRoom: (id) => gotoRoom(roomsOf(floors[state.floor]).find((r) => r.id === id)), setNight, setQuality,
-  perf: perfNow, cut: () => Object.fromEntries(Object.entries(cutState).map(([s, c]) => [s, { on: c.on, plane: +c.c.toFixed(2) }])),
-  floors: () => floors.map((f) => ({ idx: f.idx, label: f.label, type: f.type, visible: f.obj.visible, ceilVisible: f.ceil.every((c) => c.visible), ceil: f.ceil.length, coll: f.coll.length })),
+  perf: perfNow, batching: (on) => { if (on != null) { batchOK = on; detailT = 1e9; for (const f of floors) f._det = undefined; } return batchOK; }, cut: () => Object.fromEntries(Object.entries(cutState).map(([s, c]) => [s, { on: c.on, plane: +c.c.toFixed(2) }])),
+  floors: () => floors.map((f) => ({ idx: f.idx, label: f.label, type: f.type, visible: f.obj.visible, ceilVisible: f.ceil.every((c) => c.visible), ceil: f.ceil.length, coll: f.coll.length, batched: !!f._bat })),
+  batchVisible: () => tower.children.filter((o) => o.userData.batch && o.visible && o.count > 0).length,
   agents: () => agents.map((a) => ({ id: a.id, name: a.name, kind: a.kind, floor: a.floor, mode: a.mode, pose: a.pose, act: a.act, x: +a.x.toFixed(2), y: +a.y.toFixed(2), z: +a.z.toFixed(2), arrivals: a.arrivals, real: a.rec ? { status: a.rec.realStatus, desk: a.rec.temporaryDeskId || a.rec.assignedDeskId, dorm: a.rec.dormRoomId } : undefined })),
+  population: (n) => { state.population = n; if (state.source === "test") makeAgents(true); return agents.length; },
   source: (s) => s ? setSource(s) : state.source, live: () => ({ conn: live.conn, version: live.view?.version ?? null, floors: live.view?.stack.floors.length ?? null, agents: live.view?.agents.length ?? null }),
   lifts: () => sim.lifts.map((l) => ({ id: l.id, state: l.state, floor: l.floor, z: +l.z.toFixed(2), load: l.pass.length, door: +l.door.toFixed(2), cabinY: cabins[l.id] ? +cabins[l.id].position.y.toFixed(2) : null })),
   runtime: () => ({ time: +sim.time.toFixed(1), frames: rc.frames, wall: rc.wall, overlap: rc.overlap, samples: rc.samples, events: sim.events.length, arrivals: agents.reduce((s, a) => s + a.arrivals, 0) }),

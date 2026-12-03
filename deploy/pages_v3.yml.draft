@@ -1,0 +1,67 @@
+# DRAFT — NOT ACTIVE. AI Green Tower V3.1 GitHub Pages workflow (Phase 8).
+#
+# Do not copy this to .github/workflows/ on `main` before the user approves Gate D and the deployment.
+# See deploy/DEPLOY_V3.md for the full procedure and the rollback.
+#
+# Why a release asset: web/v3/assets/*.glb (~50 MB, built by Blender) are git-ignored on purpose
+# (no large binaries in Git history). The workflow downloads them from a GitHub Release
+# (tag v3-assets-<runtime version>) and checks them against dist MANIFEST sha256 values before publishing.
+name: Deploy to GitHub Pages (v1 root + V3.1 /v3/)
+
+on:
+  workflow_dispatch:          # manual only — never on push
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ASSET_TAG: v3-assets-v3.1-phase8
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site/v3
+          # v1 root (unchanged from the current workflow)
+          cp web/index.html web/people.json web/tower.gltf.json web/tower_raw.gltf.json _site/
+          cp "AI綠建築辦公大樓_離線版.html" _site/offline.html
+          sed -i '1i <!doctype html>' _site/index.html
+          touch _site/.nojekyll
+          # V3.1 viewer (needs the v3 files merged into this branch)
+          cp web/v3/index.html web/v3/*.js _site/v3/
+          cp -r web/v3/data _site/v3/
+          mkdir -p _site/v3/assets
+          gh release download "$ASSET_TAG" --pattern "*.glb" --dir _site/v3/assets
+          gh release download "$ASSET_TAG" --pattern "MANIFEST.json" --dir /tmp
+          cd _site && python3 - <<'EOF'
+          import hashlib, json
+          m = json.load(open("/tmp/MANIFEST.json"))
+          bad = [f["path"] for f in m["files"] if f["path"].startswith("v3/assets/")
+                 and hashlib.sha256(open(f["path"], "rb").read()).hexdigest() != f["sha256"]]
+          assert not bad, f"asset hash mismatch: {bad}"
+          print("assets verified")
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

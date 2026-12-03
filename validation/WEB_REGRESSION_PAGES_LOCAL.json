@@ -1,0 +1,184 @@
+{
+ "generated": "2026-12-03T18:15",
+ "url": "http://localhost:8790/ai-green-tower/v3/index.html",
+ "tally": {
+  "PASS": 35
+ },
+ "results": [
+  {
+   "id": "SCN.S0",
+   "result": "PASS",
+   "detail": "5 層（應為 5），batch 物件 186"
+  },
+  {
+   "id": "SCN.S3",
+   "result": "PASS",
+   "detail": "9 層（應為 9），batch 物件 186"
+  },
+  {
+   "id": "SCN.S10",
+   "result": "PASS",
+   "detail": "26 層（應為 26），batch 物件 186"
+  },
+  {
+   "id": "EXT.ALL_FLOORS.low",
+   "result": "PASS",
+   "detail": "26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186"
+  },
+  {
+   "id": "EXT.CEILINGS.low",
+   "result": "PASS",
+   "detail": "完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內）"
+  },
+  {
+   "id": "EXT.NO_CUT.low",
+   "result": "PASS",
+   "detail": "整棟模式不剖切"
+  },
+  {
+   "id": "EXT.ALL_FLOORS.medium",
+   "result": "PASS",
+   "detail": "26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186"
+  },
+  {
+   "id": "EXT.CEILINGS.medium",
+   "result": "PASS",
+   "detail": "完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內）"
+  },
+  {
+   "id": "EXT.NO_CUT.medium",
+   "result": "PASS",
+   "detail": "整棟模式不剖切"
+  },
+  {
+   "id": "EXT.ALL_FLOORS.high",
+   "result": "PASS",
+   "detail": "26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186"
+  },
+  {
+   "id": "EXT.CEILINGS.high",
+   "result": "PASS",
+   "detail": "完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內）"
+  },
+  {
+   "id": "EXT.NO_CUT.high",
+   "result": "PASS",
+   "detail": "整棟模式不剖切"
+  },
+  {
+   "id": "EXT.ALL_FLOORS.ultra",
+   "result": "PASS",
+   "detail": "26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186"
+  },
+  {
+   "id": "EXT.CEILINGS.ultra",
+   "result": "PASS",
+   "detail": "完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內）"
+  },
+  {
+   "id": "EXT.NO_CUT.ultra",
+   "result": "PASS",
+   "detail": "整棟模式不剖切"
+  },
+  {
+   "id": "EXT.LOW_ALL_BATCHED",
+   "result": "PASS",
+   "detail": "Low：26／26 層使用合批"
+  },
+  {
+   "id": "EXT.MIXED_NEAR_FAR",
+   "result": "PASS",
+   "detail": "S10 Medium、相機距中心 40 m：完整 21 層、合批 5 層，每層只出現一次"
+  },
+  {
+   "id": "FLOOR.1F.ISOLATED",
+   "result": "PASS",
+   "detail": "可見樓層 [1F]，合批 0，天花板隱藏 true"
+  },
+  {
+   "id": "FLOOR.2F.ISOLATED",
+   "result": "PASS",
+   "detail": "可見樓層 [2F]，合批 0，天花板隱藏 true"
+  },
+  {
+   "id": "FLOOR.3F.ISOLATED",
+   "result": "PASS",
+   "detail": "可見樓層 [3F]，合批 0，天花板隱藏 true"
+  },
+  {
+   "id": "FLOOR.6F.ISOLATED",
+   "result": "PASS",
+   "detail": "可見樓層 [6F]，合批 0，天花板隱藏 true"
+  },
+  {
+   "id": "FLOOR.13F.ISOLATED",
+   "result": "PASS",
+   "detail": "可見樓層 [13F]，合批 0，天花板隱藏 true"
+  },
+  {
+   "id": "FLOOR.RF.ISOLATED",
+   "result": "PASS",
+   "detail": "可見樓層 [RF]，合批 0，天花板隱藏 true"
+  },
+  {
+   "id": "CUT.AZ0",
+   "result": "PASS",
+   "detail": "剖切 F（1–2 面）"
+  },
+  {
+   "id": "CUT.AZ90",
+   "result": "PASS",
+   "detail": "剖切 R（1–2 面）"
+  },
+  {
+   "id": "CUT.AZ180",
+   "result": "PASS",
+   "detail": "剖切 B（1–2 面）"
+  },
+  {
+   "id": "CUT.AZ270",
+   "result": "PASS",
+   "detail": "剖切 L（1–2 面）"
+  },
+  {
+   "id": "TOP.ISOLATED",
+   "result": "PASS",
+   "detail": "俯視只顯示單層、無合批"
+  },
+  {
+   "id": "FOLLOW.ISOLATED",
+   "result": "PASS",
+   "detail": "跟隨模式只顯示 Agent 所在樓層、無合批"
+  },
+  {
+   "id": "FP.WALLS_RESTORED",
+   "result": "PASS",
+   "detail": "第一人稱：26／26 層完整可見、天花板可見、無合批"
+  },
+  {
+   "id": "EXT.RETURN",
+   "result": "PASS",
+   "detail": "回到整棟模式後合批重新啟用，每層只出現一次"
+  },
+  {
+   "id": "NIGHT.ON",
+   "result": "PASS",
+   "detail": "夜間模式開啟"
+  },
+  {
+   "id": "LOD.PLANTS",
+   "result": "PASS",
+   "detail": "屋頂植栽距離 LOD 物件 3"
+  },
+  {
+   "id": "AGENTS.TEST_LABEL",
+   "result": "PASS",
+   "detail": "24 個測試角色，皆無真實狀態欄位"
+  },
+  {
+   "id": "CONSOLE.NO_ERRORS",
+   "result": "PASS",
+   "detail": "無 console error／例外"
+  }
+ ]
+}

@@ -20,3 +20,6 @@ __pycache__/
 # Phase 4: module / assembled masters (~137 MB each, rebuilt by build_modules.py / assemble_tower.py)
 blender/master/ai_green_tower_v3_modules.blend
 blender/master/ai_green_tower_v3_assembled.blend
+
+# Phase 8: GitHub Pages deployment package (built by scripts/build_pages.mjs; contains the git-ignored GLBs)
+dist/

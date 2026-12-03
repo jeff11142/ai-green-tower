@@ -1,0 +1,45 @@
+# Phase 8 網頁回歸測試
+
+產生：`node scripts/test_web.mjs`（真 GPU headless Chrome，遠距樓層合批開啟）。
+
+網址：http://localhost:8765/v3/index.html
+
+合計：35 PASS。
+
+| 項目 | 結果 | 說明 |
+|---|---|---|
+| SCN.S0 | PASS | 5 層（應為 5），batch 物件 186 |
+| SCN.S3 | PASS | 9 層（應為 9），batch 物件 186 |
+| SCN.S10 | PASS | 26 層（應為 26），batch 物件 186 |
+| EXT.ALL_FLOORS.low | PASS | 26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186 |
+| EXT.CEILINGS.low | PASS | 完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內） |
+| EXT.NO_CUT.low | PASS | 整棟模式不剖切 |
+| EXT.ALL_FLOORS.medium | PASS | 26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186 |
+| EXT.CEILINGS.medium | PASS | 完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內） |
+| EXT.NO_CUT.medium | PASS | 整棟模式不剖切 |
+| EXT.ALL_FLOORS.high | PASS | 26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186 |
+| EXT.CEILINGS.high | PASS | 完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內） |
+| EXT.NO_CUT.high | PASS | 整棟模式不剖切 |
+| EXT.ALL_FLOORS.ultra | PASS | 26 層中完整 0、合批 26，每層只出現一次；可見合批物件 186 |
+| EXT.CEILINGS.ultra | PASS | 完整顯示的樓層天花板全部可見（合批樓層的天花板在合批幾何內） |
+| EXT.NO_CUT.ultra | PASS | 整棟模式不剖切 |
+| EXT.LOW_ALL_BATCHED | PASS | Low：26／26 層使用合批 |
+| EXT.MIXED_NEAR_FAR | PASS | S10 Medium、相機距中心 40 m：完整 21 層、合批 5 層，每層只出現一次 |
+| FLOOR.1F.ISOLATED | PASS | 可見樓層 [1F]，合批 0，天花板隱藏 true |
+| FLOOR.2F.ISOLATED | PASS | 可見樓層 [2F]，合批 0，天花板隱藏 true |
+| FLOOR.3F.ISOLATED | PASS | 可見樓層 [3F]，合批 0，天花板隱藏 true |
+| FLOOR.6F.ISOLATED | PASS | 可見樓層 [6F]，合批 0，天花板隱藏 true |
+| FLOOR.13F.ISOLATED | PASS | 可見樓層 [13F]，合批 0，天花板隱藏 true |
+| FLOOR.RF.ISOLATED | PASS | 可見樓層 [RF]，合批 0，天花板隱藏 true |
+| CUT.AZ0 | PASS | 剖切 F（1–2 面） |
+| CUT.AZ90 | PASS | 剖切 R（1–2 面） |
+| CUT.AZ180 | PASS | 剖切 B（1–2 面） |
+| CUT.AZ270 | PASS | 剖切 L（1–2 面） |
+| TOP.ISOLATED | PASS | 俯視只顯示單層、無合批 |
+| FOLLOW.ISOLATED | PASS | 跟隨模式只顯示 Agent 所在樓層、無合批 |
+| FP.WALLS_RESTORED | PASS | 第一人稱：26／26 層完整可見、天花板可見、無合批 |
+| EXT.RETURN | PASS | 回到整棟模式後合批重新啟用，每層只出現一次 |
+| NIGHT.ON | PASS | 夜間模式開啟 |
+| LOD.PLANTS | PASS | 屋頂植栽距離 LOD 物件 3 |
+| AGENTS.TEST_LABEL | PASS | 24 個測試角色，皆無真實狀態欄位 |
+| CONSOLE.NO_ERRORS | PASS | 無 console error／例外 |

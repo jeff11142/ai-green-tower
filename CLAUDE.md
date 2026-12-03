@@ -12,7 +12,7 @@
 
 ## 目前階段
 
-**Phase 7 動態 Agent 生態已完成（2026-12-04）；使用者指示先進入 Phase 8（Gate D 尚未正式批准）。** Gate A、B、C 均已由使用者批准。
+**Phase 8 最佳化、回歸、部署包已完成（2026-12-04）；正式部署等使用者批准 Gate D（尚未批准）。** Gate A、B、C 均已由使用者批准。
 
 - Gate D 未獲使用者明確批准前不得視為完成；批准前不得覆蓋 `main`／GitHub Pages 正式版。
 - 使用者說「繼續」不等於批准 Gate。
@@ -114,6 +114,13 @@ Phase 7（Agent 生態與同步，詳見 `specifications/AGENT_ECOSYSTEM_SPEC.md
 22. `node scripts/test_ecosystem.mjs` → `validation/ECOSYSTEM_TEST.md`／`.json`（動態樓層、跨專案、住宅、座位、生命週期、隱私、後端合約、真實事件）
 23. 本機即時：`node tools/tower_relay.mjs add-device <名稱>`（Token 只顯示一次）→ `node tools/tower_relay.mjs serve --public-read` → `python tools/tower_collector.py --relay http://127.0.0.1:8780 --token-file <檔>`；網頁左上資料來源切「即時 Agent」
 24. 即時截圖：headless Chrome 開 `index.html?shot=1&src=live&pick=working&t=90`（見 `validation/WEB_LIVE_PHASE7.md`）
+
+Phase 8（效能與部署，見 `validation/PERF_PHASE8.md`、`deploy/DEPLOY_V3.md`）：
+
+25. 第 17 步 `export_runtime.py` 會同時產生屋頂植栽 `__LOD1`（減面 15%）
+26. `node scripts/bench_web.mjs --label <名稱> [--quick]` → `validation/PERF_<名稱>.json`（真 GPU headless Chrome）
+27. `node scripts/test_web.mjs [--url … --report …]` → `validation/WEB_REGRESSION_PHASE8.md`（網頁回歸，含合批）
+28. `node scripts/build_pages.mjs [--serve]` → `dist/pages/`（不進 Git；`--serve` 在 `http://localhost:8790/ai-green-tower/` 模擬 Pages）。正式部署須使用者批准
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 

@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 7 動態 Agent 生態已完成（2026-12-04）；Gate D 尚未正式批准，使用者指示先進入 Phase 8（進行中）。Phase 6 已完成（無 Gate）。Gate C 已批准（861500f），Gate B 已批准（4517001），Gate A 已批准（883d89b）
+- **Phase：** 7 動態 Agent 生態已完成（2026-12-04）；Gate D 尚未正式批准，使用者指示先進入 Phase 8：最佳化、量測、回歸、部署包已完成，正式部署等 Gate D。Phase 6 已完成（無 Gate）。Gate C 已批准（861500f），Gate B 已批准（4517001），Gate A 已批准（883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -145,10 +145,18 @@
 - `web/v3/behavior.js`＋`app.js`：資料來源「即時 Agent」；真實狀態驅動人物（工作坐自己的座位、閒置為「生活模擬」、離線回住處、已結束離開），卡片分開顯示真實狀態與畫面行為。
 - 測試：`scripts/test_ecosystem.mjs` 85 PASS／0 FAIL；真實跨裝置依使用者指示暫不做；Phase 6 與 Phase 2 驗證全部重跑 PASS。
 
+## Phase 8：效能最佳化、回歸、部署包（2026-12-04；正式部署等 Gate D）
+
+- 遠距樓層合批（每模組每材質一個 InstancedMesh）、屋頂植栽 LOD1（90 m）、Ultra 細節距離 140 m、載入畫面內預熱編譯與貼圖上傳。
+- RTX 4070、S10 26 層整棟：FPS 15.6–45 → 67（rAF 上限），Draw calls 2,654（Ultra 9,544）→ 237；冷載入 8.8 s → 5.9 s；首張畫面卡頓 1.4 s → 32 ms。詳見 `validation/PERF_PHASE8.md`。
+- 新測試：`scripts/bench_web.mjs`（效能）、`scripts/test_web.mjs`（網頁回歸 35 PASS）。`test_runtime`、`test_ecosystem` 重跑 PASS。
+- 部署包：`node scripts/build_pages.mjs` → `dist/pages/`（v1 根目錄原樣＋`/v3/`），Pages 子路徑模擬回歸 35 PASS。**未部署、未推送**；程序與還原見 `deploy/DEPLOY_V3.md`。
+- 未做：KTX2／meshopt（無 toolchain）；GPU 記憶體不可測量；行動裝置、正式網址 NOT TESTED。
+
 ## 已知問題
 
 見 `ACCEPTANCE.md` › E。
 
 ## 下一步
 
-**Phase 7 完成（2026-12-04）；使用者指示不等 Gate D 回覆、直接進行 Phase 8。** Gate D 仍待使用者明確批准（清單在 ACCEPTANCE.md）；批准前不覆蓋 `main`／GitHub Pages。真實跨裝置需要雲端後端，須先取得使用者同意。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（Phase 8）；屋頂層網頁 1.8 M 面，植栽距離 LOD 留待 Phase 8。
+**Phase 8 的最佳化、量測、回歸與部署包已完成（2026-12-04）。** 剩下需要使用者決定的事：(1) 批准 Gate D（清單在 ACCEPTANCE.md）；(2) 同意正式部署方式（建議 GitHub Release 放 GLB，見 `deploy/DEPLOY_V3.md`）並推送。批准前不覆蓋 `main`／GitHub Pages。真實跨裝置需要雲端後端，須先取得使用者同意。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（部署包已備妥，等 Gate D）；屋頂植栽已有距離 LOD（Phase 8）。

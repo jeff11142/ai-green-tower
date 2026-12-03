@@ -2,7 +2,11 @@
 
 ## 現在在哪
 
-- **Phase 7 動態 Agent 生態完成（2026-12-04），Gate D 尚未正式批准；使用者指示先進入 Phase 8。** 不得自行批准 Gate D；批准前不覆蓋 `main`／GitHub Pages。
+- **Phase 8 最佳化、量測、回歸、部署包完成（2026-12-04）；正式部署等使用者批准 Gate D。** 不得自行批准 Gate D；批准前不覆蓋 `main`／GitHub Pages、不推送、不建 Release。
+  - 報告：`validation/PERF_PHASE8.md`；部署程序與還原：`deploy/DEPLOY_V3.md`（草稿 workflow `deploy/pages_v3.yml.draft`，只手動觸發）。
+  - 效能：`node scripts/bench_web.mjs --label X`（需 ai-tower 伺服器在 8765）；回歸：`node scripts/test_web.mjs`；部署包：`node scripts/build_pages.mjs [--serve]`。
+  - 網頁合批：`app.js` 的 `makeBatchParts`／`buildBatches`／`setBatch`／`flushBatches`；`?nobatch` 關閉做 A/B。改模組或細節規則（`isDetailRoot`）後要重跑 `test_web.mjs`。
+- **Phase 7 動態 Agent 生態完成（2026-12-04），Gate D 尚未正式批准；使用者指示先進入 Phase 8。**
   - 規格與使用方式：`specifications/AGENT_ECOSYSTEM_SPEC.md`。測試：`node scripts/test_ecosystem.mjs`（約 1 分鐘，會用 port 8791 起暫時的後端）。
   - 生態邏輯只有一份 `web/v3/ecosystem.js`（後端、網頁、測試共用）；人物行為對應在 `web/v3/behavior.js`。
   - 後端資料在 `~/.ai-green-tower-relay/`、Collector 設定在 `~/.ai-green-tower-collector/`，都不在 repo。不要把這兩處或真實截圖加入 Git。

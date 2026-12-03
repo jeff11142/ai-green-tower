@@ -19,6 +19,7 @@ VC = json.load(open(os.path.join(ROOT, "blueprints", "VerticalCoreBlueprint.json
 ASM = os.path.join(ROOT, "blueprints", "assembly")
 
 TREE_TRIS = 90_000          # per realized roof tree (source 1.2–2.3 M): LOD for the web, Blender source keeps full detail
+LOD1_MIN, LOD1_RATIO = 4_000, 0.15   # Phase 8: distance LOD1 for every plant above 4k tris (web switches by camera distance; extras lod_of)
 TEX_MAX, TEX_MAX_BIG = 1024, 2048
 
 def tris(o):
@@ -54,7 +55,7 @@ def main():
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True); os.makedirs(DATA, exist_ok=True)
     ndown = downscale_images()
-    rt = dict(version="v3.1-phase5", generated=time.strftime("%Y-%m-%d %H:%M"), coords="Blender Z-up metres; glTF/three.js: (x, z, -y)",
+    rt = dict(version="v3.1-phase8", generated=time.strftime("%Y-%m-%d %H:%M"), coords="Blender Z-up metres; glTF/three.js: (x, z, -y)",
               body=BB["body"], core=dict(stair=VC["stair"]["box_interior"], lifts={k: VC["elevators"][k]["shaft"] for k in ("A", "B")}),
               textures_downscaled=ndown, modules={}, rooms=RR, floor_registry=FR, scenarios={})
     for f in sorted(os.listdir(ASM)):
@@ -71,8 +72,20 @@ def main():
             if o.get("golden_part") == "plant" and t > TREE_TRIS:
                 m = o.modifiers.new("WEB_LOD", "DECIMATE"); m.ratio = TREE_TRIS / t; m.use_collapse_triangulate = True
                 lod.append(dict(object=o.name, source_tris=t, ratio=round(m.ratio, 4)))
+        lod1 = []
+        for o in list(mesh_obs):                       # Phase 8: a decimated far-distance copy of each larger plant
+            t = tris(o)
+            if o.get("golden_part") != "plant" or o.type != "MESH" or t < LOD1_MIN: continue
+            c = o.copy(); c.data = o.data.copy(); c.name = o.name + "__LOD1"
+            for col in o.users_collection: col.objects.link(c)
+            for m in list(c.modifiers):
+                if m.name == "WEB_LOD": c.modifiers.remove(m)
+            base = TREE_TRIS if t > TREE_TRIS else t
+            m = c.modifiers.new("WEB_LOD1", "DECIMATE"); m.ratio = max(0.01, LOD1_RATIO * base / t); m.use_collapse_triangulate = True
+            c["lod_of"] = o.name; c["lod_level"] = 1
+            lod1.append(c)
         bpy.ops.object.select_all(action="DESELECT")
-        for o in mesh_obs:
+        for o in mesh_obs + lod1:
             try: o.hide_set(False); o.select_set(True)
             except RuntimeError: pass
         path = os.path.join(OUT, f"{mname}.glb")
@@ -85,9 +98,12 @@ def main():
         for o in mesh_obs:
             m = o.modifiers.get("WEB_LOD")
             if m: o.modifiers.remove(m)
+        lod1_info = dict(count=len(lod1), tris=sum(round(tris(c) * c.modifiers["WEB_LOD1"].ratio) for c in lod1))
+        for c in lod1:
+            me = c.data; bpy.data.objects.remove(c, do_unlink=True); bpy.data.meshes.remove(me)
         rt["modules"][mname] = dict(stable_id=rec["stable_id"], floor_type=rec.get("floor_type"), glb=f"assets/{mname}.glb",
                                     mb=round(os.path.getsize(path) / 1e6, 2), source_glb_mb=rec.get("glb_mb"),
-                                    source_tris=src_tris, lod=lod, lights=lights,
+                                    source_tris=src_tris, lod=lod, lod1=lod1_info, lights=lights,
                                     floor_height=rec.get("floor_height"), ceiling_height=rec.get("ceiling_height"),
                                     reference=rec.get("reference"))
         print("runtime", mname, rt["modules"][mname]["mb"], "MB  (source", rec.get("glb_mb"), "MB)", len(lights), "lights")

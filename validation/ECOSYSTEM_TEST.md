@@ -1,6 +1,6 @@
 # Phase 7 動態 Agent 生態測試
 
-產生：2026-12-03T17:26（`node scripts/test_ecosystem.mjs`）
+產生：2026-12-03T17:59（`node scripts/test_ecosystem.mjs`）
 
 結果：**85 PASS／0 FAIL／0 BLOCKED**
 
@@ -118,7 +118,7 @@
 | I.tokenHash | PASS | Token 只以 SHA-256 雜湊保存；資料夾在 repo 之外 |
 | I.auth | PASS | 無 Token 401、檢視者 Token 寫入 401、未授權讀取 401 |
 | I.ingest | PASS | 裝置 Token 寫入：2 筆接受 |
-| I.realtime | PASS | SSE 即時推播 5 ms 後收到新狀態 |
+| I.realtime | PASS | SSE 即時推播 4 ms 後收到新狀態 |
 | I.binding | PASS | A 裝置的 Token 不能冒充 B 裝置送事件 |
 | I.dedup | PASS | 重送同一事件 → 計為重複，不重複套用 |
 | I.order | PASS | 序號 9 在 10 之後才到 → 不覆蓋（status 維持 waiting） |

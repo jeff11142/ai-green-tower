@@ -1,0 +1,26 @@
+{
+ "label": "pages_local",
+ "generated": "2026-12-03T18:16",
+ "url": "http://localhost:8790/ai-green-tower/v3/index.html",
+ "runs": [],
+ "load": {
+  "wall_ms": 5673,
+  "app": 1265,
+  "timeline": {
+   "assets": 1267,
+   "build": 1381,
+   "compiled": 4907,
+   "textures": 3452,
+   "first_frame": 4944
+  },
+  "detail": {
+   "textures": 372,
+   "warm_render_ms": 1443,
+   "first_render_ms": 36,
+   "first_loop_ms": 37
+  },
+  "bytes": 53606328,
+  "first_view_ms": null
+ },
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
