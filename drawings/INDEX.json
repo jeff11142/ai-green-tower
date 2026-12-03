@@ -116,8 +116,8 @@
   "drawings\\analysis\\A-103-N_標準小型辦公樓層_Navigation_Debug_圖.png"
  ],
  [
-  "drawings\\plans\\A-104_雙戶住宅樓層_平面圖.svg",
-  "drawings\\plans\\A-104_雙戶住宅樓層_平面圖.png"
+  "drawings\\plans\\A-104-K_雙戶住宅樓層_尺寸面積淨距校核圖.svg",
+  "drawings\\plans\\A-104-K_雙戶住宅樓層_尺寸面積淨距校核圖.png"
  ],
  [
   "drawings\\analysis\\A-104-C_雙戶住宅樓層_人員動線分析圖.svg",
@@ -170,5 +170,13 @@
  [
   "drawings\\analysis\\A-106-N_屋頂空中花園_Navigation_Debug_圖.svg",
   "drawings\\analysis\\A-106-N_屋頂空中花園_Navigation_Debug_圖.png"
+ ],
+ [
+  "drawings\\plans\\A-104_雙戶住宅樓層_平面圖.svg",
+  "drawings\\plans\\A-104_雙戶住宅樓層_平面圖.png"
+ ],
+ [
+  "drawings\\plans\\A-104-R_目標配置對照圖.svg",
+  "drawings\\plans\\A-104-R_目標配置對照圖.png"
  ]
 ]

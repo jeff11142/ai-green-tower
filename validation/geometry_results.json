@@ -739,7 +739,7 @@
    "id": "ENV.5F.FRONT",
    "name": "5F FRONT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 52.5 m²（立面 69.8 m² 的 75%），窗 4 樘",
+   "measured": "實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -748,7 +748,7 @@
    "id": "ENV.5F.BACK",
    "name": "5F BACK 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 61.7 m²（立面 69.8 m² 的 88%），窗 1 樘",
+   "measured": "實牆 69.8 m²（立面 69.8 m² 的 100%），窗 0 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -757,7 +757,7 @@
    "id": "ENV.5F.LEFT",
    "name": "5F LEFT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 49.2 m²（立面 52.4 m² 的 94%），窗 2 樘",
+   "measured": "實牆 52.4 m²（立面 52.4 m² 的 100%），窗 0 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -766,7 +766,7 @@
    "id": "ENV.5F.RIGHT",
    "name": "5F RIGHT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 33.4 m²（立面 52.4 m² 的 64%），窗 4 樘",
+   "measured": "實牆 26.3 m²（立面 52.4 m² 的 50%），窗 2 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -784,7 +784,7 @@
    "id": "ENV.6F.FRONT",
    "name": "6F FRONT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 52.5 m²（立面 69.8 m² 的 75%），窗 4 樘",
+   "measured": "實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -793,7 +793,7 @@
    "id": "ENV.6F.BACK",
    "name": "6F BACK 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 61.7 m²（立面 69.8 m² 的 88%），窗 1 樘",
+   "measured": "實牆 69.8 m²（立面 69.8 m² 的 100%），窗 0 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -802,7 +802,7 @@
    "id": "ENV.6F.LEFT",
    "name": "6F LEFT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 49.2 m²（立面 52.4 m² 的 94%），窗 2 樘",
+   "measured": "實牆 52.4 m²（立面 52.4 m² 的 100%），窗 0 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -811,7 +811,7 @@
    "id": "ENV.6F.RIGHT",
    "name": "6F RIGHT 外牆（實牆＋窗）存在",
    "status": "PASS",
-   "measured": "實牆 33.4 m²（立面 52.4 m² 的 64%），窗 4 樘",
+   "measured": "實牆 26.3 m²（立面 52.4 m² 的 50%），窗 2 樘",
    "required": "四面外牆完整",
    "where": "",
    "note": ""
@@ -941,7 +941,7 @@
    "id": "PLANT.5F",
    "name": "5F 植栽占位落地（無浮空／穿透）",
    "status": "PASS",
-   "measured": "4 盆，0 異常",
+   "measured": "0 盆，0 異常",
    "required": "0 異常",
    "where": "",
    "note": ""
@@ -950,7 +950,7 @@
    "id": "PLANT.6F",
    "name": "6F 植栽占位落地（無浮空／穿透）",
    "status": "PASS",
-   "measured": "4 盆，0 異常",
+   "measured": "0 盆，0 異常",
    "required": "0 異常",
    "where": "",
    "note": ""
@@ -970,7 +970,7 @@
    "id": "AREA.A",
    "name": "A戶室內淨面積（不含牆、公共區、露台）",
    "status": "PASS",
-   "measured": "70.79 m²（21.41 坪）；柵格 70.27 m²",
+   "measured": "66.76 m²（20.19 坪）；柵格 66.42 m²",
    "required": "≥ 66.12 m²（20 坪）",
    "where": "",
    "note": ""
@@ -978,8 +978,8 @@
   {
    "id": "AREA.A.TERRACE",
    "name": "A戶私人露台",
-   "status": "PASS",
-   "measured": "19.68 m²（5.95 坪）",
+   "status": "FAIL",
+   "measured": "5.26 m²（1.59 坪）",
    "required": "約 19.8 m²（6 坪）",
    "where": "",
    "note": ""
@@ -997,7 +997,7 @@
    "id": "AREA.B",
    "name": "B戶室內淨面積（不含牆、公共區、露台）",
    "status": "PASS",
-   "measured": "72.64 m²（21.97 坪）；柵格 72.30 m²",
+   "measured": "66.55 m²（20.13 坪）；柵格 66.29 m²",
    "required": "≥ 66.12 m²（20 坪）",
    "where": "",
    "note": ""
@@ -1005,8 +1005,8 @@
   {
    "id": "AREA.B.TERRACE",
    "name": "B戶私人露台",
-   "status": "PASS",
-   "measured": "19.92 m²（6.03 坪）",
+   "status": "FAIL",
+   "measured": "7.80 m²（2.36 坪）",
    "required": "約 19.8 m²（6 坪）",
    "where": "",
    "note": ""
@@ -1026,110 +1026,103 @@
    "rooms": [
     {
      "id": "A.ENTRY",
-     "name": "A戶 玄關＋鞋櫃",
-     "m2": 5.95,
-     "ping": 1.8,
+     "name": "A戶 玄關",
+     "m2": 2.52,
+     "ping": 0.76,
      "target_ping": null
-    },
-    {
-     "id": "A.BATH",
-     "name": "A戶 衛浴（淋浴）",
-     "m2": 7.17,
-     "ping": 2.17,
-     "target_ping": 2.0
     },
     {
      "id": "A.LIVING",
      "name": "A戶 客廳",
-     "m2": 10.44,
-     "ping": 3.16,
-     "target_ping": 3.0
-    },
-    {
-     "id": "A.KITCHEN",
-     "name": "A戶 開放式廚房（中島）",
-     "m2": 10.15,
-     "ping": 3.07,
-     "target_ping": 3.0
-    },
-    {
-     "id": "A.DINING",
-     "name": "A戶 餐區＋陽台出入",
-     "m2": 9.69,
-     "ping": 2.93,
-     "target_ping": 2.5
-    },
-    {
-     "id": "A.BED",
-     "name": "A戶 主臥室",
-     "m2": 16.12,
-     "ping": 4.88,
+     "m2": 16.06,
+     "ping": 4.86,
      "target_ping": 4.5
     },
     {
-     "id": "A.STUDY",
-     "name": "A戶 琴房／書桌區（與臥室相通）",
-     "m2": 11.27,
-     "ping": 3.41,
-     "target_ping": 3.0
+     "id": "A.DINING",
+     "name": "A戶 餐區＋廚房",
+     "m2": 21.29,
+     "ping": 6.44,
+     "target_ping": 5.0
+    },
+    {
+     "id": "A.BED",
+     "name": "A戶 主臥",
+     "m2": 16.11,
+     "ping": 4.87,
+     "target_ping": 4.5
+    },
+    {
+     "id": "A.CLOSET",
+     "name": "A戶 更衣間",
+     "m2": 5.3,
+     "ping": 1.6,
+     "target_ping": null
+    },
+    {
+     "id": "A.BATH",
+     "name": "A戶 衛浴",
+     "m2": 5.48,
+     "ping": 1.66,
+     "target_ping": 1.5
     }
    ],
-   "exact_m2": 70.79,
-   "exact_ping": 21.41,
-   "raster_m2": 70.27,
-   "terrace_m2": 19.68,
-   "terrace_ping": 5.95
+   "exact_m2": 66.76,
+   "exact_ping": 20.19,
+   "raster_m2": 66.42,
+   "terrace_m2": 5.26,
+   "terrace_ping": 1.59
   },
   "B": {
    "rooms": [
     {
+     "id": "B.CLOSET",
+     "name": "B戶 更衣間",
+     "m2": 5.13,
+     "ping": 1.55,
+     "target_ping": null
+    },
+    {
+     "id": "B.BATH",
+     "name": "B戶 衛浴",
+     "m2": 3.6,
+     "ping": 1.09,
+     "target_ping": 1.0
+    },
+    {
+     "id": "B.BED",
+     "name": "B戶 主臥",
+     "m2": 13.52,
+     "ping": 4.09,
+     "target_ping": 4.0
+    },
+    {
      "id": "B.ENTRY",
-     "name": "B戶 玄關＋鞋櫃",
-     "m2": 2.47,
-     "ping": 0.75,
+     "name": "B戶 玄關",
+     "m2": 3.9,
+     "ping": 1.18,
      "target_ping": null
     },
     {
      "id": "B.LIVING",
-     "name": "B戶 客廳",
-     "m2": 20.7,
-     "ping": 6.26,
-     "target_ping": 5.0
+     "name": "B戶 客餐廳",
+     "m2": 24.99,
+     "ping": 7.56,
+     "target_ping": 6.0
     },
     {
      "id": "B.KITCHEN",
-     "name": "B戶 開放式廚房（中島）＋餐區",
-     "m2": 18.26,
-     "ping": 5.52,
-     "target_ping": 4.5
-    },
-    {
-     "id": "B.BATH",
-     "name": "B戶 衛浴（淋浴）",
-     "m2": 5.89,
-     "ping": 1.78,
-     "target_ping": 2.0
-    },
-    {
-     "id": "B.STUDY",
-     "name": "B戶 琴房／書桌區（與臥室相通）",
-     "m2": 8.12,
-     "ping": 2.46,
-     "target_ping": 2.5
-    },
-    {
-     "id": "B.BED",
-     "name": "B戶 主臥室",
-     "m2": 17.2,
-     "ping": 5.2,
-     "target_ping": 5.0
+     "name": "B戶 一字型廚房",
+     "m2": 15.41,
+     "ping": 4.66,
+     "target_ping": 3.0
     }
    ],
-   "exact_m2": 72.64,
-   "exact_ping": 21.97,
-   "raster_m2": 72.3,
-   "terrace_m2": 19.92,
-   "terrace_ping": 6.03
+   "exact_m2": 66.55,
+   "exact_ping": 20.13,
+   "raster_m2": 66.29,
+   "terrace_m2": 7.8,
+   "terrace_ping": 2.36
   }
  }
 }

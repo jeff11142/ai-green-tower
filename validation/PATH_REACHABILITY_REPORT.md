@@ -272,127 +272,125 @@
 
 | 路徑 | 各半徑結果 | 路徑淨寬 m | 長度 m | 結果 |
 |---|---|---|---|---|
-| 電梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 7.9 | PASS |
-| 電梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.9 | PASS |
-| 樓梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 3.2 | PASS |
-| 樓梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 9.2 | PASS |
-| A 玄關→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 2.7 | PASS |
-| A 玄關→客廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.4 | PASS |
-| A 客廳→臥室 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.8 | PASS |
-| A 臥室→琴房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.2 | PASS |
-| A 臥室→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 10.0 | PASS |
-| A 客廳→廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.2 | PASS |
-| A 廚房→餐區 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.1 | PASS |
-| A 餐區→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.9 | PASS |
-| A 客廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 8.6 | PASS |
-| A 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.8 | PASS |
-| A 客廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.4 | PASS |
-| A 客廳→鋼琴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.4 | PASS |
-| A 廚房→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.5 | PASS |
-| A 露台→戶外座椅 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 8.2 | PASS |
-| A 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 7.7 | PASS |
-| B 玄關→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 3.2 | PASS |
-| B 玄關→客廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.0 | PASS |
-| B 客廳→琴房 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.6 | PASS |
-| B 客廳→臥室 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 8.2 | PASS |
-| B 臥室→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 9.1 | PASS |
-| B 客廳→廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.3 | PASS |
-| B 廚房→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 6.7 | PASS |
-| B 客廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 10.7 | PASS |
-| B 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 19.2 | PASS |
-| B 客廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.9 | PASS |
-| B 客廳→鋼琴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.7 | PASS |
-| B 廚房→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 1.4 | PASS |
-| B 露台→戶外座椅 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 8.8 | PASS |
-| B 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 6.7 | PASS |
+| 電梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.1 | PASS |
+| 電梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.5 | PASS |
+| 樓梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.3 | PASS |
+| 樓梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 9.1 | PASS |
+| A 玄關→客廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.9 | PASS |
+| A 客廳→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 8.1 | PASS |
+| A 客廳→主臥 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 10.2 | PASS |
+| A 主臥→更衣間 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 4.2 | PASS |
+| A 主臥→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 5.8 | PASS |
+| A 客廳→餐區廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.6 | PASS |
+| A 餐區→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.0 | 8.6 | PASS |
+| A 客廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 10.1 | PASS |
+| A 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.2 | PASS |
+| A 客廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.2 | 6.3 | PASS |
+| A 客廳→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.3 | PASS |
+| A 餐區→陽台定點 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.0 | 8.6 | PASS |
+| A 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.9 | PASS |
+| 公共區→A戶陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 14.0 | PASS |
+| B 玄關→客餐廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.7 | PASS |
+| B 玄關→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 4.7 | PASS |
+| B 客餐廳→主臥 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 8.1 | PASS |
+| B 主臥→更衣間 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 3.9 | PASS |
+| B 主臥→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 5.0 | PASS |
+| B 客餐廳→廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.7 | PASS |
+| B 客餐廳→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.2 | 6.3 | PASS |
+| B 客餐廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 8.1 | PASS |
+| B 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.6 | PASS |
+| B 客餐廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.4 | PASS |
+| B 廚房→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.4 | PASS |
+| B 客餐廳→陽台定點 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.2 | 6.3 | PASS |
+| B 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 6.3 | PASS |
+| 公共區→B戶陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 16.0 | PASS |
 
 反向測試（不應連通）：
 
 | 項目 | 說明 | 結果 |
 |---|---|---|
-| A 露台↛B 露台 | 公共走廊封閉後，兩戶（含露台）不可互通 | PASS |
+| A 陽台↛B 陽台 | 公共走廊封閉後，兩戶（含露台）不可互通 | PASS |
 
 互動錨點可達：
 
 | 錨點 | 類型 | 各半徑 | 結果 |
 |---|---|---|---|
 | ANC.A.BED | ANCHOR_BED | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.A.PIANO | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.A.STUDY | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.A.SOFA | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.A.TV | ANCHOR_TV | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.A.DINE | ANCHOR_DINING_TABLE | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.B.PIANO | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.B.STUDY | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.A.DESK | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.BED | ANCHOR_BED | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.B.DESK | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.SOFA | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.B.TV | ANCHOR_TV | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.DINE | ANCHOR_DINING_TABLE | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.A.TERRACE | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.B.TERRACE | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.A.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.B.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 
-核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 86.5 m²。除錯圖：`renders/phase2/nav/5F_nav_debug.png`
+核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 76.4 m²。除錯圖：`renders/phase2/nav/5F_nav_debug.png`
 
 ## 6F（FL-RES-002）
 
 | 路徑 | 各半徑結果 | 路徑淨寬 m | 長度 m | 結果 |
 |---|---|---|---|---|
-| 電梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 7.9 | PASS |
-| 電梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.9 | PASS |
-| 樓梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 3.2 | PASS |
-| 樓梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 9.2 | PASS |
-| A 玄關→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 2.7 | PASS |
-| A 玄關→客廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.4 | PASS |
-| A 客廳→臥室 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.8 | PASS |
-| A 臥室→琴房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.2 | PASS |
-| A 臥室→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 10.0 | PASS |
-| A 客廳→廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.2 | PASS |
-| A 廚房→餐區 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.1 | PASS |
-| A 餐區→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.9 | PASS |
-| A 客廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 8.6 | PASS |
-| A 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.8 | PASS |
-| A 客廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.4 | PASS |
-| A 客廳→鋼琴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.4 | PASS |
-| A 廚房→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.5 | PASS |
-| A 露台→戶外座椅 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 8.2 | PASS |
-| A 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 7.7 | PASS |
-| B 玄關→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 3.2 | PASS |
-| B 玄關→客廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.0 | PASS |
-| B 客廳→琴房 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.6 | PASS |
-| B 客廳→臥室 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 8.2 | PASS |
-| B 臥室→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 9.1 | PASS |
-| B 客廳→廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.3 | PASS |
-| B 廚房→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 6.7 | PASS |
-| B 客廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 10.7 | PASS |
-| B 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 19.2 | PASS |
-| B 客廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.9 | PASS |
-| B 客廳→鋼琴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.7 | PASS |
-| B 廚房→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 1.4 | PASS |
-| B 露台→戶外座椅 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 8.8 | PASS |
-| B 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 6.7 | PASS |
+| 電梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 5.1 | PASS |
+| 電梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.5 | PASS |
+| 樓梯→A戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.3 | PASS |
+| 樓梯→B戶 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 9.1 | PASS |
+| A 玄關→客廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.9 | PASS |
+| A 客廳→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 8.1 | PASS |
+| A 客廳→主臥 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 10.2 | PASS |
+| A 主臥→更衣間 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 4.2 | PASS |
+| A 主臥→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 5.8 | PASS |
+| A 客廳→餐區廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.6 | PASS |
+| A 餐區→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.0 | 8.6 | PASS |
+| A 客廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 10.1 | PASS |
+| A 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 4.2 | PASS |
+| A 客廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.2 | 6.3 | PASS |
+| A 客廳→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.3 | PASS |
+| A 餐區→陽台定點 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.0 | 8.6 | PASS |
+| A 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 4.9 | PASS |
+| 公共區→A戶陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 14.0 | PASS |
+| B 玄關→客餐廳 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.7 | PASS |
+| B 玄關→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 4.7 | PASS |
+| B 客餐廳→主臥 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 8.1 | PASS |
+| B 主臥→更衣間 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 3.9 | PASS |
+| B 主臥→衛浴 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 5.0 | PASS |
+| B 客餐廳→廚房 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.7 | PASS |
+| B 客餐廳→陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.2 | 6.3 | PASS |
+| B 客餐廳→床邊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 8.1 | PASS |
+| B 玄關→沙發 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.6 | PASS |
+| B 客餐廳→書桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 5.4 | PASS |
+| B 廚房→餐桌 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.5 | 3.4 | PASS |
+| B 客餐廳→陽台定點 | 0.28:PASS／0.35:PASS／0.4:PASS | 1.2 | 6.3 | PASS |
+| B 住宅→公共走廊 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.9 | 6.3 | PASS |
+| 公共區→B戶陽台 | 0.28:PASS／0.35:PASS／0.4:PASS | 0.8 | 16.0 | PASS |
 
 反向測試（不應連通）：
 
 | 項目 | 說明 | 結果 |
 |---|---|---|
-| A 露台↛B 露台 | 公共走廊封閉後，兩戶（含露台）不可互通 | PASS |
+| A 陽台↛B 陽台 | 公共走廊封閉後，兩戶（含露台）不可互通 | PASS |
 
 互動錨點可達：
 
 | 錨點 | 類型 | 各半徑 | 結果 |
 |---|---|---|---|
 | ANC.A.BED | ANCHOR_BED | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.A.PIANO | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.A.STUDY | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.A.SOFA | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.A.TV | ANCHOR_TV | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.A.DINE | ANCHOR_DINING_TABLE | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.B.PIANO | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.B.STUDY | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.A.DESK | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.BED | ANCHOR_BED | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.B.DESK | ANCHOR_DESK | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.SOFA | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.B.TV | ANCHOR_TV | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 | ANC.B.DINE | ANCHOR_DINING_TABLE | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.A.TERRACE | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
-| ANC.B.TERRACE | ANCHOR_SOFA | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.A.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
+| ANC.B.TERRACE | ANCHOR_CHAIR | 0.28:PASS／0.35:PASS／0.4:PASS | PASS |
 
-核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 86.5 m²。除錯圖：`renders/phase2/nav/6F_nav_debug.png`
+核心連通（樓梯＋雙電梯門口同一可走區）：{'ELEVATOR_A_EXIT': True, 'ELEVATOR_B_EXIT': True, 'STAIR_EXIT': True, 'STAIR_LANDING': True}；r = 0.35 可走面積 76.4 m²。除錯圖：`renders/phase2/nav/6F_nav_debug.png`
 
 ## RF（FL-ROOF）
 
@@ -432,4 +430,4 @@
 | 透過電梯B 抵達所有樓層 | 每層電梯B門淨寬 1.2 m ＋ 出口區連通公共走廊 ＋ 井道淨空 | PASS |
 | 透過樓梯逐層抵達所有樓層 | 每段樓梯抵達上一層標高、頭部淨高 ≥ 2.2 m、每層樓梯門→樓梯平台連通 | PASS |
 
-合計樓層路徑 210 條：PASS 210。
+合計樓層路徑 208 條：PASS 208。

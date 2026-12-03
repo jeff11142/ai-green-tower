@@ -76,6 +76,9 @@ class Sheet:
         s.el.append(f'<image href="{href}" x="{s.X(x0)}" y="{s.Y(y1)}" width="{round((x1 - x0)*s.S, 2)}" height="{round((y1 - y0)*s.S, 2)}" preserveAspectRatio="none" opacity="0.92"/>')
     def svg(s):
         px = s.panel_x
+        # grow the sheet when the side-panel notes need more height than the plan
+        nl = sum(len(wrap(n, max(24, int((s.W - px - 40)/12.5)))) for n in s.notes)
+        s.H = max(s.H, int(96 + 10 + 22*len(s.legend) + 30 + 17*nl + 6*len(s.notes) + 110))
         head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{s.W}" height="{s.H}" viewBox="0 0 {s.W} {s.H}">',
                 f'<rect width="{s.W}" height="{s.H}" fill="#ffffff"/>',
                 f'<text x="{s.pad}" y="38" font-family="{FONT}" font-size="22" font-weight="bold" fill="#111">{esc(s.num)}　{esc(s.title)}</text>',
@@ -92,7 +95,7 @@ class Sheet:
             tail.append(f'<text x="{px + 50}" y="{y}" font-family="{FONT}" font-size="12">{esc(label)}</text>')
         y += 30
         for n in s.notes:
-            for ln in wrap(n, 24):
+            for ln in wrap(n, max(24, int((s.W - px - 40)/12.5))):
                 tail.append(f'<text x="{px + 18}" y="{y}" font-family="{FONT}" font-size="11.5" fill="#333">{esc(ln)}</text>'); y += 17
             y += 6
         # scale bar + title block
@@ -281,7 +284,11 @@ def plan_sheet(t, kind="plan"):
              "coll": ("-X", title.replace("平面圖", "碰撞分析圖"), "碰撞體（牆、玻璃、家具、植栽、人物占位）與人物半徑 0.35 m 的不可通行緩衝"),
              "nav": ("-N", title.replace("平面圖", "Navigation Debug 圖"), "Blender 幾何柵格：深綠 r=0.40 / 中綠 r=0.35 / 淺綠 r=0.28 可行走；藍＝家具；橘＝人物；紫＝路徑")}
     suf, ttl, sub = names[kind]
-    sh = Sheet(num + suf, ttl, b, sub=f"{fl['label']}（{fl['stable_id']}）· 樓高 {FT[t]['h']} m · 天花淨高 {FT[t]['ceiling_z'] or '—'} m · {sub}")
+    panel = 330
+    if t == "RES" and kind == "plan":       # A-104 main sheet is the presentation plan; the dimensioned plan becomes the check sheet
+        suf, ttl, panel = "-K", "雙戶住宅樓層 尺寸面積淨距校核圖", 600
+        sub = "尺寸、坪數、通道淨距的校核圖（主圖 A-104 不標尺寸）；全部數值由 blueprints 座標與 Blender 實測計算"
+    sh = Sheet(num + suf, ttl, b, panel=panel, sub=f"{fl['label']}（{fl['stable_id']}）· 樓高 {FT[t]['h']} m · 天花淨高 {FT[t]['ceiling_z'] or '—'} m · {sub}")
     floor_slab(sh, t); draw_terraces(sh, L, labels=(kind == "plan"))
     if kind == "nav":
         png = os.path.join(ROOT, "renders", "phase2", "nav", f"{fl['label']}_nav_debug.png")
@@ -308,7 +315,8 @@ def plan_sheet(t, kind="plan"):
         if t == "RES":
             ar = (GEO or {}).get("area_detail", {})
             for u in ("A", "B"):
-                if u in ar: sh.notes.append(f"{u}戶室內淨面積 {ar[u]['exact_m2']} m²（{ar[u]['exact_ping']} 坪），露台 {ar[u]['terrace_m2']} m²（{ar[u]['terrace_ping']} 坪）。")
+                if u in ar: sh.notes.append(f"{u}戶室內淨面積 {ar[u]['exact_m2']} m²（{ar[u]['exact_ping']} 坪），陽台 {ar[u]['terrace_m2']} m²（{ar[u]['terrace_ping']} 坪，規格約 6 坪 → {'PASS' if ar[u]['terrace_m2'] >= 19.6 else 'FAIL'}）。")
+            sh.notes += res_check_notes(L)
     elif kind == "circ":
         nv = next((f for f in (NAVR or {}).get("floors", []) if f["floor"] == fl["label"]), None)
         n_ok = 0
@@ -568,7 +576,7 @@ def overlay():
 def unit_detail():
     L = LAY["RES"]
     sh = Sheet("A-105", "單戶 20 坪住宅 詳細平面圖（A 戶，B 戶見 A-104）", (-9.4, -9.8, 3.6, 0.4), scale=60,
-               sub="依使用者參考房型：玄關鞋櫃→緊鄰衛浴；主臥＋琴房書桌區以玻璃拉門與客廳分隔；中島開放式廚房；餐區出陽台（洗衣）")
+               sub="依 references/A104_目標配置.png：主臥左下、更衣間＋衛浴在其上方；客廳右上、餐區右下、廚具沿右牆；內凹陽台朝下")
     sh.rect([-9.0, -7.0, 3.3, -0.4], fill="#fafafa")
     draw_terraces(sh, {"terraces": [t for t in L["terraces"] if t["unit"] == "A"]})
     for r in L["rooms"]:
@@ -617,7 +625,30 @@ def to_png(svg, size, browser):
     if not os.path.exists(tp): return None
     shutil.move(tp, png); return png
 
+def res_check_notes(L):
+    """A-104-K panel: room dimensions, unified furniture sizes and the assumptions behind the target-plan translation."""
+    n = []
+    for r in L["rooms"]:
+        if r["use"] not in ("residence", "terrace"): continue
+        dims = "、".join(f"{q[2] - q[0]:.2f}×{q[3] - q[1]:.2f}" for q in r["rects"])
+        n.append(f"{r['name']}：{r['area_m2']:.2f} m²（{r['area_ping']:.2f} 坪）；矩形 {dims} m")
+    fs = L.get("furniture_sizes", {})
+    used = {}
+    for f in L["furniture"]:
+        if f["type"] in fs: used.setdefault(f["type"], set()).add(f["id"][0])
+    n.append("同類家具統一尺寸（長×寬 m，A／B 共用，只旋轉或鏡像）：")
+    for k, v in fs.items(): n.append(f"　{k}　{v[0]} × {v[1]}　（使用：{'、'.join(sorted(used.get(k, [])))} 戶）")
+    n += ["假設值 1：目標圖為示意圖，比例由核心反推（樓梯間 3.40 m、電梯井 x −3.0…3.0 m）約 65.5 px = 1 m；其餘尺寸以此換算再取整到 5 cm。",
+          "假設值 2：家具尺寸取常用規格（上列），非由目標圖量得；目標圖兩戶同類家具畫法大小不一，依指示統一。",
+          "假設值 3：陽台依目標圖做成內凹陽台（A 3.90×1.35、B 1.30×6.00 m），面積不足規格「約 6 坪」→ 面積檢查 FAIL，待使用者決定。",
+          "偏差 1：A 戶大門中心由目標圖約 x −1.9 m 移到 x −2.75 m，避免正對電梯 1 門（規格：電梯門不得正對住戶入口）。",
+          "偏差 2：B 戶衣櫃由右牆移到主臥南牆右段；放右牆時床東側到衣櫃的斜向淨距只有 0.56 m，r = 0.40 m 人物無法到床邊。",
+          "偏差 3：B 戶電視櫃上移 0.5 m，讓客廳到廚房保留 ≥ 1.2 m 通道（目標圖位置只剩約 0.7 m）。"]
+    return n
+
 def main():
+    import plan_presentation as PP
+    import sys as _s
     sheets = [(elevation(True), "building"), (elevation(False), "building"), (section(), "building"), (core_plan(), "core"),
               (stair_detail(), "core"), (lift_detail(), "core"), (overlay(), "core"), (unit_detail(), "plans")]
     for t in ("LOBBY", "REC", "OFFICE", "RES", "ROOF"):
@@ -628,6 +659,15 @@ def main():
         svg, size = write(sh, sub)
         png = to_png(svg, size, br) if br else None
         out.append((os.path.relpath(svg, ROOT), os.path.relpath(png, ROOT) if png else ("PNG FAILED（瀏覽器截圖未產生檔案）" if br else "PNG BLOCKED（找不到 Chrome/Edge）")))
+    # A-104 presentation sheet + comparison with the target
+    _mod = _s.modules[__name__]
+    psh = PP.present_sheet(_mod); svg, size = write(psh, "plans"); png = to_png(svg, size, br) if br else None
+    out.append((os.path.relpath(svg, ROOT), os.path.relpath(png, ROOT) if png else "PNG FAILED"))
+    tgt = os.path.join(ROOT, "references", "A104_目標配置.png")
+    if png and os.path.exists(tgt):
+        cs, csz = PP.compare_svg(tgt, png, os.path.join(OUT, "plans", "A-104-R_目標配置對照圖.svg"))
+        cp = to_png(cs, csz, br)
+        out.append((os.path.relpath(cs, ROOT), os.path.relpath(cp, ROOT) if cp else "PNG FAILED"))
     with open(os.path.join(OUT, "INDEX.json"), "w", encoding="utf-8") as fh: json.dump(out, fh, ensure_ascii=False, indent=1)
     return out
 

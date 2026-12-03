@@ -45,31 +45,31 @@
    28.2
   ]
  ],
- "objects": 864,
+ "objects": 880,
  "by_category": {
   "CORE_ELEVATOR_CENTER_A": 15,
   "CORE_ELEVATOR_CENTER_B": 15,
   "CORE_STRUCTURAL_WALLS": 2,
   "OTHER": 215,
-  "ARCH_EXTERIOR": 3,
+  "ARCH_EXTERIOR": 15,
   "ARCH_CEILINGS": 6,
   "COLLISION": 7,
   "WALL_CORE": 49,
-  "ARCH_DOORS": 61,
-  "DOOR_SWEEP": 33,
+  "ARCH_DOORS": 65,
+  "DOOR_SWEEP": 41,
   "WALL_EXTERIOR_BACK": 7,
-  "ARCH_WINDOWS": 42,
+  "ARCH_WINDOWS": 36,
   "WALL_EXTERIOR_FRONT": 6,
   "WALL_EXTERIOR_LEFT": 7,
   "WALL_EXTERIOR_RIGHT": 6,
-  "WALL_INTERIOR_PARTITIONS": 43,
+  "WALL_INTERIOR_PARTITIONS": 45,
   "PROXY_HUMAN": 24,
   "CORE_ELEVATOR_LOBBY": 14,
   "CORE_MAIN_CORRIDOR": 7,
   "NAV_CLEARANCE": 6,
   "NAV_OBSTACLES": 7,
   "CORE_FLOOR_OPENINGS": 26,
-  "PROXY_FURNITURE": 213,
+  "PROXY_FURNITURE": 209,
   "ARCH_FLOORS": 7,
   "CORE_STAIRCASE_LEFT": 24,
   "ARCH_BALCONIES": 18,
@@ -439,57 +439,113 @@
     "id": "D.A.ENTRY",
     "wall": "DM.HALL.S",
     "hinge": [
-     -5.05,
+     -3.25,
      -0.6
     ],
     "face": -0.6,
     "axis": "x",
     "side": -1,
     "clear": 1.0,
-    "a0": -5.05,
-    "a1": -4.05
+    "a0": -3.25,
+    "a1": -2.25
    },
    {
     "id": "D.B.ENTRY",
     "wall": "DM.AB",
     "hinge": [
      3.3,
-     0.8
+     1.1
     ],
     "face": 3.3,
     "axis": "y",
     "side": 1,
     "clear": 1.0,
-    "a0": -0.2,
-    "a1": 0.8
+    "a0": 0.09999999999999998,
+    "a1": 1.1
    },
    {
-    "id": "D.A.BATH",
-    "wall": "A.P.BATH.E",
+    "id": "D.A.CLOSET",
+    "wall": "A.P.N",
     "hinge": [
-     -6.2,
-     -2.45
+     -7.65,
+     -2.73
     ],
-    "face": -6.2,
-    "axis": "y",
-    "side": -1,
-    "clear": 0.9,
-    "a0": -2.45,
-    "a1": -1.55
-   },
-   {
-    "id": "D.B.BATH",
-    "wall": "B.P.BATH.S",
-    "hinge": [
-     4.45,
-     0.97
-    ],
-    "face": 0.97,
+    "face": -2.73,
     "axis": "x",
     "side": 1,
     "clear": 0.9,
-    "a0": 4.45,
-    "a1": 5.3500000000000005
+    "a0": -7.65,
+    "a1": -6.75
+   },
+   {
+    "id": "D.A.BATH",
+    "wall": "A.P.N",
+    "hinge": [
+     -4.4,
+     -2.73
+    ],
+    "face": -2.73,
+    "axis": "x",
+    "side": 1,
+    "clear": 0.9,
+    "a0": -4.4,
+    "a1": -3.5
+   },
+   {
+    "id": "D.A.BED",
+    "wall": "A.P.BED.E",
+    "hinge": [
+     -4.62,
+     -2.9
+    ],
+    "face": -4.62,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": -3.8000000000000003,
+    "a1": -2.9
+   },
+   {
+    "id": "D.B.CLOSET",
+    "wall": "B.P.CLOSET.E",
+    "hinge": [
+     5.1,
+     5.9
+    ],
+    "face": 5.1,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 5.0,
+    "a1": 5.9
+   },
+   {
+    "id": "D.B.BATH",
+    "wall": "B.P.BATH.E",
+    "hinge": [
+     5.1,
+     1.9000000000000001
+    ],
+    "face": 5.1,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 1.9000000000000001,
+    "a1": 2.8000000000000003
+   },
+   {
+    "id": "D.B.BED",
+    "wall": "B.P.BED.S",
+    "hinge": [
+     5.3,
+     2.92
+    ],
+    "face": 2.92,
+    "axis": "x",
+    "side": 1,
+    "clear": 0.9,
+    "a0": 5.3,
+    "a1": 6.2
    }
   ],
   "FL-RES-002": [
@@ -525,57 +581,113 @@
     "id": "D.A.ENTRY",
     "wall": "DM.HALL.S",
     "hinge": [
-     -5.05,
+     -3.25,
      -0.6
     ],
     "face": -0.6,
     "axis": "x",
     "side": -1,
     "clear": 1.0,
-    "a0": -5.05,
-    "a1": -4.05
+    "a0": -3.25,
+    "a1": -2.25
    },
    {
     "id": "D.B.ENTRY",
     "wall": "DM.AB",
     "hinge": [
      3.3,
-     0.8
+     1.1
     ],
     "face": 3.3,
     "axis": "y",
     "side": 1,
     "clear": 1.0,
-    "a0": -0.2,
-    "a1": 0.8
+    "a0": 0.09999999999999998,
+    "a1": 1.1
    },
    {
-    "id": "D.A.BATH",
-    "wall": "A.P.BATH.E",
+    "id": "D.A.CLOSET",
+    "wall": "A.P.N",
     "hinge": [
-     -6.2,
-     -2.45
+     -7.65,
+     -2.73
     ],
-    "face": -6.2,
-    "axis": "y",
-    "side": -1,
-    "clear": 0.9,
-    "a0": -2.45,
-    "a1": -1.55
-   },
-   {
-    "id": "D.B.BATH",
-    "wall": "B.P.BATH.S",
-    "hinge": [
-     4.45,
-     0.97
-    ],
-    "face": 0.97,
+    "face": -2.73,
     "axis": "x",
     "side": 1,
     "clear": 0.9,
-    "a0": 4.45,
-    "a1": 5.3500000000000005
+    "a0": -7.65,
+    "a1": -6.75
+   },
+   {
+    "id": "D.A.BATH",
+    "wall": "A.P.N",
+    "hinge": [
+     -4.4,
+     -2.73
+    ],
+    "face": -2.73,
+    "axis": "x",
+    "side": 1,
+    "clear": 0.9,
+    "a0": -4.4,
+    "a1": -3.5
+   },
+   {
+    "id": "D.A.BED",
+    "wall": "A.P.BED.E",
+    "hinge": [
+     -4.62,
+     -2.9
+    ],
+    "face": -4.62,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": -3.8000000000000003,
+    "a1": -2.9
+   },
+   {
+    "id": "D.B.CLOSET",
+    "wall": "B.P.CLOSET.E",
+    "hinge": [
+     5.1,
+     5.9
+    ],
+    "face": 5.1,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 5.0,
+    "a1": 5.9
+   },
+   {
+    "id": "D.B.BATH",
+    "wall": "B.P.BATH.E",
+    "hinge": [
+     5.1,
+     1.9000000000000001
+    ],
+    "face": 5.1,
+    "axis": "y",
+    "side": -1,
+    "clear": 0.9,
+    "a0": 1.9000000000000001,
+    "a1": 2.8000000000000003
+   },
+   {
+    "id": "D.B.BED",
+    "wall": "B.P.BED.S",
+    "hinge": [
+     5.3,
+     2.92
+    ],
+    "face": 2.92,
+    "axis": "x",
+    "side": 1,
+    "clear": 0.9,
+    "a0": 5.3,
+    "a1": 6.2
    }
   ],
   "FL-ROOF": [
@@ -609,5 +721,5 @@
    }
   ]
  },
- "seconds": 0.5
+ "seconds": 0.8
 }

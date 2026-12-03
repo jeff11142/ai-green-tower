@@ -29,7 +29,7 @@
    - FurnitureAnchors、NavigationSpec、StructuralGrid、MaterialManifest、AssetManifest
 3. 固定交通核心：最左雙跑樓梯（1F 為雙 U），以及中央雙電梯（井道、車廂、底坑、機房、呼叫按鈕）
 4. 五種樓層格局：接待、娛樂、辦公、雙戶住宅、屋頂花園
-5. 雙戶住宅：A 70.79 m²（21.41 坪）、B 72.64 m²（21.97 坪），露台 A 19.68／B 19.92 m²；房型改用使用者參考圖（D-16）
+5. 雙戶住宅：A 66.76 m²（20.19 坪）、B 66.55 m²（20.13 坪），內凹陽台 A 5.26／B 7.80 m²（不足規格，FAIL）；配置依 references/A104_目標配置.png（D-17）
 6. 正式圖集 43 張（SVG＋PNG）→ `drawings/`
    - 立面、剖面
    - 核心平面、樓梯、電梯、疊合
@@ -39,10 +39,10 @@
    - 四面 0.25 m 實牆、窗、隔間、門（含開啟範圍）、天花板、露台欄杆
    - 家具、植栽、人物占位
    - 存檔 `blender/master/ai_green_tower_v3_graybox.blend`
-8. 驗證 665 項全部 PASS：
+8. 驗證 682 項：680 PASS、2 FAIL（陽台面積）：
    - 幾何 110
-   - 淨寬／淨空 228
-   - 導航 327
+   - 淨寬／淨空 240
+   - 導航 325
    - Runtime 多人行為為 NOT TESTED
 9. Blender 實際渲染：外觀前後、5 個樓層剖切、住宅俯視、樓梯／核心剖面 → `renders/phase2/`
 10. 報告 → `validation/*.md`

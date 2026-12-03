@@ -83,7 +83,7 @@ def unit_doors_vs_lifts():
                     a0, a1 = d["center"] - d["clear"]/2, d["center"] + d["clear"]/2
                     if min(r1, a1) - max(r0, a0) > 0: faces.append(k)
             out.append(dict(id=f"RES.{o['id']}.FACING_LIFT", name=f"{o['id']} 不正對電梯車廂", faces=faces, status="PASS" if not faces else "FAIL",
-                            note="A戶門 x −5.05…−4.05 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"))
+                            note="A戶門 x −3.25…−2.25 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"))
     return out
 
 def run():

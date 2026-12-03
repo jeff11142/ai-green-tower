@@ -246,7 +246,9 @@ def build_floor(fl, L, nxt_z):
                  module="BalconyModule", extra=dict(walkable=True))
         rails = []
         o = BB["body"]["outer"]
-        if y1 <= o[1] + 1e-6:      # front terrace: rails on S, W, E edges
+        if T.get("rails"):         # recessed balcony: rails given explicitly in the blueprint
+            rails = [tuple(r) for r in T["rails"]]
+        elif y1 <= o[1] + 1e-6:      # front terrace: rails on S, W, E edges
             rails = [(x0, y0, x1, y0 + 0.08), (x0, y0, x0 + 0.08, y1), (x1 - 0.08, y0, x1, y1)]
         elif x0 >= o[2] - 1e-6:    # east terrace
             rails = [(x1 - 0.08, y0, x1, y1), (x0, y0, x1, y0 + 0.08), (x0, y1 - 0.08, x1, y1)]

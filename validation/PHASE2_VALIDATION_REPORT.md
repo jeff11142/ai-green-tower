@@ -10,19 +10,23 @@
 | 幾何（validate_geometry.py） | envelope | 31 | PASS 31 |
 | 幾何（validate_geometry.py） | columns | 7 | PASS 7 |
 | 幾何（validate_geometry.py） | plants | 7 | PASS 7 |
-| 幾何（validate_geometry.py） | areas | 6 | PASS 6 |
-| 淨寬／淨空（validate_clearance.py） | checks | 122 | PASS 122 |
-| 淨寬／淨空（validate_clearance.py） | furniture | 43 | PASS 43 |
-| 淨寬／淨空（validate_clearance.py） | doors | 33 | PASS 33 |
+| 幾何（validate_geometry.py） | areas | 6 | FAIL 2、PASS 4 |
+| 淨寬／淨空（validate_clearance.py） | checks | 130 | PASS 130 |
+| 淨寬／淨空（validate_clearance.py） | furniture | 39 | PASS 39 |
+| 淨寬／淨空（validate_clearance.py） | doors | 41 | PASS 41 |
 | 淨寬／淨空（validate_clearance.py） | lifts | 28 | PASS 28 |
 | 淨寬／淨空（validate_clearance.py） | units | 2 | PASS 2 |
-| 導航（validate_navigation.py） | 路徑／反向／錨點／核心連通／跨樓層 | 334 | PASS 334 |
+| 導航（validate_navigation.py） | 路徑／反向／錨點／核心連通／跨樓層 | 332 | PASS 332 |
 | Runtime 多人行為 | Phase 6 | — | NOT TESTED |
 
-**總計：672 項；PASS 672。**
+**總計：682 項；FAIL 2、PASS 680。**
 
-沒有 FAIL、BLOCKED 或 INCONCLUSIVE 的靜態項目。
+## 未通過項目
 
+| ID | 項目 | 結果 |
+|---|---|---|
+| AREA.A.TERRACE | A戶私人露台 | FAIL |
+| AREA.B.TERRACE | B戶私人露台 | FAIL |
 ## 淨寬檢查明細（clearance › checks）
 
 | ID | 項目 | 要求 m | 量測 m | 結果 |
@@ -90,25 +94,29 @@
 | 5F.H.A_DOOR | A戶住宅入口 | 1.0 | 1.0 | PASS |
 | 5F.H.B_DOOR | B戶住宅入口 | 1.0 | 1.0 | PASS |
 | 5F.H.B_DOOR_APPROACH | B戶入口前走廊側淨寬 | 1.0 | 3.2 | PASS |
-| 5F.A.PATH | A戶主要室內通道（玄關→客廳→廚房） | 1.2 | 1.25 | PASS |
+| 5F.A.PATH | A戶玄關→客廳通道 | 1.2 | 3.2 | PASS |
+| 5F.A.LIVING | A戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.95 | PASS |
+| 5F.A.HALL_W | A戶臥室／衛浴前通道 | 1.2 | 1.4 | PASS |
+| 5F.A.BED_DOOR | A戶主臥入口 | 0.9 | 0.9 | PASS |
 | 5F.A.BATH_DOOR | A戶衛浴入口 | 0.9 | 0.9 | PASS |
-| 5F.A.BATH_APPROACH | A戶衛浴門前（玄關側）淨寬 | 0.9 | 2.4 | PASS |
-| 5F.A.BED_DOOR | A戶臥室玻璃拉門 | 0.9 | 1.0 | PASS |
-| 5F.A.BED_SIDE_W | A戶床側通行（西，衣櫃前） | 0.8 | 1.45 | PASS |
-| 5F.A.BED_SIDE_E | A戶床側通行（東） | 0.8 | 2.4 | PASS |
-| 5F.A.BED_END | A戶床尾通行 | 1.0 | 1.1 | PASS |
-| 5F.A.KITCHEN | A戶廚房操作通道（流理台與中島之間） | 1.2 | 1.25 | PASS |
-| 5F.A.DINING | A戶餐區→陽台通道 | 1.2 | 1.3 | PASS |
-| 5F.B.PATH | B戶主要室內通道（玄關→客廳） | 1.2 | 3.85 | PASS |
+| 5F.A.CLOSET_DOOR | A戶更衣間入口 | 0.9 | 0.9 | PASS |
+| 5F.A.BED_SIDE_N | A戶床側通行（北） | 0.8 | 0.85 | PASS |
+| 5F.A.BED_SIDE_S | A戶床側通行（南，衣櫃前） | 0.8 | 0.85 | PASS |
+| 5F.A.BED_END | A戶床尾通行 | 1.0 | 2.1 | PASS |
+| 5F.A.KITCHEN | A戶廚房操作通道（廚具前） | 1.2 | 1.85 | PASS |
+| 5F.A.DINING | A戶餐區→陽台通道 | 1.2 | 2.2 | PASS |
+| 5F.B.PATH | B戶玄關→客餐廳通道 | 1.2 | 5.45 | PASS |
+| 5F.B.CORRIDOR | B戶主臥前通道 | 1.2 | 1.5 | PASS |
+| 5F.B.LIVING | B戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.4 | PASS |
+| 5F.B.BED_DOOR | B戶主臥入口 | 0.9 | 0.9 | PASS |
 | 5F.B.BATH_DOOR | B戶衛浴入口 | 0.9 | 0.9 | PASS |
-| 5F.B.BED_DOOR | B戶臥室玻璃拉門 | 0.9 | 1.0 | PASS |
-| 5F.B.STUDY | B戶琴房通道（鋼琴與書桌之間） | 1.2 | 1.85 | PASS |
-| 5F.B.BED_SIDE_W | B戶床側通行（西） | 0.8 | 1.4 | PASS |
-| 5F.B.BED_SIDE_E | B戶床側通行（東） | 0.8 | 1.95 | PASS |
-| 5F.B.BED_END | B戶床尾通行 | 1.0 | 1.1 | PASS |
-| 5F.B.KITCHEN | B戶廚房操作通道（流理台與中島之間） | 1.2 | 1.3 | PASS |
-| 5F.A.TERRACE | A戶露台通行 | 1.2 | 1.7 | PASS |
-| 5F.B.TERRACE | B戶露台通行 | 1.2 | 1.55 | PASS |
+| 5F.B.CLOSET_DOOR | B戶更衣間入口 | 0.9 | 0.9 | PASS |
+| 5F.B.BED_SIDE_W | B戶床側通行（西） | 0.8 | 0.8 | PASS |
+| 5F.B.BED_SIDE_E | B戶床側通行（東） | 0.8 | 1.1 | PASS |
+| 5F.B.BED_END | B戶床尾通行 | 1.0 | 1.2 | PASS |
+| 5F.B.KITCHEN | B戶廚房操作通道（廚具前） | 1.2 | 1.45 | PASS |
+| 5F.A.TERRACE | A戶陽台通行（長向） | 1.2 | 3.9 | PASS |
+| 5F.B.TERRACE | B戶陽台通行（長向） | 1.2 | 6.0 | PASS |
 | 6F.C.LOBBY_DEPTH_A | 電梯A等候區淨深 | 3.0 | 4.05 | PASS |
 | 6F.C.LOBBY_DEPTH_B | 電梯B等候區淨深 | 3.0 | 4.05 | PASS |
 | 6F.C.STAIR_DOOR | 樓梯間入口淨寬 | 1.2 | 1.2 | PASS |
@@ -118,25 +126,29 @@
 | 6F.H.A_DOOR | A戶住宅入口 | 1.0 | 1.0 | PASS |
 | 6F.H.B_DOOR | B戶住宅入口 | 1.0 | 1.0 | PASS |
 | 6F.H.B_DOOR_APPROACH | B戶入口前走廊側淨寬 | 1.0 | 3.2 | PASS |
-| 6F.A.PATH | A戶主要室內通道（玄關→客廳→廚房） | 1.2 | 1.25 | PASS |
+| 6F.A.PATH | A戶玄關→客廳通道 | 1.2 | 3.2 | PASS |
+| 6F.A.LIVING | A戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.95 | PASS |
+| 6F.A.HALL_W | A戶臥室／衛浴前通道 | 1.2 | 1.4 | PASS |
+| 6F.A.BED_DOOR | A戶主臥入口 | 0.9 | 0.9 | PASS |
 | 6F.A.BATH_DOOR | A戶衛浴入口 | 0.9 | 0.9 | PASS |
-| 6F.A.BATH_APPROACH | A戶衛浴門前（玄關側）淨寬 | 0.9 | 2.4 | PASS |
-| 6F.A.BED_DOOR | A戶臥室玻璃拉門 | 0.9 | 1.0 | PASS |
-| 6F.A.BED_SIDE_W | A戶床側通行（西，衣櫃前） | 0.8 | 1.45 | PASS |
-| 6F.A.BED_SIDE_E | A戶床側通行（東） | 0.8 | 2.4 | PASS |
-| 6F.A.BED_END | A戶床尾通行 | 1.0 | 1.1 | PASS |
-| 6F.A.KITCHEN | A戶廚房操作通道（流理台與中島之間） | 1.2 | 1.25 | PASS |
-| 6F.A.DINING | A戶餐區→陽台通道 | 1.2 | 1.3 | PASS |
-| 6F.B.PATH | B戶主要室內通道（玄關→客廳） | 1.2 | 3.85 | PASS |
+| 6F.A.CLOSET_DOOR | A戶更衣間入口 | 0.9 | 0.9 | PASS |
+| 6F.A.BED_SIDE_N | A戶床側通行（北） | 0.8 | 0.85 | PASS |
+| 6F.A.BED_SIDE_S | A戶床側通行（南，衣櫃前） | 0.8 | 0.85 | PASS |
+| 6F.A.BED_END | A戶床尾通行 | 1.0 | 2.1 | PASS |
+| 6F.A.KITCHEN | A戶廚房操作通道（廚具前） | 1.2 | 1.85 | PASS |
+| 6F.A.DINING | A戶餐區→陽台通道 | 1.2 | 2.2 | PASS |
+| 6F.B.PATH | B戶玄關→客餐廳通道 | 1.2 | 5.45 | PASS |
+| 6F.B.CORRIDOR | B戶主臥前通道 | 1.2 | 1.5 | PASS |
+| 6F.B.LIVING | B戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.4 | PASS |
+| 6F.B.BED_DOOR | B戶主臥入口 | 0.9 | 0.9 | PASS |
 | 6F.B.BATH_DOOR | B戶衛浴入口 | 0.9 | 0.9 | PASS |
-| 6F.B.BED_DOOR | B戶臥室玻璃拉門 | 0.9 | 1.0 | PASS |
-| 6F.B.STUDY | B戶琴房通道（鋼琴與書桌之間） | 1.2 | 1.85 | PASS |
-| 6F.B.BED_SIDE_W | B戶床側通行（西） | 0.8 | 1.4 | PASS |
-| 6F.B.BED_SIDE_E | B戶床側通行（東） | 0.8 | 1.95 | PASS |
-| 6F.B.BED_END | B戶床尾通行 | 1.0 | 1.1 | PASS |
-| 6F.B.KITCHEN | B戶廚房操作通道（流理台與中島之間） | 1.2 | 1.3 | PASS |
-| 6F.A.TERRACE | A戶露台通行 | 1.2 | 1.7 | PASS |
-| 6F.B.TERRACE | B戶露台通行 | 1.2 | 1.55 | PASS |
+| 6F.B.CLOSET_DOOR | B戶更衣間入口 | 0.9 | 0.9 | PASS |
+| 6F.B.BED_SIDE_W | B戶床側通行（西） | 0.8 | 0.8 | PASS |
+| 6F.B.BED_SIDE_E | B戶床側通行（東） | 0.8 | 1.1 | PASS |
+| 6F.B.BED_END | B戶床尾通行 | 1.0 | 1.2 | PASS |
+| 6F.B.KITCHEN | B戶廚房操作通道（廚具前） | 1.2 | 1.45 | PASS |
+| 6F.A.TERRACE | A戶陽台通行（長向） | 1.2 | 3.9 | PASS |
+| 6F.B.TERRACE | B戶陽台通行（長向） | 1.2 | 6.0 | PASS |
 | RF.C.LOBBY_DEPTH_A | 電梯A等候區淨深 | 3.0 | 4.05 | PASS |
 | RF.C.LOBBY_DEPTH_B | 電梯B等候區淨深 | 3.0 | 4.05 | PASS |
 | RF.C.STAIR_DOOR | 樓梯間入口淨寬 | 1.2 | 1.2 | PASS |
@@ -174,15 +186,15 @@
 | ENV.4F.LEFT | 4F LEFT 外牆（實牆＋窗）存在 | 實牆 48.6 m²（立面 56.4 m² 的 86%），窗 1 樘 | PASS |
 | ENV.4F.RIGHT | 4F RIGHT 外牆（實牆＋窗）存在 | 實牆 34.5 m²（立面 56.4 m² 的 61%），窗 1 樘 | PASS |
 | ENV.4F.CEILING | 4F 天花板 | 1 件，淨高 3.68 m | PASS |
-| ENV.5F.FRONT | 5F FRONT 外牆（實牆＋窗）存在 | 實牆 52.5 m²（立面 69.8 m² 的 75%），窗 4 樘 | PASS |
-| ENV.5F.BACK | 5F BACK 外牆（實牆＋窗）存在 | 實牆 61.7 m²（立面 69.8 m² 的 88%），窗 1 樘 | PASS |
-| ENV.5F.LEFT | 5F LEFT 外牆（實牆＋窗）存在 | 實牆 49.2 m²（立面 52.4 m² 的 94%），窗 2 樘 | PASS |
-| ENV.5F.RIGHT | 5F RIGHT 外牆（實牆＋窗）存在 | 實牆 33.4 m²（立面 52.4 m² 的 64%），窗 4 樘 | PASS |
+| ENV.5F.FRONT | 5F FRONT 外牆（實牆＋窗）存在 | 實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘 | PASS |
+| ENV.5F.BACK | 5F BACK 外牆（實牆＋窗）存在 | 實牆 69.8 m²（立面 69.8 m² 的 100%），窗 0 樘 | PASS |
+| ENV.5F.LEFT | 5F LEFT 外牆（實牆＋窗）存在 | 實牆 52.4 m²（立面 52.4 m² 的 100%），窗 0 樘 | PASS |
+| ENV.5F.RIGHT | 5F RIGHT 外牆（實牆＋窗）存在 | 實牆 26.3 m²（立面 52.4 m² 的 50%），窗 2 樘 | PASS |
 | ENV.5F.CEILING | 5F 天花板 | 1 件，淨高 3.58 m | PASS |
-| ENV.6F.FRONT | 6F FRONT 外牆（實牆＋窗）存在 | 實牆 52.5 m²（立面 69.8 m² 的 75%），窗 4 樘 | PASS |
-| ENV.6F.BACK | 6F BACK 外牆（實牆＋窗）存在 | 實牆 61.7 m²（立面 69.8 m² 的 88%），窗 1 樘 | PASS |
-| ENV.6F.LEFT | 6F LEFT 外牆（實牆＋窗）存在 | 實牆 49.2 m²（立面 52.4 m² 的 94%），窗 2 樘 | PASS |
-| ENV.6F.RIGHT | 6F RIGHT 外牆（實牆＋窗）存在 | 實牆 33.4 m²（立面 52.4 m² 的 64%），窗 4 樘 | PASS |
+| ENV.6F.FRONT | 6F FRONT 外牆（實牆＋窗）存在 | 實牆 49.9 m²（立面 69.8 m² 的 71%），窗 3 樘 | PASS |
+| ENV.6F.BACK | 6F BACK 外牆（實牆＋窗）存在 | 實牆 69.8 m²（立面 69.8 m² 的 100%），窗 0 樘 | PASS |
+| ENV.6F.LEFT | 6F LEFT 外牆（實牆＋窗）存在 | 實牆 52.4 m²（立面 52.4 m² 的 100%），窗 0 樘 | PASS |
+| ENV.6F.RIGHT | 6F RIGHT 外牆（實牆＋窗）存在 | 實牆 26.3 m²（立面 52.4 m² 的 50%），窗 2 樘 | PASS |
 | ENV.6F.CEILING | 6F 天花板 | 1 件，淨高 3.58 m | PASS |
 | ENV.RF.RAIL | 屋頂周邊安全護欄（1.2 m） | 4 段 | PASS |
 | COL.1F | 1F 室內無獨立柱體（幾何偵測） | 0 支 | PASS |
