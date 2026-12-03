@@ -428,23 +428,23 @@ def office_layout(g, z, r, excl, meeting=True):
 def lobby():
     g = "F1"; z = 0.03
     gx0, gy0, gx1, gy1 = G(1)
-    A.box(g, "stone_floor", gx0, gy0, 0.0, gx1, gy1, z)
-    # living green wall on core south face
+    slab_with_hole(g, "stone_floor", (gx0, gy0, gx1, gy1), 0.0, z, CORE)
+    # living green wall on the core's west face (the south face now holds the lift and stair doors)
     x0, y0, x1, y1 = CORE
-    A.box(g, "leaf1", x0 + 0.2, y0 - 0.08, 0.4, x1 - 0.2, y0, 6.3)
+    A.box(g, "leaf1", x0 - 0.08, y0 + 0.4, 0.4, x0, 8.6, 6.3)
     for i in range(90):
-        A.blob(g, random.choice(["leaf1", "leaf2", "leaf3", "leaf2"]), U(x0 + 0.4, x1 - 0.4), y0 - 0.12,
-               U(0.6, 6.1), U(0.22, 0.4), 0.14, U(0.22, 0.4), 1, 0.2)
-    A.box(g, "wood", x0 + 0.1, y0 - 0.25, 0.0, x1 - 0.1, y0, 0.4)
-    # curved reception desk
-    rcx, rcy, R = 0.0, 0.2, 3.2
+        A.blob(g, random.choice(["leaf1", "leaf2", "leaf3", "leaf2"]), x0 - 0.12, U(y0 + 0.6, 8.4),
+               U(0.6, 6.1), 0.14, U(0.22, 0.4), U(0.22, 0.4), 1, 0.2)
+    A.box(g, "wood", x0 - 0.25, y0 + 0.3, 0.0, x0, 8.7, 0.4)
+    # curved reception desk (south of the 4 m lift lobby)
+    rcx, rcy, R = 0.0, -3.6, 3.2
     for i in range(13):
         a = math.radians(200 + i*(140/12))
         A.rbox(g, "wood_light", rcx + R*math.cos(a), rcy + R*math.sin(a), z, 0.86, 0.6, 1.05, a + math.pi/2)
         A.rbox(g, "white", rcx + R*math.cos(a), rcy + R*math.sin(a), z + 1.05, 0.9, 0.72, 0.05, a + math.pi/2)
     A.ring(g, "ai_glow", rcx, rcy, z + 0.12, R - 0.32, 0.03, 48, 4)
     # AI hologram pedestal
-    hx, hy = 0.0, -5.2
+    hx, hy = -6.4, -0.6
     A.prism(g, "white", hx, hy, z, z + 0.9, 1.1, 32, r1=0.9)
     A.prism(g, "ai_glow", hx, hy, z + 0.9, z + 0.95, 0.85, 32, smooth=False)
     A.blob(g, "ai_glow", hx, hy, z + 2.6, 0.55, 0.55, 0.55, 3, 0.0)
@@ -457,13 +457,13 @@ def lobby():
     for a in (250, 290):
         ra = math.radians(a)
         person(g, rcx + 2.3*math.cos(ra), rcy + 2.3*math.sin(ra), z, 0, -1, "stand", "接待訪客")
-    person(g, 0.3, -3.7, z, 0, 1, "stand", "辦理訪客登記")
-    person_at(g, 1.9, -6.4, z, hx, hy, "stand", "觀看 AI 全息導覽")
-    person_at(g, -1.7, -6.6, z, hx, hy, "stand", "觀看 AI 全息導覽")
-    person_at(g, -1.2, -3.6, z, hx, hy, "present", "介紹 AI 導覽系統")
-    person(g, -5.3, 3.4, z, 1, 0, "stand", "等電梯")
-    person(g, -5.4, 6.2, z, 1, 0.3, "stand", "等電梯")
-    walker(g, [(0.0, -8.0), (-1.5, -4.0), (-5.6, -1.0), (-5.6, 5.0)], z, "進公司上班")
+    person(g, 0.3, -7.4, z, 0, 1, "stand", "辦理訪客登記")
+    person_at(g, hx + 1.6, hy - 1.4, z, hx, hy, "stand", "觀看 AI 全息導覽")
+    person_at(g, hx - 1.7, hy - 1.2, z, hx, hy, "stand", "觀看 AI 全息導覽")
+    person_at(g, hx + 0.2, hy + 1.9, z, hx, hy, "present", "介紹 AI 導覽系統")
+    person(g, 1.0, -1.0, z, 0, 1, "stand", "等電梯")
+    person(g, 2.7, -1.4, z, -0.2, 1, "stand", "等電梯")
+    walker(g, [(-2.2, -8.0), (-4.6, -4.0), (-1.0, -1.2)], z, "進公司上班")
     walker(g, [(1.6, -8.0), (5.6, -1.5), (5.6, 6.0), (11.0, 2.5)], z, "去咖啡區")
     # cafe on east side
     for (cx, cy) in ((9.0, 4.0), (12.0, 4.5), (10.5, 7.5), (13.5, 8.0)):
@@ -508,7 +508,7 @@ def ai_lab(k):
             A.box(g, "ai_glow" if (i + row) % 3 else "ai_green", x + 0.05, yy - 0.01, z + 0.2, x + 0.08, yy, z + 1.9)
             A.box(g, "screen", x + 0.15, yy - 0.01, z + 1.5, x + 0.5, yy, z + 1.9)
     # holo table
-    hx, hy = 0.0, -3.0
+    hx, hy = 0.0, -5.4
     A.prism(g, "white", hx, hy, z, z + 0.9, 1.6, 32, r1=1.7)
     A.prism(g, "ai_glow", hx, hy, z + 0.9, z + 0.93, 1.55, 32, smooth=False)
     A.blob(g, "ai_green", hx, hy, z + 1.8, 0.5, 0.5, 0.5, 3, 0.0)
@@ -525,7 +525,7 @@ def ai_lab(k):
     walker(g, [(gx0 + 1.5, -4.3), (gx0 + 8.0, -4.3)], z, "巡檢機房")
     # LED wall on core
     x0, y0, x1, y1 = CORE
-    A.box(g, "screen", x0 + 0.3, y0 - 0.06, z + 0.6, x1 - 0.3, y0, z + 3.0)
+    A.box(g, "screen", x0 - 0.06, y0 + 0.6, z + 0.6, x0, y0 + 4.2, z + 3.0)
     # glass enclosure around the server racks
     glass_wall(g, z, gx0 + 1.4, -7.0, gx0 + 8.6, -7.0)
     glass_wall(g, z, gx0 + 8.6, -7.0, gx0 + 8.6, -0.8, doors=[(2.6, 1.0)])
@@ -535,7 +535,7 @@ def ai_lab(k):
 def sky_lounge(k):
     g = f"F{k}"; z = zf(k) + 0.03; r = G(k)
     gx0, gy0, gx1, gy1 = r
-    A.box(g, "wood_floor", gx0, gy0, zf(k), gx1, gy1, z)
+    slab_with_hole(g, "wood_floor", (gx0, gy0, gx1, gy1), zf(k), z, CORE)
     # bar
     A.box(g, "wood", gx0 + 1.5, gy1 - 2.0, z, gx0 + 9.5, gy1 - 1.2, z + 1.05)
     A.box(g, "white", gx0 + 1.4, gy1 - 2.1, z + 1.05, gx0 + 9.6, gy1 - 1.1, z + 1.1)
@@ -747,6 +747,8 @@ def build_all():
     sky_lounge(NF)
     roof()
     objs = A.build(parents)
+    if "place_vegetation" in globals():
+        veg = place_vegetation(parents); write_v2_records(); print("vegetation instances", len(veg))
     scene_setup()
     tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs)
     print("objects", len(objs), "tris", tris, "people", len(PEOPLE))
@@ -768,6 +770,7 @@ def export_all(folder):
         print(n, round(os.path.getsize(os.path.join(folder, n + ".gltf.json"))/1e6, 2), "MB")
 
 exec(open(r"C:\video\素材\ai-office-building\blender\interior.py", encoding="utf-8").read(), globals())
+exec(open(r"C:\video\素材\ai-office-building\blender\campus_v2.py", encoding="utf-8").read(), globals())
 build_all()
-export_all(r"C:\video\素材\ai-office-building\web")
+if EXPORT_WEB: export_all(r"C:\video\素材\ai-office-building\web")
 bpy.ops.wm.save_as_mainfile(filepath=r"C:\video\素材\ai-office-building\blender\ai_green_tower.blend")

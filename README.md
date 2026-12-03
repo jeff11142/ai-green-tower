@@ -51,6 +51,10 @@ python tools/ai_monitor.py
 | `blender/interior.py` | 室內設計：隔間牆、彩色門、主管辦公室、會議室、茶水間與細緻家具 |
 | `blender/ai_green_tower.blend` | Blender 場景檔 |
 | `textures/512/` | 網頁用貼圖（512 px） |
+| `blender/campus_v2.py` | v2：無柱結構（核心筒剪力牆＋立面柱）、寫實植栽連結 |
+| `blender/vegetation_library.py` | 建立寫實植栽資產庫（Poly Haven CC0，不進 Git） |
+| `blender/validate_v2.py` | 淨寬、可達性、室內柱、植栽碰撞自動驗證 |
+| `blueprints/`、`validation/`、`specifications/`、`renders/phase1/` | 第一階段藍圖、驗證報告、規範與 Cycles 渲染 |
 | `tools/ai_monitor.py` | 監看伺服器：讀取 Claude Code 對話紀錄，提供 `/api/status` 與網頁 |
 | `tools/` | GLB 轉 glTF JSON、產生離線版的工具，以及內嵌用的 three.js r160 |
 

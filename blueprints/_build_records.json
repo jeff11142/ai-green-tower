@@ -1,0 +1,4643 @@
+{
+ "core": [
+  -4.0,
+  1.2,
+  4.0,
+  11.2
+ ],
+ "stair": [
+  -3.7,
+  1.5,
+  0.0,
+  10.9
+ ],
+ "lifts": [
+  [
+   0.2,
+   1.5,
+   1.9,
+   3.6
+  ],
+  [
+   2.0,
+   1.5,
+   3.7,
+   3.6
+  ]
+ ],
+ "service": [
+  0.2,
+  3.8,
+  3.7,
+  10.9
+ ],
+ "lobby": [
+  -4.0,
+  -2.9,
+  4.0,
+  1.2
+ ],
+ "stair_door": [
+  -3.6,
+  -2.4
+ ],
+ "lift_doors": [
+  [
+   0.6,
+   1.5
+  ],
+  [
+   2.4,
+   3.3
+  ]
+ ],
+ "service_door": [
+  3.95,
+  4.85
+ ],
+ "pl": {
+  "dy": -9.41,
+  "aisleS": [
+   -8.22,
+   -6.42
+  ],
+  "py": -4.82,
+  "aisleN": [
+   -3.22,
+   -1.42
+  ],
+  "my0": -1.42,
+  "my1": 2.41,
+  "ny0": 5.5,
+  "link": 3.1,
+  "pods": [
+   -9.1,
+   -2.4,
+   4.3,
+   11.0
+  ]
+ },
+ "veg_floors": [
+  "F4"
+ ],
+ "struct": [
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -16.15,
+    -9.97,
+    -15.85,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -16.15,
+    11.07,
+    -15.85,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -14.55,
+    -9.97,
+    -14.25,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -14.55,
+    11.07,
+    -14.25,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -7.35,
+    -9.97,
+    -7.05,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -7.35,
+    11.07,
+    -7.05,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -0.15,
+    -9.97,
+    0.15,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -0.15,
+    11.07,
+    0.15,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    7.05,
+    -9.97,
+    7.35,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    7.05,
+    11.07,
+    7.35,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    14.25,
+    -9.97,
+    14.55,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    14.25,
+    11.07,
+    14.55,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    15.85,
+    -9.97,
+    16.15,
+    -9.57,
+    0.0,
+    6.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    15.85,
+    11.07,
+    16.15,
+    11.47,
+    0.0,
+    6.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -16.47,
+    -7.35,
+    -16.07,
+    -7.05,
+    0.0,
+    6.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    16.07,
+    -7.35,
+    16.47,
+    -7.05,
+    0.0,
+    6.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -16.47,
+    -0.15,
+    -16.07,
+    0.15,
+    0.0,
+    6.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    16.07,
+    -0.15,
+    16.47,
+    0.15,
+    0.0,
+    6.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    -16.47,
+    7.05,
+    -16.07,
+    7.35,
+    0.0,
+    6.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F1",
+   "bbox": [
+    16.07,
+    7.05,
+    16.47,
+    7.35,
+    0.0,
+    6.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "stair",
+   "floor": "F1",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    10.82,
+    0.0,
+    7.0
+   ],
+   "risers": 40,
+   "riser_m": 0.175,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F1",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    0.0,
+    6.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F1",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    0.0,
+    6.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F1",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    0.0,
+    6.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F1",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    0.0,
+    6.5
+   ]
+  },
+  {
+   "kind": "stair",
+   "floor": "F2",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    8.58,
+    7.0,
+    11.0
+   ],
+   "risers": 24,
+   "riser_m": 0.1667,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F2",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    7.0,
+    10.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F2",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    7.0,
+    10.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F2",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    7.0,
+    10.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F2",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    7.0,
+    10.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -17.35,
+    -10.47,
+    -17.05,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -14.55,
+    -10.47,
+    -14.25,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -7.35,
+    -10.47,
+    -7.05,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -0.15,
+    -10.47,
+    0.15,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    7.05,
+    -10.47,
+    7.35,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    7.05,
+    11.27,
+    7.35,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    14.25,
+    -10.47,
+    14.55,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    14.25,
+    11.27,
+    14.55,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    15.85,
+    -10.47,
+    16.15,
+    -10.07,
+    7.0,
+    10.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    15.85,
+    11.27,
+    16.15,
+    11.67,
+    7.0,
+    10.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -17.67,
+    -7.35,
+    -17.27,
+    -7.05,
+    7.0,
+    10.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    16.07,
+    -7.35,
+    16.47,
+    -7.05,
+    7.0,
+    10.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    7.0,
+    10.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    16.07,
+    -0.15,
+    16.47,
+    0.15,
+    7.0,
+    10.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    7.0,
+    10.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F2",
+   "bbox": [
+    16.07,
+    7.05,
+    16.47,
+    7.35,
+    7.0,
+    10.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F2",
+   "bbox": [
+    -17.2,
+    -10.0,
+    16.0,
+    11.2,
+    6.5,
+    7.0
+   ],
+   "side": "S",
+   "offset_m": 0.5,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "stair",
+   "floor": "F3",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    8.58,
+    11.0,
+    15.0
+   ],
+   "risers": 24,
+   "riser_m": 0.1667,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F3",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    11.0,
+    14.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F3",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    11.0,
+    14.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F3",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    11.0,
+    14.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F3",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    11.0,
+    14.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -17.35,
+    -10.47,
+    -17.05,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -14.55,
+    -10.47,
+    -14.25,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -7.35,
+    -10.47,
+    -7.05,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -0.15,
+    -10.47,
+    0.15,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    7.05,
+    -10.47,
+    7.35,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    7.05,
+    11.27,
+    7.35,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    14.25,
+    -10.47,
+    14.55,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    14.25,
+    11.27,
+    14.55,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    15.85,
+    -10.47,
+    16.15,
+    -10.07,
+    11.0,
+    14.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    15.85,
+    11.27,
+    16.15,
+    11.67,
+    11.0,
+    14.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -17.67,
+    -7.35,
+    -17.27,
+    -7.05,
+    11.0,
+    14.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    16.07,
+    -7.35,
+    16.47,
+    -7.05,
+    11.0,
+    14.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    11.0,
+    14.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    16.07,
+    -0.15,
+    16.47,
+    0.15,
+    11.0,
+    14.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    11.0,
+    14.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F3",
+   "bbox": [
+    16.07,
+    7.05,
+    16.47,
+    7.35,
+    11.0,
+    14.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "stair",
+   "floor": "F4",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    8.58,
+    15.0,
+    19.0
+   ],
+   "risers": 24,
+   "riser_m": 0.1667,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F4",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    15.0,
+    18.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F4",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    15.0,
+    18.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F4",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    15.0,
+    18.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F4",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    15.0,
+    18.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -17.35,
+    -10.47,
+    -17.05,
+    -10.07,
+    15.0,
+    18.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    15.0,
+    18.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -14.55,
+    -10.47,
+    -14.25,
+    -10.07,
+    15.0,
+    18.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    15.0,
+    18.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -7.35,
+    -10.47,
+    -7.05,
+    -10.07,
+    15.0,
+    18.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    15.0,
+    18.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -0.15,
+    -10.47,
+    0.15,
+    -10.07,
+    15.0,
+    18.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    15.0,
+    18.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    7.05,
+    -10.47,
+    7.35,
+    -10.07,
+    15.0,
+    18.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    7.05,
+    11.27,
+    7.35,
+    11.67,
+    15.0,
+    18.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    13.85,
+    -10.47,
+    14.15,
+    -10.07,
+    15.0,
+    18.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    13.85,
+    11.27,
+    14.15,
+    11.67,
+    15.0,
+    18.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -17.67,
+    -7.35,
+    -17.27,
+    -7.05,
+    15.0,
+    18.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    14.07,
+    -7.35,
+    14.47,
+    -7.05,
+    15.0,
+    18.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    15.0,
+    18.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    14.07,
+    -0.15,
+    14.47,
+    0.15,
+    15.0,
+    18.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    15.0,
+    18.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F4",
+   "bbox": [
+    14.07,
+    7.05,
+    14.47,
+    7.35,
+    15.0,
+    18.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F4",
+   "bbox": [
+    -17.2,
+    -10.0,
+    14.0,
+    11.2,
+    14.5,
+    15.0
+   ],
+   "side": "E",
+   "offset_m": 2.0,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "stair",
+   "floor": "F5",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    8.58,
+    19.0,
+    23.0
+   ],
+   "risers": 24,
+   "riser_m": 0.1667,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F5",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    19.0,
+    22.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F5",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    19.0,
+    22.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F5",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    19.0,
+    22.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F5",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    19.0,
+    22.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -17.35,
+    -10.47,
+    -17.05,
+    -10.07,
+    19.0,
+    22.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    19.0,
+    22.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -14.55,
+    -10.47,
+    -14.25,
+    -10.07,
+    19.0,
+    22.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    19.0,
+    22.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -7.35,
+    -10.47,
+    -7.05,
+    -10.07,
+    19.0,
+    22.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    19.0,
+    22.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -0.15,
+    -10.47,
+    0.15,
+    -10.07,
+    19.0,
+    22.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    19.0,
+    22.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    7.05,
+    -10.47,
+    7.35,
+    -10.07,
+    19.0,
+    22.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    7.05,
+    11.27,
+    7.35,
+    11.67,
+    19.0,
+    22.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    11.85,
+    -10.47,
+    12.15,
+    -10.07,
+    19.0,
+    22.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    11.85,
+    11.27,
+    12.15,
+    11.67,
+    19.0,
+    22.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -17.67,
+    -7.35,
+    -17.27,
+    -7.05,
+    19.0,
+    22.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    12.07,
+    -7.35,
+    12.47,
+    -7.05,
+    19.0,
+    22.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    19.0,
+    22.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    12.07,
+    -0.15,
+    12.47,
+    0.15,
+    19.0,
+    22.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    19.0,
+    22.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F5",
+   "bbox": [
+    12.07,
+    7.05,
+    12.47,
+    7.35,
+    19.0,
+    22.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F5",
+   "bbox": [
+    -17.2,
+    -10.0,
+    12.0,
+    11.2,
+    18.5,
+    19.0
+   ],
+   "side": "E",
+   "offset_m": 2.0,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "stair",
+   "floor": "F6",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    8.58,
+    23.0,
+    27.0
+   ],
+   "risers": 24,
+   "riser_m": 0.1667,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F6",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    23.0,
+    26.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F6",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    23.0,
+    26.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F6",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    23.0,
+    26.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F6",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    23.0,
+    26.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -17.35,
+    -8.97,
+    -17.05,
+    -8.57,
+    23.0,
+    26.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    23.0,
+    26.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -14.55,
+    -8.97,
+    -14.25,
+    -8.57,
+    23.0,
+    26.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    23.0,
+    26.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -7.35,
+    -8.97,
+    -7.05,
+    -8.57,
+    23.0,
+    26.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    23.0,
+    26.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -0.15,
+    -8.97,
+    0.15,
+    -8.57,
+    23.0,
+    26.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    23.0,
+    26.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    7.05,
+    -8.97,
+    7.35,
+    -8.57,
+    23.0,
+    26.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    7.05,
+    11.27,
+    7.35,
+    11.67,
+    23.0,
+    26.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    9.85,
+    -8.97,
+    10.15,
+    -8.57,
+    23.0,
+    26.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    9.85,
+    11.27,
+    10.15,
+    11.67,
+    23.0,
+    26.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -17.67,
+    -7.35,
+    -17.27,
+    -7.05,
+    23.0,
+    26.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    10.07,
+    -7.35,
+    10.47,
+    -7.05,
+    23.0,
+    26.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    23.0,
+    26.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    10.07,
+    -0.15,
+    10.47,
+    0.15,
+    23.0,
+    26.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    23.0,
+    26.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F6",
+   "bbox": [
+    10.07,
+    7.05,
+    10.47,
+    7.35,
+    23.0,
+    26.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F6",
+   "bbox": [
+    -17.2,
+    -8.5,
+    10.0,
+    11.2,
+    22.5,
+    23.0
+   ],
+   "side": "E",
+   "offset_m": 2.0,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F6",
+   "bbox": [
+    -17.2,
+    -8.5,
+    10.0,
+    11.2,
+    22.5,
+    23.0
+   ],
+   "side": "S",
+   "offset_m": 1.5,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "stair",
+   "floor": "F7",
+   "bbox": [
+    -3.7,
+    1.5,
+    0.0,
+    8.58,
+    27.0,
+    31.0
+   ],
+   "risers": 24,
+   "riser_m": 0.1667,
+   "tread_m": 0.28,
+   "flight_width_m": 1.8,
+   "landing_depth_m": 2.0
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F7",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    27.0,
+    30.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F7",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    27.0,
+    30.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F7",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    27.0,
+    30.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F7",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    27.0,
+    30.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -17.35,
+    -7.47,
+    -17.05,
+    -7.07,
+    27.0,
+    30.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    27.0,
+    30.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -14.55,
+    -7.47,
+    -14.25,
+    -7.07,
+    27.0,
+    30.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    27.0,
+    30.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -7.35,
+    -7.47,
+    -7.05,
+    -7.07,
+    27.0,
+    30.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    27.0,
+    30.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -0.15,
+    -7.47,
+    0.15,
+    -7.07,
+    27.0,
+    30.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    27.0,
+    30.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    7.85,
+    -7.47,
+    8.15,
+    -7.07,
+    27.0,
+    30.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    7.85,
+    11.27,
+    8.15,
+    11.67,
+    27.0,
+    30.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    27.0,
+    30.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    8.07,
+    -0.15,
+    8.47,
+    0.15,
+    27.0,
+    30.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    27.0,
+    30.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F7",
+   "bbox": [
+    8.07,
+    7.05,
+    8.47,
+    7.35,
+    27.0,
+    30.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F7",
+   "bbox": [
+    -17.2,
+    -7.0,
+    8.0,
+    11.2,
+    26.5,
+    27.0
+   ],
+   "side": "E",
+   "offset_m": 2.0,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F7",
+   "bbox": [
+    -17.2,
+    -7.0,
+    8.0,
+    11.2,
+    26.5,
+    27.0
+   ],
+   "side": "S",
+   "offset_m": 1.5,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "core_shear_walls",
+   "floor": "F8",
+   "bbox": [
+    -4.0,
+    1.2,
+    4.0,
+    11.2,
+    31.0,
+    34.5
+   ],
+   "wall_t": 0.3
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F8",
+   "bbox": [
+    0.2,
+    1.5,
+    1.9,
+    3.6,
+    31.0,
+    34.5
+   ],
+   "id": "L1"
+  },
+  {
+   "kind": "lift_shaft",
+   "floor": "F8",
+   "bbox": [
+    2.0,
+    1.5,
+    3.7,
+    3.6,
+    31.0,
+    34.5
+   ],
+   "id": "L2"
+  },
+  {
+   "kind": "service_shaft",
+   "floor": "F8",
+   "bbox": [
+    0.2,
+    3.8,
+    3.7,
+    10.9,
+    31.0,
+    34.5
+   ]
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -17.35,
+    -5.97,
+    -17.05,
+    -5.57,
+    31.0,
+    34.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -17.35,
+    11.27,
+    -17.05,
+    11.67,
+    31.0,
+    34.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -14.55,
+    -5.97,
+    -14.25,
+    -5.57,
+    31.0,
+    34.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -14.55,
+    11.27,
+    -14.25,
+    11.67,
+    31.0,
+    34.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -7.35,
+    -5.97,
+    -7.05,
+    -5.57,
+    31.0,
+    34.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -7.35,
+    11.27,
+    -7.05,
+    11.67,
+    31.0,
+    34.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -0.15,
+    -5.97,
+    0.15,
+    -5.57,
+    31.0,
+    34.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -0.15,
+    11.27,
+    0.15,
+    11.67,
+    31.0,
+    34.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    5.85,
+    -5.97,
+    6.15,
+    -5.57,
+    31.0,
+    34.5
+   ],
+   "side": "S"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    5.85,
+    11.27,
+    6.15,
+    11.67,
+    31.0,
+    34.5
+   ],
+   "side": "N"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -17.67,
+    -0.15,
+    -17.27,
+    0.15,
+    31.0,
+    34.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    6.07,
+    -0.15,
+    6.47,
+    0.15,
+    31.0,
+    34.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    -17.67,
+    7.05,
+    -17.27,
+    7.35,
+    31.0,
+    34.5
+   ],
+   "side": "W"
+  },
+  {
+   "kind": "facade_column",
+   "floor": "F8",
+   "bbox": [
+    6.07,
+    7.05,
+    6.47,
+    7.35,
+    31.0,
+    34.5
+   ],
+   "side": "E"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F8",
+   "bbox": [
+    -17.2,
+    -5.5,
+    6.0,
+    11.2,
+    30.5,
+    31.0
+   ],
+   "side": "E",
+   "offset_m": 2.0,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  },
+  {
+   "kind": "transfer_band_beam",
+   "floor": "F8",
+   "bbox": [
+    -17.2,
+    -5.5,
+    6.0,
+    11.2,
+    30.5,
+    31.0
+   ],
+   "side": "S",
+   "offset_m": 1.5,
+   "note": "上層立面柱內退，以板內寬扁梁轉換"
+  }
+ ],
+ "doors": [
+  {
+   "floor": "F2",
+   "kind": "glass",
+   "axis": "x",
+   "x": -7.65,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F2",
+   "kind": "solid",
+   "axis": "x",
+   "x": 5.55,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F2",
+   "kind": "solid",
+   "axis": "x",
+   "x": 14.3,
+   "y": 5.5,
+   "opening_m": 1.8,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F2",
+   "kind": "glass",
+   "axis": "x",
+   "x": 7.87,
+   "y": 2.31,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F2",
+   "kind": "solid",
+   "axis": "y",
+   "x": -13.5,
+   "y": -3.05,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F3",
+   "kind": "glass",
+   "axis": "y",
+   "x": -8.6,
+   "y": -3.9,
+   "opening_m": 1.0,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F3",
+   "kind": "solid",
+   "axis": "y",
+   "x": -12.6,
+   "y": 4.6,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F3",
+   "kind": "glass",
+   "axis": "x",
+   "x": -7.65,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F3",
+   "kind": "solid",
+   "axis": "x",
+   "x": 5.55,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F3",
+   "kind": "solid",
+   "axis": "x",
+   "x": 14.3,
+   "y": 5.5,
+   "opening_m": 1.8,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F4",
+   "kind": "solid",
+   "axis": "y",
+   "x": -12.6,
+   "y": 4.6,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F4",
+   "kind": "glass",
+   "axis": "x",
+   "x": -7.65,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F4",
+   "kind": "solid",
+   "axis": "x",
+   "x": 5.55,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F4",
+   "kind": "solid",
+   "axis": "x",
+   "x": 12.3,
+   "y": 5.5,
+   "opening_m": 1.8,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F4",
+   "kind": "glass",
+   "axis": "x",
+   "x": 7.87,
+   "y": 2.31,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F4",
+   "kind": "solid",
+   "axis": "y",
+   "x": -13.5,
+   "y": -3.05,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F5",
+   "kind": "solid",
+   "axis": "y",
+   "x": -12.6,
+   "y": 4.6,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F5",
+   "kind": "glass",
+   "axis": "x",
+   "x": -7.65,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F5",
+   "kind": "solid",
+   "axis": "x",
+   "x": 5.55,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F5",
+   "kind": "solid",
+   "axis": "x",
+   "x": 10.3,
+   "y": 5.5,
+   "opening_m": 1.8,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F5",
+   "kind": "glass",
+   "axis": "x",
+   "x": 7.87,
+   "y": 2.31,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F5",
+   "kind": "solid",
+   "axis": "y",
+   "x": -13.5,
+   "y": -3.05,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F6",
+   "kind": "solid",
+   "axis": "y",
+   "x": -12.6,
+   "y": 4.6,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F6",
+   "kind": "glass",
+   "axis": "x",
+   "x": -7.65,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F6",
+   "kind": "solid",
+   "axis": "x",
+   "x": 5.25,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F6",
+   "kind": "solid",
+   "axis": "y",
+   "x": -13.5,
+   "y": -3.05,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F7",
+   "kind": "solid",
+   "axis": "y",
+   "x": -12.6,
+   "y": 4.6,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F7",
+   "kind": "glass",
+   "axis": "x",
+   "x": -7.65,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.0
+  },
+  {
+   "floor": "F7",
+   "kind": "solid",
+   "axis": "x",
+   "x": 5.25,
+   "y": 5.5,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  },
+  {
+   "floor": "F7",
+   "kind": "solid",
+   "axis": "y",
+   "x": -13.5,
+   "y": -3.05,
+   "opening_m": 1.3,
+   "leaf_t": 0.045
+  }
+ ],
+ "veg": [
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": -17.754,
+   "y": -11.705,
+   "z": 15.85,
+   "rot": 2.285,
+   "scale": 0.565,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": -17.194,
+   "y": -11.659,
+   "z": 15.85,
+   "rot": 1.9292,
+   "scale": 0.59,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_b",
+   "x": -16.671,
+   "y": -11.647,
+   "z": 15.85,
+   "rot": 6.2352,
+   "scale": 0.892,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": -16.213,
+   "y": -11.657,
+   "z": 15.85,
+   "rot": 2.0713,
+   "scale": 0.533,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": -15.838,
+   "y": -11.608,
+   "z": 15.85,
+   "rot": 2.0472,
+   "scale": 0.511,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": -15.306,
+   "y": -11.618,
+   "z": 15.85,
+   "rot": 6.1967,
+   "scale": 0.568,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": -14.863,
+   "y": -11.632,
+   "z": 15.85,
+   "rot": 2.5841,
+   "scale": 0.516,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": -14.222,
+   "y": -11.594,
+   "z": 15.85,
+   "rot": 1.0539,
+   "scale": 0.525,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": -13.782,
+   "y": -11.67,
+   "z": 15.85,
+   "rot": 4.7953,
+   "scale": 0.523,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_d",
+   "x": -13.294,
+   "y": -11.614,
+   "z": 15.85,
+   "rot": 5.4376,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_g",
+   "x": -13.186,
+   "y": -11.64,
+   "z": 15.85,
+   "rot": 2.6718,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_f",
+   "x": -13.339,
+   "y": -11.675,
+   "z": 15.85,
+   "rot": 1.5371,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": -12.587,
+   "y": -11.701,
+   "z": 15.85,
+   "rot": 0.9399,
+   "scale": 0.6,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_a",
+   "x": -12.163,
+   "y": -11.654,
+   "z": 15.85,
+   "rot": 3.0905,
+   "scale": 0.901,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": -11.647,
+   "y": -11.708,
+   "z": 15.85,
+   "rot": 2.0321,
+   "scale": 0.517,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": -11.09,
+   "y": -11.637,
+   "z": 15.85,
+   "rot": 3.1456,
+   "scale": 0.535,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": -10.622,
+   "y": -11.696,
+   "z": 15.85,
+   "rot": 4.3574,
+   "scale": 0.534,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": -10.245,
+   "y": -11.673,
+   "z": 15.85,
+   "rot": 3.8465,
+   "scale": 0.535,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": -9.659,
+   "y": -11.609,
+   "z": 15.85,
+   "rot": 3.2373,
+   "scale": 0.557,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": -9.094,
+   "y": -11.593,
+   "z": 15.85,
+   "rot": 0.3988,
+   "scale": 0.508,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": -8.515,
+   "y": -11.598,
+   "z": 15.85,
+   "rot": 3.1414,
+   "scale": 0.604,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": -8.151,
+   "y": -11.643,
+   "z": 15.85,
+   "rot": 4.7471,
+   "scale": 0.513,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": -7.486,
+   "y": -11.593,
+   "z": 15.85,
+   "rot": 3.8443,
+   "scale": 0.576,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": -6.968,
+   "y": -11.607,
+   "z": 15.85,
+   "rot": 1.4517,
+   "scale": 0.547,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_f",
+   "x": -6.642,
+   "y": -11.681,
+   "z": 15.85,
+   "rot": 3.6418,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_c",
+   "x": -6.434,
+   "y": -11.752,
+   "z": 15.85,
+   "rot": 1.036,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_b",
+   "x": -6.554,
+   "y": -11.678,
+   "z": 15.85,
+   "rot": 0.5654,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": -6.035,
+   "y": -11.681,
+   "z": 15.85,
+   "rot": 5.3551,
+   "scale": 0.587,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_f",
+   "x": -5.535,
+   "y": -11.679,
+   "z": 15.85,
+   "rot": 0.7119,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": -5.465,
+   "y": -11.695,
+   "z": 15.85,
+   "rot": 2.4935,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": -5.621,
+   "y": -11.706,
+   "z": 15.85,
+   "rot": 5.8798,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": -4.87,
+   "y": -11.674,
+   "z": 15.85,
+   "rot": 3.2728,
+   "scale": 0.527,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": -4.321,
+   "y": -11.607,
+   "z": 15.85,
+   "rot": 2.3627,
+   "scale": 0.57,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": -3.809,
+   "y": -11.639,
+   "z": 15.85,
+   "rot": 0.7541,
+   "scale": 0.597,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_c",
+   "x": -3.449,
+   "y": -11.745,
+   "z": 15.85,
+   "rot": 4.9282,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_g",
+   "x": -3.249,
+   "y": -11.817,
+   "z": 15.85,
+   "rot": 1.8202,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_c",
+   "x": -3.53,
+   "y": -11.811,
+   "z": 15.85,
+   "rot": 2.2281,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_b",
+   "x": -2.892,
+   "y": -11.631,
+   "z": 15.85,
+   "rot": 1.7675,
+   "scale": 0.986,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": -2.284,
+   "y": -11.597,
+   "z": 15.85,
+   "rot": 4.1247,
+   "scale": 0.527,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": -1.689,
+   "y": -11.629,
+   "z": 15.85,
+   "rot": 4.2704,
+   "scale": 0.609,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_b",
+   "x": -1.25,
+   "y": -11.624,
+   "z": 15.85,
+   "rot": 5.8828,
+   "scale": 0.988,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": -0.698,
+   "y": -11.612,
+   "z": 15.85,
+   "rot": 3.1139,
+   "scale": 0.528,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_b",
+   "x": -0.179,
+   "y": -11.644,
+   "z": 15.85,
+   "rot": 4.1948,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": -0.341,
+   "y": -11.714,
+   "z": 15.85,
+   "rot": 6.1688,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_b",
+   "x": -0.378,
+   "y": -11.776,
+   "z": 15.85,
+   "rot": 3.8946,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 0.256,
+   "y": -11.627,
+   "z": 15.85,
+   "rot": 1.8269,
+   "scale": 0.54,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": 0.77,
+   "y": -11.596,
+   "z": 15.85,
+   "rot": 0.0562,
+   "scale": 0.511,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 1.357,
+   "y": -11.62,
+   "z": 15.85,
+   "rot": 5.2859,
+   "scale": 0.551,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 1.816,
+   "y": -11.679,
+   "z": 15.85,
+   "rot": 1.4209,
+   "scale": 0.505,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 2.223,
+   "y": -11.599,
+   "z": 15.85,
+   "rot": 0.2528,
+   "scale": 0.529,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 2.714,
+   "y": -11.678,
+   "z": 15.85,
+   "rot": 0.2813,
+   "scale": 0.507,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 3.242,
+   "y": -11.592,
+   "z": 15.85,
+   "rot": 0.1175,
+   "scale": 0.606,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 3.658,
+   "y": -11.605,
+   "z": 15.85,
+   "rot": 4.479,
+   "scale": 0.56,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 4.268,
+   "y": -11.604,
+   "z": 15.85,
+   "rot": 3.6412,
+   "scale": 0.572,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_b",
+   "x": 4.791,
+   "y": -11.66,
+   "z": 15.85,
+   "rot": 0.0499,
+   "scale": 0.943,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 5.363,
+   "y": -11.591,
+   "z": 15.85,
+   "rot": 0.389,
+   "scale": 0.516,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 5.915,
+   "y": -11.634,
+   "z": 15.85,
+   "rot": 5.9853,
+   "scale": 0.608,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 6.409,
+   "y": -11.618,
+   "z": 15.85,
+   "rot": 0.1049,
+   "scale": 0.504,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 6.852,
+   "y": -11.613,
+   "z": 15.85,
+   "rot": 2.7671,
+   "scale": 0.605,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 7.382,
+   "y": -11.679,
+   "z": 15.85,
+   "rot": 1.4791,
+   "scale": 0.596,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 8.076,
+   "y": -11.667,
+   "z": 15.85,
+   "rot": 4.8023,
+   "scale": 0.615,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_d",
+   "x": 8.52,
+   "y": -11.743,
+   "z": 15.85,
+   "rot": 0.7786,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_c",
+   "x": 8.421,
+   "y": -11.611,
+   "z": 15.85,
+   "rot": 3.2086,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_f",
+   "x": 8.521,
+   "y": -11.559,
+   "z": 15.85,
+   "rot": 2.7872,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_b",
+   "x": 9.003,
+   "y": -11.71,
+   "z": 15.85,
+   "rot": 4.8611,
+   "scale": 0.964,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 9.587,
+   "y": -11.691,
+   "z": 15.85,
+   "rot": 6.1927,
+   "scale": 0.537,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_b",
+   "x": 9.992,
+   "y": -11.601,
+   "z": 15.85,
+   "rot": 4.469,
+   "scale": 0.941,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": 10.553,
+   "y": -11.706,
+   "z": 15.85,
+   "rot": 3.5396,
+   "scale": 0.562,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": 11.056,
+   "y": -11.6,
+   "z": 15.85,
+   "rot": 3.6899,
+   "scale": 0.531,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 11.506,
+   "y": -11.677,
+   "z": 15.85,
+   "rot": 4.5181,
+   "scale": 0.596,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_a",
+   "x": 12.035,
+   "y": -11.67,
+   "z": 15.85,
+   "rot": 5.2056,
+   "scale": 0.974,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_c",
+   "x": 12.471,
+   "y": -11.648,
+   "z": 15.85,
+   "rot": 3.0313,
+   "scale": 0.935,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 13.046,
+   "y": -11.653,
+   "z": 15.85,
+   "rot": 0.0687,
+   "scale": 0.58,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_b",
+   "x": 13.627,
+   "y": -11.595,
+   "z": 15.85,
+   "rot": 4.2438,
+   "scale": 0.838,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 14.166,
+   "y": -11.667,
+   "z": 15.85,
+   "rot": 0.6131,
+   "scale": 0.567,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 14.716,
+   "y": -11.614,
+   "z": 15.85,
+   "rot": 0.0601,
+   "scale": 0.546,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": 15.122,
+   "y": -11.595,
+   "z": 15.85,
+   "rot": 3.395,
+   "scale": 0.601,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": 15.565,
+   "y": -11.706,
+   "z": 15.85,
+   "rot": 2.7256,
+   "scale": 0.539,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 16.069,
+   "y": -11.61,
+   "z": 15.85,
+   "rot": 3.4725,
+   "scale": 0.581,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_a",
+   "x": 16.622,
+   "y": -11.633,
+   "z": 15.85,
+   "rot": 5.1019,
+   "scale": 0.85,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": 17.205,
+   "y": -11.617,
+   "z": 15.85,
+   "rot": 0.4087,
+   "scale": 0.565,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": 17.615,
+   "y": -11.339,
+   "z": 15.85,
+   "rot": 4.874,
+   "scale": 0.54,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": 17.526,
+   "y": -10.76,
+   "z": 15.85,
+   "rot": 5.9641,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_g",
+   "x": 17.625,
+   "y": -10.704,
+   "z": 15.85,
+   "rot": 5.8415,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_c",
+   "x": 17.769,
+   "y": -10.648,
+   "z": 15.85,
+   "rot": 2.8993,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_b",
+   "x": 17.662,
+   "y": -10.087,
+   "z": 15.85,
+   "rot": 2.954,
+   "scale": 0.841,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_b",
+   "x": 17.661,
+   "y": -9.662,
+   "z": 15.85,
+   "rot": 3.9122,
+   "scale": 0.996,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 17.663,
+   "y": -9.208,
+   "z": 15.85,
+   "rot": 5.7278,
+   "scale": 0.527,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_c",
+   "x": 17.668,
+   "y": -8.71,
+   "z": 15.85,
+   "rot": 2.7693,
+   "scale": 0.906,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.638,
+   "y": -8.145,
+   "z": 15.85,
+   "rot": 1.8599,
+   "scale": 0.518,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 17.697,
+   "y": -7.515,
+   "z": 15.85,
+   "rot": 3.6011,
+   "scale": 0.507,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_e",
+   "x": 17.542,
+   "y": -6.911,
+   "z": 15.85,
+   "rot": 4.7911,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": 17.493,
+   "y": -6.977,
+   "z": 15.85,
+   "rot": 5.7432,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_b",
+   "x": 17.742,
+   "y": -6.875,
+   "z": 15.85,
+   "rot": 2.2498,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_a",
+   "x": 17.67,
+   "y": -6.487,
+   "z": 15.85,
+   "rot": 4.7105,
+   "scale": 0.823,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.621,
+   "y": -6.033,
+   "z": 15.85,
+   "rot": 4.0477,
+   "scale": 0.561,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_f",
+   "x": 17.793,
+   "y": -5.451,
+   "z": 15.85,
+   "rot": 3.4128,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_g",
+   "x": 17.503,
+   "y": -5.449,
+   "z": 15.85,
+   "rot": 3.4084,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_h",
+   "x": 17.58,
+   "y": -5.432,
+   "z": 15.85,
+   "rot": 2.5779,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_large_a",
+   "x": 17.659,
+   "y": -4.962,
+   "z": 15.85,
+   "rot": 2.4569,
+   "scale": 0.887,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": 17.643,
+   "y": -4.495,
+   "z": 15.85,
+   "rot": 5.7985,
+   "scale": 0.584,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 17.695,
+   "y": -3.853,
+   "z": 15.85,
+   "rot": 2.1841,
+   "scale": 0.518,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.618,
+   "y": -3.497,
+   "z": 15.85,
+   "rot": 1.0919,
+   "scale": 0.596,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": 17.67,
+   "y": -2.924,
+   "z": 15.85,
+   "rot": 0.6744,
+   "scale": 0.501,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": 17.63,
+   "y": -2.559,
+   "z": 15.85,
+   "rot": 4.3904,
+   "scale": 0.582,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": 17.608,
+   "y": -2.107,
+   "z": 15.85,
+   "rot": 5.8012,
+   "scale": 0.553,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 17.666,
+   "y": -1.496,
+   "z": 15.85,
+   "rot": 5.3154,
+   "scale": 0.591,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.591,
+   "y": -0.985,
+   "z": 15.85,
+   "rot": 2.8871,
+   "scale": 0.607,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 17.638,
+   "y": -0.601,
+   "z": 15.85,
+   "rot": 2.2574,
+   "scale": 0.541,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 17.607,
+   "y": 0.013,
+   "z": 15.85,
+   "rot": 6.1339,
+   "scale": 0.542,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": 17.688,
+   "y": 0.414,
+   "z": 15.85,
+   "rot": 5.6986,
+   "scale": 0.613,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 17.7,
+   "y": 0.985,
+   "z": 15.85,
+   "rot": 0.0919,
+   "scale": 0.555,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_e",
+   "x": 17.654,
+   "y": 1.482,
+   "z": 15.85,
+   "rot": 1.8934,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": 17.476,
+   "y": 1.37,
+   "z": 15.85,
+   "rot": 5.3676,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_d",
+   "x": 17.644,
+   "y": 1.476,
+   "z": 15.85,
+   "rot": 1.1443,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 17.635,
+   "y": 2.027,
+   "z": 15.85,
+   "rot": 3.9075,
+   "scale": 0.602,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.641,
+   "y": 2.532,
+   "z": 15.85,
+   "rot": 4.2599,
+   "scale": 0.602,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.591,
+   "y": 3.012,
+   "z": 15.85,
+   "rot": 4.7701,
+   "scale": 0.569,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.603,
+   "y": 3.607,
+   "z": 15.85,
+   "rot": 4.648,
+   "scale": 0.512,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.69,
+   "y": 4.128,
+   "z": 15.85,
+   "rot": 2.2406,
+   "scale": 0.573,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Grass_mid_a",
+   "x": 17.594,
+   "y": 4.702,
+   "z": 15.85,
+   "rot": 2.2395,
+   "scale": 0.897,
+   "source_fn": "bush_row:grass",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_d",
+   "x": 17.598,
+   "y": 5.24,
+   "z": 15.85,
+   "rot": 5.4246,
+   "scale": 0.553,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_b",
+   "x": 17.602,
+   "y": 5.73,
+   "z": 15.85,
+   "rot": 5.1862,
+   "scale": 0.512,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 17.674,
+   "y": 6.268,
+   "z": 15.85,
+   "rot": 4.1113,
+   "scale": 0.6,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 17.657,
+   "y": 6.871,
+   "z": 15.85,
+   "rot": 0.9771,
+   "scale": 0.574,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_e",
+   "x": 17.65,
+   "y": 7.478,
+   "z": 15.85,
+   "rot": 4.4805,
+   "scale": 0.564,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": 17.611,
+   "y": 8.07,
+   "z": 15.85,
+   "rot": 5.1244,
+   "scale": 0.555,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.683,
+   "y": 8.693,
+   "z": 15.85,
+   "rot": 0.9914,
+   "scale": 0.552,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_c",
+   "x": 17.708,
+   "y": 9.248,
+   "z": 15.85,
+   "rot": 3.992,
+   "scale": 0.582,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_a",
+   "x": 17.599,
+   "y": 9.695,
+   "z": 15.85,
+   "rot": 0.0027,
+   "scale": 0.609,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_f",
+   "x": 17.638,
+   "y": 10.207,
+   "z": 15.85,
+   "rot": 5.8754,
+   "scale": 0.566,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_a",
+   "x": 17.729,
+   "y": 10.759,
+   "z": 15.85,
+   "rot": 5.6277,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_d",
+   "x": 17.541,
+   "y": 10.754,
+   "z": 15.85,
+   "rot": 3.4114,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Flower_Gazania_b",
+   "x": 17.592,
+   "y": 10.683,
+   "z": 15.85,
+   "rot": 1.5418,
+   "scale": 1.0,
+   "source_fn": "bush_row:flower",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Shrub_Searsia_g",
+   "x": 17.596,
+   "y": 11.352,
+   "z": 15.85,
+   "rot": 2.405,
+   "scale": 0.583,
+   "source_fn": "bush_row:hedge",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Tree_Burkea",
+   "x": 15.65,
+   "y": -9.5,
+   "z": 15.5,
+   "rot": 1.4089,
+   "scale": 0.703,
+   "source_fn": "tree",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Tree_Burkea",
+   "x": 15.65,
+   "y": -5.3,
+   "z": 15.5,
+   "rot": 0.4241,
+   "scale": 0.703,
+   "source_fn": "tree",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Tree_Burkea",
+   "x": 15.65,
+   "y": -1.1,
+   "z": 15.5,
+   "rot": 1.6105,
+   "scale": 0.703,
+   "source_fn": "tree",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Tree_Burkea",
+   "x": 15.65,
+   "y": 3.1,
+   "z": 15.5,
+   "rot": 3.1466,
+   "scale": 0.703,
+   "source_fn": "tree",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "OUT_Tree_Burkea",
+   "x": 15.65,
+   "y": 7.3,
+   "z": 15.5,
+   "rot": 3.4968,
+   "scale": 0.703,
+   "source_fn": "tree",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_MoneyTree_M",
+   "x": -13.2,
+   "y": 3.06,
+   "z": 15.042,
+   "rot": 3.4319,
+   "scale": 1.0,
+   "source_fn": "plant:tall",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": -4.45,
+   "y": 10.75,
+   "z": 15.042,
+   "rot": 4.7055,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_Fern_Bowl",
+   "x": 13.45,
+   "y": 10.6,
+   "z": 15.042,
+   "rot": 2.3882,
+   "scale": 1.0,
+   "source_fn": "plant:round",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": -8.75,
+   "y": 1.395,
+   "z": 15.042,
+   "rot": 0.2076,
+   "scale": 1.0,
+   "source_fn": "plant:tall",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": 13.55,
+   "y": 1.86,
+   "z": 15.042,
+   "rot": 3.665,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_MoneyTree_S",
+   "x": -16.75,
+   "y": -2.7,
+   "z": 15.042,
+   "rot": 5.0776,
+   "scale": 1.0,
+   "source_fn": "plant:tall",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": -8.0,
+   "y": -9.41,
+   "z": 15.042,
+   "rot": 1.7778,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": -1.8,
+   "y": -9.41,
+   "z": 15.042,
+   "rot": 1.1588,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": 4.4,
+   "y": -9.41,
+   "z": 15.042,
+   "rot": 5.257,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_Fern_Bowl",
+   "x": 10.6,
+   "y": -9.41,
+   "z": 15.042,
+   "rot": 1.3403,
+   "scale": 1.0,
+   "source_fn": "plant:round",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": 13.6,
+   "y": -9.41,
+   "z": 15.042,
+   "rot": 0.9659,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_MoneyTree_L",
+   "x": -16.45,
+   "y": -0.67,
+   "z": 15.042,
+   "rot": 3.1007,
+   "scale": 1.0,
+   "source_fn": "plant:tall",
+   "note": ""
+  },
+  {
+   "floor": "F4",
+   "product": "IND_FloorPlant_Terracotta",
+   "x": 13.62,
+   "y": 2.86,
+   "z": 15.042,
+   "rot": 4.974,
+   "scale": 1.0,
+   "source_fn": "plant:snake",
+   "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+  },
+  {
+   "floor": "F4",
+   "product": "IND_Trough_2m",
+   "x": -4.3,
+   "y": 3.51,
+   "z": 15.042,
+   "rot": 1.5708,
+   "scale": 1.0,
+   "source_fn": "planter_box",
+   "note": ""
+  }
+ ],
+ "blocked": [
+  {
+   "floor": "F4",
+   "requested": "垂吊藤蔓（常春藤類）",
+   "line": [
+    -17.7,
+    -12.05,
+    17.7,
+    -12.05
+   ],
+   "reason": "Poly Haven 無寫實垂吊藤蔓；需 Botaniq / Maxtree 等外部資產",
+   "action": "此樓層不放置（不以簡易模型替代）"
+  },
+  {
+   "floor": "F4",
+   "requested": "垂吊藤蔓（常春藤類）",
+   "line": [
+    18.05,
+    -11.7,
+    18.05,
+    11.7
+   ],
+   "reason": "Poly Haven 無寫實垂吊藤蔓；需 Botaniq / Maxtree 等外部資產",
+   "action": "此樓層不放置（不以簡易模型替代）"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": -4.45,
+   "y": 10.75,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": 13.55,
+   "y": 1.86,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": -7.999999999999997,
+   "y": -9.41,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": -1.799999999999997,
+   "y": -9.41,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": 4.400000000000003,
+   "y": -9.41,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": 13.600000000000003,
+   "y": -9.41,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  },
+  {
+   "floor": "F4",
+   "requested": "Sansevieria 虎尾蘭",
+   "x": 13.62,
+   "y": 2.8600000000000003,
+   "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+   "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+  }
+ ]
+}

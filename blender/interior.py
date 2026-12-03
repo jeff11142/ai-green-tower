@@ -8,6 +8,7 @@ def interior_materials():
     mat("door_red", (0.60, 0.07, 0.06), 0.45)
     mat("door_blue", (0.09, 0.22, 0.48), 0.45)
     mat("alu", (0.74, 0.75, 0.77), 0.35, 0.8)
+    mat("door_handle", (0.74, 0.75, 0.77), 0.3, 0.85)      # part of the (movable) door leaf
     mat("plastic_dark", (0.07, 0.07, 0.08), 0.45)
     mat("book1", (0.55, 0.11, 0.09), 0.6)
     mat("book2", (0.11, 0.24, 0.48), 0.6)
@@ -82,7 +83,7 @@ def wall(g, z, ax, ay, bx, by, doors=(), t=0.12, h=WALL_H, m="wall", door_m="doo
         cx, cy = hx[0] + dx*lw/2, hx[1] + dy*lw/2
         A.rbox(g, door_m, cx, cy, z + 0.01, lw, 0.045, 2.08, math.atan2(dy, dx))
         kx, ky = hx[0] + dx*(lw - 0.08), hx[1] + dy*(lw - 0.08)
-        A.rbox(g, "alu", kx, ky, z + 1.0, 0.14, 0.09, 0.03, math.atan2(dy, dx))
+        A.rbox(g, "door_handle", kx, ky, z + 1.0, 0.14, 0.09, 0.03, math.atan2(dy, dx))
 
 def glass_wall(g, z, ax, ay, bx, by, doors=(), h=WALL_H, step=1.2):
     horiz = abs(by - ay) < 1e-6
@@ -96,7 +97,10 @@ def glass_wall(g, z, ax, ay, bx, by, doors=(), h=WALL_H, step=1.2):
     for (dd, w) in sorted(doors):
         seg("glass", cur, dd, 0.05, h - 0.05, 0.02); cur = dd + w
     seg("glass", cur, L, 0.05, h - 0.05, 0.02)
-    seg("frame", 0, L, 0, 0.06, 0.07); seg("frame", 0, L, h - 0.06, h, 0.07)
+    cur = 0.0
+    for (dd, w) in sorted(doors):
+        seg("frame", cur, dd, 0, 0.06, 0.07); cur = dd + w
+    seg("frame", cur, L, 0, 0.06, 0.07); seg("frame", 0, L, h - 0.06, h, 0.07)
     n = max(1, round(L/step))
     for i in range(n + 1):
         sp = L*i/n
@@ -406,7 +410,7 @@ def manager_office(g, z, r, door_side="s"):
     side_chair(g, cx - 0.4, dy - 1.2, z, 0, 1, "fabric_teal"); side_chair(g, cx + 0.4, dy - 1.2, z, 0, 1, "fabric_teal")
     rug(g, z, cx - 1.4, y0 + 0.6, cx + 1.4, dy - 0.6, "rug")
     armchair(g, x0 + 0.7, y0 + 1.2, z, 1, 0, "fabric_mustard")
-    plant(g, x1 - 0.45, y0 + 0.5, z, "tall")
+    plant(g, x1 - 0.6, y0 + 0.65, z, "tall")
     poster(g, x0 + 0.07, (y0 + y1)/2 + 0.6, z, 1, 0)
 
 def pantry(g, z, r):
@@ -421,7 +425,7 @@ def pantry(g, z, r):
         tx = x0 + (i + 0.5)*tw/nt
         round_table(g, tx, y0 + 1.6, z, 0.45, "white", 3, random.choice(["喝咖啡聊天", "邊吃午餐邊討論", "休息一下"]))
     person(g, x0 + 0.3 + w*0.35, y1 - 1.0, z, 0, 1, "stand", "沖一杯咖啡")
-    plant(g, x1 - 0.5, y0 + 0.5, z, "round")
+    plant(g, x1 - 0.55, y1 - 0.6, z, "round")
 
 def print_room(g, z, r):
     x0, y0, x1, y1 = r
@@ -449,7 +453,7 @@ def lounge_corner(g, z, cx, cy, act="休息聊天"):
     armchair(g, cx - 1.1, cy - 0.5, z, 1, 0.3, "fabric_mustard")
     armchair(g, cx + 1.1, cy - 0.5, z, -1, 0.3, "fabric_teal")
     low_table(g, cx, cy, z)
-    plant(g, cx + 1.4, cy + 1.0, z, "tall")
+    plant(g, cx + 1.75, cy + 1.0, z, "tall")
     if random.random() < 0.7:
         person(g, cx - 0.4, cy + 0.85, z, 0, -1, "talk", act, 0.42)
         person(g, cx + 1.05, cy - 0.48, z, -1, 0.3, "talk", act, 0.42)
@@ -470,90 +474,80 @@ def fill_pods(g, z, r, excl, n=3, top="white"):
     return placed, (ox, oy, nx, ny, sx, sy)
 
 # ------------------------------------------------------------------ floor plan
-COLS = [(x, y) for x in (-14.4, -7.2, 7.2, 14.4) for y in (-5.0, 5.0)]
+COLS = []   # column-free: the 7.2 m interior column grid was removed (see campus_v2.py)
+
+# Standard-floor planning lines (y), derived for the 21.2 m deep plate with the 10 m core:
+#   window desks | 1.8 aisle | desk pods | 1.8 aisle | mid band (lounge / meeting) | 3.0 corridor | rooms
+PL = dict(dy=-9.41, aisleS=(-8.22, -6.42), py=-4.82, aisleN=(-3.22, -1.42), my0=-1.42, my1=2.41, ny0=5.5,
+          link=3.1, pods=(-9.1, -2.4, 4.3, 11.0))   # wall faces: corridor 3.0 m clear between finished faces
 
 def office_floor(k, lab=False):
-    """Partitioned office floor: rooms to the north, open office + feature planter to the south."""
+    """Column-free partitioned office floor around the central core (stair west, lifts open south)."""
     g = f"F{k}"; zt = zf(k) + 0.03; z = zt + 0.012
     gx0, gy0, gx1, gy1 = G(k)
-    A.box(g, "carpet", gx0, gy0, zf(k), gx1, gy1, zt)
+    slab_with_hole(g, "carpet", (gx0, gy0, gx1, gy1), zf(k), zt, CORE)
     cx0, cy0, cx1, cy1 = CORE
     wx0 = gx0 if k != 2 else -12.4                 # F2: feature stair from the lobby on the west
-    wx1, ex0 = cx0 - 1.5, cx1 + 1.5                # corridors either side of the core
-    ny0 = 4.6                                      # rooms start here (north band)
-    col_ex = [(x - 0.45, y - 0.45, x + 0.45, y + 0.45) for x, y in COLS]
-    wood_band = (gx0, ny0 - 1.6, gx1, ny0)         # wooden corridor in front of the rooms
-    patch(g, zt, (wx0, wood_band[1], gx1, wood_band[3]), "wood_floor")
-    patch(g, zt, (wx1, cy0 - 1.6, ex0, gy1), "wood_floor")
-    # --- north-west rooms
+    wx1, ex0 = cx0, cx1                            # rooms run up to the core shear walls
+    ny0, my0, my1 = PL["ny0"], PL["my0"], PL["my1"]
+    band = (wx0, my1, gx1, ny0)                    # 3.0 m public corridor in front of the rooms
+    patch(g, zt, (wx0, band[1], cx0, band[3]), "wood_floor")
+    patch(g, zt, (cx1, band[1], gx1, band[3]), "wood_floor")
+    patch(g, zt, LOBBY, "stone_floor")
+    # --- north-west rooms (manager office takes the dead-end of the corridor → deeper room)
     W = wx1 - wx0
     if W >= 9.5:
         split = wx0 + 4.6
-        manager_office(g, z, (wx0, ny0, split, gy1))
-        wall(g, zt, wx0, ny0, split, ny0, doors=[(split - wx0 - 1.3, 0.95)], door_m="door_red", swing=1)
-        wall(g, zt, split, ny0, split, gy1)
+        manager_office(g, z, (wx0, my1, split, gy1))
+        wall(g, zt, wx0, my1, split, my1)
+        wall(g, zt, split, my1, split, gy1, doors=[(ny0 - my1 - 1.55, 1.3)], door_m="door_red", swing=-1)
         meeting_room(g, z, (split, ny0, wx1, gy1))
-        glass_wall(g, zt, split, ny0, wx1, ny0, doors=[(wx1 - split - 1.25, 1.0)])
-        wall(g, zt, wx1, ny0, wx1, gy1, doors=[], m="wall")
-        poster(g, wx1 + 0.07, ny0 + 2.2, zt, 1, 0)
+        glass_wall(g, zt, split, ny0, wx1, ny0, doors=[(W - 4.6 - 3.0 - 1.3, 1.3)])
     else:
         meeting_room(g, z, (wx0, ny0, wx1, gy1))
-        glass_wall(g, zt, wx0, ny0, wx1, ny0, doors=[(wx1 - wx0 - 1.25, 1.0)])
-        wall(g, zt, wx1, ny0, wx1, gy1)
-    # --- north-east: pantry or small rooms
-    E = gx1 - ex0
-    wall(g, zt, ex0, ny0, ex0, gy1, doors=[], m="wall")
-    whiteboard(g, ex0 - 0.07, ny0 + 2.6, zt, -1, 0, 2.2)
-    if E >= 5.5:
+        glass_wall(g, zt, wx0, ny0, wx1, ny0, doors=[(W - 3.0 - 1.3, 1.3)])
+        wall(g, zt, wx0, my1, wx0, ny0) if k == 2 else None
+    # --- north-east: same use as the original plan (pantry if the old east band was >= 5.5 m)
+    E = gx1 - ex0; E_old = gx1 - (cx1 + 1.5)
+    if E_old >= 5.5:
         pantry(g, z, (ex0, ny0, gx1, gy1))
-        wall(g, zt, ex0, ny0, gx1, ny0, doors=[(0.9, 0.95), (E - 2.6, 1.8)], door_m="door_blue", swing=1)
-    elif E >= 2.4:
+        wall(g, zt, ex0, ny0, gx1, ny0, doors=[(0.9, 1.3), (E - 2.6, 1.8)], door_m="door_blue", swing=1)
+    elif E_old >= 2.4:
         print_room(g, z, (ex0, ny0, gx1, gy1))
-        wall(g, zt, ex0, ny0, gx1, ny0, doors=[(0.6, 0.95)], door_m="door_blue", swing=1)
-    # --- middle band: lounge west, meeting room east
-    my0, my1 = -1.2, ny0 - 1.6                     # between the planter row and the wooden corridor
-    if lab:
-        pass
-    elif wx1 - wx0 >= 5.5:
-        lounge_corner(g, z, (wx0 + wx1)/2 - 0.5, (my0 + my1)/2 - 0.3, random.choice(["休息聊天", "腦力激盪", "非正式討論"]))
-    if not lab and gx1 - ex0 >= 6.0:
-        mr = (ex0 + 0.6, my0 + 0.2, min(gx1 - 0.3, ex0 + 7.0), my1 - 0.1)
+        wall(g, zt, ex0, ny0, gx1, ny0, doors=[(0.6, 1.3)], door_m="door_blue", swing=1)
+    # --- middle band: lounge west, glass meeting room east (3.0 m links either side of the lift lobby)
+    if not lab and W >= 5.5:
+        lounge_corner(g, z, -10.5, (my0 + my1)/2 - 0.1, random.choice(["休息聊天", "腦力激盪", "非正式討論"]))
+    if not lab and E_old >= 6.0:
+        mr = (cx1 + PL["link"], my0 + 0.05, min(gx1, cx1 + PL["link"] + 7.0), my1 - 0.1)    # runs to the façade glass
         meeting_room(g, z, mr)
-        glass_wall(g, zt, mr[0], mr[1], mr[2], mr[1], doors=[(0.4, 1.0)])
+        glass_wall(g, zt, mr[0], mr[1], mr[2], mr[1])
         glass_wall(g, zt, mr[0], mr[1], mr[0], mr[3])
-        glass_wall(g, zt, mr[0], mr[3], mr[2], mr[3])
+        glass_wall(g, zt, mr[0], mr[3], mr[2], mr[3], doors=[(0.12, 1.3)])     # door onto the public corridor
         if mr[2] < gx1 - 0.5: glass_wall(g, zt, mr[2], mr[1], mr[2], mr[3])
-    # --- feature planter south of the core with benches
-    if not lab:
-        planter_box(g, z, -3.4, -1.0, 3.4, 0.4)
-        bench_seat(g, -3.4, -1.6, 3.4, -1.1, z)
-        for x in (-2.0, 1.2):
-            if random.random() < 0.6: person(g, x, -1.45, z, 0, -1, "talk", random.choice(["滑手機休息", "等同事", "喝咖啡"]), 0.45)
     # --- open office in the south band
-    excl = list(col_ex)
-    if lab: excl.append((gx0, -7.2, gx0 + 9.0, -0.6)); excl.append((-4.0, -6.8, 4.0, 0.8))
+    excl = [grow(LOBBY, 0.0)]
+    if lab: excl.append((gx0, -7.2, gx0 + 9.0, -0.6)); excl.append((-4.0, -7.6, 4.0, -2.9))
     if k == 2: excl.append((-16.5, -1.0, -12.5, 10.0))
-    # south-west corner: enclosed huddle room
     if not lab:
-        hr = (gx0, gy0, -13.5, -2.2)
+        hr = (gx0, gy0, -13.5, -2.2)                 # south-west huddle room (door opens onto the 1.8 m aisle)
         huddle_room(g, z, hr)
-        wall(g, zt, hr[2], hr[1], hr[2], hr[3], doors=[(hr[3] - hr[1] - 1.4, 0.95)], door_m="door_blue", swing=1)
+        wall(g, zt, hr[2], hr[1], hr[2], hr[3], doors=[(hr[3] - hr[1] - 1.5, 1.3)], door_m="door_blue", swing=1)
         glass_wall(g, zt, hr[0], hr[3], hr[2], hr[3])
-        excl.append(grow(hr, 0.3))
-    # desk pods sit between the column lines; a row of window desks faces the south glass
-    py = max(-5.0, gy0 + 2.3)
-    for px in (-10.8, -3.6, 3.6, 10.8):
-        fp = (px - 2.5, py - 1.95, px + 2.5, py + 1.95)
-        if fp[0] < gx0 + 0.3 or fp[2] > gx1 - 0.3 or any(overlaps(fp, e) for e in excl): continue
+        excl.append(hr)
+    py = PL["py"]
+    for px in PL["pods"]:
+        fp = (px - 2.4, py - 1.6, px + 2.4, py + 1.6)
+        if fp[0] < gx0 + 0.3 or fp[2] > gx1 - 0.3 or fp[1] < gy0 + 0.25 or any(overlaps(fp, e) for e in excl[1:]): continue
         desk_pod(g, px, py, z, 3, random.choice(["white", "white", "wood_light"]))
     if gy0 <= -9.5:
-        dy = gy0 + 0.55 + 0.39
+        dy = PL["dy"]
         x = gx0 + 1.4
         while x + 0.8 < gx1 - 0.8:
             run = 0
             while run < 3 and x + 0.8 < gx1 - 0.8:
-                fp = (x - 0.8, dy - 0.4, x + 0.8, dy + 1.5)
-                if any(overlaps(fp, e) for e in excl): break
+                fp = (x - 0.8, dy - 0.4, x + 0.8, dy + 1.18)
+                if any(overlaps(fp, e) for e in excl[1:]): break
                 work_desk(g, x, dy, z, 0, -1, "wood_light", 1.5)
                 x += 1.6; run += 1
             if run:
@@ -561,15 +555,16 @@ def office_floor(k, lab=False):
             x += 1.4 if run else 0.8
     # aisles with walkers
     acts = ["拿咖啡回座位", "去找同事討論", "前往會議室", "去影印文件"]
-    for ay in (py + 2.35, py - 2.3):
-        Lr, xa, xb = free_run(ay, gx0 + 1.2, gx1 - 1.2, excl)
+    for ay in (sum(PL["aisleS"])/2, sum(PL["aisleN"])/2):
+        Lr, xa, xb = free_run(ay, gx0 + 1.2, gx1 - 1.2, excl[1:])
         if Lr > 6: walker(g, [(xa, ay), (xb, ay)], z, random.choice(acts))
-    # plants and decor along the glass
-    for (qx, qy) in ((gx0 + 0.6, -1.4), (gx1 - 0.6, -1.4)):
-        plant(g, qx, qy, z, "tall", 1.2)
-    # wooden slat cladding on the core's south face
-    x = cx0 + 0.15
-    while x < cx1 - 0.1:
+    # plants at the dead ends of the mid band / corridor (never inside a required clear path)
+    plant(g, gx0 + 0.75, my0 + 0.75, z, "tall", 1.2)
+    plant(g, gx1 - 0.38, my1 + 0.45, z, "snake")
+    if W >= 9.5: planter_box(g, z, cx0 - 0.55, my1 + 0.1, cx0 - 0.05, my1 + 2.85)
+    # wooden slat cladding on the core's south face between the stair door and the first lift
+    x = STAIR_DOOR[1] + 0.15
+    while x < LIFT_DOORS[0][0] - 0.2:
         A.box(g, "wood", x - 0.045, cy0 - 0.1, zt, x + 0.045, cy0, zt + 3.4)
         x += 0.24
-    A.box(g, "wood", cx0, cy0 - 0.12, zt, cx1, cy0, zt + 0.12)
+    A.box(g, "wood", STAIR_DOOR[1] + 0.1, cy0 - 0.12, zt, LIFT_DOORS[0][0] - 0.2, cy0, zt + 0.12)

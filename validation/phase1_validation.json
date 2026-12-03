@@ -1,0 +1,3276 @@
+{
+ "floors": {
+  "F4": {
+   "floor": "F4",
+   "finished_floor": 15.03,
+   "soffit": 18.5,
+   "clear_height_m": 3.47,
+   "checks": [
+    {
+     "name": "電梯廳淨深（核心南面 → 第一個障礙）",
+     "kind": "lift_lobby",
+     "required_m": 4.0,
+     "measured_m": 4.4,
+     "at": [
+      -2.25,
+      0.9
+     ],
+     "where": "x −3.9…3.9（沿 y 量測）",
+     "ok": true
+    },
+    {
+     "name": "公共走廊（西）淨寬",
+     "kind": "public_corridor",
+     "required_m": 3.0,
+     "measured_m": 3.65,
+     "at": [
+      -8.8,
+      3.96
+     ],
+     "where": "x -12.6…-4.6",
+     "ok": true
+    },
+    {
+     "name": "公共走廊（東）淨寬",
+     "kind": "public_corridor",
+     "required_m": 3.0,
+     "measured_m": 3.05,
+     "at": [
+      7.1,
+      3.96
+     ],
+     "where": "x 4.0…13.2",
+     "ok": true
+    },
+    {
+     "name": "電梯廳 → 西側走廊連通道淨寬",
+     "kind": "public_corridor",
+     "required_m": 3.0,
+     "measured_m": 4.45,
+     "at": [
+      -5.5,
+      1.43
+     ],
+     "where": "x ≈ −5.5",
+     "ok": true
+    },
+    {
+     "name": "電梯廳 → 東側走廊連通道淨寬",
+     "kind": "public_corridor",
+     "required_m": 3.0,
+     "measured_m": 3.0,
+     "at": [
+      5.5,
+      1.23
+     ],
+     "where": "x ≈ 5.5",
+     "ok": true
+    },
+    {
+     "name": "次要走道（窗邊座位 ↔ 辦公桌島）",
+     "kind": "secondary",
+     "required_m": 1.8,
+     "measured_m": 2.05,
+     "at": [
+      -10.95,
+      -7.32
+     ],
+     "where": "y −8.2…−6.4",
+     "ok": true
+    },
+    {
+     "name": "次要走道（辦公桌島北側）",
+     "kind": "secondary",
+     "required_m": 1.8,
+     "measured_m": 1.9,
+     "at": [
+      9.15,
+      -2.32
+     ],
+     "where": "y −3.2…−1.4",
+     "ok": true
+    },
+    {
+     "name": "辦公桌島間走道 x≈-5.8",
+     "kind": "secondary",
+     "required_m": 1.8,
+     "measured_m": 1.8,
+     "at": [
+      -5.75,
+      -4.82
+     ],
+     "where": "x -6.7…-4.8",
+     "ok": true
+    },
+    {
+     "name": "辦公桌島間走道 x≈0.9",
+     "kind": "secondary",
+     "required_m": 1.8,
+     "measured_m": 1.8,
+     "at": [
+      0.95,
+      -4.82
+     ],
+     "where": "x 0.0…1.9",
+     "ok": true
+    },
+    {
+     "name": "辦公桌島間走道 x≈7.6",
+     "kind": "secondary",
+     "required_m": 1.8,
+     "measured_m": 1.9,
+     "at": [
+      7.65,
+      -5.57
+     ],
+     "where": "x 6.7…8.6",
+     "ok": true
+    },
+    {
+     "name": "小會議室門前走道",
+     "kind": "secondary",
+     "required_m": 1.8,
+     "measured_m": 1.9,
+     "at": [
+      -12.5,
+      -5.57
+     ],
+     "where": "x −13.5…−11.7",
+     "ok": true
+    },
+    {
+     "name": "門 (-12.6, 4.6) 實牆",
+     "kind": "door",
+     "required_m": 1.2,
+     "measured_m": 1.26,
+     "at": [
+      -12.6,
+      4.6
+     ],
+     "where": "開口淨寬（扣門扇厚）",
+     "ok": true
+    },
+    {
+     "name": "門 (-7.7, 5.5) 玻璃",
+     "kind": "door",
+     "required_m": 1.2,
+     "measured_m": 1.3,
+     "at": [
+      -7.65,
+      5.5
+     ],
+     "where": "開口淨寬（扣門扇厚）",
+     "ok": true
+    },
+    {
+     "name": "門 (5.5, 5.5) 實牆",
+     "kind": "door",
+     "required_m": 1.2,
+     "measured_m": 1.26,
+     "at": [
+      5.55,
+      5.5
+     ],
+     "where": "開口淨寬（扣門扇厚）",
+     "ok": true
+    },
+    {
+     "name": "門 (12.3, 5.5) 實牆",
+     "kind": "door",
+     "required_m": 1.2,
+     "measured_m": 1.76,
+     "at": [
+      12.3,
+      5.5
+     ],
+     "where": "開口淨寬（扣門扇厚）",
+     "ok": true
+    },
+    {
+     "name": "門 (7.9, 2.3) 玻璃",
+     "kind": "door",
+     "required_m": 1.2,
+     "measured_m": 1.3,
+     "at": [
+      7.87,
+      2.31
+     ],
+     "where": "開口淨寬（扣門扇厚）",
+     "ok": true
+    },
+    {
+     "name": "門 (-13.5, -3.0) 實牆",
+     "kind": "door",
+     "required_m": 1.2,
+     "measured_m": 1.26,
+     "at": [
+      -13.5,
+      -3.05
+     ],
+     "where": "開口淨寬（扣門扇厚）",
+     "ok": true
+    },
+    {
+     "name": "樓梯梯段淨寬",
+     "kind": "stair",
+     "required_m": 1.8,
+     "measured_m": 1.8,
+     "at": null,
+     "where": "核心筒西半部",
+     "ok": true
+    },
+    {
+     "name": "樓梯平台深度",
+     "kind": "stair",
+     "required_m": 2.0,
+     "measured_m": 2.0,
+     "at": null,
+     "where": "樓層平台／中間平台",
+     "ok": true
+    }
+   ],
+   "reach": [
+    {
+     "target": "樓梯門前",
+     "ok": true,
+     "path_m": 4.4,
+     "at": [
+      -2.97,
+      0.58
+     ]
+    },
+    {
+     "target": "電梯 L1 門前",
+     "ok": true,
+     "path_m": 2.4,
+     "at": [
+      1.07,
+      0.58
+     ]
+    },
+    {
+     "target": "電梯 L2 門前",
+     "ok": true,
+     "path_m": 4.2,
+     "at": [
+      2.88,
+      0.58
+     ]
+    },
+    {
+     "target": "廁所／設備間門前",
+     "ok": true,
+     "path_m": 9.8,
+     "at": [
+      4.57,
+      4.43
+     ]
+    },
+    {
+     "target": "主管辦公室",
+     "ok": true,
+     "path_m": 22.6,
+     "at": [
+      -14.88,
+      6.83
+     ]
+    },
+    {
+     "target": "西北會議室",
+     "ok": true,
+     "path_m": 15.6,
+     "at": [
+      -7.88,
+      6.88
+     ]
+    },
+    {
+     "target": "東北茶水間／影印室",
+     "ok": true,
+     "path_m": 23.6,
+     "at": [
+      9.03,
+      8.33
+     ]
+    },
+    {
+     "target": "休憩區",
+     "ok": true,
+     "path_m": 11.5,
+     "at": [
+      -10.48,
+      -0.27
+     ]
+    },
+    {
+     "target": "東側玻璃會議室",
+     "ok": true,
+     "path_m": 14.6,
+     "at": [
+      8.03,
+      -0.37
+     ]
+    },
+    {
+     "target": "西南小會議室",
+     "ok": true,
+     "path_m": 19.5,
+     "at": [
+      -15.08,
+      -5.22
+     ]
+    },
+    {
+     "target": "桌島 x=-9.1 北側座位",
+     "ok": true,
+     "path_m": 11.3,
+     "at": [
+      -9.08,
+      -3.02
+     ]
+    },
+    {
+     "target": "桌島 x=-9.1 南側座位",
+     "ok": true,
+     "path_m": 14.9,
+     "at": [
+      -9.08,
+      -6.62
+     ]
+    },
+    {
+     "target": "桌島 x=-2.4 北側座位",
+     "ok": true,
+     "path_m": 4.6,
+     "at": [
+      -2.38,
+      -3.02
+     ]
+    },
+    {
+     "target": "桌島 x=-2.4 南側座位",
+     "ok": true,
+     "path_m": 8.9,
+     "at": [
+      -2.38,
+      -6.62
+     ]
+    },
+    {
+     "target": "桌島 x=4.3 北側座位",
+     "ok": true,
+     "path_m": 6.5,
+     "at": [
+      4.32,
+      -3.02
+     ]
+    },
+    {
+     "target": "桌島 x=4.3 南側座位",
+     "ok": true,
+     "path_m": 10.1,
+     "at": [
+      4.32,
+      -6.62
+     ]
+    },
+    {
+     "target": "桌島 x=11.0 北側座位",
+     "ok": true,
+     "path_m": 13.2,
+     "at": [
+      11.03,
+      -3.02
+     ]
+    },
+    {
+     "target": "桌島 x=11.0 南側座位",
+     "ok": true,
+     "path_m": 16.8,
+     "at": [
+      11.03,
+      -6.62
+     ]
+    },
+    {
+     "target": "窗邊座位列",
+     "ok": true,
+     "path_m": 7.8,
+     "at": [
+      0.02,
+      -7.92
+     ]
+    }
+   ],
+   "interior_columns_geometry": [],
+   "interior_columns_struct": 0,
+   "core_protrusion": 0,
+   "transfer_beams": 1,
+   "beams_below_soffit": 0,
+   "plants": [
+    {
+     "name": "VEG_F4_000_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": -17.75,
+     "y": -11.7,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.165,
+     "floor_level": 15.85,
+     "footprint": [
+      -18.42,
+      -12.18,
+      -17.11,
+      -11.11
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_001_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": -17.19,
+     "y": -11.66,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 17.021,
+     "floor_level": 15.85,
+     "footprint": [
+      -17.71,
+      -12.08,
+      -16.8,
+      -11.27
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_002_OUT_Grass_large_b",
+     "product": "OUT_Grass_large_b",
+     "x": -16.67,
+     "y": -11.65,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 15.992,
+     "floor_level": 15.85,
+     "footprint": [
+      -16.81,
+      -11.77,
+      -16.55,
+      -11.53
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_003_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": -16.21,
+     "y": -11.66,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.74,
+     "floor_level": 15.85,
+     "footprint": [
+      -16.58,
+      -11.97,
+      -15.78,
+      -11.17
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_004_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": -15.84,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.247,
+     "floor_level": 15.85,
+     "footprint": [
+      -15.93,
+      -11.71,
+      -15.74,
+      -11.55
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_005_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": -15.31,
+     "y": -11.62,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.172,
+     "floor_level": 15.85,
+     "footprint": [
+      -15.8,
+      -12.25,
+      -14.72,
+      -11.18
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_006_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": -14.86,
+     "y": -11.63,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.251,
+     "floor_level": 15.85,
+     "footprint": [
+      -14.97,
+      -11.7,
+      -14.78,
+      -11.57
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_007_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": -14.22,
+     "y": -11.59,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.383,
+     "floor_level": 15.85,
+     "footprint": [
+      -14.41,
+      -11.83,
+      -14.0,
+      -11.35
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_008_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": -13.78,
+     "y": -11.67,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.231,
+     "floor_level": 15.85,
+     "footprint": [
+      -13.9,
+      -11.84,
+      -13.64,
+      -11.5
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_009_OUT_Flower_Gazania_d",
+     "product": "OUT_Flower_Gazania_d",
+     "x": -13.29,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.94,
+     "floor_level": 15.85,
+     "footprint": [
+      -13.42,
+      -11.73,
+      -13.16,
+      -11.53
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_010_OUT_Flower_Gazania_g",
+     "product": "OUT_Flower_Gazania_g",
+     "x": -13.19,
+     "y": -11.64,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.964,
+     "floor_level": 15.85,
+     "footprint": [
+      -13.31,
+      -11.74,
+      -13.04,
+      -11.48
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_011_OUT_Flower_Gazania_f",
+     "product": "OUT_Flower_Gazania_f",
+     "x": -13.34,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.95,
+     "floor_level": 15.85,
+     "footprint": [
+      -13.5,
+      -11.83,
+      -13.19,
+      -11.52
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_012_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": -12.59,
+     "y": -11.7,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.247,
+     "floor_level": 15.85,
+     "footprint": [
+      -13.09,
+      -12.36,
+      -11.95,
+      -11.0
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_013_OUT_Grass_mid_a",
+     "product": "OUT_Grass_mid_a",
+     "x": -12.16,
+     "y": -11.65,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 16.037,
+     "floor_level": 15.85,
+     "footprint": [
+      -12.25,
+      -11.76,
+      -12.06,
+      -11.56
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_014_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": -11.65,
+     "y": -11.71,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.252,
+     "floor_level": 15.85,
+     "footprint": [
+      -11.74,
+      -11.81,
+      -11.54,
+      -11.64
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_015_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": -11.09,
+     "y": -11.64,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.266,
+     "floor_level": 15.85,
+     "footprint": [
+      -11.18,
+      -11.71,
+      -10.98,
+      -11.54
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_016_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": -10.62,
+     "y": -11.7,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.392,
+     "floor_level": 15.85,
+     "footprint": [
+      -10.84,
+      -11.96,
+      -10.43,
+      -11.44
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_017_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": -10.24,
+     "y": -11.67,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 17.096,
+     "floor_level": 15.85,
+     "footprint": [
+      -10.81,
+      -12.3,
+      -9.79,
+      -11.06
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_018_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": -9.66,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.955,
+     "floor_level": 15.85,
+     "footprint": [
+      -10.05,
+      -12.09,
+      -9.25,
+      -11.24
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_019_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": -9.09,
+     "y": -11.59,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.568,
+     "floor_level": 15.85,
+     "footprint": [
+      -9.39,
+      -11.87,
+      -8.82,
+      -11.35
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_020_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": -8.52,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.858,
+     "floor_level": 15.85,
+     "footprint": [
+      -8.95,
+      -11.98,
+      -8.04,
+      -11.23
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_021_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": -8.15,
+     "y": -11.64,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.371,
+     "floor_level": 15.85,
+     "footprint": [
+      -8.33,
+      -11.91,
+      -7.97,
+      -11.38
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_022_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": -7.49,
+     "y": -11.59,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.664,
+     "floor_level": 15.85,
+     "footprint": [
+      -7.79,
+      -11.86,
+      -7.19,
+      -11.29
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_023_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": -6.97,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.935,
+     "floor_level": 15.85,
+     "footprint": [
+      -7.43,
+      -12.0,
+      -6.59,
+      -11.19
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_024_OUT_Flower_Gazania_f",
+     "product": "OUT_Flower_Gazania_f",
+     "x": -6.64,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.95,
+     "floor_level": 15.85,
+     "footprint": [
+      -6.8,
+      -11.83,
+      -6.5,
+      -11.52
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_025_OUT_Flower_Gazania_c",
+     "product": "OUT_Flower_Gazania_c",
+     "x": -6.43,
+     "y": -11.75,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.909,
+     "floor_level": 15.85,
+     "footprint": [
+      -6.53,
+      -11.86,
+      -6.31,
+      -11.67
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_026_OUT_Flower_Gazania_b",
+     "product": "OUT_Flower_Gazania_b",
+     "x": -6.55,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.888,
+     "floor_level": 15.85,
+     "footprint": [
+      -6.68,
+      -11.8,
+      -6.44,
+      -11.53
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_027_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": -6.03,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.278,
+     "floor_level": 15.85,
+     "footprint": [
+      -6.17,
+      -11.85,
+      -5.85,
+      -11.5
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_028_OUT_Flower_Gazania_f",
+     "product": "OUT_Flower_Gazania_f",
+     "x": -5.53,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.95,
+     "floor_level": 15.85,
+     "footprint": [
+      -5.69,
+      -11.84,
+      -5.39,
+      -11.54
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_029_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": -5.47,
+     "y": -11.69,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      -5.54,
+      -11.76,
+      -5.4,
+      -11.61
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_030_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": -5.62,
+     "y": -11.71,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      -5.69,
+      -11.79,
+      -5.55,
+      -11.65
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_031_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": -4.87,
+     "y": -11.67,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 17.077,
+     "floor_level": 15.85,
+     "footprint": [
+      -5.35,
+      -12.17,
+      -4.43,
+      -11.09
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_032_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": -4.32,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.802,
+     "floor_level": 15.85,
+     "footprint": [
+      -4.71,
+      -11.91,
+      -3.81,
+      -11.08
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_033_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": -3.81,
+     "y": -11.64,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.694,
+     "floor_level": 15.85,
+     "footprint": [
+      -4.11,
+      -11.95,
+      -3.49,
+      -11.36
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_034_OUT_Flower_Gazania_c",
+     "product": "OUT_Flower_Gazania_c",
+     "x": -3.45,
+     "y": -11.74,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.909,
+     "floor_level": 15.85,
+     "footprint": [
+      -3.57,
+      -11.87,
+      -3.38,
+      -11.61
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_035_OUT_Flower_Gazania_g",
+     "product": "OUT_Flower_Gazania_g",
+     "x": -3.25,
+     "y": -11.82,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.964,
+     "floor_level": 15.85,
+     "footprint": [
+      -3.38,
+      -11.94,
+      -3.08,
+      -11.68
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_036_OUT_Flower_Gazania_c",
+     "product": "OUT_Flower_Gazania_c",
+     "x": -3.53,
+     "y": -11.81,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.909,
+     "floor_level": 15.85,
+     "footprint": [
+      -3.6,
+      -11.93,
+      -3.42,
+      -11.68
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_037_OUT_Grass_large_b",
+     "product": "OUT_Grass_large_b",
+     "x": -2.89,
+     "y": -11.63,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 16.007,
+     "floor_level": 15.85,
+     "footprint": [
+      -3.03,
+      -11.78,
+      -2.75,
+      -11.49
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_038_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": -2.28,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.73,
+     "floor_level": 15.85,
+     "footprint": [
+      -2.75,
+      -11.94,
+      -1.99,
+      -11.11
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_039_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": -1.69,
+     "y": -11.63,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 17.058,
+     "floor_level": 15.85,
+     "footprint": [
+      -2.16,
+      -12.12,
+      -1.24,
+      -11.23
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_040_OUT_Grass_large_b",
+     "product": "OUT_Grass_large_b",
+     "x": -1.25,
+     "y": -11.62,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 16.007,
+     "floor_level": 15.85,
+     "footprint": [
+      -1.39,
+      -11.78,
+      -1.11,
+      -11.48
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_041_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": -0.7,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 17.079,
+     "floor_level": 15.85,
+     "footprint": [
+      -1.23,
+      -12.05,
+      -0.26,
+      -11.02
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_042_OUT_Flower_Gazania_b",
+     "product": "OUT_Flower_Gazania_b",
+     "x": -0.18,
+     "y": -11.64,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.888,
+     "floor_level": 15.85,
+     "footprint": [
+      -0.3,
+      -11.76,
+      -0.07,
+      -11.52
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_043_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": -0.34,
+     "y": -11.71,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      -0.4,
+      -11.79,
+      -0.27,
+      -11.66
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_044_OUT_Flower_Gazania_b",
+     "product": "OUT_Flower_Gazania_b",
+     "x": -0.38,
+     "y": -11.78,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.888,
+     "floor_level": 15.85,
+     "footprint": [
+      -0.5,
+      -11.91,
+      -0.27,
+      -11.67
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_045_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 0.26,
+     "y": -11.63,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.269,
+     "floor_level": 15.85,
+     "footprint": [
+      0.17,
+      -11.74,
+      0.36,
+      -11.55
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_046_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": 0.77,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.572,
+     "floor_level": 15.85,
+     "footprint": [
+      0.47,
+      -11.87,
+      1.03,
+      -11.37
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_047_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 1.36,
+     "y": -11.62,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.133,
+     "floor_level": 15.85,
+     "footprint": [
+      0.73,
+      -12.19,
+      2.0,
+      -11.16
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_048_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 1.82,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.363,
+     "floor_level": 15.85,
+     "footprint": [
+      1.64,
+      -11.93,
+      2.01,
+      -11.42
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_049_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 2.22,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.847,
+     "z_top": 16.9,
+     "floor_level": 15.85,
+     "footprint": [
+      1.84,
+      -11.96,
+      2.57,
+      -11.14
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_050_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 2.71,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 17.03,
+     "floor_level": 15.85,
+     "footprint": [
+      2.29,
+      -12.23,
+      3.19,
+      -11.15
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_051_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 3.24,
+     "y": -11.59,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 17.052,
+     "floor_level": 15.85,
+     "footprint": [
+      2.8,
+      -11.99,
+      3.66,
+      -11.07
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_052_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 3.66,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.961,
+     "floor_level": 15.85,
+     "footprint": [
+      3.25,
+      -12.05,
+      4.11,
+      -11.22
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_053_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 4.27,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.294,
+     "floor_level": 15.85,
+     "footprint": [
+      4.2,
+      -11.71,
+      4.38,
+      -11.49
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_054_OUT_Grass_large_b",
+     "product": "OUT_Grass_large_b",
+     "x": 4.79,
+     "y": -11.66,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 16.0,
+     "floor_level": 15.85,
+     "footprint": [
+      4.65,
+      -11.8,
+      4.92,
+      -11.53
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_055_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 5.36,
+     "y": -11.59,
+     "indoor": false,
+     "z_base": 15.847,
+     "z_top": 16.874,
+     "floor_level": 15.85,
+     "footprint": [
+      4.99,
+      -11.94,
+      5.71,
+      -11.14
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_056_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 5.91,
+     "y": -11.63,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.266,
+     "floor_level": 15.85,
+     "footprint": [
+      5.33,
+      -12.28,
+      6.59,
+      -11.16
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_057_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 6.41,
+     "y": -11.62,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.362,
+     "floor_level": 15.85,
+     "footprint": [
+      6.15,
+      -11.79,
+      6.68,
+      -11.44
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_058_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 6.85,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.464,
+     "floor_level": 15.85,
+     "footprint": [
+      6.55,
+      -11.83,
+      7.14,
+      -11.36
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_059_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 7.38,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.238,
+     "floor_level": 15.85,
+     "footprint": [
+      6.93,
+      -12.2,
+      8.04,
+      -11.06
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_060_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 8.08,
+     "y": -11.67,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.282,
+     "floor_level": 15.85,
+     "footprint": [
+      7.39,
+      -12.24,
+      8.64,
+      -11.16
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_061_OUT_Flower_Gazania_d",
+     "product": "OUT_Flower_Gazania_d",
+     "x": 8.52,
+     "y": -11.74,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.94,
+     "floor_level": 15.85,
+     "footprint": [
+      8.44,
+      -11.88,
+      8.64,
+      -11.62
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_062_OUT_Flower_Gazania_c",
+     "product": "OUT_Flower_Gazania_c",
+     "x": 8.42,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.909,
+     "floor_level": 15.85,
+     "footprint": [
+      8.31,
+      -11.67,
+      8.55,
+      -11.49
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_063_OUT_Flower_Gazania_f",
+     "product": "OUT_Flower_Gazania_f",
+     "x": 8.52,
+     "y": -11.56,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.95,
+     "floor_level": 15.85,
+     "footprint": [
+      8.38,
+      -11.72,
+      8.67,
+      -11.42
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_064_OUT_Grass_mid_b",
+     "product": "OUT_Grass_mid_b",
+     "x": 9.0,
+     "y": -11.71,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 16.012,
+     "floor_level": 15.85,
+     "footprint": [
+      8.89,
+      -11.81,
+      9.09,
+      -11.62
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_065_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 9.59,
+     "y": -11.69,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.395,
+     "floor_level": 15.85,
+     "footprint": [
+      9.31,
+      -11.9,
+      9.86,
+      -11.5
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_066_OUT_Grass_mid_b",
+     "product": "OUT_Grass_mid_b",
+     "x": 9.99,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 16.008,
+     "floor_level": 15.85,
+     "footprint": [
+      9.89,
+      -11.7,
+      10.08,
+      -11.53
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_067_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": 10.55,
+     "y": -11.71,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.259,
+     "floor_level": 15.85,
+     "footprint": [
+      10.37,
+      -11.88,
+      10.74,
+      -11.57
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_068_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": 11.06,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.237,
+     "floor_level": 15.85,
+     "footprint": [
+      10.89,
+      -11.77,
+      11.22,
+      -11.47
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_069_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 11.51,
+     "y": -11.68,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.313,
+     "floor_level": 15.85,
+     "footprint": [
+      11.41,
+      -11.79,
+      11.59,
+      -11.56
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_070_OUT_Grass_large_a",
+     "product": "OUT_Grass_large_a",
+     "x": 12.03,
+     "y": -11.67,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.983,
+     "floor_level": 15.85,
+     "footprint": [
+      11.86,
+      -11.8,
+      12.2,
+      -11.52
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_071_OUT_Grass_mid_c",
+     "product": "OUT_Grass_mid_c",
+     "x": 12.47,
+     "y": -11.65,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 15.976,
+     "floor_level": 15.85,
+     "footprint": [
+      12.38,
+      -11.74,
+      12.56,
+      -11.56
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_072_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 13.05,
+     "y": -11.65,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.439,
+     "floor_level": 15.85,
+     "footprint": [
+      12.75,
+      -11.86,
+      13.36,
+      -11.45
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_073_OUT_Grass_large_b",
+     "product": "OUT_Grass_large_b",
+     "x": 13.63,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.842,
+     "z_top": 15.983,
+     "floor_level": 15.85,
+     "footprint": [
+      13.5,
+      -11.71,
+      13.75,
+      -11.48
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_074_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 14.17,
+     "y": -11.67,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.17,
+     "floor_level": 15.85,
+     "footprint": [
+      13.69,
+      -12.31,
+      14.75,
+      -11.01
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_075_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 14.72,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.933,
+     "floor_level": 15.85,
+     "footprint": [
+      14.32,
+      -11.97,
+      15.11,
+      -11.14
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_076_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": 15.12,
+     "y": -11.6,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.853,
+     "floor_level": 15.85,
+     "footprint": [
+      14.61,
+      -12.0,
+      15.51,
+      -11.19
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_077_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": 15.56,
+     "y": -11.71,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.75,
+     "floor_level": 15.85,
+     "footprint": [
+      15.24,
+      -12.03,
+      16.06,
+      -11.26
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_078_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 16.07,
+     "y": -11.61,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.301,
+     "floor_level": 15.85,
+     "footprint": [
+      15.99,
+      -11.71,
+      16.19,
+      -11.5
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_079_OUT_Grass_mid_a",
+     "product": "OUT_Grass_mid_a",
+     "x": 16.62,
+     "y": -11.63,
+     "indoor": false,
+     "z_base": 15.842,
+     "z_top": 16.027,
+     "floor_level": 15.85,
+     "footprint": [
+      16.53,
+      -11.74,
+      16.71,
+      -11.52
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_080_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": 17.2,
+     "y": -11.62,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.262,
+     "floor_level": 15.85,
+     "footprint": [
+      17.02,
+      -11.75,
+      17.39,
+      -11.44
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_081_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": 17.61,
+     "y": -11.34,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.613,
+     "floor_level": 15.85,
+     "footprint": [
+      17.32,
+      -11.62,
+      17.86,
+      -11.02
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_082_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": 17.53,
+     "y": -10.76,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      17.46,
+      -10.84,
+      17.59,
+      -10.7
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_083_OUT_Flower_Gazania_g",
+     "product": "OUT_Flower_Gazania_g",
+     "x": 17.62,
+     "y": -10.7,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.964,
+     "floor_level": 15.85,
+     "footprint": [
+      17.48,
+      -10.86,
+      17.75,
+      -10.6
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_084_OUT_Flower_Gazania_c",
+     "product": "OUT_Flower_Gazania_c",
+     "x": 17.77,
+     "y": -10.65,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.909,
+     "floor_level": 15.85,
+     "footprint": [
+      17.68,
+      -10.72,
+      17.89,
+      -10.53
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_085_OUT_Grass_mid_b",
+     "product": "OUT_Grass_mid_b",
+     "x": 17.66,
+     "y": -10.09,
+     "indoor": false,
+     "z_base": 15.842,
+     "z_top": 15.991,
+     "floor_level": 15.85,
+     "footprint": [
+      17.57,
+      -10.17,
+      17.72,
+      -9.99
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_086_OUT_Grass_mid_b",
+     "product": "OUT_Grass_mid_b",
+     "x": 17.66,
+     "y": -9.66,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 16.017,
+     "floor_level": 15.85,
+     "footprint": [
+      17.58,
+      -9.76,
+      17.76,
+      -9.56
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_087_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 17.66,
+     "y": -9.21,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.259,
+     "floor_level": 15.85,
+     "footprint": [
+      17.57,
+      -9.27,
+      17.77,
+      -9.14
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_088_OUT_Grass_mid_c",
+     "product": "OUT_Grass_mid_c",
+     "x": 17.67,
+     "y": -8.71,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 15.972,
+     "floor_level": 15.85,
+     "footprint": [
+      17.57,
+      -8.79,
+      17.75,
+      -8.63
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_089_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.64,
+     "y": -8.15,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 17.056,
+     "floor_level": 15.85,
+     "footprint": [
+      17.1,
+      -8.58,
+      18.2,
+      -7.66
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_090_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 17.7,
+     "y": -7.51,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.244,
+     "floor_level": 15.85,
+     "footprint": [
+      17.64,
+      -7.61,
+      17.8,
+      -7.41
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_091_OUT_Flower_Gazania_e",
+     "product": "OUT_Flower_Gazania_e",
+     "x": 17.54,
+     "y": -6.91,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.947,
+     "floor_level": 15.85,
+     "footprint": [
+      17.42,
+      -7.03,
+      17.61,
+      -6.78
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_092_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": 17.49,
+     "y": -6.98,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      17.42,
+      -7.06,
+      17.56,
+      -6.91
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_093_OUT_Flower_Gazania_b",
+     "product": "OUT_Flower_Gazania_b",
+     "x": 17.74,
+     "y": -6.88,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.888,
+     "floor_level": 15.85,
+     "footprint": [
+      17.6,
+      -6.99,
+      17.86,
+      -6.76
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_094_OUT_Grass_large_a",
+     "product": "OUT_Grass_large_a",
+     "x": 17.67,
+     "y": -6.49,
+     "indoor": false,
+     "z_base": 15.842,
+     "z_top": 15.962,
+     "floor_level": 15.85,
+     "footprint": [
+      17.53,
+      -6.63,
+      17.8,
+      -6.37
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_095_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.62,
+     "y": -6.03,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.156,
+     "floor_level": 15.85,
+     "footprint": [
+      17.03,
+      -6.69,
+      18.1,
+      -5.41
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_096_OUT_Flower_Gazania_f",
+     "product": "OUT_Flower_Gazania_f",
+     "x": 17.79,
+     "y": -5.45,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.95,
+     "floor_level": 15.85,
+     "footprint": [
+      17.63,
+      -5.61,
+      17.94,
+      -5.29
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_097_OUT_Flower_Gazania_g",
+     "product": "OUT_Flower_Gazania_g",
+     "x": 17.5,
+     "y": -5.45,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.964,
+     "floor_level": 15.85,
+     "footprint": [
+      17.37,
+      -5.58,
+      17.62,
+      -5.28
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_098_OUT_Flower_Gazania_h",
+     "product": "OUT_Flower_Gazania_h",
+     "x": 17.58,
+     "y": -5.43,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 16.006,
+     "floor_level": 15.85,
+     "footprint": [
+      17.42,
+      -5.56,
+      17.78,
+      -5.29
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_099_OUT_Grass_large_a",
+     "product": "OUT_Grass_large_a",
+     "x": 17.66,
+     "y": -4.96,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 15.971,
+     "floor_level": 15.85,
+     "footprint": [
+      17.5,
+      -5.11,
+      17.8,
+      -4.84
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_100_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": 17.64,
+     "y": -4.49,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.676,
+     "floor_level": 15.85,
+     "footprint": [
+      17.32,
+      -4.77,
+      17.95,
+      -4.24
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_101_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 17.69,
+     "y": -3.85,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.252,
+     "floor_level": 15.85,
+     "footprint": [
+      17.59,
+      -3.95,
+      17.8,
+      -3.79
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_102_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.62,
+     "y": -3.5,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.238,
+     "floor_level": 15.85,
+     "footprint": [
+      17.13,
+      -4.12,
+      18.24,
+      -2.82
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_103_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": 17.67,
+     "y": -2.92,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.686,
+     "floor_level": 15.85,
+     "footprint": [
+      17.39,
+      -3.36,
+      18.14,
+      -2.58
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_104_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": 17.63,
+     "y": -2.56,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.822,
+     "floor_level": 15.85,
+     "footprint": [
+      17.17,
+      -2.9,
+      17.98,
+      -2.04
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_105_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": 17.61,
+     "y": -2.11,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.632,
+     "floor_level": 15.85,
+     "footprint": [
+      17.3,
+      -2.37,
+      17.9,
+      -1.86
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_106_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 17.67,
+     "y": -1.5,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.45,
+     "floor_level": 15.85,
+     "footprint": [
+      17.4,
+      -1.81,
+      17.89,
+      -1.24
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_107_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.59,
+     "y": -0.99,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.263,
+     "floor_level": 15.85,
+     "footprint": [
+      16.93,
+      -1.45,
+      18.16,
+      -0.33
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_108_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 17.64,
+     "y": -0.6,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.399,
+     "floor_level": 15.85,
+     "footprint": [
+      17.42,
+      -0.82,
+      17.88,
+      -0.32
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_109_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 17.61,
+     "y": 0.01,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.4,
+     "floor_level": 15.85,
+     "footprint": [
+      17.33,
+      -0.2,
+      17.89,
+      0.21
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_110_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": 17.69,
+     "y": 0.41,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.297,
+     "floor_level": 15.85,
+     "footprint": [
+      17.53,
+      0.27,
+      17.87,
+      0.56
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_111_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 17.7,
+     "y": 0.99,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.951,
+     "floor_level": 15.85,
+     "footprint": [
+      17.29,
+      0.62,
+      18.09,
+      1.47
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_112_OUT_Flower_Gazania_e",
+     "product": "OUT_Flower_Gazania_e",
+     "x": 17.65,
+     "y": 1.48,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.947,
+     "floor_level": 15.85,
+     "footprint": [
+      17.58,
+      1.35,
+      17.78,
+      1.61
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_113_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": 17.48,
+     "y": 1.37,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      17.41,
+      1.29,
+      17.55,
+      1.43
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_114_OUT_Flower_Gazania_d",
+     "product": "OUT_Flower_Gazania_d",
+     "x": 17.64,
+     "y": 1.48,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.94,
+     "floor_level": 15.85,
+     "footprint": [
+      17.53,
+      1.34,
+      17.78,
+      1.59
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_115_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 17.64,
+     "y": 2.03,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.461,
+     "floor_level": 15.85,
+     "footprint": [
+      17.33,
+      1.77,
+      17.86,
+      2.3
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_116_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.64,
+     "y": 2.53,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.252,
+     "floor_level": 15.85,
+     "footprint": [
+      17.02,
+      1.85,
+      18.13,
+      3.15
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_117_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.59,
+     "y": 3.01,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.175,
+     "floor_level": 15.85,
+     "footprint": [
+      16.95,
+      2.47,
+      18.1,
+      3.48
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_118_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.6,
+     "y": 3.61,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 17.042,
+     "floor_level": 15.85,
+     "footprint": [
+      17.03,
+      3.09,
+      18.01,
+      4.05
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_119_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.69,
+     "y": 4.13,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.184,
+     "floor_level": 15.85,
+     "footprint": [
+      17.02,
+      3.64,
+      18.34,
+      4.73
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_120_OUT_Grass_mid_a",
+     "product": "OUT_Grass_mid_a",
+     "x": 17.59,
+     "y": 4.7,
+     "indoor": false,
+     "z_base": 15.841,
+     "z_top": 16.036,
+     "floor_level": 15.85,
+     "footprint": [
+      17.49,
+      4.58,
+      17.69,
+      4.81
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_121_OUT_Shrub_Searsia_d",
+     "product": "OUT_Shrub_Searsia_d",
+     "x": 17.6,
+     "y": 5.24,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.632,
+     "floor_level": 15.85,
+     "footprint": [
+      17.31,
+      4.94,
+      17.85,
+      5.52
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_122_OUT_Shrub_Searsia_b",
+     "product": "OUT_Shrub_Searsia_b",
+     "x": 17.6,
+     "y": 5.73,
+     "indoor": false,
+     "z_base": 15.847,
+     "z_top": 16.866,
+     "floor_level": 15.85,
+     "footprint": [
+      17.26,
+      5.37,
+      18.05,
+      6.09
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_123_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 17.67,
+     "y": 6.27,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.316,
+     "floor_level": 15.85,
+     "footprint": [
+      17.6,
+      6.14,
+      17.76,
+      6.37
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_124_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 17.66,
+     "y": 6.87,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.296,
+     "floor_level": 15.85,
+     "footprint": [
+      17.58,
+      6.78,
+      17.73,
+      6.99
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_125_OUT_Shrub_Searsia_e",
+     "product": "OUT_Shrub_Searsia_e",
+     "x": 17.65,
+     "y": 7.48,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.422,
+     "floor_level": 15.85,
+     "footprint": [
+      17.42,
+      7.19,
+      17.85,
+      7.76
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_126_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": 17.61,
+     "y": 8.07,
+     "indoor": false,
+     "z_base": 15.846,
+     "z_top": 16.777,
+     "floor_level": 15.85,
+     "footprint": [
+      17.19,
+      7.57,
+      17.99,
+      8.4
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_127_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.68,
+     "y": 8.69,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.135,
+     "floor_level": 15.85,
+     "footprint": [
+      17.22,
+      8.09,
+      18.27,
+      9.33
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_128_OUT_Shrub_Searsia_c",
+     "product": "OUT_Shrub_Searsia_c",
+     "x": 17.71,
+     "y": 9.25,
+     "indoor": false,
+     "z_base": 15.845,
+     "z_top": 16.822,
+     "floor_level": 15.85,
+     "footprint": [
+      17.17,
+      8.86,
+      18.02,
+      9.78
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_129_OUT_Shrub_Searsia_a",
+     "product": "OUT_Shrub_Searsia_a",
+     "x": 17.6,
+     "y": 9.69,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 17.268,
+     "floor_level": 15.85,
+     "footprint": [
+      17.1,
+      9.01,
+      18.2,
+      10.21
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_130_OUT_Shrub_Searsia_f",
+     "product": "OUT_Shrub_Searsia_f",
+     "x": 17.64,
+     "y": 10.21,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.262,
+     "floor_level": 15.85,
+     "footprint": [
+      17.48,
+      10.09,
+      17.81,
+      10.32
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_131_OUT_Flower_Gazania_a",
+     "product": "OUT_Flower_Gazania_a",
+     "x": 17.73,
+     "y": 10.76,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.885,
+     "floor_level": 15.85,
+     "footprint": [
+      17.66,
+      10.67,
+      17.8,
+      10.82
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_132_OUT_Flower_Gazania_d",
+     "product": "OUT_Flower_Gazania_d",
+     "x": 17.54,
+     "y": 10.75,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.94,
+     "floor_level": 15.85,
+     "footprint": [
+      17.41,
+      10.61,
+      17.63,
+      10.87
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_133_OUT_Flower_Gazania_b",
+     "product": "OUT_Flower_Gazania_b",
+     "x": 17.59,
+     "y": 10.68,
+     "indoor": false,
+     "z_base": 15.84,
+     "z_top": 15.888,
+     "floor_level": 15.85,
+     "footprint": [
+      17.45,
+      10.54,
+      17.71,
+      10.75
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_134_OUT_Shrub_Searsia_g",
+     "product": "OUT_Shrub_Searsia_g",
+     "x": 17.6,
+     "y": 11.35,
+     "indoor": false,
+     "z_base": 15.844,
+     "z_top": 16.303,
+     "floor_level": 15.85,
+     "footprint": [
+      17.47,
+      11.26,
+      17.7,
+      11.42
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_135_OUT_Tree_Burkea",
+     "product": "OUT_Tree_Burkea",
+     "x": 15.65,
+     "y": -9.5,
+     "indoor": false,
+     "z_base": 15.497,
+     "z_top": 18.691,
+     "floor_level": 15.5,
+     "footprint": [
+      14.8,
+      -10.44,
+      17.64,
+      -8.3
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_136_OUT_Tree_Burkea",
+     "product": "OUT_Tree_Burkea",
+     "x": 15.65,
+     "y": -5.3,
+     "indoor": false,
+     "z_base": 15.497,
+     "z_top": 18.691,
+     "floor_level": 15.5,
+     "footprint": [
+      14.84,
+      -7.25,
+      16.88,
+      -4.15
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_137_OUT_Tree_Burkea",
+     "product": "OUT_Tree_Burkea",
+     "x": 15.65,
+     "y": -1.1,
+     "indoor": false,
+     "z_base": 15.497,
+     "z_top": 18.691,
+     "floor_level": 15.5,
+     "footprint": [
+      14.66,
+      -2.01,
+      17.71,
+      -0.0
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_138_OUT_Tree_Burkea",
+     "product": "OUT_Tree_Burkea",
+     "x": 15.65,
+     "y": 3.1,
+     "indoor": false,
+     "z_base": 15.497,
+     "z_top": 18.691,
+     "floor_level": 15.5,
+     "footprint": [
+      14.54,
+      2.13,
+      16.57,
+      5.15
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_139_OUT_Tree_Burkea",
+     "product": "OUT_Tree_Burkea",
+     "x": 15.65,
+     "y": 7.3,
+     "indoor": false,
+     "z_base": 15.497,
+     "z_top": 18.691,
+     "floor_level": 15.5,
+     "footprint": [
+      14.45,
+      6.17,
+      16.48,
+      9.29
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_140_IND_MoneyTree_M",
+     "product": "IND_MoneyTree_M",
+     "x": -13.2,
+     "y": 3.06,
+     "indoor": true,
+     "z_base": 15.042,
+     "z_top": 16.596,
+     "floor_level": 15.03,
+     "footprint": [
+      -13.82,
+      2.43,
+      -12.91,
+      3.45
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_141_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": -4.45,
+     "y": 10.75,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      -4.73,
+      10.49,
+      -4.09,
+      11.07
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_142_IND_Fern_Bowl",
+     "product": "IND_Fern_Bowl",
+     "x": 13.45,
+     "y": 10.6,
+     "indoor": true,
+     "z_base": 15.042,
+     "z_top": 15.732,
+     "floor_level": 15.03,
+     "footprint": [
+      13.01,
+      10.13,
+      13.86,
+      10.97
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_143_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": -8.75,
+     "y": 1.39,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      -9.07,
+      1.1,
+      -8.49,
+      1.75
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_144_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": 13.55,
+     "y": 1.86,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      13.3,
+      1.53,
+      13.85,
+      2.17
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_145_IND_MoneyTree_S",
+     "product": "IND_MoneyTree_S",
+     "x": -16.75,
+     "y": -2.7,
+     "indoor": true,
+     "z_base": 15.042,
+     "z_top": 16.629,
+     "floor_level": 15.03,
+     "footprint": [
+      -17.09,
+      -3.07,
+      -16.32,
+      -2.44
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_146_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": -8.0,
+     "y": -9.41,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      -8.36,
+      -9.73,
+      -7.7,
+      -9.15
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_147_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": -1.8,
+     "y": -9.41,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      -2.11,
+      -9.74,
+      -1.55,
+      -9.15
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_148_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": 4.4,
+     "y": -9.41,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      4.09,
+      -9.66,
+      4.73,
+      -9.11
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_149_IND_Fern_Bowl",
+     "product": "IND_Fern_Bowl",
+     "x": 10.6,
+     "y": -9.41,
+     "indoor": true,
+     "z_base": 15.042,
+     "z_top": 15.732,
+     "floor_level": 15.03,
+     "footprint": [
+      10.18,
+      -9.79,
+      11.05,
+      -8.85
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_150_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": 13.6,
+     "y": -9.41,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      13.32,
+      -9.74,
+      13.85,
+      -9.14
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_151_IND_MoneyTree_L",
+     "product": "IND_MoneyTree_L",
+     "x": -16.45,
+     "y": -0.67,
+     "indoor": true,
+     "z_base": 15.042,
+     "z_top": 17.439,
+     "floor_level": 15.03,
+     "footprint": [
+      -17.1,
+      -1.12,
+      -16.14,
+      -0.23
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_152_IND_FloorPlant_Terracotta",
+     "product": "IND_FloorPlant_Terracotta",
+     "x": 13.62,
+     "y": 2.86,
+     "indoor": true,
+     "z_base": 15.032,
+     "z_top": 16.383,
+     "floor_level": 15.03,
+     "footprint": [
+      13.32,
+      2.61,
+      13.98,
+      3.18
+     ],
+     "issues": [],
+     "ok": true
+    },
+    {
+     "name": "VEG_F4_153_IND_Trough_2m",
+     "product": "IND_Trough_2m",
+     "x": -4.3,
+     "y": 3.51,
+     "indoor": true,
+     "z_base": 15.042,
+     "z_top": 15.913,
+     "floor_level": 15.03,
+     "footprint": [
+      -4.55,
+      2.51,
+      -4.05,
+      4.51
+     ],
+     "issues": [],
+     "ok": true
+    }
+   ],
+   "equal_spacing_runs": 1
+  }
+ },
+ "modules": [
+  {
+   "item": "核心筒外框",
+   "values": [
+    [
+     -4.0,
+     1.2,
+     4.0,
+     11.2
+    ]
+   ],
+   "floors": 8,
+   "ok": true
+  },
+  {
+   "item": "電梯井位置",
+   "values": [
+    [
+     [
+      0.2,
+      1.5,
+      1.9,
+      3.6
+     ],
+     [
+      2.0,
+      1.5,
+      3.7,
+      3.6
+     ]
+    ]
+   ],
+   "floors": 8,
+   "ok": true
+  },
+  {
+   "item": "樓梯間（x 範圍）",
+   "values": [
+    [
+     -3.7,
+     0.0
+    ]
+   ],
+   "floors": 7,
+   "ok": true
+  },
+  {
+   "item": "F2 立面柱承接",
+   "values": "3 支直接落柱 / 17 支經轉換扁梁（S）",
+   "floors": 1,
+   "ok": true
+  },
+  {
+   "item": "F3 立面柱承接",
+   "values": "20 支直接落柱 / 0 支經轉換扁梁（—）",
+   "floors": 1,
+   "ok": true
+  },
+  {
+   "item": "F4 立面柱承接",
+   "values": "13 支直接落柱 / 5 支經轉換扁梁（E）",
+   "floors": 1,
+   "ok": true
+  },
+  {
+   "item": "F5 立面柱承接",
+   "values": "13 支直接落柱 / 5 支經轉換扁梁（E）",
+   "floors": 1,
+   "ok": true
+  },
+  {
+   "item": "F6 立面柱承接",
+   "values": "8 支直接落柱 / 10 支經轉換扁梁（E,S）",
+   "floors": 1,
+   "ok": true
+  },
+  {
+   "item": "F7 立面柱承接",
+   "values": "6 支直接落柱 / 8 支經轉換扁梁（E,S）",
+   "floors": 1,
+   "ok": true
+  },
+  {
+   "item": "F8 立面柱承接",
+   "values": "6 支直接落柱 / 8 支經轉換扁梁（E,S）",
+   "floors": 1,
+   "ok": true
+  }
+ ]
+}

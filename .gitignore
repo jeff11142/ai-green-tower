@@ -4,3 +4,6 @@
 *.blend1
 # 1k 原始貼圖可從 Poly Haven 重新下載；網頁與建模腳本只用 textures/512
 textures/*.jpg
+
+# 植栽原始資產（約 536 MB）：用 blender/vegetation_library.py 從 Poly Haven 重建
+blender/assets/

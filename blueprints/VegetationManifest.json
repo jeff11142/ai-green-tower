@@ -1,0 +1,2441 @@
+{
+  "library": "blender/assets/vegetation_library.blend",
+  "textures": "blender/assets/vegetation/textures/",
+  "seed": 20261203,
+  "sources": {
+    "pachira_aquatica_01": {
+      "name": "Pachira aquatica（發財樹／馬拉巴栗）",
+      "author": "Rico Cilliers, Rob Tuytel",
+      "url": "https://polyhaven.com/a/pachira_aquatica_01",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "potted_plant_01": {
+      "name": "Potted Plant 01（扇形葉觀葉植物＋陶盆）",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/potted_plant_01",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "potted_plant_02": {
+      "name": "Potted Plant 02（斑葉心形葉植物＋陶盆）",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/potted_plant_02",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "tree_small_02": {
+      "name": "Burkea africana（野丁香小喬木）",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/tree_small_02",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "island_tree_02": {
+      "name": "Coastal Island Tree 02（濱海小喬木）",
+      "author": "Rico Cilliers, Rob Tuytel",
+      "url": "https://polyhaven.com/a/island_tree_02",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "calathea_orbifolia_01": {
+      "name": "Calathea orbifolia（青蘋果竹芋）",
+      "author": "Rico Cilliers, Rob Tuytel",
+      "url": "https://polyhaven.com/a/calathea_orbifolia_01",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "anthurium_botany_01": {
+      "name": "Anthurium（觀葉花燭）",
+      "author": "Rico Cilliers, Rob Tuytel",
+      "url": "https://polyhaven.com/a/anthurium_botany_01",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "fern_02": {
+      "name": "Fern 02（蕨類）",
+      "author": "Rico Cilliers, Rob Tuytel",
+      "url": "https://polyhaven.com/a/fern_02",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "searsia_lucida": {
+      "name": "Searsia lucida（革葉漆樹灌木）",
+      "author": "James Ray Cock, Jenelle van Heerden",
+      "url": "https://polyhaven.com/a/searsia_lucida",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "shrub_02": {
+      "name": "Shrub 02（披針葉灌木）",
+      "author": "Rico Cilliers",
+      "url": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "grass_medium_01": {
+      "name": "Grass Medium 01（觀賞草叢）",
+      "author": "Rico Cilliers, Rob Tuytel",
+      "url": "https://polyhaven.com/a/grass_medium_01",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "flower_gazania": {
+      "name": "Gazania（勳章菊）",
+      "author": "James Ray Cock, Jenelle van Heerden",
+      "url": "https://polyhaven.com/a/flower_gazania",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "periwinkle_plant": {
+      "name": "Periwinkle（長春花）",
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/periwinkle_plant",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "wood_chips": {
+      "name": "Wood Chips 樹皮覆蓋貼圖",
+      "author": "eye-candy.xyz",
+      "url": "https://polyhaven.com/a/wood_chips",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    },
+    "farm_soil": {
+      "name": "Farm Soil 培養土貼圖",
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/farm_soil",
+      "license": "CC0 1.0",
+      "resolution_downloaded": "2k",
+      "provider": "Poly Haven"
+    }
+  },
+  "products": {
+    "IND_MoneyTree_L": {
+      "collection": "PROD_IND_MoneyTree_L",
+      "planter": "round",
+      "zh": "發財樹（大型）",
+      "use": "indoor",
+      "category": "medium_indoor_pot",
+      "height_m": 2.394,
+      "footprint_m": [
+        0.969,
+        0.881
+      ],
+      "canopy_radius_m": 0.71,
+      "triangles": 28931
+    },
+    "IND_MoneyTree_M": {
+      "collection": "PROD_IND_MoneyTree_M",
+      "planter": "round",
+      "zh": "發財樹（中型）",
+      "use": "indoor",
+      "category": "medium_indoor_pot",
+      "height_m": 1.554,
+      "footprint_m": [
+        0.972,
+        0.974
+      ],
+      "canopy_radius_m": 0.773,
+      "triangles": 21377
+    },
+    "IND_MoneyTree_S": {
+      "collection": "PROD_IND_MoneyTree_S",
+      "planter": "round",
+      "zh": "發財樹（小型）",
+      "use": "indoor",
+      "category": "small_indoor_pot",
+      "height_m": 1.587,
+      "footprint_m": [
+        0.669,
+        0.799
+      ],
+      "canopy_radius_m": 0.438,
+      "triangles": 23993
+    },
+    "IND_FloorPlant_Terracotta": {
+      "collection": "PROD_IND_FloorPlant_Terracotta",
+      "planter": null,
+      "zh": "扇葉觀葉植物（陶製高腳盆）",
+      "use": "indoor",
+      "category": "medium_indoor_pot",
+      "height_m": 1.34,
+      "footprint_m": [
+        0.585,
+        0.632
+      ],
+      "canopy_radius_m": 0.355,
+      "triangles": 96030
+    },
+    "IND_Variegated_Terracotta": {
+      "collection": "PROD_IND_Variegated_Terracotta",
+      "planter": null,
+      "zh": "斑葉心形葉植物（陶盆）",
+      "use": "indoor",
+      "category": "small_indoor_pot",
+      "height_m": 0.831,
+      "footprint_m": [
+        0.701,
+        0.657
+      ],
+      "canopy_radius_m": 0.437,
+      "triangles": 69806
+    },
+    "IND_Calathea_Bowl": {
+      "collection": "PROD_IND_Calathea_Bowl",
+      "planter": "round",
+      "zh": "青蘋果竹芋（矮缽）",
+      "use": "indoor",
+      "category": "small_indoor_pot",
+      "height_m": 0.689,
+      "footprint_m": [
+        0.612,
+        0.618
+      ],
+      "canopy_radius_m": 0.325,
+      "triangles": 6730
+    },
+    "IND_Anthurium_Pot": {
+      "collection": "PROD_IND_Anthurium_Pot",
+      "planter": "round",
+      "zh": "花燭（白瓷盆）",
+      "use": "indoor",
+      "category": "small_indoor_pot",
+      "height_m": 0.841,
+      "footprint_m": [
+        0.757,
+        0.684
+      ],
+      "canopy_radius_m": 0.418,
+      "triangles": 1785
+    },
+    "IND_Fern_Bowl": {
+      "collection": "PROD_IND_Fern_Bowl",
+      "planter": "round",
+      "zh": "蕨類（矮缽）",
+      "use": "indoor",
+      "category": "small_indoor_pot",
+      "height_m": 0.69,
+      "footprint_m": [
+        0.936,
+        0.841
+      ],
+      "canopy_radius_m": 0.565,
+      "triangles": 3210
+    },
+    "IND_LandscapeTree_XL": {
+      "collection": "PROD_IND_LandscapeTree_XL",
+      "planter": "round",
+      "zh": "大型室內景觀樹（野丁香，挑高空間專用）",
+      "use": "indoor_atrium",
+      "category": "large_indoor_tree",
+      "height_m": 5.199,
+      "footprint_m": [
+        3.103,
+        4.009
+      ],
+      "canopy_radius_m": 2.885,
+      "triangles": 2063313
+    },
+    "IND_Trough_2m": {
+      "collection": "PROD_IND_Trough_2m",
+      "planter": "trough",
+      "zh": "長型植栽槽 2 m（竹芋＋花燭＋蕨類）",
+      "use": "indoor",
+      "category": "trough",
+      "height_m": 0.871,
+      "footprint_m": [
+        2.0,
+        0.503
+      ],
+      "canopy_radius_m": 1.031,
+      "triangles": 11280
+    },
+    "IND_Trough_3m": {
+      "collection": "PROD_IND_Trough_3m",
+      "planter": "trough",
+      "zh": "長型植栽槽 3 m（竹芋＋花燭＋蕨類）",
+      "use": "indoor",
+      "category": "trough",
+      "height_m": 0.93,
+      "footprint_m": [
+        3.088,
+        0.812
+      ],
+      "canopy_radius_m": 1.589,
+      "triangles": 12524
+    },
+    "OUT_Tree_Burkea": {
+      "collection": "PROD_OUT_Tree_Burkea",
+      "planter": null,
+      "zh": "景觀喬木（野丁香）",
+      "use": "outdoor",
+      "category": "outdoor_tree",
+      "height_m": 4.544,
+      "footprint_m": [
+        2.845,
+        4.198
+      ],
+      "canopy_radius_m": 2.885,
+      "triangles": 2062487
+    },
+    "OUT_Tree_Coastal": {
+      "collection": "PROD_OUT_Tree_Coastal",
+      "planter": null,
+      "zh": "景觀小喬木（濱海樹形）",
+      "use": "outdoor",
+      "category": "outdoor_tree",
+      "height_m": 3.36,
+      "footprint_m": [
+        3.795,
+        4.012
+      ],
+      "canopy_radius_m": 3.162,
+      "triangles": 1072213
+    },
+    "OUT_Shrub_Searsia_a": {
+      "collection": "PROD_OUT_Shrub_Searsia_a",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 2.29,
+      "footprint_m": [
+        1.746,
+        1.961
+      ],
+      "canopy_radius_m": 1.181,
+      "triangles": 113405
+    },
+    "OUT_Shrub_Searsia_b": {
+      "collection": "PROD_OUT_Shrub_Searsia_b",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.962,
+      "footprint_m": [
+        1.44,
+        1.508
+      ],
+      "canopy_radius_m": 0.852,
+      "triangles": 88629
+    },
+    "OUT_Shrub_Searsia_c": {
+      "collection": "PROD_OUT_Shrub_Searsia_c",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.627,
+      "footprint_m": [
+        1.436,
+        1.189
+      ],
+      "canopy_radius_m": 0.886,
+      "triangles": 77603
+    },
+    "OUT_Shrub_Searsia_d": {
+      "collection": "PROD_OUT_Shrub_Searsia_d",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.365,
+      "footprint_m": [
+        1.047,
+        0.925
+      ],
+      "canopy_radius_m": 0.56,
+      "triangles": 56320
+    },
+    "OUT_Shrub_Searsia_e": {
+      "collection": "PROD_OUT_Shrub_Searsia_e",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.012,
+      "footprint_m": [
+        1.012,
+        0.71
+      ],
+      "canopy_radius_m": 0.551,
+      "triangles": 27701
+    },
+    "OUT_Shrub_Searsia_f": {
+      "collection": "PROD_OUT_Shrub_Searsia_f",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 0.729,
+      "footprint_m": [
+        0.658,
+        0.483
+      ],
+      "canopy_radius_m": 0.334,
+      "triangles": 7232
+    },
+    "OUT_Shrub_Searsia_g": {
+      "collection": "PROD_OUT_Shrub_Searsia_g",
+      "planter": null,
+      "zh": "革葉灌木（綠籬用）",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 0.777,
+      "footprint_m": [
+        0.382,
+        0.325
+      ],
+      "canopy_radius_m": 0.212,
+      "triangles": 6302
+    },
+    "OUT_Shrub_Lanceolate_a": {
+      "collection": "PROD_OUT_Shrub_Lanceolate_a",
+      "planter": null,
+      "zh": "披針葉灌木",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.362,
+      "footprint_m": [
+        1.066,
+        1.333
+      ],
+      "canopy_radius_m": 0.751,
+      "triangles": 7590
+    },
+    "OUT_Shrub_Lanceolate_b": {
+      "collection": "PROD_OUT_Shrub_Lanceolate_b",
+      "planter": null,
+      "zh": "披針葉灌木",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.214,
+      "footprint_m": [
+        0.902,
+        1.04
+      ],
+      "canopy_radius_m": 0.802,
+      "triangles": 5242
+    },
+    "OUT_Shrub_Lanceolate_c": {
+      "collection": "PROD_OUT_Shrub_Lanceolate_c",
+      "planter": null,
+      "zh": "披針葉灌木",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 1.058,
+      "footprint_m": [
+        1.436,
+        1.857
+      ],
+      "canopy_radius_m": 0.966,
+      "triangles": 9234
+    },
+    "OUT_Shrub_Lanceolate_d": {
+      "collection": "PROD_OUT_Shrub_Lanceolate_d",
+      "planter": null,
+      "zh": "披針葉灌木",
+      "use": "outdoor",
+      "category": "shrub_hedge",
+      "height_m": 0.989,
+      "footprint_m": [
+        0.878,
+        0.892
+      ],
+      "canopy_radius_m": 0.731,
+      "triangles": 5188
+    },
+    "OUT_Grass_large_a": {
+      "collection": "PROD_OUT_Grass_large_a",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.137,
+      "footprint_m": [
+        0.317,
+        0.327
+      ],
+      "canopy_radius_m": 0.189,
+      "triangles": 6422
+    },
+    "OUT_Grass_large_b": {
+      "collection": "PROD_OUT_Grass_large_b",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.159,
+      "footprint_m": [
+        0.284,
+        0.276
+      ],
+      "canopy_radius_m": 0.156,
+      "triangles": 4626
+    },
+    "OUT_Grass_large_c": {
+      "collection": "PROD_OUT_Grass_large_c",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.132,
+      "footprint_m": [
+        0.279,
+        0.255
+      ],
+      "canopy_radius_m": 0.153,
+      "triangles": 5945
+    },
+    "OUT_Grass_mid_a": {
+      "collection": "PROD_OUT_Grass_mid_a",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.208,
+      "footprint_m": [
+        0.216,
+        0.221
+      ],
+      "canopy_radius_m": 0.139,
+      "triangles": 2287
+    },
+    "OUT_Grass_mid_b": {
+      "collection": "PROD_OUT_Grass_mid_b",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.168,
+      "footprint_m": [
+        0.188,
+        0.201
+      ],
+      "canopy_radius_m": 0.114,
+      "triangles": 1257
+    },
+    "OUT_Grass_mid_c": {
+      "collection": "PROD_OUT_Grass_mid_c",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.135,
+      "footprint_m": [
+        0.192,
+        0.203
+      ],
+      "canopy_radius_m": 0.125,
+      "triangles": 1466
+    },
+    "OUT_Grass_tall_a": {
+      "collection": "PROD_OUT_Grass_tall_a",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.313,
+      "footprint_m": [
+        0.161,
+        0.159
+      ],
+      "canopy_radius_m": 0.096,
+      "triangles": 290
+    },
+    "OUT_Grass_tall_b": {
+      "collection": "PROD_OUT_Grass_tall_b",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.276,
+      "footprint_m": [
+        0.15,
+        0.135
+      ],
+      "canopy_radius_m": 0.092,
+      "triangles": 310
+    },
+    "OUT_Grass_tall_c": {
+      "collection": "PROD_OUT_Grass_tall_c",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.226,
+      "footprint_m": [
+        0.153,
+        0.128
+      ],
+      "canopy_radius_m": 0.097,
+      "triangles": 340
+    },
+    "OUT_Grass_small_a": {
+      "collection": "PROD_OUT_Grass_small_a",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.13,
+      "footprint_m": [
+        0.185,
+        0.162
+      ],
+      "canopy_radius_m": 0.117,
+      "triangles": 833
+    },
+    "OUT_Grass_small_b": {
+      "collection": "PROD_OUT_Grass_small_b",
+      "planter": null,
+      "zh": "觀賞草叢",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.09,
+      "footprint_m": [
+        0.166,
+        0.19
+      ],
+      "canopy_radius_m": 0.105,
+      "triangles": 653
+    },
+    "OUT_Flower_Gazania_a": {
+      "collection": "PROD_OUT_Flower_Gazania_a",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.035,
+      "footprint_m": [
+        0.138,
+        0.133
+      ],
+      "canopy_radius_m": 0.087,
+      "triangles": 416
+    },
+    "OUT_Flower_Gazania_b": {
+      "collection": "PROD_OUT_Flower_Gazania_b",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.038,
+      "footprint_m": [
+        0.215,
+        0.268
+      ],
+      "canopy_radius_m": 0.152,
+      "triangles": 448
+    },
+    "OUT_Flower_Gazania_c": {
+      "collection": "PROD_OUT_Flower_Gazania_c",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.059,
+      "footprint_m": [
+        0.241,
+        0.186
+      ],
+      "canopy_radius_m": 0.132,
+      "triangles": 752
+    },
+    "OUT_Flower_Gazania_d": {
+      "collection": "PROD_OUT_Flower_Gazania_d",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.09,
+      "footprint_m": [
+        0.246,
+        0.266
+      ],
+      "canopy_radius_m": 0.144,
+      "triangles": 1348
+    },
+    "OUT_Flower_Gazania_e": {
+      "collection": "PROD_OUT_Flower_Gazania_e",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.097,
+      "footprint_m": [
+        0.241,
+        0.186
+      ],
+      "canopy_radius_m": 0.132,
+      "triangles": 2104
+    },
+    "OUT_Flower_Gazania_f": {
+      "collection": "PROD_OUT_Flower_Gazania_f",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.1,
+      "footprint_m": [
+        0.312,
+        0.307
+      ],
+      "canopy_radius_m": 0.165,
+      "triangles": 2728
+    },
+    "OUT_Flower_Gazania_g": {
+      "collection": "PROD_OUT_Flower_Gazania_g",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.114,
+      "footprint_m": [
+        0.269,
+        0.288
+      ],
+      "canopy_radius_m": 0.176,
+      "triangles": 3004
+    },
+    "OUT_Flower_Gazania_h": {
+      "collection": "PROD_OUT_Flower_Gazania_h",
+      "planter": null,
+      "zh": "勳章菊",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.156,
+      "footprint_m": [
+        0.338,
+        0.326
+      ],
+      "canopy_radius_m": 0.203,
+      "triangles": 3540
+    },
+    "OUT_Flower_Periwinkle_01": {
+      "collection": "PROD_OUT_Flower_Periwinkle_01",
+      "planter": null,
+      "zh": "長春花",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.387,
+      "footprint_m": [
+        0.261,
+        0.321
+      ],
+      "canopy_radius_m": 0.192,
+      "triangles": 11252
+    },
+    "OUT_Flower_Periwinkle_02": {
+      "collection": "PROD_OUT_Flower_Periwinkle_02",
+      "planter": null,
+      "zh": "長春花",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.401,
+      "footprint_m": [
+        0.231,
+        0.225
+      ],
+      "canopy_radius_m": 0.154,
+      "triangles": 9096
+    },
+    "OUT_Flower_Periwinkle_03": {
+      "collection": "PROD_OUT_Flower_Periwinkle_03",
+      "planter": null,
+      "zh": "長春花",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.29,
+      "footprint_m": [
+        0.167,
+        0.147
+      ],
+      "canopy_radius_m": 0.101,
+      "triangles": 5338
+    },
+    "OUT_Flower_Periwinkle_04": {
+      "collection": "PROD_OUT_Flower_Periwinkle_04",
+      "planter": null,
+      "zh": "長春花",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.255,
+      "footprint_m": [
+        0.156,
+        0.184
+      ],
+      "canopy_radius_m": 0.115,
+      "triangles": 4108
+    },
+    "OUT_Flower_Periwinkle_05": {
+      "collection": "PROD_OUT_Flower_Periwinkle_05",
+      "planter": null,
+      "zh": "長春花",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.196,
+      "footprint_m": [
+        0.111,
+        0.141
+      ],
+      "canopy_radius_m": 0.077,
+      "triangles": 3078
+    },
+    "OUT_Flower_Periwinkle_06": {
+      "collection": "PROD_OUT_Flower_Periwinkle_06",
+      "planter": null,
+      "zh": "長春花",
+      "use": "outdoor",
+      "category": "grass_flower",
+      "height_m": 0.15,
+      "footprint_m": [
+        0.103,
+        0.089
+      ],
+      "canopy_radius_m": 0.07,
+      "triangles": 1478
+    }
+  },
+  "placements": {
+    "F4": [
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": -17.754,
+        "y": -11.705,
+        "z": 15.85,
+        "rot": 2.285,
+        "scale": 0.565,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": -17.194,
+        "y": -11.659,
+        "z": 15.85,
+        "rot": 1.9292,
+        "scale": 0.59,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_b",
+        "x": -16.671,
+        "y": -11.647,
+        "z": 15.85,
+        "rot": 6.2352,
+        "scale": 0.892,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": -16.213,
+        "y": -11.657,
+        "z": 15.85,
+        "rot": 2.0713,
+        "scale": 0.533,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": -15.838,
+        "y": -11.608,
+        "z": 15.85,
+        "rot": 2.0472,
+        "scale": 0.511,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": -15.306,
+        "y": -11.618,
+        "z": 15.85,
+        "rot": 6.1967,
+        "scale": 0.568,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": -14.863,
+        "y": -11.632,
+        "z": 15.85,
+        "rot": 2.5841,
+        "scale": 0.516,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": -14.222,
+        "y": -11.594,
+        "z": 15.85,
+        "rot": 1.0539,
+        "scale": 0.525,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": -13.782,
+        "y": -11.67,
+        "z": 15.85,
+        "rot": 4.7953,
+        "scale": 0.523,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_d",
+        "x": -13.294,
+        "y": -11.614,
+        "z": 15.85,
+        "rot": 5.4376,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_g",
+        "x": -13.186,
+        "y": -11.64,
+        "z": 15.85,
+        "rot": 2.6718,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_f",
+        "x": -13.339,
+        "y": -11.675,
+        "z": 15.85,
+        "rot": 1.5371,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": -12.587,
+        "y": -11.701,
+        "z": 15.85,
+        "rot": 0.9399,
+        "scale": 0.6,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_a",
+        "x": -12.163,
+        "y": -11.654,
+        "z": 15.85,
+        "rot": 3.0905,
+        "scale": 0.901,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": -11.647,
+        "y": -11.708,
+        "z": 15.85,
+        "rot": 2.0321,
+        "scale": 0.517,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": -11.09,
+        "y": -11.637,
+        "z": 15.85,
+        "rot": 3.1456,
+        "scale": 0.535,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": -10.622,
+        "y": -11.696,
+        "z": 15.85,
+        "rot": 4.3574,
+        "scale": 0.534,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": -10.245,
+        "y": -11.673,
+        "z": 15.85,
+        "rot": 3.8465,
+        "scale": 0.535,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": -9.659,
+        "y": -11.609,
+        "z": 15.85,
+        "rot": 3.2373,
+        "scale": 0.557,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": -9.094,
+        "y": -11.593,
+        "z": 15.85,
+        "rot": 0.3988,
+        "scale": 0.508,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": -8.515,
+        "y": -11.598,
+        "z": 15.85,
+        "rot": 3.1414,
+        "scale": 0.604,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": -8.151,
+        "y": -11.643,
+        "z": 15.85,
+        "rot": 4.7471,
+        "scale": 0.513,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": -7.486,
+        "y": -11.593,
+        "z": 15.85,
+        "rot": 3.8443,
+        "scale": 0.576,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": -6.968,
+        "y": -11.607,
+        "z": 15.85,
+        "rot": 1.4517,
+        "scale": 0.547,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_f",
+        "x": -6.642,
+        "y": -11.681,
+        "z": 15.85,
+        "rot": 3.6418,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_c",
+        "x": -6.434,
+        "y": -11.752,
+        "z": 15.85,
+        "rot": 1.036,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_b",
+        "x": -6.554,
+        "y": -11.678,
+        "z": 15.85,
+        "rot": 0.5654,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": -6.035,
+        "y": -11.681,
+        "z": 15.85,
+        "rot": 5.3551,
+        "scale": 0.587,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_f",
+        "x": -5.535,
+        "y": -11.679,
+        "z": 15.85,
+        "rot": 0.7119,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": -5.465,
+        "y": -11.695,
+        "z": 15.85,
+        "rot": 2.4935,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": -5.621,
+        "y": -11.706,
+        "z": 15.85,
+        "rot": 5.8798,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": -4.87,
+        "y": -11.674,
+        "z": 15.85,
+        "rot": 3.2728,
+        "scale": 0.527,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": -4.321,
+        "y": -11.607,
+        "z": 15.85,
+        "rot": 2.3627,
+        "scale": 0.57,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": -3.809,
+        "y": -11.639,
+        "z": 15.85,
+        "rot": 0.7541,
+        "scale": 0.597,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_c",
+        "x": -3.449,
+        "y": -11.745,
+        "z": 15.85,
+        "rot": 4.9282,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_g",
+        "x": -3.249,
+        "y": -11.817,
+        "z": 15.85,
+        "rot": 1.8202,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_c",
+        "x": -3.53,
+        "y": -11.811,
+        "z": 15.85,
+        "rot": 2.2281,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_b",
+        "x": -2.892,
+        "y": -11.631,
+        "z": 15.85,
+        "rot": 1.7675,
+        "scale": 0.986,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": -2.284,
+        "y": -11.597,
+        "z": 15.85,
+        "rot": 4.1247,
+        "scale": 0.527,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": -1.689,
+        "y": -11.629,
+        "z": 15.85,
+        "rot": 4.2704,
+        "scale": 0.609,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_b",
+        "x": -1.25,
+        "y": -11.624,
+        "z": 15.85,
+        "rot": 5.8828,
+        "scale": 0.988,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": -0.698,
+        "y": -11.612,
+        "z": 15.85,
+        "rot": 3.1139,
+        "scale": 0.528,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_b",
+        "x": -0.179,
+        "y": -11.644,
+        "z": 15.85,
+        "rot": 4.1948,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": -0.341,
+        "y": -11.714,
+        "z": 15.85,
+        "rot": 6.1688,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_b",
+        "x": -0.378,
+        "y": -11.776,
+        "z": 15.85,
+        "rot": 3.8946,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 0.256,
+        "y": -11.627,
+        "z": 15.85,
+        "rot": 1.8269,
+        "scale": 0.54,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": 0.77,
+        "y": -11.596,
+        "z": 15.85,
+        "rot": 0.0562,
+        "scale": 0.511,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 1.357,
+        "y": -11.62,
+        "z": 15.85,
+        "rot": 5.2859,
+        "scale": 0.551,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 1.816,
+        "y": -11.679,
+        "z": 15.85,
+        "rot": 1.4209,
+        "scale": 0.505,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 2.223,
+        "y": -11.599,
+        "z": 15.85,
+        "rot": 0.2528,
+        "scale": 0.529,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 2.714,
+        "y": -11.678,
+        "z": 15.85,
+        "rot": 0.2813,
+        "scale": 0.507,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 3.242,
+        "y": -11.592,
+        "z": 15.85,
+        "rot": 0.1175,
+        "scale": 0.606,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 3.658,
+        "y": -11.605,
+        "z": 15.85,
+        "rot": 4.479,
+        "scale": 0.56,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 4.268,
+        "y": -11.604,
+        "z": 15.85,
+        "rot": 3.6412,
+        "scale": 0.572,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_b",
+        "x": 4.791,
+        "y": -11.66,
+        "z": 15.85,
+        "rot": 0.0499,
+        "scale": 0.943,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 5.363,
+        "y": -11.591,
+        "z": 15.85,
+        "rot": 0.389,
+        "scale": 0.516,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 5.915,
+        "y": -11.634,
+        "z": 15.85,
+        "rot": 5.9853,
+        "scale": 0.608,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 6.409,
+        "y": -11.618,
+        "z": 15.85,
+        "rot": 0.1049,
+        "scale": 0.504,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 6.852,
+        "y": -11.613,
+        "z": 15.85,
+        "rot": 2.7671,
+        "scale": 0.605,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 7.382,
+        "y": -11.679,
+        "z": 15.85,
+        "rot": 1.4791,
+        "scale": 0.596,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 8.076,
+        "y": -11.667,
+        "z": 15.85,
+        "rot": 4.8023,
+        "scale": 0.615,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_d",
+        "x": 8.52,
+        "y": -11.743,
+        "z": 15.85,
+        "rot": 0.7786,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_c",
+        "x": 8.421,
+        "y": -11.611,
+        "z": 15.85,
+        "rot": 3.2086,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_f",
+        "x": 8.521,
+        "y": -11.559,
+        "z": 15.85,
+        "rot": 2.7872,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_b",
+        "x": 9.003,
+        "y": -11.71,
+        "z": 15.85,
+        "rot": 4.8611,
+        "scale": 0.964,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 9.587,
+        "y": -11.691,
+        "z": 15.85,
+        "rot": 6.1927,
+        "scale": 0.537,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_b",
+        "x": 9.992,
+        "y": -11.601,
+        "z": 15.85,
+        "rot": 4.469,
+        "scale": 0.941,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": 10.553,
+        "y": -11.706,
+        "z": 15.85,
+        "rot": 3.5396,
+        "scale": 0.562,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": 11.056,
+        "y": -11.6,
+        "z": 15.85,
+        "rot": 3.6899,
+        "scale": 0.531,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 11.506,
+        "y": -11.677,
+        "z": 15.85,
+        "rot": 4.5181,
+        "scale": 0.596,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_a",
+        "x": 12.035,
+        "y": -11.67,
+        "z": 15.85,
+        "rot": 5.2056,
+        "scale": 0.974,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_c",
+        "x": 12.471,
+        "y": -11.648,
+        "z": 15.85,
+        "rot": 3.0313,
+        "scale": 0.935,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 13.046,
+        "y": -11.653,
+        "z": 15.85,
+        "rot": 0.0687,
+        "scale": 0.58,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_b",
+        "x": 13.627,
+        "y": -11.595,
+        "z": 15.85,
+        "rot": 4.2438,
+        "scale": 0.838,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 14.166,
+        "y": -11.667,
+        "z": 15.85,
+        "rot": 0.6131,
+        "scale": 0.567,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 14.716,
+        "y": -11.614,
+        "z": 15.85,
+        "rot": 0.0601,
+        "scale": 0.546,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": 15.122,
+        "y": -11.595,
+        "z": 15.85,
+        "rot": 3.395,
+        "scale": 0.601,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": 15.565,
+        "y": -11.706,
+        "z": 15.85,
+        "rot": 2.7256,
+        "scale": 0.539,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 16.069,
+        "y": -11.61,
+        "z": 15.85,
+        "rot": 3.4725,
+        "scale": 0.581,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_a",
+        "x": 16.622,
+        "y": -11.633,
+        "z": 15.85,
+        "rot": 5.1019,
+        "scale": 0.85,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": 17.205,
+        "y": -11.617,
+        "z": 15.85,
+        "rot": 0.4087,
+        "scale": 0.565,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": 17.615,
+        "y": -11.339,
+        "z": 15.85,
+        "rot": 4.874,
+        "scale": 0.54,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": 17.526,
+        "y": -10.76,
+        "z": 15.85,
+        "rot": 5.9641,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_g",
+        "x": 17.625,
+        "y": -10.704,
+        "z": 15.85,
+        "rot": 5.8415,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_c",
+        "x": 17.769,
+        "y": -10.648,
+        "z": 15.85,
+        "rot": 2.8993,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_b",
+        "x": 17.662,
+        "y": -10.087,
+        "z": 15.85,
+        "rot": 2.954,
+        "scale": 0.841,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_b",
+        "x": 17.661,
+        "y": -9.662,
+        "z": 15.85,
+        "rot": 3.9122,
+        "scale": 0.996,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 17.663,
+        "y": -9.208,
+        "z": 15.85,
+        "rot": 5.7278,
+        "scale": 0.527,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_c",
+        "x": 17.668,
+        "y": -8.71,
+        "z": 15.85,
+        "rot": 2.7693,
+        "scale": 0.906,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.638,
+        "y": -8.145,
+        "z": 15.85,
+        "rot": 1.8599,
+        "scale": 0.518,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 17.697,
+        "y": -7.515,
+        "z": 15.85,
+        "rot": 3.6011,
+        "scale": 0.507,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_e",
+        "x": 17.542,
+        "y": -6.911,
+        "z": 15.85,
+        "rot": 4.7911,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": 17.493,
+        "y": -6.977,
+        "z": 15.85,
+        "rot": 5.7432,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_b",
+        "x": 17.742,
+        "y": -6.875,
+        "z": 15.85,
+        "rot": 2.2498,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_a",
+        "x": 17.67,
+        "y": -6.487,
+        "z": 15.85,
+        "rot": 4.7105,
+        "scale": 0.823,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.621,
+        "y": -6.033,
+        "z": 15.85,
+        "rot": 4.0477,
+        "scale": 0.561,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_f",
+        "x": 17.793,
+        "y": -5.451,
+        "z": 15.85,
+        "rot": 3.4128,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_g",
+        "x": 17.503,
+        "y": -5.449,
+        "z": 15.85,
+        "rot": 3.4084,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_h",
+        "x": 17.58,
+        "y": -5.432,
+        "z": 15.85,
+        "rot": 2.5779,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_large_a",
+        "x": 17.659,
+        "y": -4.962,
+        "z": 15.85,
+        "rot": 2.4569,
+        "scale": 0.887,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": 17.643,
+        "y": -4.495,
+        "z": 15.85,
+        "rot": 5.7985,
+        "scale": 0.584,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 17.695,
+        "y": -3.853,
+        "z": 15.85,
+        "rot": 2.1841,
+        "scale": 0.518,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.618,
+        "y": -3.497,
+        "z": 15.85,
+        "rot": 1.0919,
+        "scale": 0.596,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": 17.67,
+        "y": -2.924,
+        "z": 15.85,
+        "rot": 0.6744,
+        "scale": 0.501,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": 17.63,
+        "y": -2.559,
+        "z": 15.85,
+        "rot": 4.3904,
+        "scale": 0.582,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": 17.608,
+        "y": -2.107,
+        "z": 15.85,
+        "rot": 5.8012,
+        "scale": 0.553,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 17.666,
+        "y": -1.496,
+        "z": 15.85,
+        "rot": 5.3154,
+        "scale": 0.591,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.591,
+        "y": -0.985,
+        "z": 15.85,
+        "rot": 2.8871,
+        "scale": 0.607,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 17.638,
+        "y": -0.601,
+        "z": 15.85,
+        "rot": 2.2574,
+        "scale": 0.541,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 17.607,
+        "y": 0.013,
+        "z": 15.85,
+        "rot": 6.1339,
+        "scale": 0.542,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": 17.688,
+        "y": 0.414,
+        "z": 15.85,
+        "rot": 5.6986,
+        "scale": 0.613,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 17.7,
+        "y": 0.985,
+        "z": 15.85,
+        "rot": 0.0919,
+        "scale": 0.555,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_e",
+        "x": 17.654,
+        "y": 1.482,
+        "z": 15.85,
+        "rot": 1.8934,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": 17.476,
+        "y": 1.37,
+        "z": 15.85,
+        "rot": 5.3676,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_d",
+        "x": 17.644,
+        "y": 1.476,
+        "z": 15.85,
+        "rot": 1.1443,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 17.635,
+        "y": 2.027,
+        "z": 15.85,
+        "rot": 3.9075,
+        "scale": 0.602,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.641,
+        "y": 2.532,
+        "z": 15.85,
+        "rot": 4.2599,
+        "scale": 0.602,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.591,
+        "y": 3.012,
+        "z": 15.85,
+        "rot": 4.7701,
+        "scale": 0.569,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.603,
+        "y": 3.607,
+        "z": 15.85,
+        "rot": 4.648,
+        "scale": 0.512,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.69,
+        "y": 4.128,
+        "z": 15.85,
+        "rot": 2.2406,
+        "scale": 0.573,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Grass_mid_a",
+        "x": 17.594,
+        "y": 4.702,
+        "z": 15.85,
+        "rot": 2.2395,
+        "scale": 0.897,
+        "source_fn": "bush_row:grass",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_d",
+        "x": 17.598,
+        "y": 5.24,
+        "z": 15.85,
+        "rot": 5.4246,
+        "scale": 0.553,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_b",
+        "x": 17.602,
+        "y": 5.73,
+        "z": 15.85,
+        "rot": 5.1862,
+        "scale": 0.512,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 17.674,
+        "y": 6.268,
+        "z": 15.85,
+        "rot": 4.1113,
+        "scale": 0.6,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 17.657,
+        "y": 6.871,
+        "z": 15.85,
+        "rot": 0.9771,
+        "scale": 0.574,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_e",
+        "x": 17.65,
+        "y": 7.478,
+        "z": 15.85,
+        "rot": 4.4805,
+        "scale": 0.564,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": 17.611,
+        "y": 8.07,
+        "z": 15.85,
+        "rot": 5.1244,
+        "scale": 0.555,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.683,
+        "y": 8.693,
+        "z": 15.85,
+        "rot": 0.9914,
+        "scale": 0.552,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_c",
+        "x": 17.708,
+        "y": 9.248,
+        "z": 15.85,
+        "rot": 3.992,
+        "scale": 0.582,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_a",
+        "x": 17.599,
+        "y": 9.695,
+        "z": 15.85,
+        "rot": 0.0027,
+        "scale": 0.609,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_f",
+        "x": 17.638,
+        "y": 10.207,
+        "z": 15.85,
+        "rot": 5.8754,
+        "scale": 0.566,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_a",
+        "x": 17.729,
+        "y": 10.759,
+        "z": 15.85,
+        "rot": 5.6277,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_d",
+        "x": 17.541,
+        "y": 10.754,
+        "z": 15.85,
+        "rot": 3.4114,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Flower_Gazania_b",
+        "x": 17.592,
+        "y": 10.683,
+        "z": 15.85,
+        "rot": 1.5418,
+        "scale": 1.0,
+        "source_fn": "bush_row:flower",
+        "note": ""
+      },
+      {
+        "product": "OUT_Shrub_Searsia_g",
+        "x": 17.596,
+        "y": 11.352,
+        "z": 15.85,
+        "rot": 2.405,
+        "scale": 0.583,
+        "source_fn": "bush_row:hedge",
+        "note": ""
+      },
+      {
+        "product": "OUT_Tree_Burkea",
+        "x": 15.65,
+        "y": -9.5,
+        "z": 15.5,
+        "rot": 1.4089,
+        "scale": 0.703,
+        "source_fn": "tree",
+        "note": ""
+      },
+      {
+        "product": "OUT_Tree_Burkea",
+        "x": 15.65,
+        "y": -5.3,
+        "z": 15.5,
+        "rot": 0.4241,
+        "scale": 0.703,
+        "source_fn": "tree",
+        "note": ""
+      },
+      {
+        "product": "OUT_Tree_Burkea",
+        "x": 15.65,
+        "y": -1.1,
+        "z": 15.5,
+        "rot": 1.6105,
+        "scale": 0.703,
+        "source_fn": "tree",
+        "note": ""
+      },
+      {
+        "product": "OUT_Tree_Burkea",
+        "x": 15.65,
+        "y": 3.1,
+        "z": 15.5,
+        "rot": 3.1466,
+        "scale": 0.703,
+        "source_fn": "tree",
+        "note": ""
+      },
+      {
+        "product": "OUT_Tree_Burkea",
+        "x": 15.65,
+        "y": 7.3,
+        "z": 15.5,
+        "rot": 3.4968,
+        "scale": 0.703,
+        "source_fn": "tree",
+        "note": ""
+      },
+      {
+        "product": "IND_MoneyTree_M",
+        "x": -13.2,
+        "y": 3.06,
+        "z": 15.042,
+        "rot": 3.4319,
+        "scale": 1.0,
+        "source_fn": "plant:tall",
+        "note": ""
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": -4.45,
+        "y": 10.75,
+        "z": 15.042,
+        "rot": 4.7055,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_Fern_Bowl",
+        "x": 13.45,
+        "y": 10.6,
+        "z": 15.042,
+        "rot": 2.3882,
+        "scale": 1.0,
+        "source_fn": "plant:round",
+        "note": ""
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": -8.75,
+        "y": 1.395,
+        "z": 15.042,
+        "rot": 0.2076,
+        "scale": 1.0,
+        "source_fn": "plant:tall",
+        "note": ""
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": 13.55,
+        "y": 1.86,
+        "z": 15.042,
+        "rot": 3.665,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_MoneyTree_S",
+        "x": -16.75,
+        "y": -2.7,
+        "z": 15.042,
+        "rot": 5.0776,
+        "scale": 1.0,
+        "source_fn": "plant:tall",
+        "note": ""
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": -8.0,
+        "y": -9.41,
+        "z": 15.042,
+        "rot": 1.7778,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": -1.8,
+        "y": -9.41,
+        "z": 15.042,
+        "rot": 1.1588,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": 4.4,
+        "y": -9.41,
+        "z": 15.042,
+        "rot": 5.257,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_Fern_Bowl",
+        "x": 10.6,
+        "y": -9.41,
+        "z": 15.042,
+        "rot": 1.3403,
+        "scale": 1.0,
+        "source_fn": "plant:round",
+        "note": ""
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": 13.6,
+        "y": -9.41,
+        "z": 15.042,
+        "rot": 0.9659,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_MoneyTree_L",
+        "x": -16.45,
+        "y": -0.67,
+        "z": 15.042,
+        "rot": 3.1007,
+        "scale": 1.0,
+        "source_fn": "plant:tall",
+        "note": ""
+      },
+      {
+        "product": "IND_FloorPlant_Terracotta",
+        "x": 13.62,
+        "y": 2.86,
+        "z": 15.042,
+        "rot": 4.974,
+        "scale": 1.0,
+        "source_fn": "plant:snake",
+        "note": "SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED"
+      },
+      {
+        "product": "IND_Trough_2m",
+        "x": -4.3,
+        "y": 3.51,
+        "z": 15.042,
+        "rot": 1.5708,
+        "scale": 1.0,
+        "source_fn": "planter_box",
+        "note": ""
+      }
+    ]
+  },
+  "blocked": [
+    {
+      "floor": "F4",
+      "requested": "垂吊藤蔓（常春藤類）",
+      "line": [
+        -17.7,
+        -12.05,
+        17.7,
+        -12.05
+      ],
+      "reason": "Poly Haven 無寫實垂吊藤蔓；需 Botaniq / Maxtree 等外部資產",
+      "action": "此樓層不放置（不以簡易模型替代）"
+    },
+    {
+      "floor": "F4",
+      "requested": "垂吊藤蔓（常春藤類）",
+      "line": [
+        18.05,
+        -11.7,
+        18.05,
+        11.7
+      ],
+      "reason": "Poly Haven 無寫實垂吊藤蔓；需 Botaniq / Maxtree 等外部資產",
+      "action": "此樓層不放置（不以簡易模型替代）"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": -4.45,
+      "y": 10.75,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": 13.55,
+      "y": 1.86,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": -7.999999999999997,
+      "y": -9.41,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": -1.799999999999997,
+      "y": -9.41,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": 4.400000000000003,
+      "y": -9.41,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": 13.600000000000003,
+      "y": -9.41,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    },
+    {
+      "floor": "F4",
+      "requested": "Sansevieria 虎尾蘭",
+      "x": 13.62,
+      "y": 2.8600000000000003,
+      "reason": "Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
+      "action": "以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"
+    }
+  ]
+}
