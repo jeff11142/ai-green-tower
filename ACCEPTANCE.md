@@ -63,7 +63,8 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 3. 本機沒有 Recast、shapely、pytest、Playwright，導航用自寫演算法。
 4. 規格書假設 Mac M4，實際是 Windows／RTX 4070。
 5. Graybox 不含結構計算。外牆與核心承重的合理性在 Phase 4 以結構表現呈現。
-6. `renders/phase2/F*_circulation_analysis.png` 是 v2 舊檔，與 V3 無關，保留作為歷史。
+6. 圖面局部文字重疊（例：A-104 的 B 戶露台標籤橫直重複、A 戶露台尺寸字與面積字重疊、小房間內的家具標籤擠在一起），屬排版問題，不影響幾何與數值，Gate A 後修正。
+7. `renders/phase2/F*_circulation_analysis.png` 是 v2 舊檔，與 V3 無關，保留作為歷史。
 
 ### F. 需要使用者決定
 
