@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 2 已完成，等待 **Gate A**（2026-12-03）
+- **Phase：** 2 已完成，**Gate A 已由使用者批准**（2026-12-03，驗收版本 883d89b）；可進入 Phase 3 Golden Floor
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -83,4 +83,4 @@
 
 ## 下一步
 
-**等待使用者 Gate A 確認。** 未獲批准前不進入 Phase 3。
+**Gate A 已批准（2026-12-03）。** 下一步為 Phase 3 Golden Floor，完成後送 Gate B（美術品質驗收）。

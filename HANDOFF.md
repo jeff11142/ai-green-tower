@@ -2,8 +2,8 @@
 
 ## 現在在哪
 
-- **Phase 2 完成，停在 Gate A，等待使用者確認。** Gate 狀態以 `ACCEPTANCE.md` 為準。
-- 使用者若批准 Gate A，在 `ACCEPTANCE.md` 記下批准者與日期，然後開始 Phase 3 Golden Floor。
+- **Phase 2 完成，Gate A 已由使用者批准（2026-12-03，commit 883d89b）。** Gate 狀態以 `ACCEPTANCE.md` 為準。
+- 下一步：Phase 3 Golden Floor；完成後停在 Gate B，等待使用者確認。
   - 範圍：一層辦公、一戶 A 戶。
   - Gate A 後可平行的工作見 `AGENTS.md`。
 - 使用者若要求修改格局：
@@ -41,6 +41,6 @@
 
 ## 不要做
 
-- 不要在 Gate A 批准前開始精細建模、正式家具、大量植栽、正式材質燈光、人物動畫、電梯 Runtime、後端重構、Pages 部署。
+- （已解除）Gate A 批准前不得開始精細建模、正式家具、大量植栽、正式材質燈光、人物動畫、電梯 Runtime、後端重構、Pages 部署。
 - 不要修改驗證門檻來讓測試通過。
 - 不要把 `blender/assets/` 或任何真實 Session 資料加入 Git。
