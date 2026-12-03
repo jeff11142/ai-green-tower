@@ -774,19 +774,6 @@
     "capacity": 1
    },
    {
-    "id": "ANC.A.DINE",
-    "type": "ANCHOR_DINING_TABLE",
-    "pos": [
-     0.6,
-     -4.8
-    ],
-    "rot": 180,
-    "room": "A.DINING",
-    "interaction": "eat",
-    "required_clearance": 0.6,
-    "capacity": 6
-   },
-   {
     "id": "ANC.A.DESK",
     "type": "ANCHOR_DESK",
     "pos": [
@@ -843,26 +830,13 @@
     "type": "ANCHOR_TV",
     "pos": [
      5.35,
-     -1.3
+     -1.8
     ],
     "rot": 180,
     "room": "B.LIVING",
     "interaction": "watch_tv",
     "required_clearance": 0.6,
     "capacity": 1
-   },
-   {
-    "id": "ANC.B.DINE",
-    "type": "ANCHOR_DINING_TABLE",
-    "pos": [
-     6.95,
-     -3.05
-    ],
-    "rot": 90,
-    "room": "B.LIVING",
-    "interaction": "eat",
-    "required_clearance": 0.6,
-    "capacity": 6
    },
    {
     "id": "ANC.A.TERRACE",

@@ -230,14 +230,14 @@ def draw_furniture(sh, L, labels=True, collide_only=False):
 
 def draw_terraces(sh, L, labels=True):
     for T in L.get("terraces", []):
-        sh.rect(T["rect"], fill="#eef7ee", stroke=C["rail"], sw=2)
-        x0, y0, x1, y1 = T["rect"]
+        for r in T.get("rects", [T["rect"]]): sh.rect(r, fill="#eef7ee", stroke=C["rail"], sw=2)
+        x0, y0, x1, y1 = T["rect"]; ta = sum((r[2]-r[0])*(r[3]-r[1]) for r in T.get('rects', [T['rect']]))
         if labels and (x1 - x0) < (y1 - y0):        # narrow side terrace → vertical labels
             sh.text(((x0 + x1)/2 - 0.2, (y0 + y1)/2), T["name"], 11, "#166534", weight="bold", rot=-90, bg=True)
-            sh.text(((x0 + x1)/2 + 0.35, (y0 + y1)/2), f"{(x1 - x0):.2f}×{(y1 - y0):.2f} m = {(x1 - x0)*(y1 - y0):.1f} m²（{(x1 - x0)*(y1 - y0)/3.305785:.1f} 坪）", 9, "#166534", rot=-90, bg=True)
+            sh.text(((x0 + x1)/2 + 0.35, (y0 + y1)/2), (f"合計 {ta:.1f} m²（{ta/3.305785:.1f} 坪）" if "rects" in T else f"{(x1 - x0):.2f}×{(y1 - y0):.2f} m = {ta:.1f} m²（{ta/3.305785:.1f} 坪）"), 9, "#166534", rot=-90, bg=True)
         elif labels:
             sh.text(((x0 + x1)/2, (y0 + y1)/2 + 0.15), T["name"], 11, "#166534", weight="bold", bg=True)
-            sh.text(((x0 + x1)/2, (y0 + y1)/2 - 0.25), f"{(x1 - x0):.2f} × {(y1 - y0):.2f} m = {(x1 - x0)*(y1 - y0):.1f} m²（{(x1 - x0)*(y1 - y0)/3.305785:.1f} 坪）· 護欄 {T['rail_h']} m", 9, "#166534", bg=True)
+            sh.text(((x0 + x1)/2, (y0 + y1)/2 - 0.25), (f"內凹＋外伸 合計 {ta:.1f} m²（{ta/3.305785:.1f} 坪）" if "rects" in T else f"{(x1 - x0):.2f} × {(y1 - y0):.2f} m = {ta:.1f} m²（{ta/3.305785:.1f} 坪）") + f"· 護欄 {T['rail_h']} m", 9, "#166534", bg=True)
     if L.get("canopy"): sh.rect(L["canopy"], stroke="#888", sw=1, dash="8,4"); x0, y0, x1, y1 = L["canopy"]; sh.text(((x0 + x1)/2, (y0 + y1)/2), "入口雨遮（4.2 m 高）", 9, "#555")
 
 def floor_slab(sh, t):
@@ -402,7 +402,7 @@ def elevation(front=True):
             if not front: r0, r1 = r0, r1
             if op["type"] == "window": sh.rect([r0, z + op["sill"], r1, z + op["head"]], fill="#bfe1f0", stroke="#4b8bb0", sw=0.8)
             else: sh.rect([r0, z, r1, z + op.get("head", 2.25)], fill="#a0703c", op=0.55, stroke="#5b3a1a", sw=0.8)
-        for T in L.get("terraces", []):
+        for T in [dict(t, rect=r) for t in L.get("terraces", []) for r in t.get("rects", [t["rect"]])]:
             x0, y0, x1, y1 = T["rect"]
             if front and y1 <= o[1] + 1e-6: sh.rect([x0, z - 0.32, x1, z], fill="#9ca3af"); sh.rect([x0, z, x1, z + 1.1], fill="#cfe8f3", stroke=C["rail"], sw=0.8, op=0.5)
             if not front and x0 >= o[2] - 1e-6: sh.rect([y0, z - 0.32, y1, z], fill="#9ca3af"); sh.rect([y0, z, y1, z + 1.1], fill="#cfe8f3", stroke=C["rail"], sw=0.8, op=0.5)
@@ -576,7 +576,7 @@ def overlay():
 def unit_detail():
     L = LAY["RES"]
     sh = Sheet("A-105", "單戶 20 坪住宅 詳細平面圖（A 戶，B 戶見 A-104）", (-9.4, -9.8, 3.6, 0.4), scale=60,
-               sub="依 references/A104_目標配置.png：主臥左下、更衣間＋衛浴在其上方；客廳右上、餐區右下、廚具沿右牆；內凹陽台朝下")
+               sub="依 references/A104_目標配置.png：主臥左下、更衣間＋衛浴在其上方；客廳右上、書桌區右下、廚具沿右牆；陽台朝下（內凹＋往外加大）；不配置餐桌")
     sh.rect([-9.0, -7.0, 3.3, -0.4], fill="#fafafa")
     draw_terraces(sh, {"terraces": [t for t in L["terraces"] if t["unit"] == "A"]})
     for r in L["rooms"]:
@@ -640,10 +640,10 @@ def res_check_notes(L):
     for k, v in fs.items(): n.append(f"　{k}　{v[0]} × {v[1]}　（使用：{'、'.join(sorted(used.get(k, [])))} 戶）")
     n += ["假設值 1：目標圖為示意圖，比例由核心反推（樓梯間 3.40 m、電梯井 x −3.0…3.0 m）約 65.5 px = 1 m；其餘尺寸以此換算再取整到 5 cm。",
           "假設值 2：家具尺寸取常用規格（上列），非由目標圖量得；目標圖兩戶同類家具畫法大小不一，依指示統一。",
-          "假設值 3：陽台依目標圖做成內凹陽台（A 3.90×1.35、B 1.30×6.00 m），面積不足規格「約 6 坪」→ 面積檢查 FAIL，待使用者決定。",
+          "假設值 3：陽台＝目標圖位置的內凹段（A 3.90×1.10、B 1.05×6.00 m）＋往外加大段（A 6.50×2.40、B 2.40×6.00 m），合計達規格約 6 坪（使用者指示往外加大）。",
+          "使用者指示：兩戶都拿掉餐桌（目標圖的六人餐桌不配置）。",
           "偏差 1：A 戶大門中心由目標圖約 x −1.9 m 移到 x −2.75 m，避免正對電梯 1 門（規格：電梯門不得正對住戶入口）。",
-          "偏差 2：B 戶衣櫃由右牆移到主臥南牆右段；放右牆時床東側到衣櫃的斜向淨距只有 0.56 m，r = 0.40 m 人物無法到床邊。",
-          "偏差 3：B 戶電視櫃上移 0.5 m，讓客廳到廚房保留 ≥ 1.2 m 通道（目標圖位置只剩約 0.7 m）。"]
+          "偏差 2：B 戶衣櫃由右牆移到主臥南牆右段；放右牆時床東側到衣櫃的斜向淨距只有 0.56 m，r = 0.40 m 人物無法到床邊。"]
     return n
 
 def main():

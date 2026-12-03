@@ -765,7 +765,7 @@
    },
    {
     "id": "A.DINING",
-    "name": "A戶餐區→陽台通道",
+    "name": "A戶廚房側→陽台通道",
     "kind": "res_main",
     "need": 1.2,
     "axis": "x",
@@ -929,6 +929,32 @@
     "span": [
      8.5,
      8.7
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.TERRACE_OUT",
+    "name": "A戶外伸陽台通行",
+    "kind": "terrace",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": -2.0,
+    "span": [
+     -9.2,
+     -8.9
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.TERRACE_OUT",
+    "name": "B戶外伸陽台通行",
+    "kind": "terrace",
+    "need": 1.2,
+    "axis": "y",
+    "fixed": -2.8,
+    "span": [
+     10.9,
+     11.2
     ],
     "note": ""
    }
@@ -1556,11 +1582,6 @@
     "ANC.A.DESK"
    ],
    [
-    "A 客廳→餐桌",
-    "A.LIVING",
-    "ANC.A.DINE"
-   ],
-   [
     "A 餐區→陽台定點",
     "A.DINING",
     "ANC.A.TERRACE"
@@ -1624,11 +1645,6 @@
     "B 客餐廳→書桌",
     "B.LIVING",
     "ANC.B.DESK"
-   ],
-   [
-    "B 廚房→餐桌",
-    "B.KITCHEN",
-    "ANC.B.DINE"
    ],
    [
     "B 客餐廳→陽台定點",

@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1709" height="1711" viewBox="0 0 1709 1711">
-<rect width="1709" height="1711" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1709" height="1722" viewBox="0 0 1709 1722">
+<rect width="1709" height="1722" fill="#ffffff"/>
 <text x="60" y="38" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="bold" fill="#111">A-104-K　雙戶住宅樓層 尺寸面積淨距校核圖</text>
 <text x="60" y="60" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#555">5F（FL-RES-001）· 樓高 4.2 m · 天花淨高 3.58 m · 尺寸、坪數、通道淨距的校核圖（主圖 A-104 不標尺寸）；全部數值由 blueprints 座標與 Blender 實測計算</text>
 <rect x="87.6" y="127.6" width="828.0" height="644.0" fill="#fafafa" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
-<rect x="437.2" y="721.0" width="179.4" height="62.1" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
-<rect x="506.84999999999997" y="735.8" width="40.1" height="13.2" fill="#fff" fill-opacity="0.82"/>
-<text x="526.9" y="745.15" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#166534" text-anchor="middle" font-weight="bold">A戶 陽台</text>
-<rect x="415.09" y="755.9" width="223.62" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
-<text x="526.9" y="763.55" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#166534" text-anchor="middle" font-weight="normal">3.90 × 1.35 m = 5.3 m²（1.6 坪）· 護欄 1.1 m</text>
-<rect x="867.3" y="440.4" width="59.8" height="276.0" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
-<rect x="867.95" y="569.05" width="40.1" height="13.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 888.0 578.4)"/>
-<text x="888.0" y="578.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#166534" text-anchor="middle" font-weight="bold" transform="rotate(-90 888.0 578.4)">B戶 陽台</text>
-<rect x="834.9699999999999" y="570.75" width="156.66" height="10.799999999999999" fill="#fff" fill-opacity="0.82" transform="rotate(-90 913.3 578.4)"/>
-<text x="913.3" y="578.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#166534" text-anchor="middle" font-weight="normal" transform="rotate(-90 913.3 578.4)">1.30×6.00 m = 7.8 m²（2.4 坪）</text>
+<rect x="437.2" y="721.0" width="179.4" height="50.6" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="322.2" y="771.6" width="299.0" height="110.4" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="451.65" y="810.55" width="40.1" height="13.2" fill="#fff" fill-opacity="0.82"/>
+<text x="471.7" y="819.9" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#166534" text-anchor="middle" font-weight="bold">A戶 陽台</text>
+<rect x="376.63" y="830.65" width="190.14" height="10.799999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="471.7" y="838.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#166534" text-anchor="middle" font-weight="normal">內凹＋外伸 合計 19.9 m²（6.0 坪）· 護欄 1.1 m</text>
+<rect x="867.3" y="440.4" width="48.3" height="276.0" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="915.6" y="440.4" width="110.4" height="276.0" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="941.5500000000001" y="569.05" width="40.1" height="13.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 961.6 578.4)"/>
+<text x="961.6" y="578.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11" fill="#166534" text-anchor="middle" font-weight="bold" transform="rotate(-90 961.6 578.4)">B戶 陽台</text>
+<rect x="936.47" y="570.75" width="100.86" height="10.799999999999999" fill="#fff" fill-opacity="0.82" transform="rotate(-90 986.9 578.4)"/>
+<text x="986.9" y="578.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9" fill="#166534" text-anchor="middle" font-weight="normal" transform="rotate(-90 986.9 578.4)">合計 20.7 m²（6.3 坪）</text>
 <rect x="99.1" y="139.1" width="156.4" height="333.04" fill="#f3efe9" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
 <line x1="99.1" y1="389.34" x2="172.7" y2="389.34" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
 <line x1="99.1" y1="376.46" x2="172.7" y2="376.46" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
@@ -81,8 +83,8 @@
 <text x="545.3" y="533.32" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">A戶 客廳</text>
 <rect x="501.06999999999994" y="543.645" width="88.46" height="11.4" fill="#fff" fill-opacity="0.82"/>
 <text x="545.3" y="551.72" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">16.1 m²（4.9 坪）</text>
-<rect x="436.64" y="642.26" width="65.52" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
-<text x="469.4" y="652.46" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">A戶 餐區＋廚房</text>
+<rect x="432.91999999999996" y="642.26" width="72.96" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="469.4" y="652.46" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">A戶 廚房＋書桌區</text>
 <rect x="425.16999999999996" y="662.785" width="88.46" height="11.4" fill="#fff" fill-opacity="0.82"/>
 <text x="469.4" y="670.86" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">21.3 m²（6.4 坪）</text>
 <rect x="172.49" y="651.92" width="43.2" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
@@ -113,22 +115,22 @@
 <text x="697.56" y="403.83" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">B戶 玄關</text>
 <rect x="609.155" y="414.15500000000003" width="176.81" height="11.4" fill="#fff" fill-opacity="0.82"/>
 <text x="697.56" y="422.23" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">3.9 m²（1.2 坪） · 1.92 × 2.03 m</text>
-<rect x="732.27" y="516.2199999999999" width="50.64" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
-<text x="757.59" y="526.42" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">B戶 客餐廳</text>
+<rect x="735.99" y="516.2199999999999" width="43.2" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="757.59" y="526.42" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">B戶 客廳</text>
 <rect x="713.36" y="536.745" width="88.46" height="11.4" fill="#fff" fill-opacity="0.82"/>
 <text x="757.59" y="544.82" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">25.0 m²（7.6 坪）</text>
 <rect x="724.83" y="666.87" width="65.52" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
 <text x="757.59" y="677.07" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">B戶 一字型廚房</text>
 <rect x="713.36" y="687.395" width="88.46" height="11.4" fill="#fff" fill-opacity="0.82"/>
 <text x="757.59" y="695.47" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">15.4 m²（4.7 坪）</text>
-<rect x="505.29999999999995" y="733.5699999999999" width="43.2" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
-<text x="526.9" y="743.77" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">A戶 陽台</text>
-<rect x="438.495" y="754.0949999999999" width="176.81" height="11.4" fill="#fff" fill-opacity="0.82"/>
-<text x="526.9" y="762.17" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">5.3 m²（1.6 坪） · 3.90 × 1.35 m</text>
-<rect x="875.6" y="559.92" width="43.2" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
-<text x="897.2" y="570.12" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">B戶 陽台</text>
-<rect x="808.7950000000001" y="580.4449999999999" width="176.81" height="11.4" fill="#fff" fill-opacity="0.82"/>
-<text x="897.2" y="588.52" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">7.8 m²（2.4 坪） · 1.30 × 6.00 m</text>
+<rect x="450.09999999999997" y="808.3199999999999" width="43.2" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="471.7" y="818.52" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">A戶 陽台</text>
+<rect x="427.46999999999997" y="828.8449999999999" width="88.46" height="11.4" fill="#fff" fill-opacity="0.82"/>
+<text x="471.7" y="836.92" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">19.9 m²（6.0 坪）</text>
+<rect x="949.1999999999999" y="559.92" width="43.2" height="14.399999999999999" fill="#fff" fill-opacity="0.82"/>
+<text x="970.8" y="570.12" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="bold">B戶 陽台</text>
+<rect x="926.5699999999999" y="580.4449999999999" width="88.46" height="11.4" fill="#fff" fill-opacity="0.82"/>
+<text x="970.8" y="588.52" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="normal">20.7 m²（6.3 坪）</text>
 <rect x="99.1" y="486.4" width="34.5" height="82.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <text x="116.35" y="530.1" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">吊掛衣櫃</text>
 <rect x="198.0" y="486.4" width="20.7" height="82.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
@@ -152,8 +154,6 @@
 <text x="614.3" y="537.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">躺椅段</text>
 <rect x="430.3" y="608.3" width="101.2" height="18.4" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <text x="480.9" y="619.8" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">電視櫃</text>
-<rect x="432.6" y="631.3" width="82.8" height="78.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<text x="474.0" y="672.7" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">六人餐桌</text>
 <rect x="319.9" y="645.1" width="36.8" height="92.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <text x="338.3" y="693.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">書桌＋單椅×2</text>
 <rect x="294.6" y="647.4" width="20.7" height="82.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
@@ -186,10 +186,8 @@
 <text x="674.1" y="562.3" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">沙發</text>
 <rect x="694.8" y="587.6" width="32.2" height="41.4" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <text x="710.9" y="610.6" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">躺椅段</text>
-<rect x="759.2" y="458.8" width="18.4" height="101.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<text x="768.4" y="511.7" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">電視櫃</text>
-<rect x="782.2" y="493.3" width="78.2" height="82.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<text x="821.3" y="537.0" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">六人餐桌</text>
+<rect x="759.2" y="481.8" width="18.4" height="101.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
+<text x="768.4" y="534.7" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8" fill="#1e3a8a" text-anchor="middle" font-weight="normal">電視櫃</text>
 <rect x="724.7" y="732.5" width="32.2" height="27.6" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="756.9" y="732.5" width="27.6" height="27.6" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="784.5" y="732.5" width="41.4" height="27.6" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
@@ -421,11 +419,11 @@
 <circle cx="616.6" cy="624.4" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <rect x="549.9699999999999" y="611.655" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
 <text x="574.05" y="618.88" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">1.85≥1.2</text>
-<line x1="515.4" y1="700.3" x2="616.6" y2="700.3" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
-<circle cx="515.4" cy="700.3" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<circle cx="616.6" cy="700.3" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<rect x="541.92" y="687.555" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
-<text x="566.0" y="694.78" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">2.20≥1.2</text>
+<line x1="400.4" y1="695.7" x2="616.6" y2="695.7" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="400.4" cy="695.7" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="616.6" cy="695.7" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="484.42" y="682.9549999999999" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="508.5" y="690.18" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">4.70≥1.2</text>
 <line x1="653.4" y1="399.0" x2="904.1" y2="399.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
 <circle cx="653.4" cy="399.0" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <circle cx="904.1" cy="399.0" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
@@ -436,11 +434,11 @@
 <circle cx="805.2" cy="362.2" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <rect x="746.62" y="349.455" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
 <text x="770.7" y="356.68" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">1.50≥1.2</text>
-<line x1="694.8" y1="560.0" x2="759.2" y2="560.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
-<circle cx="694.8" cy="560.0" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<circle cx="759.2" cy="560.0" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
-<rect x="702.92" y="547.255" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
-<text x="727.0" y="554.48" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">1.40≥1.2</text>
+<line x1="694.8" y1="564.6" x2="759.2" y2="564.6" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="694.8" cy="564.6" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="759.2" cy="564.6" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="702.92" y="551.855" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="727.0" y="559.08" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">1.40≥1.2</text>
 <line x1="793.7" y1="732.5" x2="793.7" y2="665.8" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
 <circle cx="793.7" cy="732.5" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <circle cx="793.7" cy="665.8" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
@@ -456,7 +454,17 @@
 <circle cx="892.6" cy="440.4" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
 <rect x="874.04" y="571.175" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 898.12 578.4)"/>
 <text x="898.12" y="578.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal" transform="rotate(-90 898.12 578.4)">6.00≥1.2</text>
-<line x1="1109" y1="20" x2="1109" y2="1691" stroke="#ccc"/>
+<line x1="326.8" y1="872.8" x2="616.6" y2="872.8" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="326.8" cy="872.8" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="616.6" cy="872.8" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="447.62" y="860.055" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82"/>
+<text x="471.7" y="867.28" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal">6.30≥1.2</text>
+<line x1="1003.0" y1="711.8" x2="1003.0" y2="445.0" stroke="#15803d" stroke-width="1.6" stroke-opacity="1" stroke-linecap="butt"/>
+<circle cx="1003.0" cy="711.8" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<circle cx="1003.0" cy="445.0" r="2.3" fill="#15803d" fill-opacity="1" stroke="none" stroke-width="1"/>
+<rect x="984.4399999999999" y="571.175" width="48.16" height="10.2" fill="#fff" fill-opacity="0.82" transform="rotate(-90 1008.52 578.4)"/>
+<text x="1008.52" y="578.4" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="8.5" fill="#15803d" text-anchor="middle" font-weight="normal" transform="rotate(-90 1008.52 578.4)">5.80≥1.2</text>
+<line x1="1109" y1="20" x2="1109" y2="1702" stroke="#ccc"/>
 <text x="1127" y="96" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="14" font-weight="bold">圖例</text>
 <rect x="1127" y="117" width="22" height="12" fill="#3b3f45" stroke="#333" stroke-width="0.5"/>
 <text x="1159" y="128" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12">外牆 250 mm</text>
@@ -480,14 +488,14 @@
 <text x="1127" y="351" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">0.32 m。</text>
 <text x="1127" y="374" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">門旁數字＝門淨寬（m）。通道淨寬線上數字＝Blender 實際幾何量測值≥需求值。</text>
 <text x="1127" y="397" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">樓梯、電梯、設備管道間位置於所有樓層完全相同（見 A-007）。</text>
-<text x="1127" y="420" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶室內淨面積 66.76 m²（20.19 坪），陽台 5.26 m²（1.59 坪，</text>
-<text x="1127" y="437" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">規格約 6 坪 → FAIL）。</text>
-<text x="1127" y="460" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶室內淨面積 66.55 m²（20.13 坪），陽台 7.8 m²（2.36 坪，規格約 </text>
-<text x="1127" y="477" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">6 坪 → FAIL）。</text>
+<text x="1127" y="420" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶室內淨面積 66.76 m²（20.19 坪），陽台 19.89 m²（6.02 坪，</text>
+<text x="1127" y="437" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">規格約 6 坪 → PASS）。</text>
+<text x="1127" y="460" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶室內淨面積 66.55 m²（20.13 坪），陽台 20.7 m²（6.26 坪，</text>
+<text x="1127" y="477" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">規格約 6 坪 → PASS）。</text>
 <text x="1127" y="500" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 玄關：2.52 m²（0.76 坪）；矩形 2.10×1.20 m</text>
 <text x="1127" y="523" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 客廳：16.06 m²（4.86 坪）；矩形 4.30×2.80、2.10×1.60、</text>
 <text x="1127" y="540" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">1.20×0.55 m</text>
-<text x="1127" y="563" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 餐區＋廚房：21.29 m²（6.44 坪）；矩形 7.60×2.38、2.90×0.97、</text>
+<text x="1127" y="563" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 廚房＋書桌區：21.29 m²（6.44 坪）；矩形 7.60×2.38、2.90×0.97、</text>
 <text x="1127" y="580" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">0.40×0.97 m</text>
 <text x="1127" y="603" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 主臥：16.11 m²（4.87 坪）；矩形 4.13×3.90 m</text>
 <text x="1127" y="626" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 更衣間：5.30 m²（1.60 坪）；矩形 2.60×2.04 m</text>
@@ -498,47 +506,48 @@
 <text x="1127" y="729" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m</text>
 <text x="1127" y="752" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 主臥：13.52 m²（4.09 坪）；矩形 3.53×3.83 m</text>
 <text x="1127" y="775" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 玄關：3.90 m²（1.18 坪）；矩形 1.92×2.03 m</text>
-<text x="1127" y="798" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 客餐廳：24.99 m²（7.56 坪）；矩形 3.53×2.40、2.61×0.60、</text>
+<text x="1127" y="798" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 客廳：24.99 m²（7.56 坪）；矩形 3.53×2.40、2.61×0.60、</text>
 <text x="1127" y="815" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">4.53×3.30 m</text>
 <text x="1127" y="838" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 一字型廚房：15.41 m²（4.66 坪）；矩形 4.53×3.25、0.92×0.75 </text>
 <text x="1127" y="855" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m</text>
-<text x="1127" y="878" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 陽台：5.26 m²（1.59 坪）；矩形 3.90×1.35 m</text>
-<text x="1127" y="901" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 陽台：7.80 m²（2.36 坪）；矩形 1.30×6.00 m</text>
-<text x="1127" y="924" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">同類家具統一尺寸（長×寬 m，A／B 共用，只旋轉或鏡像）：</text>
-<text x="1127" y="947" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　BED_DOUBLE　2.0 × 1.6　（使用：A、B 戶）</text>
-<text x="1127" y="970" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　NIGHTSTAND　0.5 × 0.45　（使用：A、B 戶）</text>
-<text x="1127" y="993" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　WARDROBE　1.5 × 0.6　（使用：A、B 戶）</text>
-<text x="1127" y="1016" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　HANGING_CLOSET　1.8 × 0.75　（使用：A、B 戶）</text>
-<text x="1127" y="1039" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　STORAGE_CABINET　1.8 × 0.45　（使用：A、B 戶）</text>
-<text x="1127" y="1062" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SHOE_CABINET　1.2 × 0.4　（使用：A、B 戶）</text>
-<text x="1127" y="1085" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SOFA_MAIN　3.0 × 0.9　（使用：A、B 戶）</text>
-<text x="1127" y="1108" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SOFA_CHAISE　0.9 × 0.7　（使用：A、B 戶）</text>
-<text x="1127" y="1131" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　TV_CONSOLE　2.2 × 0.4　（使用：A、B 戶）</text>
-<text x="1127" y="1154" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　DINING_SET　1.8 × 1.7　（使用：A、B 戶）</text>
-<text x="1127" y="1177" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　DESK_SET　2.0 × 0.8　（使用：A、B 戶）</text>
-<text x="1127" y="1200" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　FRIDGE　0.7 × 0.6　（使用：A、B 戶）</text>
-<text x="1127" y="1223" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　TALL_CABINET　0.6 × 0.6　（使用：A、B 戶）</text>
-<text x="1127" y="1246" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SINK_COUNTER　0.9 × 0.6　（使用：A、B 戶）</text>
-<text x="1127" y="1269" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　COOKTOP_COUNTER　0.8 × 0.6　（使用：A、B 戶）</text>
-<text x="1127" y="1292" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　TOILET　0.7 × 0.4　（使用：A、B 戶）</text>
-<text x="1127" y="1315" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　VANITY　0.9 × 0.45　（使用：A、B 戶）</text>
-<text x="1127" y="1338" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SHOWER　0.9 × 0.9　（使用：A、B 戶）</text>
-<text x="1127" y="1361" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">假設值 1：目標圖為示意圖，比例由核心反推（樓梯間 3.40 m、電梯井 x −3.0…3.0 </text>
-<text x="1127" y="1378" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m）約 65.5 px = 1 m；其餘尺寸以此換算再取整到 5 cm。</text>
-<text x="1127" y="1401" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">假設值 2：家具尺寸取常用規格（上列），非由目標圖量得；目標圖兩戶同類家具畫法大小不一，</text>
-<text x="1127" y="1418" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">依指示統一。</text>
-<text x="1127" y="1441" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">假設值 3：陽台依目標圖做成內凹陽台（A 3.90×1.35、B 1.30×6.00 m）</text>
-<text x="1127" y="1458" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">，面積不足規格「約 6 坪」→ 面積檢查 FAIL，待使用者決定。</text>
-<text x="1127" y="1481" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">偏差 1：A 戶大門中心由目標圖約 x −1.9 m 移到 x −2.75 m，避免正對電梯 </text>
-<text x="1127" y="1498" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">1 門（規格：電梯門不得正對住戶入口）。</text>
-<text x="1127" y="1521" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">偏差 2：B 戶衣櫃由右牆移到主臥南牆右段；放右牆時床東側到衣櫃的斜向淨距只有 0.56 </text>
-<text x="1127" y="1538" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m，r = 0.40 m 人物無法到床邊。</text>
-<text x="1127" y="1561" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">偏差 3：B 戶電視櫃上移 0.5 m，讓客廳到廚房保留 ≥ 1.2 m 通道（目標圖位置只剩約 </text>
-<text x="1127" y="1578" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">0.7 m）。</text>
-<rect x="1127" y="1641" width="230" height="6" fill="none" stroke="#111"/>
-<rect x="1127" y="1641" width="46" height="6" fill="#111"/>
-<rect x="1219" y="1641" width="46" height="6" fill="#111"/>
-<rect x="1311" y="1641" width="46" height="6" fill="#111"/>
-<text x="1127" y="1663" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11">0　　1　　2　　3　　4　　5 m（比例尺：46 px = 1 m）</text>
-<text x="1127" y="1687" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10.5" fill="#666">AI Green Tower V3.1 · V3.1-PH2-2026-12-03 · 由 blueprints/*.json 生成</text>
+<text x="1127" y="878" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">A戶 陽台：19.89 m²（6.02 坪）；矩形 3.90×1.10、6.50×2.40 </text>
+<text x="1127" y="895" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m</text>
+<text x="1127" y="918" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">B戶 陽台：20.70 m²（6.26 坪）；矩形 1.05×6.00、2.40×6.00 </text>
+<text x="1127" y="935" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m</text>
+<text x="1127" y="958" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">同類家具統一尺寸（長×寬 m，A／B 共用，只旋轉或鏡像）：</text>
+<text x="1127" y="981" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　BED_DOUBLE　2.0 × 1.6　（使用：A、B 戶）</text>
+<text x="1127" y="1004" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　NIGHTSTAND　0.5 × 0.45　（使用：A、B 戶）</text>
+<text x="1127" y="1027" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　WARDROBE　1.5 × 0.6　（使用：A、B 戶）</text>
+<text x="1127" y="1050" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　HANGING_CLOSET　1.8 × 0.75　（使用：A、B 戶）</text>
+<text x="1127" y="1073" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　STORAGE_CABINET　1.8 × 0.45　（使用：A、B 戶）</text>
+<text x="1127" y="1096" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SHOE_CABINET　1.2 × 0.4　（使用：A、B 戶）</text>
+<text x="1127" y="1119" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SOFA_MAIN　3.0 × 0.9　（使用：A、B 戶）</text>
+<text x="1127" y="1142" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SOFA_CHAISE　0.9 × 0.7　（使用：A、B 戶）</text>
+<text x="1127" y="1165" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　TV_CONSOLE　2.2 × 0.4　（使用：A、B 戶）</text>
+<text x="1127" y="1188" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　DESK_SET　2.0 × 0.8　（使用：A、B 戶）</text>
+<text x="1127" y="1211" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　FRIDGE　0.7 × 0.6　（使用：A、B 戶）</text>
+<text x="1127" y="1234" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　TALL_CABINET　0.6 × 0.6　（使用：A、B 戶）</text>
+<text x="1127" y="1257" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SINK_COUNTER　0.9 × 0.6　（使用：A、B 戶）</text>
+<text x="1127" y="1280" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　COOKTOP_COUNTER　0.8 × 0.6　（使用：A、B 戶）</text>
+<text x="1127" y="1303" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　TOILET　0.7 × 0.4　（使用：A、B 戶）</text>
+<text x="1127" y="1326" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　VANITY　0.9 × 0.45　（使用：A、B 戶）</text>
+<text x="1127" y="1349" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">　SHOWER　0.9 × 0.9　（使用：A、B 戶）</text>
+<text x="1127" y="1372" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">假設值 1：目標圖為示意圖，比例由核心反推（樓梯間 3.40 m、電梯井 x −3.0…3.0 </text>
+<text x="1127" y="1389" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m）約 65.5 px = 1 m；其餘尺寸以此換算再取整到 5 cm。</text>
+<text x="1127" y="1412" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">假設值 2：家具尺寸取常用規格（上列），非由目標圖量得；目標圖兩戶同類家具畫法大小不一，</text>
+<text x="1127" y="1429" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">依指示統一。</text>
+<text x="1127" y="1452" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">假設值 3：陽台＝目標圖位置的內凹段（A 3.90×1.10、B 1.05×6.00 m）</text>
+<text x="1127" y="1469" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">＋往外加大段（A 6.50×2.40、B 2.40×6.00 m），合計達規格約 6 坪（使用者指示</text>
+<text x="1127" y="1486" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">往外加大）。</text>
+<text x="1127" y="1509" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">使用者指示：兩戶都拿掉餐桌（目標圖的六人餐桌不配置）。</text>
+<text x="1127" y="1532" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">偏差 1：A 戶大門中心由目標圖約 x −1.9 m 移到 x −2.75 m，避免正對電梯 </text>
+<text x="1127" y="1549" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">1 門（規格：電梯門不得正對住戶入口）。</text>
+<text x="1127" y="1572" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">偏差 2：B 戶衣櫃由右牆移到主臥南牆右段；放右牆時床東側到衣櫃的斜向淨距只有 0.56 </text>
+<text x="1127" y="1589" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11.5" fill="#333">m，r = 0.40 m 人物無法到床邊。</text>
+<rect x="1127" y="1652" width="230" height="6" fill="none" stroke="#111"/>
+<rect x="1127" y="1652" width="46" height="6" fill="#111"/>
+<rect x="1219" y="1652" width="46" height="6" fill="#111"/>
+<rect x="1311" y="1652" width="46" height="6" fill="#111"/>
+<text x="1127" y="1674" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="11">0　　1　　2　　3　　4　　5 m（比例尺：46 px = 1 m）</text>
+<text x="1127" y="1698" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="10.5" fill="#666">AI Green Tower V3.1 · V3.1-PH2-2026-12-03 · 由 blueprints/*.json 生成</text>
 </svg>

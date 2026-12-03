@@ -3,8 +3,10 @@
 <text x="60" y="38" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="22" font-weight="bold" fill="#111">A-104-X　雙戶住宅樓層 碰撞分析圖</text>
 <text x="60" y="60" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-size="12" fill="#555">5F（FL-RES-001）· 樓高 4.2 m · 天花淨高 3.58 m · 碰撞體（牆、玻璃、家具、植栽、人物占位）與人物半徑 0.35 m 的不可通行緩衝</text>
 <rect x="87.6" y="127.6" width="828.0" height="644.0" fill="#fafafa" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
-<rect x="437.2" y="721.0" width="179.4" height="62.1" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
-<rect x="867.3" y="440.4" width="59.8" height="276.0" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="437.2" y="721.0" width="179.4" height="50.6" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="322.2" y="771.6" width="299.0" height="110.4" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="867.3" y="440.4" width="48.3" height="276.0" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
+<rect x="915.6" y="440.4" width="110.4" height="276.0" fill="#eef7ee" fill-opacity="1" stroke="#6fb3d2" stroke-width="2" rx="0" />
 <rect x="99.1" y="139.1" width="156.4" height="333.04" fill="#f3efe9" fill-opacity="1" stroke="none" stroke-width="1" rx="0" />
 <line x1="99.1" y1="389.34" x2="172.7" y2="389.34" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
 <line x1="99.1" y1="376.46" x2="172.7" y2="376.46" stroke="#7c6f64" stroke-width="0.7" stroke-opacity="1" stroke-linecap="butt"/>
@@ -58,7 +60,6 @@
 <rect x="497.0" y="477.2" width="138.0" height="41.4" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="593.6" y="518.6" width="41.4" height="32.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="430.3" y="608.3" width="101.2" height="18.4" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<rect x="432.6" y="631.3" width="82.8" height="78.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="319.9" y="645.1" width="36.8" height="92.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="294.6" y="647.4" width="20.7" height="82.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="616.6" y="564.6" width="27.6" height="32.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
@@ -78,8 +79,7 @@
 <rect x="805.2" y="346.1" width="92.0" height="36.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="653.4" y="491.0" width="41.4" height="138.0" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="694.8" y="587.6" width="32.2" height="41.4" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<rect x="759.2" y="458.8" width="18.4" height="101.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
-<rect x="782.2" y="493.3" width="78.2" height="82.8" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
+<rect x="759.2" y="481.8" width="18.4" height="101.2" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="724.7" y="732.5" width="32.2" height="27.6" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="756.9" y="732.5" width="27.6" height="27.6" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
 <rect x="784.5" y="732.5" width="41.4" height="27.6" fill="#4f7fc4" fill-opacity="0.16" stroke="#4f7fc4" stroke-width="1" stroke-dasharray="4,2" rx="0" />
@@ -229,7 +229,6 @@
 <rect x="480.9" y="461.1" width="170.2" height="73.6" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="577.5" y="502.5" width="73.6" height="64.4" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="414.2" y="592.2" width="133.4" height="50.6" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
-<rect x="416.5" y="615.2" width="115.0" height="110.4" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="303.8" y="629.0" width="69.0" height="124.2" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="278.5" y="631.3" width="52.9" height="115.0" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="600.5" y="548.5" width="59.8" height="64.4" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
@@ -249,8 +248,7 @@
 <rect x="789.1" y="330.0" width="124.2" height="69.0" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="637.3" y="474.9" width="73.6" height="170.2" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="678.7" y="571.5" width="64.4" height="73.6" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
-<rect x="743.1" y="442.7" width="50.6" height="133.4" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
-<rect x="766.1" y="477.2" width="110.4" height="115.0" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
+<rect x="743.1" y="465.7" width="50.6" height="133.4" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="708.6" y="716.4" width="64.4" height="59.8" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="740.8" y="716.4" width="59.8" height="59.8" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />
 <rect x="768.4" y="716.4" width="73.6" height="59.8" fill="none" fill-opacity="1" stroke="#dc2626" stroke-width="0.7" stroke-dasharray="2,3" rx="16.099999999999998" />

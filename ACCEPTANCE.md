@@ -21,7 +21,7 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 | 2 | 建築尺寸計算 | `validation/BUILDING_SIZE_CALC.md` | 已提供 |
 | 3 | 交通核心剖面 | `drawings/core/A-005`、`A-006`、`drawings/building/A-003`；`renders/phase2/GB_section_stair.png`、`GB_section_core.png` | 已提供 |
 | 4 | Graybox | `blender/master/ai_green_tower_v3_graybox.blend`；`renders/phase2/GB_ext_*`、`GB_cut_*`、`GB_plan_FL-RES-001.png` | 已提供 |
-| 5 | 住宅面積報告 | `validation/RESIDENTIAL_AREA_REPORT.md`（A 20.19 坪、B 20.13 坪；配置依 references/A104_目標配置.png，D-17） | PASS |
+| 5 | 住宅面積報告 | `validation/RESIDENTIAL_AREA_REPORT.md`（A 20.19 坪、B 20.13 坪；配置依 references/A104_目標配置.png，D-17；陽台外伸、拿掉餐桌，D-18） | PASS |
 | 6 | 核心對齊報告 | `validation/CORE_ALIGNMENT_REPORT.md`、`drawings/core/A-007` 疊合比對圖 | PASS |
 | 7 | 人員動線圖 | `drawings/analysis/*-C`（動線）、`*-F`（家具占位）、`*-D`（門扇）、`*-W`（淨寬）、`*-X`（碰撞）、`*-N`（導航除錯） | 已提供 |
 | 8 | 路徑可達性報告 | `validation/PATH_REACHABILITY_REPORT.md`、`renders/phase2/nav/*_nav_debug.png` | PASS |
@@ -43,14 +43,11 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 | 無獨立室內柱體 | PASS |
 | 所有必要靜態路徑可達 | PASS |
 
-總計 682 項靜態檢查：680 PASS、2 FAIL（兩戶陽台面積，見 C）。明細見 `validation/PHASE2_VALIDATION_REPORT.md`。
+總計 678 項靜態檢查：678 PASS。明細見 `validation/PHASE2_VALIDATION_REPORT.md`。
 
 ### C. 未通過項目
 
-- AREA.A.TERRACE：A 戶內凹陽台 5.26 m²（1.59 坪），規格約 19.8 m²（6 坪）→ FAIL
-- AREA.B.TERRACE：B 戶內凹陽台 7.80 m²（2.36 坪）→ FAIL
-
-原因：依目標配置圖做成建築外框內的內凹陽台。需使用者決定：接受較小陽台（修改規格），或把陽台往外延伸補足面積。
+無。兩戶陽台已依使用者指示往外加大（A 19.89 m²、B 20.70 m²，D-18），AREA.*.TERRACE 改為 PASS。
 
 ### D. 尚未測試項目（NOT TESTED）
 

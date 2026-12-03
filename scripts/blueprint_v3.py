@@ -397,7 +397,7 @@ def layout_office():
 
 # --- residential: two 20-ping one-bedroom units — layout follows references/A104_目標配置.png (user, 2026-12-03, D-17).
 #     Target sheet scale measured from the core: 65.5 px = 1 m (stair 3.40 m = 225 px, lift shafts x −3.0…3.0 = 770 px).
-#     A 戶（左下）：由公共走廊往下進門；主臥左下、更衣間＋衛浴在其上方；客廳右上、餐區右下、廚具沿右牆；陽台在下側（內凹）。
+#     A 戶（左下）：由公共走廊往下進門；主臥左下、更衣間＋衛浴在其上方；客廳右上、書桌區右下、廚具沿右牆；陽台在下側（內凹＋外伸）。
 #     B 戶（右側）：由公共走廊往右進門；主臥最上方（左上更衣間）、衛浴在主臥下方靠走廊側；客餐廳在下半部，
 #     廚具沿下牆；陽台在右側（內凹），由客餐廳出入。
 #     Furniture of the same kind uses ONE size in both units (FURN_SIZE); a unit may rotate / mirror it only.
@@ -405,7 +405,7 @@ B_X0 = 3.3
 FURN_SIZE = {   # type: (long side, short side) in metres
     "BED_DOUBLE": (2.0, 1.6), "NIGHTSTAND": (0.5, 0.45), "WARDROBE": (1.5, 0.6), "HANGING_CLOSET": (1.8, 0.75),
     "STORAGE_CABINET": (1.8, 0.45), "SHOE_CABINET": (1.2, 0.4), "SOFA_MAIN": (3.0, 0.9), "SOFA_CHAISE": (0.9, 0.7),
-    "TV_CONSOLE": (2.2, 0.4), "DINING_SET": (1.8, 1.7), "DESK_SET": (2.0, 0.8), "FRIDGE": (0.7, 0.6),
+    "TV_CONSOLE": (2.2, 0.4), "DESK_SET": (2.0, 0.8), "FRIDGE": (0.7, 0.6),
     "TALL_CABINET": (0.6, 0.6), "SINK_COUNTER": (0.9, 0.6), "COOKTOP_COUNTER": (0.8, 0.6), "TOILET": (0.7, 0.4),
     "VANITY": (0.9, 0.45), "SHOWER": (0.9, 0.9)}
 
@@ -416,8 +416,10 @@ def fu(id, type, rect, h, room, label, back, **kw):
     assert abs(max(w, d) - L) < 1e-6 and abs(min(w, d) - S) < 1e-6, (id, type, w, d, L, S)
     return furn(id, type, rect, h, room, label, **kw) | dict(back=back, size_m=[L, S])
 
-A_LOG = [-1.4, -7.25, 2.5, -5.9]          # A recessed balcony (loggia), outer edge 0.25 m beyond the façade as drawn in the target
-B_LOG = [7.95, -5.8, 9.25, 0.2]           # B recessed balcony on the right façade
+A_LOG = [-1.4, OUTER[1], 2.5, -5.9]       # A balcony, recessed part (opening in the front façade, position from the target)
+A_LOG_OUT = [-3.9, -9.4, 2.6, OUTER[1]]  # A balcony, part extended outward so the total reaches the spec's ~6 ping (user, 2026-12-03)
+B_LOG = [7.95, -5.8, OUTER[2], 0.2]       # B balcony, recessed part on the right façade
+B_LOG_OUT = [OUTER[2], -5.8, 11.4, 0.2]   # B balcony, part extended outward
 def layout_res():
     W = core_walls("RES") + ext_walls(
         front=[window("W.A.BED", -8.2, -7.3, 0.9, 2.6), window("W.A.DIN", -4.15, -3.4, 0.9, 2.6),
@@ -465,7 +467,7 @@ def layout_res():
         room("HALL", "住宅公共走廊／電梯廳", [[STAIR_WALL_E[2], -0.4, 3.1, 3.55]], "public"),
         room("A.ENTRY", "A戶 玄關", [[-3.3, -1.8, -1.2, -0.6]], "residence", "A"),
         room("A.LIVING", "A戶 客廳", [[-1.2, -3.4, 3.1, -0.6], [-3.3, -3.4, -1.2, -1.8], [-4.5, -3.4, -3.3, -2.85]], "residence", "A", 4.5),
-        room("A.DINING", "A戶 餐區＋廚房", [[-4.5, A_LOG[3] + 0.12, 3.1, -3.4], [-4.5, INNER[1], A_LOG[0] - 0.2, A_LOG[3] + 0.12],
+        room("A.DINING", "A戶 廚房＋書桌區", [[-4.5, A_LOG[3] + 0.12, 3.1, -3.4], [-4.5, INNER[1], A_LOG[0] - 0.2, A_LOG[3] + 0.12],
                                          [A_LOG[2] + 0.2, INNER[1], 3.1, A_LOG[3] + 0.12]], "residence", "A", 5.0),
         room("A.BED", "A戶 主臥", [[INNER[0], INNER[1], -4.62, -2.85]], "residence", "A", 4.5),
         room("A.CLOSET", "A戶 更衣間", [[INNER[0], -2.73, -6.15, -0.69]], "residence", "A"),
@@ -474,7 +476,7 @@ def layout_res():
         room("B.BATH", "B戶 衛浴", [[B_X0, 1.95, 5.1, 3.55], [3.2, 3.55, 5.1, 3.93]], "residence", "B", 1.0),
         room("B.BED", "B戶 主臥", [[5.22, 2.92, INNER[2], INNER[3]]], "residence", "B", 4.0),
         room("B.ENTRY", "B戶 玄關", [[B_X0, -0.2, 5.22, 1.83]], "residence", "B"),
-        room("B.LIVING", "B戶 客餐廳", [[5.22, B_LOG[3] + 0.2, INNER[2], 2.8], [5.22, -0.2, B_LOG[0] - 0.12, B_LOG[3] + 0.2],
+        room("B.LIVING", "B戶 客廳", [[5.22, B_LOG[3] + 0.2, INNER[2], 2.8], [5.22, -0.2, B_LOG[0] - 0.12, B_LOG[3] + 0.2],
                                       [B_X0, -3.5, B_LOG[0] - 0.12, -0.2]], "residence", "B", 6.0),
         room("B.KITCHEN", "B戶 一字型廚房", [[B_X0, INNER[1], B_LOG[0] - 0.12, -3.5], [B_LOG[0] - 0.12, INNER[1], INNER[2], B_LOG[1] - 0.2]],
              "residence", "B", 3.0)]
@@ -499,8 +501,6 @@ def layout_res():
         fu("A.LIV.CHAISE", "SOFA_CHAISE", [2.0, -2.2, 2.9, -1.5], 0.8, "A.LIVING", "躺椅段", "E"),
         fu("A.LIV.TV", "TV_CONSOLE", [-1.55, -3.85, 0.65, -3.45], 0.6, "A.LIVING", "電視櫃", "S",
            anchors=[anchor("ANC.A.TV", "ANCHOR_TV", (-0.45, -3.2), 90, "A.LIVING", "watch_tv")]),
-        fu("A.DIN.SET", "DINING_SET", [-1.5, -5.65, 0.3, -3.95], 0.75, "A.DINING", "六人餐桌", "S",
-           anchors=[anchor("ANC.A.DINE", "ANCHOR_DINING_TABLE", (0.6, -4.8), 180, "A.DINING", "eat", 0.6, 6)]),
         fu("A.DIN.DESK", "DESK_SET", [-3.95, -6.25, -3.15, -4.25], 0.75, "A.DINING", "書桌＋單椅×2", "W",
            anchors=[anchor("ANC.A.DESK", "ANCHOR_DESK", (-2.85, -5.25), 180, "A.DINING", "work", 0.6, 2)]),
         fu("A.DIN.CAB", "STORAGE_CABINET", [-4.5, -6.1, -4.05, -4.3], 0.9, "A.DINING", "收納櫃", "W"),
@@ -529,22 +529,19 @@ def layout_res():
         fu("B.LIV.SOFA", "SOFA_MAIN", [B_X0, -3.9, 4.2, -0.9], 0.8, "B.LIVING", "沙發", "W",
            anchors=[anchor("ANC.B.SOFA", "ANCHOR_SOFA", (3.75, -2.4), 0, "B.LIVING", "sit", 0.6, 3)]),
         fu("B.LIV.CHAISE", "SOFA_CHAISE", [4.2, -3.9, 4.9, -3.0], 0.8, "B.LIVING", "躺椅段", "S"),
-        fu("B.LIV.TV", "TV_CONSOLE", [5.6, -2.4, 6.0, -0.2], 0.6, "B.LIVING", "電視櫃", "E",
-           anchors=[anchor("ANC.B.TV", "ANCHOR_TV", (5.35, -1.3), 180, "B.LIVING", "watch_tv")]),
-        fu("B.LIV.DINE", "DINING_SET", [6.1, -2.75, 7.8, -0.95], 0.75, "B.LIVING", "六人餐桌", "E",
-           anchors=[anchor("ANC.B.DINE", "ANCHOR_DINING_TABLE", (6.95, -3.05), 90, "B.LIVING", "eat", 0.6, 6)]),
+        fu("B.LIV.TV", "TV_CONSOLE", [5.6, -2.9, 6.0, -0.7], 0.6, "B.LIVING", "電視櫃", "E",
+           anchors=[anchor("ANC.B.TV", "ANCHOR_TV", (5.35, -1.8), 180, "B.LIVING", "watch_tv")]),
         fu("B.KIT.FRIDGE", "FRIDGE", [4.85, INNER[1], 5.55, -6.15], 1.9, "B.KITCHEN", "冰箱", "S"),
         fu("B.KIT.TALL", "TALL_CABINET", [5.55, INNER[1], 6.15, -6.15], 2.2, "B.KITCHEN", "高櫃", "S"),
         fu("B.KIT.SINK", "SINK_COUNTER", [6.15, INNER[1], 7.05, -6.15], 0.9, "B.KITCHEN", "水槽", "S",
            clear=[("work_aisle", [4.85, -6.15, 7.8, -4.95], 1.2)]),
         fu("B.KIT.COOK", "COOKTOP_COUNTER", [7.05, INNER[1], 7.85, -6.15], 0.9, "B.KITCHEN", "爐台", "S")]
-    T = [dict(id="A.TERRACE", name="A戶 陽台", rect=A_LOG, rail_h=1.1, door="D.A.TERRACE", unit="A", recessed=True,
-              rails=[[A_LOG[0], A_LOG[1], A_LOG[2], A_LOG[1] + 0.08], [A_LOG[0], A_LOG[1], A_LOG[0] + 0.08, OUTER[1]],
-                     [A_LOG[2] - 0.08, A_LOG[1], A_LOG[2], OUTER[1]]]),
-         dict(id="B.TERRACE", name="B戶 陽台", rect=B_LOG, rail_h=1.1, door="D.B.TERRACE", unit="B", recessed=True,
-              rails=[[B_LOG[2] - 0.08, B_LOG[1], B_LOG[2], B_LOG[3]], [OUTER[2], B_LOG[1], B_LOG[2], B_LOG[1] + 0.08],
-                     [OUTER[2], B_LOG[3] - 0.08, B_LOG[2], B_LOG[3]]])]
-    for t in T: R.append(room(t["id"], t["name"], [t["rect"]], "terrace", t["unit"], 6.0))
+    Ao, Bo = A_LOG_OUT, B_LOG_OUT     # rect = outward part (drawing labels); rects = recessed + outward (area, slab)
+    T = [dict(id="A.TERRACE", name="A戶 陽台", rect=Ao, rects=[A_LOG, Ao], rail_h=1.1, door="D.A.TERRACE", unit="A", recessed=True,
+              rails=[[Ao[0], Ao[1], Ao[2], Ao[1] + 0.08], [Ao[0], Ao[1], Ao[0] + 0.08, Ao[3]], [Ao[2] - 0.08, Ao[1], Ao[2], Ao[3]]]),
+         dict(id="B.TERRACE", name="B戶 陽台", rect=Bo, rects=[B_LOG, Bo], rail_h=1.1, door="D.B.TERRACE", unit="B", recessed=True,
+              rails=[[Bo[2] - 0.08, Bo[1], Bo[2], Bo[3]], [Bo[0], Bo[1], Bo[2], Bo[1] + 0.08], [Bo[0], Bo[3] - 0.08, Bo[2], Bo[3]]])]
+    for t in T: R.append(room(t["id"], t["name"], t["rects"], "terrace", t["unit"], 6.0))
     F += [furn("A.TER.MARK", "TERRACE_SPOT", [0.3, -6.9, 0.7, -6.5], 0.0, "A.TERRACE", "陽台", collide=False,
                anchors=[anchor("ANC.A.TERRACE", "ANCHOR_CHAIR", (0.5, -6.6), 270, "A.TERRACE", "rest")]),
           furn("B.TER.MARK", "TERRACE_SPOT", [8.4, -3.0, 8.8, -2.6], 0.0, "B.TERRACE", "陽台", collide=False,
@@ -564,7 +561,7 @@ def layout_res():
         check("A.BED_SIDE_S", "A戶床側通行（南，衣櫃前）", "bed_side", 0.8, "y", -5.7, (-8.2, -6.9)),
         check("A.BED_END", "A戶床尾通行", "bed_end", 1.0, "x", -6.0, (-5.0, -4.0)),
         check("A.KITCHEN", "A戶廚房操作通道（廚具前）", "kitchen", 1.2, "x", 2.0, (-5.0, -2.8)),
-        check("A.DINING", "A戶餐區→陽台通道", "res_main", 1.2, "x", 1.4, (-5.7, -4.0)),
+        check("A.DINING", "A戶廚房側→陽台通道", "res_main", 1.2, "x", 1.4, (-5.7, -4.0)),
         check("B.PATH", "B戶玄關→客餐廳通道", "res_main", 1.2, "x", 4.5, (0.1, 1.2)),
         check("B.CORRIDOR", "B戶主臥前通道", "res_main", 1.2, "x", 5.8, (1.9, 2.7)),
         check("B.LIVING", "B戶客廳通道（沙發與電視櫃之間）", "res_main", 1.2, "x", 4.9, (-2.5, -1.2)),
@@ -576,18 +573,20 @@ def layout_res():
         check("B.BED_END", "B戶床尾通行", "bed_end", 1.0, "y", 4.2, (6.2, 7.5)),
         check("B.KITCHEN", "B戶廚房操作通道（廚具前）", "kitchen", 1.2, "y", -5.5, (5.0, 7.6)),
         check("A.TERRACE", "A戶陽台通行（長向）", "terrace", 1.2, "x", 0.5, (-6.6, -6.2)),
-        check("B.TERRACE", "B戶陽台通行（長向）", "terrace", 1.2, "y", -2.8, (8.5, 8.7))]
+        check("B.TERRACE", "B戶陽台通行（長向）", "terrace", 1.2, "y", -2.8, (8.5, 8.7)),
+        check("A.TERRACE_OUT", "A戶外伸陽台通行", "terrace", 1.2, "x", -2.0, (-9.2, -8.9)),
+        check("B.TERRACE_OUT", "B戶外伸陽台通行", "terrace", 1.2, "y", -2.8, (10.9, 11.2))]
     P = [("電梯→A戶", "ELEVATOR_A_EXIT", "A.ENTRY"), ("電梯→B戶", "ELEVATOR_B_EXIT", "B.ENTRY"),
          ("樓梯→A戶", "STAIR_EXIT", "A.ENTRY"), ("樓梯→B戶", "STAIR_EXIT", "B.ENTRY"),
          ("A 玄關→客廳", "A.ENTRY", "A.LIVING"), ("A 客廳→衛浴", "A.LIVING", "A.BATH"), ("A 客廳→主臥", "A.LIVING", "A.BED"),
          ("A 主臥→更衣間", "A.BED", "A.CLOSET"), ("A 主臥→衛浴", "A.BED", "A.BATH"), ("A 客廳→餐區廚房", "A.LIVING", "A.DINING"),
          ("A 餐區→陽台", "A.DINING", "A.TERRACE"), ("A 客廳→床邊", "A.LIVING", "ANC.A.BED"), ("A 玄關→沙發", "A.ENTRY", "ANC.A.SOFA"),
-         ("A 客廳→書桌", "A.LIVING", "ANC.A.DESK"), ("A 客廳→餐桌", "A.LIVING", "ANC.A.DINE"), ("A 餐區→陽台定點", "A.DINING", "ANC.A.TERRACE"),
+         ("A 客廳→書桌", "A.LIVING", "ANC.A.DESK"), ("A 餐區→陽台定點", "A.DINING", "ANC.A.TERRACE"),
          ("A 住宅→公共走廊", "A.ENTRY", "HALL"), ("公共區→A戶陽台", "HALL", "A.TERRACE"),
          ("B 玄關→客餐廳", "B.ENTRY", "B.LIVING"), ("B 玄關→衛浴", "B.ENTRY", "B.BATH"), ("B 客餐廳→主臥", "B.LIVING", "B.BED"),
          ("B 主臥→更衣間", "B.BED", "B.CLOSET"), ("B 主臥→衛浴", "B.BED", "B.BATH"), ("B 客餐廳→廚房", "B.LIVING", "B.KITCHEN"),
          ("B 客餐廳→陽台", "B.LIVING", "B.TERRACE"), ("B 客餐廳→床邊", "B.LIVING", "ANC.B.BED"), ("B 玄關→沙發", "B.ENTRY", "ANC.B.SOFA"),
-         ("B 客餐廳→書桌", "B.LIVING", "ANC.B.DESK"), ("B 廚房→餐桌", "B.KITCHEN", "ANC.B.DINE"), ("B 客餐廳→陽台定點", "B.LIVING", "ANC.B.TERRACE"),
+         ("B 客餐廳→書桌", "B.LIVING", "ANC.B.DESK"), ("B 客餐廳→陽台定點", "B.LIVING", "ANC.B.TERRACE"),
          ("B 住宅→公共走廊", "B.ENTRY", "HALL"), ("公共區→B戶陽台", "HALL", "B.TERRACE")]
     N = [("A 陽台↛B 陽台", "ANC.A.TERRACE", "ANC.B.TERRACE", "units_separate")]
     return dict(walls=W, rooms=R, furniture=F, checks=C, paths=P, points={}, terraces=T, negative_paths=N,
@@ -595,11 +594,11 @@ def layout_res():
                               dict(unit="B", label="B 戶入口", label_at=[1.5, 0.95], pts=[[0.7, 1.95], [1.75, 1.95], [1.75, 0.6], [3.05, 0.6]])],
                 furniture_sizes=FURN_SIZE,
                 labels=[dict(text="A 戶主臥", x=-5.7, y=-4.6), dict(text="更衣間", x=-7.35, y=-1.75), dict(text="衛浴", x=-4.75, y=-1.55),
-                        dict(text="玄關", x=-2.4, y=-1.45), dict(text="A 戶客廳", x=0.9, y=-2.75), dict(text="餐區", x=-0.6, y=-4.85, bg=True),
-                        dict(text="廚房", x=1.85, y=-4.1), dict(text="陽台", x=0.55, y=-6.75), dict(text="書桌", x=-2.75, y=-5.9),
+                        dict(text="玄關", x=-2.4, y=-1.45), dict(text="A 戶客廳", x=0.9, y=-2.75),
+                        dict(text="廚房", x=1.85, y=-4.1), dict(text="陽台", x=-0.65, y=-8.2), dict(text="書桌", x=-2.75, y=-5.9),
                         dict(text="B 戶主臥", x=6.85, y=4.15), dict(text="更衣間", x=4.15, y=5.25), dict(text="衛浴", x=4.45, y=2.55),
-                        dict(text="玄關", x=4.75, y=0.45), dict(text="B 戶客廳", x=4.9, y=-1.6, rot=-90), dict(text="餐區", x=6.95, y=-1.9, bg=True),
-                        dict(text="一字型廚房", x=6.35, y=-5.6), dict(text="陽台", x=8.6, y=-2.8, rot=-90, bg=True), dict(text="書桌", x=7.6, y=1.05)])
+                        dict(text="玄關", x=4.75, y=0.45), dict(text="B 戶客廳", x=6.9, y=-1.8),
+                        dict(text="一字型廚房", x=6.35, y=-5.6), dict(text="陽台", x=10.2, y=-2.8, rot=-90), dict(text="書桌", x=7.6, y=1.05)])
 
 def layout_roof():
     PH = FLOOR_TYPES["ROOF"]["h"]

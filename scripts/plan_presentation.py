@@ -201,7 +201,9 @@ def present_core(sh, G, t):
 def present_sheet(G):
     """A-104 main sheet (target style). G = generate_floor_plans module (Sheet, LAY, CORE, wall_pieces, …)."""
     L = G.LAY["RES"]; fl = G.FIRST["RES"]
-    bounds = (-9.3, -7.5, 9.5, 7.2)
+    tr = [r for T in L.get("terraces", []) for r in T.get("rects", [T["rect"]])]   # balconies may project outside the body
+    bounds = (min([-9.3] + [r[0] - 0.3 for r in tr]), min([-7.5] + [r[1] - 0.4 for r in tr]),
+              max([9.5] + [r[2] + 0.4 for r in tr]), max([7.2] + [r[3] + 0.3 for r in tr]))
     sh = PresentSheet("A-104", "雙戶住宅樓層 平面圖", bounds, scale=62, panel=300,
                       sub=f"{fl['label']}  ·  A／B 戶型替換配置（依目標配置圖）")
     dr = Draw(sh)
@@ -216,7 +218,7 @@ def present_sheet(G):
                     floor_lines(sh, rc, True, 0.3, P["tile"]); floor_lines(sh, rc, False, 0.3, P["tile"])
                 else: floor_lines(sh, rc, horiz, 0.32, P["floor"])
     for T in L.get("terraces", []):
-        sh.rect(T["rect"], stroke=P["ln"], sw=0.8)
+        for r in T.get("rects", [T["rect"]]): sh.rect(r, stroke=P["ln"], sw=0.8)
         for r in T.get("rails", []): sh.rect(r, fill=P["glass"], stroke=P["ln"], sw=0.5)
     present_core(sh, G, "RES")
     for f in L["furniture"]:
@@ -233,9 +235,9 @@ def present_sheet(G):
                 P["teal"], 2.4, fill=P["teal"], closed=True)
         lx, ly = a.get("label_at", pts[0]); sh.text((lx, ly), a["label"], 13, P["teal"], bg=True)
     sh.panel = [("配置說明", None, 19, "#1f2937"), ("", None, 8, None),
-                ("A 戶｜左下", None, 16, P["teal"]), ("入口朝上接公共廳", None, 12.5, "#4b5563"), ("陽台朝下（內凹）", None, 12.5, "#4b5563"),
+                ("A 戶｜左下", None, 16, P["teal"]), ("入口朝上接公共廳", None, 12.5, "#4b5563"), ("陽台朝下（內凹＋外伸）", None, 12.5, "#4b5563"),
                 ("", None, 10, None),
-                ("B 戶｜右側", None, 16, P["teal"]), ("入口朝左接公共廳", None, 12.5, "#4b5563"), ("陽台朝右（內凹）", None, 12.5, "#4b5563"),
+                ("B 戶｜右側", None, 16, P["teal"]), ("入口朝左接公共廳", None, 12.5, "#4b5563"), ("陽台朝右（內凹＋外伸）", None, 12.5, "#4b5563"),
                 ("", None, 10, None),
                 ("藍線｜入戶動線", None, 16, P["teal"]), ("", None, 10, None),
                 ("兩戶同類家具共用", None, 12.5, "#4b5563"), ("同一套公尺尺寸", None, 12.5, "#4b5563"), ("（見 A-104-K）", None, 12.5, "#4b5563")]

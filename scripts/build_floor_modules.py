@@ -242,7 +242,7 @@ def build_floor(fl, L, nxt_z):
     # ---- terraces
     for T in L.get("terraces", []):
         x0, y0, x1, y1 = T["rect"]
-        make_obj(f"{floor}.{T['id']}.SLAB", [(x0, y0, Z - SLAB, x1, y1, Z)], "GB_floor", "ARCH_BALCONIES", floor, eid=T["id"],
+        make_obj(f"{floor}.{T['id']}.SLAB", [(r[0], r[1], Z - SLAB, r[2], r[3], Z) for r in T.get("rects", [T["rect"]])], "GB_floor", "ARCH_BALCONIES", floor, eid=T["id"],
                  module="BalconyModule", extra=dict(walkable=True))
         rails = []
         o = BB["body"]["outer"]

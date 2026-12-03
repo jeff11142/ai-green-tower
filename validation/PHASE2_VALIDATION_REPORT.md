@@ -10,23 +10,19 @@
 | 幾何（validate_geometry.py） | envelope | 31 | PASS 31 |
 | 幾何（validate_geometry.py） | columns | 7 | PASS 7 |
 | 幾何（validate_geometry.py） | plants | 7 | PASS 7 |
-| 幾何（validate_geometry.py） | areas | 6 | FAIL 2、PASS 4 |
-| 淨寬／淨空（validate_clearance.py） | checks | 130 | PASS 130 |
+| 幾何（validate_geometry.py） | areas | 6 | PASS 6 |
+| 淨寬／淨空（validate_clearance.py） | checks | 134 | PASS 134 |
 | 淨寬／淨空（validate_clearance.py） | furniture | 39 | PASS 39 |
 | 淨寬／淨空（validate_clearance.py） | doors | 41 | PASS 41 |
 | 淨寬／淨空（validate_clearance.py） | lifts | 28 | PASS 28 |
 | 淨寬／淨空（validate_clearance.py） | units | 2 | PASS 2 |
-| 導航（validate_navigation.py） | 路徑／反向／錨點／核心連通／跨樓層 | 332 | PASS 332 |
+| 導航（validate_navigation.py） | 路徑／反向／錨點／核心連通／跨樓層 | 324 | PASS 324 |
 | Runtime 多人行為 | Phase 6 | — | NOT TESTED |
 
-**總計：682 項；FAIL 2、PASS 680。**
+**總計：678 項；PASS 678。**
 
-## 未通過項目
+沒有 FAIL、BLOCKED 或 INCONCLUSIVE 的靜態項目。
 
-| ID | 項目 | 結果 |
-|---|---|---|
-| AREA.A.TERRACE | A戶私人露台 | FAIL |
-| AREA.B.TERRACE | B戶私人露台 | FAIL |
 ## 淨寬檢查明細（clearance › checks）
 
 | ID | 項目 | 要求 m | 量測 m | 結果 |
@@ -104,7 +100,7 @@
 | 5F.A.BED_SIDE_S | A戶床側通行（南，衣櫃前） | 0.8 | 0.85 | PASS |
 | 5F.A.BED_END | A戶床尾通行 | 1.0 | 2.1 | PASS |
 | 5F.A.KITCHEN | A戶廚房操作通道（廚具前） | 1.2 | 1.85 | PASS |
-| 5F.A.DINING | A戶餐區→陽台通道 | 1.2 | 2.2 | PASS |
+| 5F.A.DINING | A戶廚房側→陽台通道 | 1.2 | 4.7 | PASS |
 | 5F.B.PATH | B戶玄關→客餐廳通道 | 1.2 | 5.45 | PASS |
 | 5F.B.CORRIDOR | B戶主臥前通道 | 1.2 | 1.5 | PASS |
 | 5F.B.LIVING | B戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.4 | PASS |
@@ -117,6 +113,8 @@
 | 5F.B.KITCHEN | B戶廚房操作通道（廚具前） | 1.2 | 1.45 | PASS |
 | 5F.A.TERRACE | A戶陽台通行（長向） | 1.2 | 3.9 | PASS |
 | 5F.B.TERRACE | B戶陽台通行（長向） | 1.2 | 6.0 | PASS |
+| 5F.A.TERRACE_OUT | A戶外伸陽台通行 | 1.2 | 6.3 | PASS |
+| 5F.B.TERRACE_OUT | B戶外伸陽台通行 | 1.2 | 5.8 | PASS |
 | 6F.C.LOBBY_DEPTH_A | 電梯A等候區淨深 | 3.0 | 4.05 | PASS |
 | 6F.C.LOBBY_DEPTH_B | 電梯B等候區淨深 | 3.0 | 4.05 | PASS |
 | 6F.C.STAIR_DOOR | 樓梯間入口淨寬 | 1.2 | 1.2 | PASS |
@@ -136,7 +134,7 @@
 | 6F.A.BED_SIDE_S | A戶床側通行（南，衣櫃前） | 0.8 | 0.85 | PASS |
 | 6F.A.BED_END | A戶床尾通行 | 1.0 | 2.1 | PASS |
 | 6F.A.KITCHEN | A戶廚房操作通道（廚具前） | 1.2 | 1.85 | PASS |
-| 6F.A.DINING | A戶餐區→陽台通道 | 1.2 | 2.2 | PASS |
+| 6F.A.DINING | A戶廚房側→陽台通道 | 1.2 | 4.7 | PASS |
 | 6F.B.PATH | B戶玄關→客餐廳通道 | 1.2 | 5.45 | PASS |
 | 6F.B.CORRIDOR | B戶主臥前通道 | 1.2 | 1.5 | PASS |
 | 6F.B.LIVING | B戶客廳通道（沙發與電視櫃之間） | 1.2 | 1.4 | PASS |
@@ -149,6 +147,8 @@
 | 6F.B.KITCHEN | B戶廚房操作通道（廚具前） | 1.2 | 1.45 | PASS |
 | 6F.A.TERRACE | A戶陽台通行（長向） | 1.2 | 3.9 | PASS |
 | 6F.B.TERRACE | B戶陽台通行（長向） | 1.2 | 6.0 | PASS |
+| 6F.A.TERRACE_OUT | A戶外伸陽台通行 | 1.2 | 6.3 | PASS |
+| 6F.B.TERRACE_OUT | B戶外伸陽台通行 | 1.2 | 5.8 | PASS |
 | RF.C.LOBBY_DEPTH_A | 電梯A等候區淨深 | 3.0 | 4.05 | PASS |
 | RF.C.LOBBY_DEPTH_B | 電梯B等候區淨深 | 3.0 | 4.05 | PASS |
 | RF.C.STAIR_DOOR | 樓梯間入口淨寬 | 1.2 | 1.2 | PASS |

@@ -978,8 +978,8 @@
   {
    "id": "AREA.A.TERRACE",
    "name": "A戶私人露台",
-   "status": "FAIL",
-   "measured": "5.26 m²（1.59 坪）",
+   "status": "PASS",
+   "measured": "19.89 m²（6.02 坪）",
    "required": "約 19.8 m²（6 坪）",
    "where": "",
    "note": ""
@@ -1005,8 +1005,8 @@
   {
    "id": "AREA.B.TERRACE",
    "name": "B戶私人露台",
-   "status": "FAIL",
-   "measured": "7.80 m²（2.36 坪）",
+   "status": "PASS",
+   "measured": "20.70 m²（6.26 坪）",
    "required": "約 19.8 m²（6 坪）",
    "where": "",
    "note": ""
@@ -1040,7 +1040,7 @@
     },
     {
      "id": "A.DINING",
-     "name": "A戶 餐區＋廚房",
+     "name": "A戶 廚房＋書桌區",
      "m2": 21.29,
      "ping": 6.44,
      "target_ping": 5.0
@@ -1070,8 +1070,8 @@
    "exact_m2": 66.76,
    "exact_ping": 20.19,
    "raster_m2": 66.42,
-   "terrace_m2": 5.26,
-   "terrace_ping": 1.59
+   "terrace_m2": 19.89,
+   "terrace_ping": 6.02
   },
   "B": {
    "rooms": [
@@ -1105,7 +1105,7 @@
     },
     {
      "id": "B.LIVING",
-     "name": "B戶 客餐廳",
+     "name": "B戶 客廳",
      "m2": 24.99,
      "ping": 7.56,
      "target_ping": 6.0
@@ -1121,8 +1121,8 @@
    "exact_m2": 66.55,
    "exact_ping": 20.13,
    "raster_m2": 66.29,
-   "terrace_m2": 7.8,
-   "terrace_ping": 2.36
+   "terrace_m2": 20.7,
+   "terrace_ping": 6.26
   }
  }
 }
