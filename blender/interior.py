@@ -490,40 +490,67 @@ def office_floor(k, lab=False):
     wx0 = gx0 if k != 2 else -12.4                 # F2: feature stair from the lobby on the west
     wx1, ex0 = cx0, cx1                            # rooms run up to the core shear walls
     ny0, my0, my1 = PL["ny0"], PL["my0"], PL["my1"]
+    # F2/F3 (widest east band): the corridor east of the core sits 0.2 m further south so the pantry keeps
+    # at least its original area (v1 69.3 m²); the 3.0 m corridor width is unchanged.
+    ny0e = ny0 - 0.2 if (gx1 - (cx1 + 1.5)) >= 10.0 else ny0
+    my1e = my1 - (ny0 - ny0e)
     band = (wx0, my1, gx1, ny0)                    # 3.0 m public corridor in front of the rooms
     patch(g, zt, (wx0, band[1], cx0, band[3]), "wood_floor")
-    patch(g, zt, (cx1, band[1], gx1, band[3]), "wood_floor")
+    patch(g, zt, (cx1, my1e, gx1, ny0e), "wood_floor")
+    lay = dict(lab=lab, wx0=wx0, gx=[gx0, gy0, gx1, gy1], ny0w=ny0, ny0e=ny0e, my1w=my1, my1e=my1e, rooms={},
+               mr=None, lounge=None, huddle=None)
     patch(g, zt, LOBBY, "stone_floor")
     # --- north-west rooms (manager office takes the dead-end of the corridor → deeper room)
     W = wx1 - wx0
     if W >= 9.5:
         split = wx0 + 4.6
+        lay["rooms"]["主管辦公室"] = [wx0, my1, split, gy1]; lay["rooms"]["西北會議室"] = [split, ny0, wx1, gy1]
         manager_office(g, z, (wx0, my1, split, gy1))
         wall(g, zt, wx0, my1, split, my1)
         wall(g, zt, split, my1, split, gy1, doors=[(ny0 - my1 - 1.55, 1.3)], door_m="door_red", swing=-1)
         meeting_room(g, z, (split, ny0, wx1, gy1))
         glass_wall(g, zt, split, ny0, wx1, ny0, doors=[(W - 4.6 - 3.0 - 1.3, 1.3)])
     else:
+        lay["rooms"]["西北會議室"] = [wx0, ny0, wx1, gy1]
         meeting_room(g, z, (wx0, ny0, wx1, gy1))
         glass_wall(g, zt, wx0, ny0, wx1, ny0, doors=[(W - 3.0 - 1.3, 1.3)])
         wall(g, zt, wx0, my1, wx0, ny0) if k == 2 else None
     # --- north-east: same use as the original plan (pantry if the old east band was >= 5.5 m)
     E = gx1 - ex0; E_old = gx1 - (cx1 + 1.5)
     if E_old >= 5.5:
-        pantry(g, z, (ex0, ny0, gx1, gy1))
-        wall(g, zt, ex0, ny0, gx1, ny0, doors=[(0.9, 1.3), (E - 2.6, 1.8)], door_m="door_blue", swing=1)
+        lay["rooms"]["東北茶水間"] = [ex0, ny0e, gx1, gy1]
+        pantry(g, z, (ex0, ny0e, gx1, gy1))
+        wall(g, zt, ex0, ny0e, gx1, ny0e, doors=[(0.9, 1.3), (E - 2.6, 1.8)], door_m="door_blue", swing=1)
     elif E_old >= 2.4:
-        print_room(g, z, (ex0, ny0, gx1, gy1))
-        wall(g, zt, ex0, ny0, gx1, ny0, doors=[(0.6, 1.3)], door_m="door_blue", swing=1)
+        lay["rooms"]["東北影印室"] = [ex0, ny0e, gx1, gy1]
+        print_room(g, z, (ex0, ny0e, gx1, gy1))
+        wall(g, zt, ex0, ny0e, gx1, ny0e, doors=[(0.6, 1.3)], door_m="door_blue", swing=1)
     # --- middle band: lounge west, glass meeting room east (3.0 m links either side of the lift lobby)
-    if not lab and W >= 5.5:
-        lounge_corner(g, z, -10.5, (my0 + my1)/2 - 0.1, random.choice(["休息聊天", "腦力激盪", "非正式討論"]))
+    # glass meeting room in the middle band: east of the lift lobby when it is at least as large as the
+    # original room (v1: x 6.1…min(gx1−0.3, 12.5), 3.9 m deep), otherwise mirrored to the west side and the
+    # lounge takes the east side (F5).
+    mr = None; lounge_x = -10.5 if W >= 5.5 else None
     if not lab and E_old >= 6.0:
-        mr = (cx1 + PL["link"], my0 + 0.05, min(gx1, cx1 + PL["link"] + 7.0), my1 - 0.1)    # runs to the façade glass
+        v1_area = (min(gx1 - 0.3, cx1 + 1.5 + 7.0) - (cx1 + 2.1))*3.9
+        ex1 = min(gx1, cx1 + PL["link"] + 7.0)
+        if gx1 - ex1 < 2.0: ex1 = gx1                                   # no leftover sliver: run to the glass
+        mr = (cx1 + PL["link"], my0 + 0.05, ex1, my1e - 0.1)
+        if (mr[2] - mr[0])*(mr[3] - mr[1]) < v1_area and W >= 12.0:
+            wdt = max(7.0, v1_area/(my1 - 0.1 - my0 - 0.05) + 0.3)
+            mr = (cx0 - PL["link"] - wdt, my0 + 0.05, cx0 - PL["link"], my1 - 0.1)
+            lounge_x = (cx1 + PL["link"] + gx1)/2 - 0.2
+        lay["mr"] = [round(v, 3) for v in mr]; lay["mr_v1_area"] = round(v1_area, 2)
+        lay["rooms"]["玻璃會議室"] = lay["mr"]
+    if not lab and lounge_x is not None:
+        lay["lounge"] = [round(lounge_x, 3), round((my0 + my1)/2 - 0.1, 3)]
+        lounge_corner(g, z, lounge_x, (my0 + my1)/2 - 0.1, random.choice(["休息聊天", "腦力激盪", "非正式討論"]))
+    if mr:
         meeting_room(g, z, mr)
         glass_wall(g, zt, mr[0], mr[1], mr[2], mr[1])
-        glass_wall(g, zt, mr[0], mr[1], mr[0], mr[3])
-        glass_wall(g, zt, mr[0], mr[3], mr[2], mr[3], doors=[(0.12, 1.3)])     # door onto the public corridor
+        west = mr[2] < cx0
+        door_off = (mr[2] - mr[0] - 1.42) if west else 0.12             # door end nearest the lift lobby
+        glass_wall(g, zt, mr[0], mr[3], mr[2], mr[3], doors=[(door_off, 1.3)])     # door onto the public corridor
+        if west or mr[0] > cx1: glass_wall(g, zt, mr[0], mr[1], mr[0], mr[3])
         if mr[2] < gx1 - 0.5: glass_wall(g, zt, mr[2], mr[1], mr[2], mr[3])
     # --- open office in the south band
     excl = [grow(LOBBY, 0.0)]
@@ -531,6 +558,7 @@ def office_floor(k, lab=False):
     if k == 2: excl.append((-16.5, -1.0, -12.5, 10.0))
     if not lab:
         hr = (gx0, gy0, -13.5, -2.2)                 # south-west huddle room (door opens onto the 1.8 m aisle)
+        lay["huddle"] = list(hr); lay["rooms"]["西南小會議室"] = list(hr)
         huddle_room(g, z, hr)
         wall(g, zt, hr[2], hr[1], hr[2], hr[3], doors=[(hr[3] - hr[1] - 1.5, 1.3)], door_m="door_blue", swing=1)
         glass_wall(g, zt, hr[0], hr[3], hr[2], hr[3])
@@ -560,7 +588,7 @@ def office_floor(k, lab=False):
         if Lr > 6: walker(g, [(xa, ay), (xb, ay)], z, random.choice(acts))
     # plants at the dead ends of the mid band / corridor (never inside a required clear path)
     plant(g, gx0 + 0.75, my0 + 0.75, z, "tall", 1.2)
-    plant(g, gx1 - 0.38, my1 + 0.45, z, "snake")
+    plant(g, gx1 - 0.38, my1e + 0.45, z, "snake")
     if W >= 9.5: planter_box(g, z, cx0 - 0.55, my1 + 0.1, cx0 - 0.05, my1 + 2.85)
     # wooden slat cladding on the core's south face between the stair door and the first lift
     x = STAIR_DOOR[1] + 0.15
@@ -568,3 +596,7 @@ def office_floor(k, lab=False):
         A.box(g, "wood", x - 0.045, cy0 - 0.1, zt, x + 0.045, cy0, zt + 3.4)
         x += 0.24
     A.box(g, "wood", STAIR_DOOR[1] + 0.1, cy0 - 0.12, zt, LIFT_DOORS[0][0] - 0.2, cy0, zt + 0.12)
+    lay["pods"] = [p for p in PL["pods"] if p - 2.4 >= gx0 + 0.3 and p + 2.4 <= gx1 - 0.3
+                   and not any(overlaps((p - 2.4, PL["py"] - 1.6, p + 2.4, PL["py"] + 1.6), e) for e in excl[1:])]
+    lay["window_desks"] = gy0 <= -9.5
+    if "LAYOUT" in globals(): LAYOUT[g] = lay

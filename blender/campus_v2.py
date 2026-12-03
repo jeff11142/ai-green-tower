@@ -10,13 +10,14 @@
 #   * VEG_FLOORS 內的樓層，所有程序化植物呼叫（plant / planter_box / tree / pot_plant / bush_row / vines）
 #     不再產生幾何，而是記錄放置需求；建模完成後以 Linked Collection Instance 引用
 #     blender/assets/vegetation_library.blend 的 PROD_* 成品。
-#   * 資產庫沒有的物種記為 BLOCKED（不得以簡易模型替代）。
+#   * 資產庫沒有的物種：第二階段經使用者同意（2026-12-03「找不到的植物直接找可以使用的替代」），
+#     改用資產庫中「形態與用途最接近」的寫實資產替代，並逐筆記錄於 SUBSTITUTES（不使用簡易模型）。
 import json, os
 
 ROOT = r"C:\video\素材\ai-office-building"
 VEG_LIB = os.path.join(ROOT, "blender", "assets", "vegetation_library.blend")
-VEG_FLOORS = {"F4"}          # 第一階段：僅標準層 F4（驗收後改為全部樓層）
-EXPORT_WEB = False           # 第一階段不覆寫已部署的網頁模型
+VEG_FLOORS = {f"F{k}" for k in range(1, 9)} | {"Roof", "Site"}   # 第二階段：全棟（第一階段僅 F4，已驗收）
+EXPORT_WEB = False           # 網頁模型另行處理（連結式寫實植栽不適合直接匯出 glTF）
 
 CORE = (-4.0, 1.2, 4.0, 11.2)          # 8.0 x 10.0 m，所有樓層相同；北側貼齊帷幕
 CW = 0.3                               # 剪力牆厚
@@ -31,6 +32,10 @@ COLS = []                              # 舊室內柱格線（已取消）
 STRUCT = []                            # 所有結構構件紀錄（供 StructuralGrid.json 與驗證）
 VEG = []                               # 植栽放置需求
 BLOCKED = []                           # 無法以寫實資產滿足的需求
+SUBSTITUTES = []                       # 經使用者同意的物種替代紀錄
+LAYOUT = {}                            # 各辦公層的實際房間配置（供驗證）
+def _sub(g, requested, used, reason, **kw):
+    SUBSTITUTES.append(dict(floor=g, requested=requested, used=used, reason=reason, **kw))
 _vr = random.Random(20261203)
 
 def _rec(kind, floor, x0, y0, x1, y1, z0, z1, **kw):
@@ -197,10 +202,9 @@ def plant(g, x, y, z, kind=None, s=1.0):
         p = "IND_MoneyTree_L" if s >= 1.15 else _vr.choice(["IND_MoneyTree_M", "IND_MoneyTree_S", "IND_FloorPlant_Terracotta"])
         _veg(g, p, x, y, z, s=1.0, src="plant:tall")
     elif kind == "snake":
-        BLOCKED.append(dict(floor=g, requested="Sansevieria 虎尾蘭", x=x, y=y,
-                            reason="Poly Haven 無寫實虎尾蘭；BlenderKit/Botaniq 需使用者登入或授權",
-                            action="以已公開記錄之寫實資產 potted_plant_01 暫代（非簡易模型），待取得資產後替換"))
-        _veg(g, "IND_FloorPlant_Terracotta", x, y, z, s=1.0, src="plant:snake", note="SUBSTITUTE_DISCLOSED: Sansevieria BLOCKED")
+        _sub(g, "虎尾蘭 Sansevieria", "IND_FloorPlant_Terracotta（potted_plant_01 扇葉直立觀葉）",
+             "同為直立葉形、耐陰的辦公室落地盆栽", x=x, y=y)
+        _veg(g, "IND_FloorPlant_Terracotta", x, y, z, s=1.0, src="plant:snake", note="SUBSTITUTE: Sansevieria")
     else:
         _veg(g, _vr.choice(["IND_Calathea_Bowl", "IND_Variegated_Terracotta", "IND_Anthurium_Pot", "IND_Fern_Bowl"]),
              x, y, z, src="plant:round")
@@ -218,8 +222,41 @@ def planter_box(g, z, x0, y0, x1, y1, h=0.75):
 
 def tree(g, x, y, z, h=6.0, crown=2.0, sub=2):
     if g not in VEG_FLOORS: return _tree_v1(g, x, y, z, h, crown, sub)
+    if g == "Site" and _vr.random() < 0.4:            # mix two species on the site so the forest is not a clone field
+        _veg(g, "OUT_Tree_Coastal", x, y, z, s=min(h/3.36, 2*crown/3.9)*_vr.uniform(0.92, 1.08), src="tree")
+        return
     s = min(h/4.544, 2*crown/2.845)
-    _veg(g, "OUT_Tree_Burkea", x, y, z, s=s, src="tree")
+    _veg(g, "OUT_Tree_Burkea", x, y, z, s=s*(_vr.uniform(0.92, 1.08) if g == "Site" else 1.0), src="tree")
+
+_lobby_tree_v1 = lobby_tree
+def lobby_tree(g, x, y, z):
+    """Atrium tree: fiddle-leaf fig / bird of paradise / olive are not available as realistic assets →
+    approved substitute = IND_LandscapeTree_XL (5.2 m tree in a 1.9 m charcoal planter; 7 m atrium only)."""
+    if g not in VEG_FLOORS: return _lobby_tree_v1(g, x, y, z)
+    _sub(g, "琴葉榕／天堂鳥／橄欖樹（大廳大型植栽）", "IND_LandscapeTree_XL（野丁香，5.2 m，附 1.9 m 纖維石盆）",
+         "同為挑高大廳的大型主景樹；高度與冠幅配合 6.5 m 淨高", x=x, y=y)
+    _veg(g, "IND_LandscapeTree_XL", x, y, z, src="lobby_tree", note="SUBSTITUTE: atrium species")
+
+_green_wall_v1 = green_wall
+GW_SPECIES = [("SRC_fern_02_a", 0.55), ("SRC_fern_02_b", 0.5), ("SRC_fern_02_c", 0.55), ("SRC_fern_02_d", 0.5),
+              ("SRC_calathea_orbifolia_01_b", 0.7), ("SRC_calathea_orbifolia_01_c", 0.7),
+              ("SRC_anthurium_botany_01_c", 0.75), ("SRC_anthurium_botany_01_d", 0.75)]
+def green_wall(g, x_face, y0, y1, z0, z1):
+    """Living wall on a vertical face (plants grow out towards −x): felt pocket panel + realistic plants
+    from the vegetation library, tilted 60° out of the wall, staggered rows, random species/rotation."""
+    if g not in VEG_FLOORS: return _green_wall_v1(g, x_face, y0, y1, z0, z1)
+    A.box(g, "concrete_dark", x_face - 0.06, y0, z0, x_face, y1, z1)              # felt / irrigation panel
+    A.box(g, "wood", x_face - 0.25, y0 - 0.1, 0.0 if z0 < 1 else z0 - 0.4, x_face, y1 + 0.1, z0)   # plinth
+    row = 0; zz = z0 + 0.25
+    while zz < z1 - 0.2:
+        yy = y0 + 0.22 + (0.2 if row % 2 else 0.0)
+        while yy < y1 - 0.15:
+            n, s = _vr.choice(GW_SPECIES)
+            VEG.append(dict(floor=g, product=n, x=round(x_face - 0.03, 3), y=round(yy + _vr.uniform(-0.04, 0.04), 3),
+                            z=round(zz, 3), rot=round(_vr.uniform(0, math.tau), 4), scale=round(s*_vr.uniform(0.85, 1.1), 3),
+                            tilt=-math.radians(60), source_fn="green_wall", note="wall-mounted"))
+            yy += 0.4
+        zz += 0.42; row += 1
 
 def pot_plant(g, x, y, z, s=1.0):
     if g not in VEG_FLOORS: return _pot_plant_v1(g, x, y, z, s)
@@ -241,10 +278,21 @@ def bush_row(g, xa, ya, xb, yb, z, step=0.6, r=0.42, flowers=True):
         t += _vr.uniform(0.42, 0.62)
 
 def vines(g, xa, ya, xb, yb, ztop, step=0.75):
+    """Hanging ivy is not available as a realistic asset → approved substitute: trailing periwinkle (Vinca,
+    a real trailing groundcover) planted along the outer lip of the edge planter above, spilling over the edge."""
     if g not in VEG_FLOORS: return _vines_v1(g, xa, ya, xb, yb, ztop, step)
-    BLOCKED.append(dict(floor=g, requested="垂吊藤蔓（常春藤類）", line=[xa, ya, xb, yb],
-                        reason="Poly Haven 無寫實垂吊藤蔓；需 Botaniq / Maxtree 等外部資產",
-                        action="此樓層不放置（不以簡易模型替代）"))
+    z = ztop + SLAB_T + 0.9 - 0.05                       # soil level of the planter_edge on this slab edge
+    L = math.hypot(xb - xa, yb - ya); ux, uy = (xb - xa)/L, (yb - ya)/L
+    nx, ny = -uy, ux                                      # inward normal (planters sit on the inner side)
+    if (nx, ny) == (0.0, -1.0) or nx > 0.5: nx, ny = -nx, -ny
+    _sub(g, "垂吊藤蔓（常春藤類）", "OUT_Flower_Periwinkle_*（長春花，蔓性地被）",
+         "蔓性植物沿植栽槽外緣種植、向外垂覆，取代垂吊藤蔓", line=[xa, ya, xb, yb])
+    t = 0.55                                             # stay inside the planter (corners have no box)
+    while t < L - 0.65:
+        x = xa + ux*t + nx*0.16; y = ya + uy*t + ny*0.16
+        _veg(g, f"OUT_Flower_Periwinkle_{_vr.choice(['01', '02', '03', '04', '05', '06'])}", x, y, z,
+             s=_vr.uniform(1.0, 1.4), src="vines:periwinkle", note="SUBSTITUTE: trailing ivy")
+        t += _vr.uniform(0.28, 0.5)
 
 # ------------------------------------------------------------------ instancing after A.build
 def place_vegetation(parents):
@@ -253,8 +301,9 @@ def place_vegetation(parents):
     for lib in list(bpy.data.libraries):                     # reset() may have emptied a previously linked copy
         if os.path.basename(lib.filepath) == os.path.basename(VEG_LIB): bpy.data.libraries.remove(lib)
     with bpy.data.libraries.load(VEG_LIB, link=True) as (src, dst):
-        dst.collections = [f"PROD_{n}" for n in need if f"PROD_{n}" in src.collections]
-    cols = {c.name[5:]: c for c in dst.collections if c}
+        dst.collections = [n if n.startswith("SRC_") else f"PROD_{n}" for n in need
+                           if (n if n.startswith("SRC_") else f"PROD_{n}") in src.collections]
+    cols = {(c.name if c.name.startswith("SRC_") else c.name[5:]): c for c in dst.collections if c}
     vc = bpy.data.collections.get("VEG_INSTANCES") or bpy.data.collections.new("VEG_INSTANCES")
     if vc.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(vc)
     out = []
@@ -264,7 +313,10 @@ def place_vegetation(parents):
             BLOCKED.append(dict(floor=v["floor"], requested=v["product"], reason="資產庫缺少此成品")); continue
         e = bpy.data.objects.new(f"VEG_{v['floor']}_{i:03d}_{v['product']}", None)
         e.instance_type = "COLLECTION"; e.instance_collection = c
-        e.location = (v["x"], v["y"], v["z"]); e.rotation_euler.z = v["rot"]; e.scale = (v["scale"],)*3
+        e.location = (v["x"], v["y"], v["z"]); e.scale = (v["scale"],)*3
+        if v.get("tilt"):      # wall-mounted: spin about the plant's own axis, then tilt out of the wall (−x)
+            e.rotation_mode = "ZYX"; e.rotation_euler = (0.0, v["tilt"], v["rot"])
+        else: e.rotation_euler.z = v["rot"]
         e["veg_product"] = v["product"]; e["floor"] = v["floor"]
         vc.objects.link(e)
         e.parent = parents[v["floor"]]
@@ -276,4 +328,5 @@ def write_v2_records():
     with open(os.path.join(ROOT, "blueprints", "_build_records.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(core=CORE, stair=STAIR_IN, lifts=LIFTS, service=SERVICE, lobby=LOBBY, stair_door=STAIR_DOOR,
                        lift_doors=LIFT_DOORS, service_door=SERVICE_DOOR, pl=PL, veg_floors=sorted(VEG_FLOORS),
-                       struct=STRUCT, doors=DOORS, veg=VEG, blocked=BLOCKED), fh, ensure_ascii=False, indent=1)
+                       struct=STRUCT, doors=DOORS, veg=VEG, blocked=BLOCKED, substitutes=SUBSTITUTES,
+                       layout=LAYOUT), fh, ensure_ascii=False, indent=1)

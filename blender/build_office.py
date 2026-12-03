@@ -221,6 +221,18 @@ def tree(g, x, y, z, h=6.0, crown=2.0, sub=2):
         A.blob(g, random.choice(leafs), x + math.cos(a)*d, y + math.sin(a)*d,
                top + U(0, h*0.3), cr, cr, cr*U(0.7, 0.95), sub, 0.15)
 
+def lobby_tree(g, x, y, z):
+    A.prism(g, "concrete_dark", x, y, z, z + 0.6, 1.0, 24)
+    A.prism(g, "soil", x, y, z + 0.58, z + 0.62, 0.95, 24)
+    tree(g, x, y, z + 0.6, 4.8, 1.4, 2)
+
+def green_wall(g, x_face, y0, y1, z0, z1):
+    A.box(g, "leaf1", x_face - 0.08, y0, z0, x_face, y1, z1 + 0.2)
+    for i in range(90):
+        A.blob(g, random.choice(["leaf1", "leaf2", "leaf3", "leaf2"]), x_face - 0.12, U(y0 + 0.2, y1 - 0.2),
+               U(z0 + 0.2, z1), 0.14, U(0.22, 0.4), U(0.22, 0.4), 1, 0.2)
+    A.box(g, "wood", x_face - 0.25, y0 - 0.1, 0.0, x_face, y1 + 0.1, z0)
+
 def pot_plant(g, x, y, z, s=1.0):
     A.prism(g, "concrete_dark", x, y, z, z + 0.55*s, 0.32*s, 14, r1=0.36*s)
     A.prism(g, "soil", x, y, z + 0.5*s, z + 0.53*s, 0.33*s, 14)
@@ -431,18 +443,15 @@ def lobby():
     slab_with_hole(g, "stone_floor", (gx0, gy0, gx1, gy1), 0.0, z, CORE)
     # living green wall on the core's west face (the south face now holds the lift and stair doors)
     x0, y0, x1, y1 = CORE
-    A.box(g, "leaf1", x0 - 0.08, y0 + 0.4, 0.4, x0, 8.6, 6.3)
-    for i in range(90):
-        A.blob(g, random.choice(["leaf1", "leaf2", "leaf3", "leaf2"]), x0 - 0.12, U(y0 + 0.6, 8.4),
-               U(0.6, 6.1), 0.14, U(0.22, 0.4), U(0.22, 0.4), 1, 0.2)
-    A.box(g, "wood", x0 - 0.25, y0 + 0.3, 0.0, x0, 8.7, 0.4)
-    # curved reception desk (south of the 4 m lift lobby)
-    rcx, rcy, R = 0.0, -3.6, 3.2
-    for i in range(13):
-        a = math.radians(200 + i*(140/12))
+    green_wall(g, x0, y0 + 0.4, 8.6, 0.4, 6.1)
+    # curved reception desk beside the 4 m entrance axis (x −2…2 kept clear from the doors to the lifts);
+    # visitors approach from the axis (west), staff work inside the curve (east)
+    rcx, rcy, R = 7.0, -4.8, 3.0
+    for i in range(9):
+        a = math.radians(140 + i*(80/8))
         A.rbox(g, "wood_light", rcx + R*math.cos(a), rcy + R*math.sin(a), z, 0.86, 0.6, 1.05, a + math.pi/2)
         A.rbox(g, "white", rcx + R*math.cos(a), rcy + R*math.sin(a), z + 1.05, 0.9, 0.72, 0.05, a + math.pi/2)
-    A.ring(g, "ai_glow", rcx, rcy, z + 0.12, R - 0.32, 0.03, 48, 4)
+        A.rbox(g, "ai_glow", rcx + (R - 0.32)*math.cos(a), rcy + (R - 0.32)*math.sin(a), z + 0.1, 0.84, 0.03, 0.03, a + math.pi/2)
     # AI hologram pedestal
     hx, hy = -6.4, -0.6
     A.prism(g, "white", hx, hy, z, z + 0.9, 1.1, 32, r1=0.9)
@@ -452,19 +461,19 @@ def lobby():
         A.ring(g, "ai_glow" if k != 1 else "ai_green", hx, hy, z + hh, rr, 0.025, 48, 4)
     # lounges
     lounge_set(g, -9.5, -5.0, z, 3, "等候訪客")
-    lounge_set(g, 9.5, -5.0, z, 2, "洽談合作案")
+    lounge_set(g, 11.4, -4.6, z, 2, "洽談合作案")
     # lobby people
-    for a in (250, 290):
+    for a in (165, 195):
         ra = math.radians(a)
-        person(g, rcx + 2.3*math.cos(ra), rcy + 2.3*math.sin(ra), z, 0, -1, "stand", "接待訪客")
-    person(g, 0.3, -7.4, z, 0, 1, "stand", "辦理訪客登記")
+        person(g, rcx + 2.2*math.cos(ra), rcy + 2.2*math.sin(ra), z, -1, 0, "stand", "接待訪客")
+    person(g, 2.9, -4.9, z, 1, 0, "stand", "辦理訪客登記")
     person_at(g, hx + 1.6, hy - 1.4, z, hx, hy, "stand", "觀看 AI 全息導覽")
     person_at(g, hx - 1.7, hy - 1.2, z, hx, hy, "stand", "觀看 AI 全息導覽")
     person_at(g, hx + 0.2, hy + 1.9, z, hx, hy, "present", "介紹 AI 導覽系統")
     person(g, 1.0, -1.0, z, 0, 1, "stand", "等電梯")
     person(g, 2.7, -1.4, z, -0.2, 1, "stand", "等電梯")
     walker(g, [(-2.2, -8.0), (-4.6, -4.0), (-1.0, -1.2)], z, "進公司上班")
-    walker(g, [(1.6, -8.0), (5.6, -1.5), (5.6, 6.0), (11.0, 2.5)], z, "去咖啡區")
+    walker(g, [(1.6, -7.0), (2.4, -2.0), (5.2, -1.4), (5.6, 6.0), (11.0, 2.5)], z, "去咖啡區")
     # cafe on east side
     for (cx, cy) in ((9.0, 4.0), (12.0, 4.5), (10.5, 7.5), (13.5, 8.0)):
         A.prism(g, "white", cx, cy, z + 0.72, z + 0.76, 0.45, 20, smooth=False)
@@ -478,10 +487,8 @@ def lobby():
     A.box(g, "wood", 6.2, 9.2, z, 14.5, 10.2, z + 1.05)
     A.box(g, "white", 6.1, 9.1, z + 1.05, 14.6, 10.3, z + 1.1)
     # indoor trees in round planters
-    for (tx, ty) in ((-13.0, -6.5), (13.0, -6.5), (-7.0, 6.0), (6.5, -1.0)):
-        A.prism(g, "concrete_dark", tx, ty, z, z + 0.6, 1.0, 24)
-        A.prism(g, "soil", tx, ty, z + 0.58, z + 0.62, 0.95, 24)
-        tree(g, tx, ty, z + 0.6, 4.8, 1.4, 2)
+    for (tx, ty) in ((-13.0, -6.5), (13.9, -7.9), (-9.0, 6.5), (8.6, -0.4)):
+        lobby_tree(g, tx, ty, z)
     # feature stair to F2 (west), runs +y
     sx0, sx1 = -15.6, -13.6
     n = 28; run = 0.34; rise = 7.0/n; ys = 0.0
@@ -490,6 +497,16 @@ def lobby():
         A.box(g, "wood_light", sx0, yy, rise*i, sx1, yy + run, rise*(i + 1))
     A.box(g, "white", sx0 - 0.1, ys, 0.0, sx0, ys + n*run, 7.0)
     A.box(g, "glass", sx1, ys, 0.0, sx1 + 0.03, ys + n*run, 7.6)
+    # automatic sliding doors either side of the revolving door (accessible public entrance, 2.0 m clear)
+    for sx in (-1, 1):
+        a, b = sorted((sx*1.8, sx*3.8))
+        A.box(g, "frame", a - 0.06, -9.56, 0.0, a, -9.44, 2.6); A.box(g, "frame", b, -9.56, 0.0, b + 0.06, -9.44, 2.6)
+        A.box(g, "frame", a - 0.06, -9.56, 2.5, b + 0.06, -9.44, 2.62)
+        A.box(g, "glass", a - 0.06, -9.56, 2.62, b + 0.06, -9.53, 3.4)
+        for c in ((a - 1.0, a - 0.06), (b + 0.06, b + 1.0)):                 # leaves parked open, behind the fixed glass
+            A.box(g, "glass", c[0], -9.42, 0.02, c[1], -9.39, 2.48)
+    A.box(g, "glass", 1.6, -9.53, 0.0, 1.74, -9.47, 3.4); A.box(g, "glass", -1.74, -9.53, 0.0, -1.6, -9.47, 3.4)
+    A.box(g, "glass", 3.86, -9.53, 0.0, 4.0, -9.47, 3.4); A.box(g, "glass", -4.0, -9.53, 0.0, -3.86, -9.47, 3.4)
     # revolving door
     A.prism(g, "glass", 0.0, -9.5, 0.0, 2.6, 1.4, 24)
     A.prism(g, "frame", 0.0, -9.5, 2.6, 2.75, 1.5, 24, smooth=False)
@@ -546,12 +563,13 @@ def sky_lounge(k):
         if random.random() < 0.5:
             person(g, x, gy1 - 2.75, z, 0, 1, "talk", random.choice(["點一杯手沖咖啡", "下班前小酌", "跟咖啡師聊天"]), 0.78)
     person(g, gx0 + 4.0, gy1 - 0.7, z, 0, -1, "stand", "咖啡師沖煮咖啡")
-    lounge_set(g, gx0 + 5.0, gy0 + 3.0, z, 3, "團隊下午茶")
-    lounge_set(g, gx0 + 11.5, gy0 + 3.0, z, 2, "腦力激盪")
-    lounge_set(g, gx1 - 3.5, gy0 + 3.0, z, 2, "欣賞市景")
-    walker(g, [(gx0 + 2.0, gy0 + 6.0), (gx1 - 2.0, gy0 + 6.0)], z, "端飲料回座位")
-    for (px, py) in ((gx0 + 1.0, gy0 + 1.0), (gx1 - 1.0, gy0 + 1.0), (gx1 - 1.0, gy1 - 1.0),
-                     (gx0 + 8.0, gy0 + 1.0), (-6.5, 4.0), (6.0, 4.0)):
+    # three lounges kept out of the 4 m lift lobby (y −2.8…1.2 in front of the core)
+    lounge_set(g, gx0 + 3.6, gy0 + 2.4, z, 3, "團隊下午茶")
+    lounge_set(g, gx0 + 9.6, gy0 + 2.4, z, 2, "腦力激盪")
+    lounge_set(g, -9.6, 4.6, z, 2, "欣賞市景")
+    walker(g, [(gx0 + 2.0, gy0 + 5.2), (-4.6, gy0 + 5.2)], z, "端飲料回座位")
+    for (px, py) in ((gx0 + 0.75, gy0 + 0.75), (gx1 - 0.75, gy0 + 0.75), (gx1 - 0.7, gy1 - 0.75),
+                     (gx0 + 6.6, gy0 + 0.75), (-4.75, 8.4), (gx0 + 0.75, 6.4)):
         pot_plant(g, px, py, z, 1.4)
 
 # ------------------------------------------------------------------ floors
@@ -600,7 +618,8 @@ def lobby_exterior():
     g = "F1"
     A.box(g, "concrete", -18.0, -12.0, -0.6, 18.0, 12.0, 0.0)
     r = G(1)
-    facade_glass(g, r, 0.0, 6.5, 1.8, skip=((-1.6, 1.6), r[1]))
+    facade_glass(g, r, 0.0, 6.5, 1.8, skip=((-4.0, 4.0), r[1]))
+    A.box(g, "glass", -4.0, r[1] - 0.03, 3.5, 4.0, r[1] + 0.03, 6.5)     # glazing above the entrance transom
     # transom
     A.box(g, "frame", r[0], r[1] - 0.06, 3.4, r[2], r[1] + 0.06, 3.5)
     # exterior columns under the canopy
