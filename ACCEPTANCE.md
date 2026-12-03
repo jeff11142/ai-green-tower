@@ -3,7 +3,7 @@
 | Gate | 狀態 | 批准者／日期 |
 |---|---|---|
 | Gate A：建築格局驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 883d89b） | 使用者 |
-| Gate B：美術品質驗收 | **等待使用者驗收**（Phase 3 已完成，清單見下方） | — |
+| Gate B：美術品質驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 4517001） | 使用者 |
 | Gate C：網頁視覺及互動驗收 | 未開始 | — |
 | Gate D：完整功能驗收 | 未開始 | — |
 
@@ -92,9 +92,9 @@ Phase 3 Golden Floor 只做兩個空間，用於 Gate B 驗收：
 
 ---
 
-## Gate B 驗收清單（Phase 3 Golden Floor）— **等待使用者驗收**
+## Gate B 驗收清單（Phase 3 Golden Floor）— **已由使用者批准（2026-12-03）**
 
-狀態：Phase 3 已完成，停在 Gate B。**Gate B 只能由使用者批准**；未批准前不得進入 Phase 4。
+狀態：使用者於 2026-12-03 回覆「批准 Gate B」（驗收版本 commit 4517001）。可進入 Phase 4。
 
 範圍：標準辦公層 `FL-OFF-P001`（3F）＋ 雙戶住宅層 `FL-RES-001`（5F，A／B 兩戶，各 ≥ 20 坪）。
 模型：`blender/master/ai_green_tower_v3_golden.blend`（由 `scripts/build_golden_floor.py` 從 graybox 重建）。
@@ -140,8 +140,8 @@ Preview 預設：1920×1080、64 spp、OptiX 降噪。檔案在 `renders/phase3/
 
 ### D. 需要使用者決定
 
-1. **是否批准 Gate B。**
-2. D-19 藍圖小修（高窗、會議室窗、B 廚房窗、植栽與壁畫位置）是否接受。
+1. ~~是否批准 Gate B~~：已批准（2026-12-03）。
+2. D-19 藍圖小修：隨 Gate B 一併批准。
 3. D-21 是否要購買付費植栽資產以取得指定物種（需另行同意）。
 
 ## 其他 Gate 驗收標準

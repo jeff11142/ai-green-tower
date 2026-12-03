@@ -2,7 +2,7 @@
 
 ## 現在在哪
 
-- **Phase 3 Golden Floor 完成，停在 Gate B，等待使用者驗收。** Gate 狀態以 `ACCEPTANCE.md` 為準。不得自行批准 Gate B，也不得進入 Phase 4。
+- **Phase 3 Golden Floor 完成，Gate B 已由使用者批准（2026-12-03，commit 4517001）。** 下一步 Phase 4（見 ROADMAP.md），完成後停在 Gate C。Gate 狀態以 `ACCEPTANCE.md` 為準。
   - Golden 範圍：`FL-OFF-P001`（辦公）＋`FL-RES-001`（A／B 兩戶）。
   - 使用者若對美術提出修改：家具外觀改 `scripts/golden_furniture.py`、材質改 `scripts/golden_lib.py`、燈光／擺設改 `scripts/build_golden_floor.py`；位置與尺寸仍只改 `scripts/blueprint_v3.py`。
   - 改完依 `CLAUDE.md` 步驟 1–11 重跑，`validate_golden.py` 全 PASS 再重算圖。

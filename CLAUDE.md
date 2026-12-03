@@ -12,9 +12,9 @@
 
 ## 目前階段
 
-**Phase 3 Golden Floor 已完成，停在 Gate B（美術品質驗收），等待使用者批准。** Gate A 已於 2026-12-03 批准。
+**Phase 3 Golden Floor 已完成，Gate B（美術品質驗收）已由使用者批准（2026-12-03）。下一步：Phase 4，完成後停在 Gate C。**
 
-- Gate B 未獲使用者明確批准前，不得進入 Phase 4。
+- Gate C 未獲使用者明確批准前，不得進入下一個 Phase。
 - 使用者說「繼續」不等於批准 Gate。
 - 每個 Gate 只有使用者能批准，不得自行批准。
 

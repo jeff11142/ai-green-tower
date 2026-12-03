@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 3 Golden Floor 已完成，**停在 Gate B，等待使用者驗收**（Gate A 已於 2026-12-03 批准，版本 883d89b）
+- **Phase：** 3 Golden Floor 已完成，**Gate B 已由使用者批准**（2026-12-03，驗收版本 4517001）；可進入 Phase 4（Gate A 已於同日批准，版本 883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -47,7 +47,7 @@
 9. Blender 實際渲染：外觀前後、5 個樓層剖切、住宅俯視、樓梯／核心剖面 → `renders/phase2/`
 10. 報告 → `validation/*.md`
 
-## Phase 3：Golden Floor 已完成（等待 Gate B）
+## Phase 3：Golden Floor 已完成（Gate B 已批准）
 
 範圍：標準辦公層 `FL-OFF-P001`（3F）＋雙戶住宅層 `FL-RES-001`（5F）。其他樓層維持 graybox（外牆、窗框已換正式材質）。
 
@@ -98,4 +98,4 @@
 
 ## 下一步
 
-**Phase 3 完成，等待使用者驗收 Gate B（清單見 `ACCEPTANCE.md`）。** Gate B 批准前不得進入 Phase 4。
+**Gate B 已批准（2026-12-03）。** 下一步為 Phase 4（見 ROADMAP.md）；仍待確認：D-21 付費植栽、D-02 等待確認決策。
