@@ -48,6 +48,7 @@ python tools/ai_monitor.py
 | `AI綠建築辦公大樓_離線版.html` | 單一檔案離線版，下載後用 Chrome 或 Edge 直接開啟，不需網路 |
 | `blender/build_office.py` | 在 Blender 內執行的程序化建模腳本，會一併匯出網頁用模型 |
 | `blender/apply_textures.py` | 套用 PBR 貼圖 |
+| `blender/interior.py` | 室內設計：隔間牆、彩色門、主管辦公室、會議室、茶水間與細緻家具 |
 | `blender/ai_green_tower.blend` | Blender 場景檔 |
 | `textures/512/` | 網頁用貼圖（512 px） |
 | `tools/ai_monitor.py` | 監看伺服器：讀取 Claude Code 對話紀錄，提供 `/api/status` 與網頁 |

@@ -500,7 +500,6 @@ def lobby():
 def ai_lab(k):
     g = f"F{k}"; z = zf(k) + 0.03; r = G(k)
     gx0, gy0, gx1, gy1 = r
-    A.box(g, "wood_floor", gx0, gy0, zf(k), gx1, gy1, z)
     # server racks
     for row, yy in enumerate((-6.0, -2.6)):
         for i in range(8):
@@ -527,8 +526,11 @@ def ai_lab(k):
     # LED wall on core
     x0, y0, x1, y1 = CORE
     A.box(g, "screen", x0 + 0.3, y0 - 0.06, z + 0.6, x1 - 0.3, y0, z + 3.0)
-    excl = [grow(CORE, 1.8), (gx0, -7.0, gx0 + 8.5, -1.0), (-3.5, -6.5, 3.5, 0.5)]
-    office_layout(g, zf(k), r, excl, meeting=True)
+    # glass enclosure around the server racks
+    glass_wall(g, z, gx0 + 1.4, -7.0, gx0 + 8.6, -7.0)
+    glass_wall(g, z, gx0 + 8.6, -7.0, gx0 + 8.6, -0.8, doors=[(2.6, 1.0)])
+    glass_wall(g, z, gx0 + 1.4, -0.8, gx0 + 8.6, -0.8)
+    office_floor(k, lab=True)
 
 def sky_lounge(k):
     g = f"F{k}"; z = zf(k) + 0.03; r = G(k)
@@ -562,8 +564,9 @@ def floor_exterior(k):
     s = S(k); r = G(k)
     facade_glass(g, r, z, ztop)
     # wood fins north & west
-    wood_fins(g, s[0] + 0.3, s[3] - 0.05, s[2] - 0.3, s[3] - 0.05, z, ztop, (0, -1), 0.9, 0.6)
-    wood_fins(g, s[0] + 0.05, s[1] + 0.3, s[0] + 0.05, s[3] - 0.3, z, ztop, (1, 0), 0.9, 0.6)
+    # fins go in their own group ("F5x") so the web viewer can hide them when a floor is isolated
+    wood_fins(g + "x", s[0] + 0.3, s[3] - 0.05, s[2] - 0.3, s[3] - 0.05, z, ztop, (0, -1), 0.9, 0.6)
+    wood_fins(g + "x", s[0] + 0.05, s[1] + 0.3, s[0] + 0.05, s[3] - 0.3, z, ztop, (1, 0), 0.9, 0.6)
     # planters on south & east edges of slab
     sx0, sy0, sx1, sy1 = slab
     planter_edge(g, sx0 + 0.2, sy0, sx1 - 0.7, sy0, z, (0, 1))
@@ -717,7 +720,7 @@ def scene_setup():
     sc.unit_settings.system = 'METRIC'
 
 def build_all():
-    reset(); make_materials()
+    reset(); make_materials(); interior_materials()
     ns = {"__name__": "apply_textures"}
     exec(open(r"C:\video\素材\ai-office-building\blender\apply_textures.py", encoding="utf-8").read(), ns)
     ns["apply_all"]()
@@ -733,18 +736,14 @@ def build_all():
             k = int(gname[1:])
             e["floor"] = k; e["level"] = zf(k)
         parents[gname] = e
+        if gname.startswith("F"): parents[gname + "x"] = e
     site()
     lobby_exterior(); lobby()
     for k in range(2, NF + 1):
         floor_exterior(k)
     for k in range(2, NF):
         if k == 3: ai_lab(k)
-        else:
-            excl = [grow(CORE, 1.6)]
-            if k == 2: excl.append((-16.5, -1.0, -12.5, 10.0))
-            gx0, gy0, gx1, gy1 = G(k)
-            A.box(f"F{k}", "carpet", gx0, gy0, zf(k), gx1, gy1, zf(k) + 0.03)
-            office_layout(f"F{k}", zf(k), G(k), excl, meeting=True)
+        else: office_floor(k)
     sky_lounge(NF)
     roof()
     objs = A.build(parents)
@@ -768,6 +767,7 @@ def export_all(folder):
         ns["convert"](os.path.join(folder, n + ".glb"), os.path.join(folder, n + ".gltf.json"))
         print(n, round(os.path.getsize(os.path.join(folder, n + ".gltf.json"))/1e6, 2), "MB")
 
+exec(open(r"C:\video\素材\ai-office-building\blender\interior.py", encoding="utf-8").read(), globals())
 build_all()
 export_all(r"C:\video\素材\ai-office-building\web")
 bpy.ops.wm.save_as_mainfile(filepath=r"C:\video\素材\ai-office-building\blender\ai_green_tower.blend")
