@@ -5,9 +5,41 @@
 | Gate A：建築格局驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 883d89b） | 使用者 |
 | Gate B：美術品質驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 4517001） | 使用者 |
 | Gate C：網頁視覺及互動驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 861500f） | 使用者 |
-| Gate D：完整功能驗收 | 未開始 | — |
+| Gate D：完整功能驗收 | **尚未正式批准**（Phase 7 完成 2026-12-04；使用者指示先進入 Phase 8，見下方清單） | — |
 
 AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
+
+## Gate D 驗收清單（Phase 7）— **尚未正式批准；使用者指示先進入 Phase 8**
+
+使用者 2026-12-04 原話：「跨裝置同步測試先不做，先完成本基的即可，可以直接進入Phase 8，不用等我回復直接接著做」。
+因此 Phase 8 已開始，但 Gate D 不記為「已批准」：請使用者看完下列證據後明確批准。批准前不覆蓋 `main`／GitHub Pages 正式版。
+
+產生日期 2026-12-04。測試命令與報告：
+
+- `node scripts/test_ecosystem.mjs` → `validation/ECOSYSTEM_TEST.md`：85 PASS／0 FAIL（另 1 項真實跨裝置依使用者指示暫不做）
+- `node scripts/test_runtime.mjs` → `validation/RUNTIME_NAV_TEST.md`：重跑，全 PASS
+- 網頁：`validation/WEB_LIVE_PHASE7.md`
+- 規格：`specifications/AGENT_ECOSYSTEM_SPEC.md`
+
+| # | Gate D 項目（§50） | 結果 | 證據 |
+|---|---|---|---|
+| 1 | 動態樓層測試（§44：0p0e、1p1e、2p4e、3p5e、5p10e、10p25e，再縮回） | PASS | ECOSYSTEM_TEST B 段：9 個階段＋堆疊規則與藍圖 6 情境逐一一致（A 段）。切換時 14 人正在電梯或樓梯上，全程違規 0 |
+| 2 | 電梯及樓梯測試 | PASS | RUNTIME_NAV_TEST（重跑）：電梯 A／B 到所有樓層、樓梯逐層與雙向、停用重新指派 |
+| 3 | 多人行為測試 | PASS | RUNTIME_NAV_TEST：1–50 人共 7 組，違規 0；ECOSYSTEM_TEST B.people、H.violations |
+| 4 | 跨專案測試（§30） | PASS | ECOSYSTEM_TEST C 段 12 項：短暫讀取不搬移、拜訪、臨時支援、協作、組員隨行、明確轉調、返回、合併來回事件、Unknown、單一實例 |
+| 5 | 住宅分配測試（§31） | PASS | ECOSYSTEM_TEST D 段 13 項：組員增減不影響住宅層、短工作階段不分配、重新整理、Collector 重啟、離線、閒置、結束 7 天後才釋放、保留、重用、新增辦公層不改住宅 ID、不壓縮 |
+| 6 | 真實 Agent 事件測試 | PASS（Claude Code） | ECOSYSTEM_TEST J.realEvents：本機真實紀錄經 Collector → 後端，偵測到正在工作的工作階段。截圖 `renders/phase7/live_working.png`（不進 Git） |
+| 6b | Codex／Gemini 事件 | NOT TESTED | 尚未取得真實事件來源，介面標示「未支援」 |
+| 7a | 跨裝置同步合約（本機參考後端＋兩個模擬裝置） | PASS | ECOSYSTEM_TEST I 段 15 項：驗證、即時推播、重新連線、去重、排序、持久化、裝置綁定、撤銷、Project Mapping、心跳 → Offline／Unknown、CORS；J 段：暫存與補送、HTTPS 規則 |
+| 7b | 真實跨裝置（公司 Mac＋家中 Windows） | NOT TESTED（使用者指示本階段不做） | 使用者 2026-12-04：「跨裝置同步測試先不做，先完成本基的即可」。需要雲端後端；未建立任何付費服務 |
+| 8 | 既有功能回歸 | PASS | validate_geometry 110／110、validate_clearance 244／244、validate_navigation 317／317（2026-12-04 重跑，結果不變）；網頁測試模式截圖 `test_mode_regression.png` |
+
+已知限制：
+
+- 25 種外觀是「服裝色 × 膚色 × 身高 × 體型 × 髮型 × 配件」的程序化人形，不是寫實角色資產（§32 允許另列角色資產改善階段）。
+- GitHub Pages 為 https 靜態頁，連不到本機 http 後端，跨裝置即時顯示要等雲端後端。
+
+---
 
 ## Phase 6 驗收紀錄（無 Gate；2026-12-04）
 
@@ -63,8 +95,8 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 
 - ~~多人動態行為、電梯 Runtime、排隊避讓、門扇互動（Phase 6）~~ → 已於 Phase 6 測試，見下方「Phase 6 驗收紀錄」
 - 網頁端 Smart Cutaway 不影響碰撞（Phase 5／6）
-- 動態樓層 Runtime 增減（Phase 7）。藍圖層已能計算情境 S0–S10 的樓層組合。
-- 跨 Provider Agent、跨裝置（Phase 7）
+- ~~動態樓層 Runtime 增減（Phase 7）~~ → 已測，見 Gate D 清單
+- 跨 Provider（Codex、Gemini）：沒有真實事件來源，NOT TESTED；真實跨裝置：BLOCKED（無雲端後端）
 
 ### E. 已知問題與限制
 

@@ -1,0 +1,461 @@
+{
+ "generated": "2026-12-03T17:26",
+ "sections": {
+  "A 樓層堆疊規則（與 blueprint_v3.floor_stack 一致）": [
+   {
+    "id": "A.S0_empty",
+    "status": "PASS",
+    "detail": "5 層，RF z 19.5 m"
+   },
+   {
+    "id": "A.S10_10p_25e",
+    "status": "PASS",
+    "detail": "26 層，RF z 110.4 m"
+   },
+   {
+    "id": "A.S1_1p_1e",
+    "status": "PASS",
+    "detail": "5 層，RF z 19.5 m"
+   },
+   {
+    "id": "A.S2_2p_4e",
+    "status": "PASS",
+    "detail": "7 層，RF z 28.2 m"
+   },
+   {
+    "id": "A.S3_3p_5e",
+    "status": "PASS",
+    "detail": "9 層，RF z 36.9 m"
+   },
+   {
+    "id": "A.S5_5p_10e",
+    "status": "PASS",
+    "detail": "13 層，RF z 54.3 m"
+   }
+  ],
+  "B 動態樓層（§44，含移動中人物）": [
+   {
+    "id": "B.0p0e",
+    "status": "PASS",
+    "detail": "5 層（辦公 1、住宅 1）；Agent 0、已分配住宅 0"
+   },
+   {
+    "id": "B.1p1e",
+    "status": "PASS",
+    "detail": "5 層（辦公 1、住宅 1）；Agent 1、已分配住宅 1"
+   },
+   {
+    "id": "B.2p4e",
+    "status": "PASS",
+    "detail": "7 層（辦公 2、住宅 2）；Agent 4、已分配住宅 4"
+   },
+   {
+    "id": "B.3p5e",
+    "status": "PASS",
+    "detail": "8 層（辦公 2、住宅 3）；Agent 5、已分配住宅 5"
+   },
+   {
+    "id": "B.5p10e",
+    "status": "PASS",
+    "detail": "13 層（辦公 5、住宅 5）；Agent 10、已分配住宅 10"
+   },
+   {
+    "id": "B.10p25e",
+    "status": "PASS",
+    "detail": "26 層（辦公 10、住宅 13）；Agent 25、已分配住宅 25"
+   },
+   {
+    "id": "B.3p5e",
+    "status": "PASS",
+    "detail": "8 層（辦公 2、住宅 3）；Agent 5、已分配住宅 5"
+   },
+   {
+    "id": "B.1p1e",
+    "status": "PASS",
+    "detail": "5 層（辦公 1、住宅 1）；Agent 1、已分配住宅 1"
+   },
+   {
+    "id": "B.0p0e",
+    "status": "PASS",
+    "detail": "5 層（辦公 1、住宅 1）；Agent 0、已分配住宅 0"
+   },
+   {
+    "id": "B.people",
+    "status": "PASS",
+    "detail": "切換樓層當下有 14 人在電梯／樓梯上；全程每步違規 0"
+   },
+   {
+    "id": "B.core",
+    "status": "PASS",
+    "detail": "各樓層類型的電梯 A／B 入口座標相同（[-1.6,3.3] [1.6,3.3]）；樓梯平面位置由 Phase 2／4 驗證固定"
+   }
+  ],
+  "C 跨專案工作（§30）": [
+   {
+    "id": "C.blip",
+    "status": "PASS",
+    "detail": "單次讀取其他專案：目前專案仍為 P001，記為短暫事件 1 次，未搭電梯"
+   },
+   {
+    "id": "C.visit",
+    "status": "PASS",
+    "detail": "持續 95 s → 前往 P002（visit），使用訪客座位 FL-OFF-P002/ANC.DSK.V1；原固定座位保留 FL-OFF-P001/ANC.DSK.N1"
+   },
+   {
+    "id": "C.keep",
+    "status": "PASS",
+    "detail": "身分、外觀、Provider、裝置、組長關係、原專案、原座位、住宅皆不變"
+   },
+   {
+    "id": "C.deskReserved",
+    "status": "PASS",
+    "detail": "外出時原座位狀態為 Reserved（不給他人）"
+   },
+   {
+    "id": "C.assignment",
+    "status": "PASS",
+    "detail": "拜訪超過 30 分鐘 → assignment"
+   },
+   {
+    "id": "C.return",
+    "status": "PASS",
+    "detail": "回到本專案，訪客座位 FL-OFF-P002/ANC.DSK.V1 已釋放"
+   },
+   {
+    "id": "C.merge",
+    "status": "PASS",
+    "detail": "10 分鐘內 30 次交替事件 → 實際搬移 0 次（合併短時間重複事件）"
+   },
+   {
+    "id": "C.collab",
+    "status": "PASS",
+    "detail": "事件標示協作 → collaboration"
+   },
+   {
+    "id": "C.subagent",
+    "status": "PASS",
+    "detail": "組員隨組長到 P002 工作：原屬 P001、關係 collaboration、parent 正確"
+   },
+   {
+    "id": "C.permanent",
+    "status": "PASS",
+    "detail": "明確轉調 → 本專案 P002、新固定座位 FL-OFF-P002/ANC.DSK.S1、住宅不變 FL-RES-001-B"
+   },
+   {
+    "id": "C.unknown",
+    "status": "PASS",
+    "detail": "沒有專案資訊 → 保持 Unknown（unknown），在 1F 臨時工作區，不虛構樓層"
+   },
+   {
+    "id": "C.single",
+    "status": "PASS",
+    "detail": "4 個身分 → 4 個人物，無重複實例"
+   }
+  ],
+  "D 住宅分配（§31）": [
+   {
+    "id": "D.subagentChurn",
+    "status": "PASS",
+    "detail": "200 個短暫組員建立／結束 → 住宅 1 戶、住宅層 1 層（不反覆增減）"
+   },
+   {
+    "id": "D.short",
+    "status": "PASS",
+    "detail": "存在不到 5 分鐘的工作階段不分配住宅"
+   },
+   {
+    "id": "D.refresh",
+    "status": "PASS",
+    "detail": "儲存／重新載入（網頁重新整理、後端重啟）後住宅與座位完全相同"
+   },
+   {
+    "id": "D.collectorRestart",
+    "status": "PASS",
+    "detail": "Collector 重啟（新 epoch）→ 同一身分、住宅 FL-RES-001-A；舊 epoch 的遲到事件被視為過期"
+   },
+   {
+    "id": "D.offline",
+    "status": "PASS",
+    "detail": "裝置 2 分鐘無心跳 → TemporarilyOffline/unknown；2 小時 → Disconnected/offline；住宅保留 FL-RES-001-A"
+   },
+   {
+    "id": "D.idle",
+    "status": "PASS",
+    "detail": "閒置 3 天 → Idle，住宅保留"
+   },
+   {
+    "id": "D.ended",
+    "status": "PASS",
+    "detail": "已結束 6.96 天仍保留 FL-RES-001-B；滿 7 天封存後釋放"
+   },
+   {
+    "id": "D.hold",
+    "status": "PASS",
+    "detail": "設定保留（hold）的員工封存後住宅仍保留"
+   },
+   {
+    "id": "D.reuse",
+    "status": "PASS",
+    "detail": "新員工取得最低的空戶 FL-RES-001-B（回收的容量被重用）"
+   },
+   {
+    "id": "D.officeAdd",
+    "status": "PASS",
+    "detail": "辦公層 1 → 5；住宅層 Stable ID 與分配不變（FL-RES-001,FL-RES-002）"
+   },
+   {
+    "id": "D.release",
+    "status": "PASS",
+    "detail": "明確釋放後立即回收，且不再自動重新分配"
+   },
+   {
+    "id": "D.noCompaction",
+    "status": "PASS",
+    "detail": "5 戶 → 3 層；釋放 2 樓層的一戶仍 3 層（其他人不搬家）；頂層清空後 2 層"
+   }
+  ],
+  "E 座位管理（§32）": [
+   {
+    "id": "E.assign",
+    "status": "PASS",
+    "detail": "8 位組長：6 個固定座位（前兩位在主管座位）、2 位使用臨時／共用座位"
+   },
+   {
+    "id": "E.unique",
+    "status": "PASS",
+    "detail": "8 個使用中座位，每位 Agent 只占一個、每個座位只一人"
+   },
+   {
+    "id": "E.visitor",
+    "status": "PASS",
+    "detail": "跨專案訪客優先使用訪客座位：visitor、visitor、shared、shared"
+   },
+   {
+    "id": "E.noSeat",
+    "status": "PASS",
+    "detail": "18 人在同一層工作、座位 13 個：5 人座位不足，仍顯示人物（站立工作）"
+   },
+   {
+    "id": "E.release",
+    "status": "PASS",
+    "detail": "組員任務結束 → 臨時座位 （當時已滿） 釋放"
+   },
+   {
+    "id": "E.idleReserved",
+    "status": "PASS",
+    "detail": "閒置去生活模擬時，固定座位顯示 Reserved"
+   },
+   {
+    "id": "E.states",
+    "status": "PASS",
+    "detail": "座位狀態：使用中 12、保留 5、空位 9"
+   }
+  ],
+  "F 生命週期、Offline 與 Unknown": [
+   {
+    "id": "F.lifecycle",
+    "status": "PASS",
+    "detail": "New → Active → Idle → Active"
+   },
+   {
+    "id": "F.dormant",
+    "status": "PASS",
+    "detail": "工作階段 6 小時無活動（Collector 報 offline）→ 暫時離線"
+   },
+   {
+    "id": "F.dedupOrder",
+    "status": "PASS",
+    "detail": "同一事件送兩次只套用一次；序號較舊的事件不覆蓋較新的狀態"
+   },
+   {
+    "id": "F.future",
+    "status": "PASS",
+    "detail": "裝置時鐘超前的事件時間被限制為後端時間"
+   },
+   {
+    "id": "F.unknown",
+    "status": "PASS",
+    "detail": "工作中的 Agent 裝置失聯 200 s → unknown/TemporarilyOffline；20 分鐘 → offline/Disconnected（不再宣稱工作中）"
+   },
+   {
+    "id": "F.ended",
+    "status": "PASS",
+    "detail": "已結束 → realStatus ended，人物離開，不顯示為工作中"
+   },
+   {
+    "id": "F.archived",
+    "status": "PASS",
+    "detail": "封存後不再出現在大樓中"
+   }
+  ],
+  "G 隱私：只同步 Metadata（§37）": [
+   {
+    "id": "G.drop",
+    "status": "PASS",
+    "detail": "白名單外欄位被丟棄：prompt、file、token、cost"
+   },
+   {
+    "id": "G.reject",
+    "status": "PASS",
+    "detail": "路徑、含空白的 ID、非法工具名、未知狀態等 7/7 種皆拒收"
+   },
+   {
+    "id": "G.view",
+    "status": "PASS",
+    "detail": "網頁看到的只有雜湊後的 Agent／裝置 ID，不含原始 Session／裝置 ID"
+   },
+   {
+    "id": "G.collector",
+    "status": "PASS",
+    "detail": "Collector 不讀取 Prompt／標題送出；路徑只以加鹽雜湊形式成為專案鍵"
+   },
+   {
+    "id": "G.providers",
+    "status": "PASS",
+    "detail": "Codex、Gemini 標示為「尚未取得真實事件來源」，不宣稱可監控"
+   }
+  ],
+  "H 真實工作與生活模擬分離（§36）": [
+   {
+    "id": "H.life",
+    "status": "PASS",
+    "detail": "6/6 位閒置 Agent 的行為標示「生活模擬：」"
+   },
+   {
+    "id": "H.immediate",
+    "status": "PASS",
+    "detail": "移動中（walk）收到工作事件：真實狀態同一刻變為 working，行為立即重新規劃到 FL-OFF-P001/ANC.DSK.N1"
+   },
+   {
+    "id": "H.desk",
+    "status": "PASS",
+    "detail": "人物抵達自己的座位並坐下（interact，ANC.DSK.N1）"
+   },
+   {
+    "id": "H.ended",
+    "status": "PASS",
+    "detail": "結束後行為：「已結束工作，離開大樓」"
+   },
+   {
+    "id": "H.violations",
+    "status": "PASS",
+    "detail": "全程每步違規 0"
+   }
+  ],
+  "I 本機參考同步後端（tower_relay.mjs）": [
+   {
+    "id": "I.tokenHash",
+    "status": "PASS",
+    "detail": "Token 只以 SHA-256 雜湊保存；資料夾在 repo 之外"
+   },
+   {
+    "id": "I.auth",
+    "status": "PASS",
+    "detail": "無 Token 401、檢視者 Token 寫入 401、未授權讀取 401"
+   },
+   {
+    "id": "I.ingest",
+    "status": "PASS",
+    "detail": "裝置 Token 寫入：2 筆接受"
+   },
+   {
+    "id": "I.realtime",
+    "status": "PASS",
+    "detail": "SSE 即時推播 5 ms 後收到新狀態"
+   },
+   {
+    "id": "I.binding",
+    "status": "PASS",
+    "detail": "A 裝置的 Token 不能冒充 B 裝置送事件"
+   },
+   {
+    "id": "I.dedup",
+    "status": "PASS",
+    "detail": "重送同一事件 → 計為重複，不重複套用"
+   },
+   {
+    "id": "I.order",
+    "status": "PASS",
+    "detail": "序號 9 在 10 之後才到 → 不覆蓋（status 維持 waiting）"
+   },
+   {
+    "id": "I.sameRepo",
+    "status": "PASS",
+    "detail": "裝置 A、B 的同一 repo → 同一專案樓層；B 的本機資料夾鍵另成一個專案（共 2 個）"
+   },
+   {
+    "id": "I.mapping",
+    "status": "PASS",
+    "detail": "Project Mapping：把 P002 的本機鍵對應到 P001 → 合併為同一樓層"
+   },
+   {
+    "id": "I.heartbeat",
+    "status": "PASS",
+    "detail": "裝置 A 停止心跳：6 分鐘後其 Agent 為 unknown，26 分鐘後裝置 offline（offline、offline）"
+   },
+   {
+    "id": "I.reconnect",
+    "status": "PASS",
+    "detail": "重新連線：帶最新 Last-Event-ID（15）不重送；帶舊 ID 立即補上目前狀態（15）"
+   },
+   {
+    "id": "I.persist",
+    "status": "PASS",
+    "detail": "後端重啟：Agent、住宅、座位、專案完全相同；重啟前的事件 ID 仍被去重"
+   },
+   {
+    "id": "I.revoke",
+    "status": "PASS",
+    "detail": "撤銷裝置 Token 後寫入 → 401"
+   },
+   {
+    "id": "I.cors",
+    "status": "PASS",
+    "detail": "CORS 只允許設定的網頁來源"
+   },
+   {
+    "id": "I.noSecret",
+    "status": "PASS",
+    "detail": "前端程式碼不含任何 Token"
+   }
+  ],
+  "J Collector 與真實 Claude Code 事件（只記錄數量）": [
+   {
+    "id": "J.httpsOnly",
+    "status": "PASS",
+    "detail": "非本機後端使用 http → Collector 拒絕啟動（雲端必須 HTTPS）"
+   },
+   {
+    "id": "J.spool",
+    "status": "PASS",
+    "detail": "後端無法連線 → 2 筆事件暫存於本機"
+   },
+   {
+    "id": "J.resend",
+    "status": "PASS",
+    "detail": "重新連線後補送完畢（剩 0 筆）"
+   },
+   {
+    "id": "J.realEvents",
+    "status": "PASS",
+    "detail": "本機 Claude Code 紀錄 → 後端：1 個工作階段、0 個子代理；其中 1 個為 working（含正在執行本測試的工作階段）"
+   },
+   {
+    "id": "J.metadataOnly",
+    "status": "PASS",
+    "detail": "後端事件紀錄中沒有 Prompt、路徑或使用者資料夾"
+   },
+   {
+    "id": "J.crossDevice",
+    "status": "NOT TESTED",
+    "detail": "真實跨裝置（公司 Mac ＋ 家中 Windows）：使用者 2026-12-04 指示本階段不做（需要雲端後端）；同一合約已用兩個模擬裝置驗證（I.sameRepo、I.mapping）"
+   }
+  ]
+ },
+ "summary": {
+  "PASS": 85,
+  "FAIL": 0,
+  "BLOCKED": 0,
+  "NOT TESTED": 1
+ }
+}

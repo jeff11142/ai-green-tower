@@ -12,9 +12,9 @@
 
 ## 目前階段
 
-**Phase 6 人物導航與交通系統已完成（2026-12-04）。下一步：Phase 7 動態 Agent 生態。** Gate A、B、C 均已由使用者批准。
+**Phase 7 動態 Agent 生態已完成（2026-12-04）；使用者指示先進入 Phase 8（Gate D 尚未正式批准）。** Gate A、B、C 均已由使用者批准。
 
-- 下一個 Gate 為 Gate D（Phase 7 完成後）；未獲使用者明確批准前不得視為完成。
+- Gate D 未獲使用者明確批准前不得視為完成；批准前不得覆蓋 `main`／GitHub Pages 正式版。
 - 使用者說「繼續」不等於批准 Gate。
 - 每個 Gate 只有使用者能批准，不得自行批准。
 
@@ -108,6 +108,12 @@ Phase 6（導航與交通）：
 19. `"$B" -b blender/master/ai_green_tower_v3_graybox.blend --python scripts/export_navgrid.py` → `web/v3/data/nav.json`（改格局後必跑）
 20. `node scripts/test_runtime.mjs` → `validation/RUNTIME_NAV_TEST.md`／`.json`（靜態路徑、動態行為、1–50 人多人測試）
 21. 網頁人物為 sim.js 驅動的「測試角色」；背景窗格用 `app.advance(秒)` 推進，截圖用 headless Chrome 開 `index.html?shot=1&t=60&pick=sit`（見 `validation/WEB_RUNTIME_PHASE6.md`）
+
+Phase 7（Agent 生態與同步，詳見 `specifications/AGENT_ECOSYSTEM_SPEC.md`）：
+
+22. `node scripts/test_ecosystem.mjs` → `validation/ECOSYSTEM_TEST.md`／`.json`（動態樓層、跨專案、住宅、座位、生命週期、隱私、後端合約、真實事件）
+23. 本機即時：`node tools/tower_relay.mjs add-device <名稱>`（Token 只顯示一次）→ `node tools/tower_relay.mjs serve --public-read` → `python tools/tower_collector.py --relay http://127.0.0.1:8780 --token-file <檔>`；網頁左上資料來源切「即時 Agent」
+24. 即時截圖：headless Chrome 開 `index.html?shot=1&src=live&pick=working&t=90`（見 `validation/WEB_LIVE_PHASE7.md`）
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 

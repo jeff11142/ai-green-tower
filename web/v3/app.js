@@ -1,4 +1,4 @@
-// AI Green Tower V3.1 — Phase 5 web viewer + Phase 6 navigation / traffic runtime (sim.js, TEST characters) (spec §18 Smart Cutaway, §19 wall rules, §38 interaction, §40 performance).
+// AI Green Tower V3.1 — Phase 5 web viewer + Phase 6 navigation / traffic runtime (sim.js) + Phase 7 live Agents (relay → ecosystem.js → behavior.js) (spec §18 Smart Cutaway, §19 wall rules, §38 interaction, §40 performance).
 // Assets: web/v3/assets/*.glb + data/runtime.json, built by scripts/export_runtime.py from the Blender module master.
 // Coordinates: blueprints are Blender (x, y, z); three.js is (x, z, -y).
 import * as THREE from "three";
@@ -7,6 +7,8 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { Sim, lifeTask } from "./sim.js";
+import { syncAgents, drive } from "./behavior.js";
+import { STATUS_NAME, LIFE_NAME, REL_NAME, PROVIDERS } from "./ecosystem.js";
 
 const $ = (s) => document.querySelector(s);
 const FT_NAME = { LOBBY: "接待中心", REC: "娛樂中心", OFFICE: "專案辦公室", RES: "員工住宅", ROOF: "空中花園" };
@@ -74,7 +76,7 @@ let RT, NAV, templates = {}, perf = { load_ms: {}, glb_mb: {} };
 const tower = new THREE.Group(); scene.add(tower);
 let floors = [];                 // [{rec, obj, y, h, type, ceil:[], ext:[], coll:[], idx}]
 let cabins = {};
-const state = { mode: "exterior", floor: -1, room: null, night: false, quality: "medium", scenario: "S3_3p_5e", follow: null };
+const state = { mode: "exterior", floor: -1, room: null, night: false, quality: "medium", scenario: "S3_3p_5e", follow: null, source: "test" };
 
 function kindOf(u, ft) {
   const c = u.category || "", g = u.golden_part || "", w = u.wall_kind || "";
@@ -131,9 +133,9 @@ async function loadAll() {
 
 // ---------------------------------------------------------------- tower assembly (FloorRegistry scenario)
 const b2t = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
-function buildTower(scn, keepSim) {
+function buildTower(scn, keepSim) { buildTowerFrom(RT.scenarios[scn], keepSim); }
+function buildTowerFrom(S, keepSim) {                 // S = FloorRegistry scenario, or the live ecosystem stack (same format)
   tower.clear(); floors = []; cabins = {};
-  const S = RT.scenarios[scn];
   S.floors.forEach((rec, idx) => {
     const obj = templates[rec.module].clone(true);
     obj.position.y = rec.z; tower.add(obj);
@@ -159,7 +161,7 @@ function buildTower(scn, keepSim) {
   const H = S.roof_top_z;
   sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = H + 10; sun.shadow.camera.bottom = -20;
   sun.shadow.camera.far = 300; sun.shadow.camera.updateProjectionMatrix();
-  renderFloorList(); makeAgents(keepSim); navDbg.group.clear();
+  renderFloorList(); if (state.source === "live") liveFloors(); else makeAgents(keepSim, S); navDbg.group.clear();
 }
 
 // ---------------------------------------------------------------- UI: scenario, floors, modes
@@ -172,6 +174,7 @@ function initUI() {
   }
   sel.value = state.scenario;
   sel.onchange = () => { state.scenario = sel.value; buildTower(sel.value, true); setMode("exterior"); };
+  $("#source").onchange = (e) => setSource(e.target.value);
   document.querySelectorAll("#tools [data-mode]").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
   $("#night").onclick = () => setNight(!state.night);
   $("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
@@ -304,7 +307,8 @@ function gotoRoom(r) {
 }
 
 // ---------------------------------------------------------------- info card
-function card(html) { const c = $("#card"); c.innerHTML = html; c.style.display = html ? "block" : "none"; }
+function card(html) { if (!html) live.cardAgent = null; cardRaw(html); }
+function cardRaw(html) { const c = $("#card"); c.innerHTML = html; c.style.display = html ? "block" : "none"; }
 function showCard(x) { if (!x) card(""); }
 function showFloorCard(f) {
   const rooms = roomsOf(f).filter((r) => r.use !== "core");
@@ -322,12 +326,14 @@ function showRoomCard(f, r) {
   $("#cb_back").onclick = () => setMode("floor");
 }
 function showAgentCard(a) {
+  if (a.kind === "real") return showRealCard(a);
+  live.cardAgent = null;
   const f = floors[a.floor], dest = a.task ? `${floors[a.task.floor]?.label || "—"} ${a.task.anchor || ""}` : "—";
   card(`<h3>${a.name}<span class="demo">測試角色</span></h3><div class="k">${a.id} · 非真實員工／Agent</div>
     <dl><dt>位置</dt><dd id="ag_where">${f ? f.label + " " + FT_NAME[f.type] : "—"}</dd><dt>行動</dt><dd id="ag_act">${a.act}</dd>
     <dt>狀態</dt><dd id="ag_mode">${MODE_NAME[a.mode] || a.mode} · ${POSE_NAME[a.pose] || a.pose}</dd><dt>目的地</dt><dd id="ag_dest">${dest}</dd>
     <dt>住處</dt><dd>${a.home ? floors[a.home.floor].label + " " + a.home.unit + " 戶" : "—"}</dd>
-    <dt>資料來源</dt><dd>sim.js 測試行為模擬（真實 Agent 事件於 Phase 7 接入）</dd></dl>
+    <dt>資料來源</dt><dd>sim.js 測試行為模擬（真實 Agent 請將左上角資料來源切換為「即時 Agent」）</dd></dl>
     <div class="acts"><button class="pri" id="cb_follow">${state.mode === "follow" && state.follow === a ? "停止跟隨" : "跟隨"}</button>
     <select id="cb_pick" aria-label="其他角色" style="border:1px solid var(--line);background:transparent;border-radius:8px;font-size:12.5px">
     <option value="">切換角色…</option>${agents.filter((x) => x !== a).map((x) => `<option value="${x.id}">${x.name}</option>`).join("")}</select></div>`);
@@ -344,9 +350,9 @@ const AG_COUNT = { S1_1p_1e: 6, S3_3p_5e: 12, S5_5p_10e: 16, S10_10p_25e: 24 };
 const POSE_NAME = { walk: "行走", stand: "站立", sit: "坐下", lie: "躺下", climb: "爬樓梯" };
 const MODE_NAME = { idle: "待命", wait: "等待", walk: "行走", toQueue: "前往電梯廳排隊", queue: "排隊等電梯", toCar: "走向電梯門", board: "進入電梯",
   alight: "走出電梯", ride: "搭乘電梯", stair: "走樓梯", interact_go: "走向家具", seat_in: "就座", interact: "互動中", seat_out: "起身離開", yield: "讓路" };
-function makeHuman(color) {                          // procedural humanoid: hips → torso/head/arms, two legs (animated by pose)
+function makeHuman(color, skinColor = 0xf1d6be, look = null) {                          // procedural humanoid: hips → torso/head/arms, two legs (animated by pose)
   const M = (c, r = 0.6) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
-  const skin = M(0xf1d6be), cloth = M(color, 0.55), pants = M(0x34404a, 0.7);
+  const skin = M(skinColor), cloth = M(color, 0.55), pants = M(0x34404a, 0.7);
   const root = new THREE.Group(), hips = new THREE.Group(); hips.position.y = 0.92; root.add(hips);
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.4, 4, 10), cloth); torso.position.y = 0.3; hips.add(torso);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), skin); head.position.y = 0.73; hips.add(head);
@@ -356,6 +362,18 @@ function makeHuman(color) {                          // procedural humanoid: hip
   const armL = limb(0.05, 0.48, cloth, -0.23, 0.52), armR = limb(0.05, 0.48, cloth, 0.23, 0.52);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.37, 28), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; root.add(ring);
+  if (look) {                                         // Phase 7 looks: hair style / colour, accessory, skirt (front = +z)
+    const hm = M(look.hairColor, 0.8), at = (m, x, y, z) => { m.position.set(x, y, z); hips.add(m); return m; };
+    if (look.hair !== 3) { const cap = at(new THREE.Mesh(new THREE.SphereGeometry(0.128, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), hm), 0, 0.745, -0.008); cap.rotation.x = -0.25; }
+    if (look.hair === 1) at(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.06), hm), 0, 0.64, -0.1);
+    if (look.hair === 2) at(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), hm), 0, 0.86, -0.07);
+    if (look.hair === 4) { const t = at(new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.16, 3, 6), hm), 0, 0.66, -0.14); t.rotation.x = 0.35; }
+    if (look.acc === 1) for (const x of [-0.045, 0.045]) { const g = at(new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.007, 6, 14), M(0x1d2328, 0.4)), x, 0.745, 0.112); }
+    if (look.acc === 2) { const h = at(new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.012, 6, 18, Math.PI), M(0x23272b, 0.4)), 0, 0.74, 0); h.rotation.y = Math.PI / 2; }
+    if (look.acc === 3) at(new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.32, 0.12), M(0x3b4651, 0.75)), 0, 0.32, -0.2);
+    if (look.acc === 4) at(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.02), M(look.hairColor === 0x2a1d14 ? 0xb03a3a : 0x2f5f9e, 0.5)), 0, 0.36, 0.17);
+    if (look.skirt) at(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.25, 0.36, 14, 1, true), cloth), 0, -0.13, 0);
+  }
   root.traverse((o) => { if (o.isMesh && o !== ring) o.castShadow = true; });
   root.userData.rig = { hips, legL, legR, armL, armR, ring, phase: 0 };
   return root;
@@ -369,9 +387,9 @@ function poseHuman(a, dt) {
   if (p === "sit") { R.hips.position.y = 0.47; R.legL.rotation.x = R.legR.rotation.x = -Math.PI / 2; R.armL.rotation.x = R.armR.rotation.x = -0.55; }
   if (p === "lie") { R.hips.position.y = 0.62; R.hips.rotation.x = -Math.PI / 2; R.legL.rotation.x = R.legR.rotation.x = 0; R.armL.rotation.x = R.armR.rotation.x = 0; R.ring.visible = false; }
 }
-function makeAgents(keepSim) {                       // (re)build the TEST population for the current scenario
-  const fl = RT.scenarios[state.scenario].floors.map((f) => ({ z: f.z, h: f.height, type: RT.modules[f.module].floor_type, label: f.label, id: f.stable_id, units: f.units }));
-  if (!sim || !keepSim) { sim = new Sim(NAV, RT.scenarios[state.scenario], { seed: 20261203 }); agents = []; agentGroup.clear(); }
+function makeAgents(keepSim, S = RT.scenarios[state.scenario]) {   // (re)build the TEST population for the current scenario
+  const fl = S.floors.map((f) => ({ z: f.z, h: f.height, type: RT.modules[f.module].floor_type, label: f.label, id: f.stable_id, units: f.units }));
+  if (!sim || !keepSim || sim.kind === "live") { sim = new Sim(NAV, S, { seed: 20261203 }); agents = []; agentGroup.clear(); }
   else sim.setFloors(fl);                             // floors added / removed at runtime: agents on removed floors → safe spawn (SPAWN event)
   const homes = sim.floors.map((f, i) => [f, i]).filter(([f]) => f.type === "RES").flatMap(([, i]) => [{ floor: i, unit: "A" }, { floor: i, unit: "B" }]);
   const want = AG_COUNT[state.scenario] || 12;
@@ -385,10 +403,124 @@ function makeAgents(keepSim) {                       // (re)build the TEST popul
   agents = sim.agents;
   if (state.follow && !agents.includes(state.follow)) state.follow = null;
 }
+// ---------------------------------------------------------------- Phase 7: live Agents (relay → ecosystem view → behavior.js)
+// Real work state comes ONLY from Collector events via the sync backend (tools/tower_relay.mjs). Positions / poses are a visual
+// simulation derived from that state (behavior.js) and are labelled as such. No relay → no live Agents (nothing is invented).
+const live = { url: null, token: null, view: null, conn: "off", chars: new Map(), sig: "", ac: null, lastId: null, retry: 0, t: 0, cardAgent: null };
+const ST_COLOR = { working: 0x2fbf71, waiting: 0xf2b134, error: 0xe0484a, idle: 0x7d9bb8, offline: 0x5a5f66, unknown: 0xa06cd5, ended: 0x3b3f44 };
+const APP_SKIN = [0xf1d6be, 0xe3bd98, 0xc99a72, 0x9c6b48, 0x6e4a32];
+function appearance(id) {                          // 25 looks: clothing × skin × height × build × hair × accessory × skirt (procedural; see known limitations)
+  const n = (+String(id).slice(4) || 1) - 1;
+  const HAIR = [0x2a1d14, 0x5b3a22, 0x9a7442, 0x16161a, 0x8d8d8d];
+  return { color: AG_COLORS[n % AG_COLORS.length], skin: APP_SKIN[Math.floor(n / 5) % 5], h: [0.93, 1.0, 1.07, 0.96, 1.03][n % 5], w: [1.0, 0.9, 1.12, 1.05, 0.94][(n * 3) % 5],
+    look: { hair: (n * 2) % 5, hairColor: HAIR[(n * 3 + 1) % 5], acc: (n * 4 + 2) % 5, skirt: n % 4 === 1 } };
+}
+function liveCfg() {
+  const q = new URLSearchParams(location.search); let u = q.get("relay");
+  try { u = u || localStorage.getItem("agt.relay"); live.token = localStorage.getItem("agt.viewer") || null; } catch { live.token = null; }
+  return (u || "http://127.0.0.1:8780").replace(/\/$/, "");
+}
+function setSource(src) {
+  state.source = src; $("#source").value = src; $("#scenario").style.display = src === "live" ? "none" : "";   // live: floors come from the registry
+  $(".sub").textContent = src === "live" ? "Phase 7 即時 Agent（本機同步後端）· 工作狀態來自真實事件" : "Phase 6 導航與交通（本機）· 人物皆為測試角色";
+  live.ac?.abort(); live.ac = null; live.view = null; live.sig = ""; live.lastId = null; live.cardAgent = null; card("");
+  for (const a of agents) agentGroup.remove(a.mesh); agents = []; sim = null; state.follow = null; live.chars = new Map();
+  if (src === "live") { setConn("connecting"); liveConnect(); } else { setConn("off"); buildTower(state.scenario); }
+  setMode("exterior");
+}
+function setConn(s) { live.conn = s; renderEco(); }
+async function liveConnect() {
+  live.url = liveCfg(); const ac = live.ac = new AbortController();
+  try {
+    const h = live.token ? { authorization: "Bearer " + live.token } : {};
+    if (live.lastId != null) h["last-event-id"] = String(live.lastId);          // reconnect: the relay re-sends only if we are behind
+    const res = await fetch(live.url + "/v1/stream", { headers: h, signal: ac.signal });
+    if (res.status === 401) { setConn("auth"); return; }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    setConn("on"); live.retry = 0;
+    const rd = res.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { value, done } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf("\n\n")) >= 0) {
+        const blk = buf.slice(0, i); buf = buf.slice(i + 2);
+        const id = blk.split("\n").find((l) => l.startsWith("id: ")); if (id) live.lastId = +id.slice(4);
+        const data = blk.split("\n").filter((l) => l.startsWith("data: ")).map((l) => l.slice(6)).join("\n");
+        if (data) applyLive(JSON.parse(data));
+      }
+    }
+    throw new Error("stream closed");
+  } catch (e) {
+    if (ac.signal.aborted || state.source !== "live" || live.ac !== ac) return;
+    live.retry++; setConn("retry");
+    setTimeout(() => { if (state.source === "live" && live.ac === ac) liveConnect(); }, Math.min(30000, 1000 * 2 ** Math.min(live.retry, 5)));
+  }
+}
+function applyLive(v) {
+  live.view = v;
+  const sig = v.stack.floors.map((f) => f.stable_id).join();
+  if (sig !== live.sig) { live.sig = sig; buildTowerFrom(v.stack, true); }       // dynamic floors: rebuilt by stable id, people kept
+  else liveFloors();
+  renderEco(); if (live.cardAgent) refreshRealCard();
+}
+function liveFloors() {
+  const v = live.view; if (!v) return;
+  if (!sim || sim.kind !== "live") { for (const a of agents) agentGroup.remove(a.mesh); sim = new Sim(NAV, v.stack, { seed: 20261204 }); sim.kind = "live"; live.chars = new Map(); }
+  else sim.setFloors(v.stack.floors.map((f) => ({ z: f.z, h: f.height, type: RT.modules[f.module].floor_type, label: f.label, id: f.stable_id, units: f.units })));
+  syncAgents(sim, v, live.chars, {
+    onAdd: (a, r) => { const ap = appearance(r.appearanceId); a.mesh = makeHuman(ap.color, ap.skin, ap.look); a.mesh.scale.set(ap.w, ap.h, ap.w);
+      a.mesh.traverse((o) => (o.userData.agent = a.id)); agentGroup.add(a.mesh); },
+    onRemove: (a) => { agentGroup.remove(a.mesh); if (state.follow === a) state.follow = null; if (live.cardAgent === a) card(""); },
+  });
+  agents = sim.agents;
+  for (const a of agents) a.mesh.userData.rig.ring.material.color.setHex(ST_COLOR[a.rec?.realStatus] ?? 0x888888);
+}
+const ago = (t) => { const s = Math.max(0, (live.view?.now || t) - t); return s < 60 ? `${s.toFixed(0)} 秒前` : s < 3600 ? `${(s / 60).toFixed(0)} 分鐘前` : s < 86400 ? `${(s / 3600).toFixed(1)} 小時前` : `${(s / 86400).toFixed(1)} 天前`; };
+function renderEco() {
+  const el = $("#eco"); if (!el) return;
+  if (state.source !== "live") { el.style.display = "none"; return; }
+  el.style.display = "block";
+  const C = { connecting: "連線中…", on: "已連線（即時）", retry: `連線中斷，重新連線中（第 ${live.retry} 次）`, auth: "需要檢視者 Token", off: "—" };
+  const v = live.view;
+  let h = `<b>即時 Agent · 同步後端</b><div class="er"><span class="dot ${live.conn}"></span>${C[live.conn]}</div><div class="er mono">${live.url || ""}</div>`;
+  if (live.conn === "auth") h += `<div class="er"><input id="eco_tok" type="password" placeholder="貼上檢視者 Token（只存在這個瀏覽器）" autocomplete="off"><button id="eco_save">連線</button></div>`;
+  if (v) {
+    const n = (k) => v.agents.filter((a) => a.realStatus === k).length;
+    h += `<div class="er">Agent ${v.agents.length}：<i style="color:#2fbf71">●</i>工作 ${n("working")} · <i style="color:#f2b134">●</i>等待 ${n("waiting")} · <i style="color:#7d9bb8">●</i>閒置 ${n("idle")} · <i style="color:#5a5f66">●</i>離線 ${n("offline")} · <i style="color:#a06cd5">●</i>未知 ${n("unknown")}${n("error") ? ` · 錯誤 ${n("error")}` : ""}</div>`;
+    h += `<div class="er">專案 ${v.projects.length} · 裝置 ${v.devices.map((d) => `${d.id}（${{ online: "在線", unknown: "未知", offline: "離線" }[d.state]}）`).join("、") || "—"}</div>`;
+    h += `<div class="er muted">${Object.values(PROVIDERS).map((p) => `${p.name}：${p.verified ? "已驗證" : "未支援"}`).join(" · ")}</div>`;
+    if (!v.agents.length) h += `<div class="er muted">目前沒有 Agent 事件（不顯示任何虛構人物）</div>`;
+  }
+  el.innerHTML = h;
+  if ($("#eco_save")) $("#eco_save").onclick = () => { try { localStorage.setItem("agt.viewer", $("#eco_tok").value.trim()); } catch {} live.lastId = null; setConn("connecting"); liveConnect(); };
+}
+function realCardBody(a) {
+  const r = a.rec, v = live.view, P = (id) => id ? `${v.projects.find((p) => p.id === id)?.name || id}` : "未知";
+  const fl = (sid) => floors.find((x) => x.rec.stable_id === sid)?.label || "—", f = floors[a.floor];
+  const desk = r.temporaryDeskId ? `${fl(r.temporaryDeskId.split("/")[0])} ${r.temporaryDeskId.split("/")[1]}（臨時／訪客）` : r.assignedDeskId ? `${fl(r.assignedDeskId.split("/")[0])} ${r.assignedDeskId.split("/")[1]}（固定）` : "無（座位不足時站立）";
+  const st = STATUS_NAME[r.realStatus] || r.realStatus;
+  return `<dt>真實狀態</dt><dd><i style="color:#${(ST_COLOR[r.realStatus] ?? 0x888888).toString(16).padStart(6, "0")}">●</i> <b>${st}</b>${r.realStatus === "working" && r.currentTask ? ` · ${r.currentTask}` : ""}</dd>
+    <dt>最後事件</dt><dd>${ago(r.lastSeenAt)} · ${LIFE_NAME[r.lifecycle] || r.lifecycle}</dd>
+    <dt>來源</dt><dd>${PROVIDERS[r.provider]?.name || r.provider} · 裝置 ${r.deviceId}</dd>
+    <dt>角色</dt><dd>${r.kind === "session" ? "組長（Session）" : `組員（Subagent，組長 ${r.parentAgentId}）`}</dd>
+    <dt>專案</dt><dd>${P(r.homeProjectId)}${r.currentProjectId && r.currentProjectId !== r.homeProjectId ? ` → 目前在 ${P(r.currentProjectId)}（${REL_NAME[r.relation]}）` : r.relation === "unknown" ? "（未知）" : ""}</dd>
+    <dt>座位</dt><dd>${desk}</dd>
+    <dt>住處</dt><dd>${r.dormRoomId ? `${fl(r.dormRoomId.slice(0, 10))} ${r.dormRoomId.slice(11)} 戶` : r.kind === "session" ? "尚未分配" : "組員不分配住宅"}</dd>
+    <dt>畫面行為</dt><dd>${a.act}<br><small class="muted">${f ? f.label + " " + FT_NAME[f.type] : ""} · ${MODE_NAME[a.mode] || a.mode} · 位置與動作為視覺模擬</small></dd>`;
+}
+function showRealCard(a) {
+  live.cardAgent = a;
+  cardRaw(`<h3>${a.rec.displayName}<span class="demo real">真實 Agent</span></h3><div class="k">${a.rec.agentId} · ${a.rec.employeeId} · 外觀 ${a.rec.appearanceId}</div>
+    <dl id="rs_body">${realCardBody(a)}</dl>
+    <div class="acts"><button class="pri" id="cb_follow">${state.mode === "follow" && state.follow === a ? "停止跟隨" : "跟隨"}</button></div>`);
+  $("#cb_follow").onclick = () => { if (state.mode === "follow" && state.follow === a) setMode("floor"); else { state.follow = a; setMode("follow"); } };
+}
+function refreshRealCard() { const a = live.cardAgent, el = $("#rs_body"); if (!a || !el || !agents.includes(a)) return; el.innerHTML = realCardBody(a); }
 function stepAgents(dt) {                             // runs every frame regardless of which floor or camera mode is shown
   if (!sim) return;
   simAcc = simFrozen ? 0 : simAcc + Math.min(dt, 0.25);
-  while (simAcc >= 0.05) { simAcc -= 0.05; sim.step(0.05); for (const a of agents) if (!a.task && a.mode === "idle" && sim.time > 1.5) lifeTask(sim, a); }
+  while (simAcc >= 0.05) { simAcc -= 0.05; sim.step(0.05);
+    if (sim.kind === "live") { live.t += 0.05; if (live.t >= 0.5) { live.t = 0; for (const a of agents) drive(sim, a); } }
+    else for (const a of agents) if (!a.task && a.mode === "idle" && sim.time > 1.5) lifeTask(sim, a); }
   checkRuntime();
   const one = ["floor", "room", "top", "follow"].includes(state.mode);
   for (const a of agents) {
@@ -411,7 +543,8 @@ function showLifts() {
     const q = [...sim.queues].filter(([k]) => k.startsWith(l.id + ":")).reduce((s, [, v]) => s + v.length, 0);
     const arrow = l.state === "MOVING_UP" ? "▲" : l.state === "MOVING_DOWN" ? "▼" : "■";
     return `<div class="lr"><span class="lid">${l.id}</span><span class="lf">${sim.floors[l.floor]?.label || "—"} ${arrow}</span><span>${LS[l.state] || l.state}</span><span>載 ${l.pass.length}/${l.cap}</span><span>候 ${q}</span></div>`;
-  }).join("") + `<div class="ls">測試角色 ${agents.length} 人 · 穿牆 ${rc.wall} · 重疊 ${rc.overlap}</div>`;
+  }).join("") + `<div class="ls">${sim.kind === "live" ? "真實 Agent" : "測試角色"} ${agents.length} 人 · 穿牆 ${rc.wall} · 重疊 ${rc.overlap}</div>`;
+  if (live.cardAgent) refreshRealCard();
 }
 // runtime invariant counters (same rules as scripts/test_runtime.mjs, sampled in the browser)
 const rc = { frames: 0, wall: 0, overlap: 0, samples: [] };
@@ -775,6 +908,17 @@ function showPerf() {
 function shotFromURL() {
   const q = new URLSearchParams(location.search); if (!q.get("shot")) return;
   document.querySelector("#load")?.remove();
+  if (q.get("src") === "live") return shotLive(q);
+  if (q.get("looks")) {                              // appearance lineup (APP-01…APP-25) on the lobby floor, for the §32 evidence shot
+    simFrozen = true; agentGroup.visible = false; agents = [];
+    const g = new THREE.Group(); scene.add(g);
+    for (let n = 0; n < 25; n++) { const ap = appearance("APP-" + String(n + 1).padStart(2, "0")), m = makeHuman(ap.color, ap.skin, ap.look);
+      m.scale.set(ap.w, ap.h, ap.w); m.position.copy(b2t(-4.8 + (n % 9) * 1.2, -1.6 - Math.floor(n / 9) * 1.5, 0)); m.rotation.y = 0.35; g.add(m); }
+    state.floor = 0; state.mode = "floor"; visibility(); syncUI();
+    const tg = b2t(0, -3.2, 0.9); controls.target.copy(tg); camera.position.set(tg.x + 1.2, tg.y + 3.0, tg.z + 8.5); camera.fov = 45; camera.updateProjectionMatrix(); camera.lookAt(tg); tween = null;
+    for (let k = 0; k < 40; k++) updateCutaway(0.1);
+    document.title = "SHOT looks"; return;
+  }
   for (let t = 0, T = +q.get("t") || 60; t < T; t += 0.05) stepAgents(0.05);
   const pk = q.get("pick") || "sit", want = (a) => a.id === pk || a.pose === pk || a.mode === pk;
   let a = agents.find(want); for (let k = 0; k < 6000 && !a; k++) { stepAgents(0.05); a = agents.find(want); }   // simulate only, no render
@@ -788,11 +932,28 @@ function shotFromURL() {
   window.app.advance(0.05); simFrozen = true; window.__shot = { id: a.id, mode: a.mode, pose: a.pose, floor: a.floor, x: a.x, y: a.y };
   document.title = "SHOT " + a.id + " " + a.mode + " " + a.pose;
 }
-// test / validation hooks (Gate C / Phase 6 evidence). They change only the view; the TEST characters are driven by sim.js alone.
+async function shotLive(q) {                       // live evidence: wait for the relay, simulate, then freeze on a real Agent
+  setSource("live");
+  for (let k = 0; k < 200 && !live.view; k++) await new Promise((r) => setTimeout(r, 50));
+  if (!live.view) { document.title = "SHOT no-relay"; return; }
+  for (let t = 0, T = +q.get("t") || 60; t < T; t += 0.05) stepAgents(0.05);
+  const pk = q.get("pick") || "working", want = (a) => a.id === pk || a.rec?.realStatus === pk && (pk !== "working" || a.mode === "interact") || a.mode === pk;
+  let a = agents.find(want); for (let k = 0; k < 4000 && !a; k++) { stepAgents(0.05); a = agents.find(want); }
+  a = a || agents[0]; if (!a) { document.title = "SHOT empty"; return; }
+  state.floor = a.floor; state.follow = a; state.mode = q.get("mode") || "floor"; visibility(); syncUI(); showAgentCard(a);
+  const tg = b2t(a.x, a.y, a.z + 0.9), d = +q.get("d") || 6, az = D2R(+q.get("az") || 40), el = D2R(+q.get("el") || 40);
+  controls.target.copy(tg); camera.position.set(tg.x + d * Math.cos(el) * Math.sin(az), tg.y + d * Math.sin(el), tg.z + d * Math.cos(el) * Math.cos(az));
+  camera.fov = 40; camera.updateProjectionMatrix(); camera.lookAt(tg); tween = null;
+  for (let k = 0; k < 40; k++) updateCutaway(0.1);
+  window.app.advance(0.05); simFrozen = true; window.__shot = { id: a.id, mode: a.mode, status: a.rec?.realStatus };
+  document.title = "SHOT " + a.id + " " + a.mode + " " + a.rec?.realStatus;
+}
+// test / validation hooks (Gate C / Phase 6 / Phase 7 evidence). They change only the view; the TEST characters are driven by sim.js alone.
 window.app = { state, camera, controls, busy: () => !!tween || !!fp.anim, setMode, gotoFloor, gotoRoom: (id) => gotoRoom(roomsOf(floors[state.floor]).find((r) => r.id === id)), setNight, setQuality,
   perf: perfNow, cut: () => Object.fromEntries(Object.entries(cutState).map(([s, c]) => [s, { on: c.on, plane: +c.c.toFixed(2) }])),
   floors: () => floors.map((f) => ({ idx: f.idx, label: f.label, type: f.type, visible: f.obj.visible, ceilVisible: f.ceil.every((c) => c.visible), ceil: f.ceil.length, coll: f.coll.length })),
-  agents: () => agents.map((a) => ({ id: a.id, name: a.name, kind: a.kind, floor: a.floor, mode: a.mode, pose: a.pose, act: a.act, x: +a.x.toFixed(2), y: +a.y.toFixed(2), z: +a.z.toFixed(2), arrivals: a.arrivals })),
+  agents: () => agents.map((a) => ({ id: a.id, name: a.name, kind: a.kind, floor: a.floor, mode: a.mode, pose: a.pose, act: a.act, x: +a.x.toFixed(2), y: +a.y.toFixed(2), z: +a.z.toFixed(2), arrivals: a.arrivals, real: a.rec ? { status: a.rec.realStatus, desk: a.rec.temporaryDeskId || a.rec.assignedDeskId, dorm: a.rec.dormRoomId } : undefined })),
+  source: (s) => s ? setSource(s) : state.source, live: () => ({ conn: live.conn, version: live.view?.version ?? null, floors: live.view?.stack.floors.length ?? null, agents: live.view?.agents.length ?? null }),
   lifts: () => sim.lifts.map((l) => ({ id: l.id, state: l.state, floor: l.floor, z: +l.z.toFixed(2), load: l.pass.length, door: +l.door.toFixed(2), cabinY: cabins[l.id] ? +cabins[l.id].position.y.toFixed(2) : null })),
   runtime: () => ({ time: +sim.time.toFixed(1), frames: rc.frames, wall: rc.wall, overlap: rc.overlap, samples: rc.samples, events: sim.events.length, arrivals: agents.reduce((s, a) => s + a.arrivals, 0) }),
   doors: (fi = state.floor) => Object.entries(floors[fi]?.doorRig || {}).map(([id, p]) => ({ id, kind: p.userData.rig.kind, open: sim.doors[fi].find((d) => d.id === id)?.open ?? null, rotY: +p.rotation.y.toFixed(2), scale: +p.scale.x.toFixed(2) })),

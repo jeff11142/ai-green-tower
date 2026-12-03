@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 6 人物導航與交通系統已完成（2026-12-04，無 Gate）；下一步 Phase 7，之後為 Gate D。Gate C 已批准（861500f），Gate B 已批准（4517001），Gate A 已批准（883d89b）
+- **Phase：** 7 動態 Agent 生態已完成（2026-12-04）；Gate D 尚未正式批准，使用者指示先進入 Phase 8（進行中）。Phase 6 已完成（無 Gate）。Gate C 已批准（861500f），Gate B 已批准（4517001），Gate A 已批准（883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -127,7 +127,6 @@
 - specifications/ 中的以下檔案，會在對應 Phase 補齊：
   - BUILDING_CUTAWAY_SPEC
   - MATERIAL_SPEC
-  - AGENT_ECOSYSTEM_SPEC
 - `scripts/export_assets.py`（Phase 4）
 - 規格書 §47 列出的 `references/` 目錄（Phase 3 收集參考圖）
 
@@ -138,10 +137,18 @@
 - `scripts/test_runtime.mjs`：靜態 117、動態 20、多人 7 組全 PASS，違規 0 → `validation/RUNTIME_NAV_TEST.md`。
 - 網頁：示範 Agent 換成 sim.js 驅動的測試角色（程序化人形、步行／站／坐／躺／爬樓梯動畫）、門扇鉸鏈動畫、車廂跟隨電梯高度、電梯 Runtime 面板、導航網格除錯層 → `validation/WEB_RUNTIME_PHASE6.md`。
 
+## Phase 7：動態 Agent 生態已完成（2026-12-04，等待 Gate D）
+
+- `web/v3/ecosystem.js`：身分登錄（§29 欄位）、Project Mapping、跨專案（停留判定、遲滯、拜訪／支援／協作／轉調）、Desk Registry、住宅分配與保留、生命週期（New … Archived）、Offline／Unknown、動態樓層堆疊。
+- `tools/tower_relay.mjs`：本機參考同步後端（Token 雜湊、裝置綁定、撤銷、SSE 即時、去重、排序、持久化、CORS）。使用者選擇先不建雲端。
+- `tools/tower_collector.py`：從本機 Claude Code 紀錄產生只含 Metadata 的事件，對外連線、暫存補送，非本機必須 HTTPS。
+- `web/v3/behavior.js`＋`app.js`：資料來源「即時 Agent」；真實狀態驅動人物（工作坐自己的座位、閒置為「生活模擬」、離線回住處、已結束離開），卡片分開顯示真實狀態與畫面行為。
+- 測試：`scripts/test_ecosystem.mjs` 85 PASS／0 FAIL；真實跨裝置依使用者指示暫不做；Phase 6 與 Phase 2 驗證全部重跑 PASS。
+
 ## 已知問題
 
 見 `ACCEPTANCE.md` › E。
 
 ## 下一步
 
-**Phase 6 完成（2026-12-04）。** 下一步 Phase 7（動態 Agent 生態：Agent Identity、跨專案、座位與住宅分配、真實事件、跨裝置同步，見 ROADMAP.md）；Phase 7 完成後為 Gate D。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（Phase 8）；屋頂層網頁 1.8 M 面，植栽距離 LOD 留待 Phase 8。
+**Phase 7 完成（2026-12-04）；使用者指示不等 Gate D 回覆、直接進行 Phase 8。** Gate D 仍待使用者明確批准（清單在 ACCEPTANCE.md）；批准前不覆蓋 `main`／GitHub Pages。真實跨裝置需要雲端後端，須先取得使用者同意。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（Phase 8）；屋頂層網頁 1.8 M 面，植栽距離 LOD 留待 Phase 8。

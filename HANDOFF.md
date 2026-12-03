@@ -2,7 +2,12 @@
 
 ## 現在在哪
 
-- **Phase 6 人物導航與交通系統完成（2026-12-04，無 Gate）。** 下一步 Phase 7，完成後為 Gate D。
+- **Phase 7 動態 Agent 生態完成（2026-12-04），Gate D 尚未正式批准；使用者指示先進入 Phase 8。** 不得自行批准 Gate D；批准前不覆蓋 `main`／GitHub Pages。
+  - 規格與使用方式：`specifications/AGENT_ECOSYSTEM_SPEC.md`。測試：`node scripts/test_ecosystem.mjs`（約 1 分鐘，會用 port 8791 起暫時的後端）。
+  - 生態邏輯只有一份 `web/v3/ecosystem.js`（後端、網頁、測試共用）；人物行為對應在 `web/v3/behavior.js`。
+  - 後端資料在 `~/.ai-green-tower-relay/`、Collector 設定在 `~/.ai-green-tower-collector/`，都不在 repo。不要把這兩處或真實截圖加入 Git。
+  - 雲端後端（Supabase 等）尚未建立：使用者選擇先做本機參考後端；建立任何雲端服務前要先問使用者。
+- **Phase 6 人物導航與交通系統完成（2026-12-04，無 Gate）。**
   - 導航資料：`scripts/export_navgrid.py`（背景 Blender 開 graybox）→ `web/v3/data/nav.json`；改格局後要重跑。
   - Runtime：`web/v3/sim.js`（純 ES module，Node 與網頁共用）。測試：`node scripts/test_runtime.mjs`（約 30 秒）→ `validation/RUNTIME_NAV_TEST.md`。
   - 網頁人物全是「測試角色」，Phase 7 接真實事件時要替換 `lifeTask` 的隨機行程，不得把測試角色當真實員工顯示。
