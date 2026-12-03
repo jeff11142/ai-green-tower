@@ -66,7 +66,7 @@ V = {
     "23b_fp_lobby_waiting":   dict(fid=LOB, mode="day", inside=True, loc=P(LOB, -3.7, -2.9, 1.6), tgt=P(LOB, -7.4, -5.6, 0.8), lens=17, exp=1.3, wb=4800),
     "24_fp_rec_lounge":       dict(fid=REC, mode="day", inside=True, loc=P(REC, 2.7, -1.2, 1.6), tgt=P(REC, -0.8, -6.0, 0.9), lens=17, exp=1.4, wb=4800),
     "24b_fp_rec_billiard":    dict(fid=REC, mode="day", inside=True, loc=P(REC, -3.2, -2.5, 1.7), tgt=P(REC, -6.6, -5.2, 0.8), lens=17, exp=1.4, wb=4600),
-    "24c_fp_rec_gym":         dict(fid=REC, mode="day", inside=True, loc=P(REC, 3.7, -1.0, 1.7), tgt=P(REC, 7.6, -5.6, 0.8), lens=17, exp=1.4, wb=5000),
+    "24c_fp_rec_gym":         dict(fid=REC, mode="day", inside=True, loc=P(REC, 4.4, -1.6, 1.7), tgt=P(REC, 7.6, -5.6, 0.8), lens=17, exp=1.4, wb=5000),
     "25_roof_garden":         dict(fid=ROOF, mode="day", inside=True, loc=P(ROOF, -8.1, -1.3, 1.65), tgt=P(ROOF, 1.5, -4.6, 1.3), lens=20, exp=0.0, wb=5600),
     "25b_roof_pavilion":      dict(fid=ROOF, mode="day", inside=True, loc=P(ROOF, 3.75, -0.4, 1.65), tgt=P(ROOF, 7.4, 5.4, 1.4), lens=20, exp=0.0, wb=5600),
     "25c_roof_night":         dict(fid=ROOF, mode="night", inside=True, loc=P(ROOF, -8.1, -1.3, 1.65), tgt=P(ROOF, 1.5, -4.6, 1.3), lens=20, exp=1.5, wb=4000),

@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 4 全棟精細建模已完成（2026-12-03）；Phase 4 後沒有 Gate，下一步 Phase 5（網頁）→ Gate C。Gate B 已批准（4517001），Gate A 已批准（883d89b）
+- **Phase：** 5 網頁渲染與智慧剖切已完成（2026-12-03），**停在 Gate C，等待使用者驗收**。Gate B 已批准（4517001），Gate A 已批准（883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -62,6 +62,30 @@
 7. 渲染 `scripts/render_golden.py`：規格 §45 的 16 類共 28 張 Preview（1920×1080、64 spp）→ `renders/phase3/`；4 張 Final 4K（3840×2160、256 spp，每張 67–132 秒）→ `renders/phase3/final/`（不進 Git）
 8. GLB 匯出測試 `scripts/export_golden_glb.py`：兩層 PASS → `validation/GLB_EXPORT_TEST.md`
 
+## Phase 5：網頁渲染與智慧剖切已完成（等待 Gate C）
+
+頁面 `web/v3/`（v1 不動）：
+
+- `index.html`：介面。
+- `app.js`：three.js 0.170、GLTFLoader + Draco、OrbitControls。
+
+完成的功能：
+
+1. Runtime 資產 `scripts/export_runtime.py`：412 MB → 50 MB（D-26）。
+2. 整棟模式：依 FloorRegistry 情境動態組裝（S0／S3／S10 可切換），點建築任一層即可進入該層。
+3. 樓層剖切模式：只顯示該層、拿掉天花板，外牆依相機方向自動剖切到 1.15 m（每面牆獨立、遲滯防閃爍、背面著色保留牆厚）。
+4. 房間模式：點房間即聚焦，加邊框，顯示面積與用途卡片，可 360° 旋轉。
+5. 俯視模式：窄視角正上方，顯示房間標籤。
+6. 第一人稱：牆與天花板恢復，眼高 1.6 m；WASD 移動，拖曳轉頭，撞牆會停；在電梯廳或樓梯間可換樓層，電梯車廂會跟著動。
+7. 跟隨 Agent：4 個示範 Agent 跨樓層搭電梯，相機跟隨；切換視角不會重設 Agent。
+8. 其他：
+   - 日間／夜間（夜間依實際燈具位置配置 12 盞燈池）。
+   - 全螢幕。
+   - 畫質 Low／Medium／High／Ultra（解析度、陰影、遠距細節）。
+   - 效能 HUD。
+   - 手機版面。
+9. 驗證 `validation/WEB_VIEWER_TEST.md`：46 PASS／0 FAIL；FPS 為 INCONCLUSIVE（測試窗格降頻）。
+
 ## Phase 4：全棟精細建模已完成
 
 範圍：五種樓層全部精細化（接待 `FL-LOBBY`、娛樂 `FL-REC`、辦公 `FL-OFF-P001`、住宅 `FL-RES-001`、屋頂 `FL-ROOF`），其餘同類樓層由模組實例組成。
@@ -113,4 +137,4 @@
 
 ## 下一步
 
-**Phase 4 完成（2026-12-03）。** 下一步為 Phase 5（網頁），完成後停在 Gate C。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：屋頂模組 GLB 251 MB（3 棵實體化樹木約 400 萬面），網頁需在 Phase 5 做 LOD。
+**Phase 5 完成（2026-12-03），停在 Gate C 等待使用者驗收**（清單見 ACCEPTANCE.md）。Gate C 批准前不得進入 Phase 6。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：屋頂模組 GLB 251 MB（3 棵實體化樹木約 400 萬面），網頁需在 Phase 5 做 LOD。

@@ -4,7 +4,7 @@
 |---|---|---|
 | Gate A：建築格局驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 883d89b） | 使用者 |
 | Gate B：美術品質驗收 | **已批准**（使用者，2026-12-03；驗收版本 commit 4517001） | 使用者 |
-| Gate C：網頁視覺及互動驗收 | 未開始 | — |
+| Gate C：網頁視覺及互動驗收 | **待使用者驗收**（Phase 5 完成，2026-12-03） | — |
 | Gate D：完整功能驗收 | 未開始 | — |
 
 AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
@@ -151,6 +151,29 @@ Preview 預設：1920×1080、64 spp、OptiX 降噪。檔案在 `renders/phase3/
 - 動態樓層組裝（6 情境）71 PASS／0 FAIL／6 NOT TESTED → `validation/ASSEMBLY_TEST.md`
 - 模組清單 → `blueprints/ModuleManifest.json`；組裝外觀 → `renders/phase4/`
 - 影響已批准 Gate B 畫面的錯誤修正（會議椅方向、茶几尺寸）見 D-24，請使用者過目
+
+## Gate C 驗收清單（Phase 5）
+
+本機網頁：launch 設定 `ai-tower` → `http://localhost:8765/v3/index.html`。
+
+- 第一次使用前，需先在背景 Blender 執行 `scripts/export_runtime.py`，產生 `web/v3/assets/`。
+- 自動驗證：`validation/WEB_VIEWER_TEST.md`，46 PASS／0 FAIL；FPS 為 INCONCLUSIVE（測試窗格會降頻，請以實機 HUD 為準）。
+
+| # | 規格 §50 驗證項目 | 怎麼看 | 自評 |
+|---|---|---|---|
+| 1 | 完整建築外觀 | 「整棟」：拖曳 360°，日間／夜間各看一次 | PASS |
+| 2 | 各樓層正確呈現 | 右側樓層導航逐層點選：只顯示該層、天花板拿掉 | PASS |
+| 3 | 智慧剖切 | 樓層模式旋轉相機：面向你的外牆降到 1.15 m，背側保留，轉動時不閃爍 | PASS |
+| 4 | 牆體恢復 | 回「整棟」或進「第一人稱」：牆與天花板完整 | PASS |
+| 5 | 360 度旋轉 | 整棟、樓層、房間模式都可 | PASS |
+| 6 | 房間查看 | 樓層或俯視模式點房間：聚焦、邊框、面積卡片 | PASS |
+| 7 | 攝影機切換 | 上方工具列 5 種模式平滑切換；跟隨 Agent 可跨樓層 | PASS |
+
+已知限制見 `validation/WEB_VIEWER_TEST.md` §4。重點：
+
+- 示範 Agent 不是真實資料。
+- 剖切相機是窄視角透視，不是正交相機。
+- 尚未部署到 GitHub Pages。
 
 ## 其他 Gate 驗收標準
 

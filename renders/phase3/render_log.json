@@ -847,12 +847,12 @@
   "mode": "day",
   "style": "beauty",
   "camera": [
-   3.7,
-   -1.0,
+   4.4,
+   -1.6,
    7.7
   ],
   "camera_type": "PERSP",
-  "seconds": 12.2
+  "seconds": 11.8
  },
  "25c_roof_night": {
   "file": "renders/phase3/25c_roof_night.png",

@@ -2,7 +2,8 @@
 
 ## 現在在哪
 
-- **Phase 4 全棟精細建模完成（2026-12-03）。** 下一步 Phase 5（網頁），完成後停在 Gate C。Gate 狀態以 `ACCEPTANCE.md` 為準。
+- **Phase 5 網頁完成（2026-12-03），停在 Gate C 等待使用者驗收。** 網頁在 `web/v3/`；第一次需先跑 `scripts/export_runtime.py`（背景 Blender，約 2 分鐘）產生 `web/v3/assets/*.glb`。用 launch 設定 `ai-tower` 開 `/v3/`。內建瀏覽器窗格沒有焦點時會降頻到約 6 fps，自動測試要等 `app.busy()` 為 false 再讀值。Gate 狀態以 `ACCEPTANCE.md` 為準。
+- **Phase 4 全棟精細建模完成（2026-12-03）。**
   - 精細範圍：五種樓層各一代表層（`GOLDEN` 清單在 `build_golden_floor.py`）；其餘樓層由 `build_modules.py` 的模組 + `assemble_tower.py` 組裝。
   - 背景 Blender 即可跑完整條：建置約 20 秒、驗證約 30 秒、模組約 3.5 分、組裝＋6 張外觀約 2 分。
   - 使用者若對美術提出修改：家具外觀改 `scripts/golden_furniture.py`、材質改 `scripts/golden_lib.py`、燈光／擺設改 `scripts/build_golden_floor.py`；位置與尺寸仍只改 `scripts/blueprint_v3.py`。

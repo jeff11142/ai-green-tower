@@ -12,9 +12,9 @@
 
 ## 目前階段
 
-**Phase 4 全棟精細建模已完成（2026-12-03）。下一步：Phase 5 網頁，完成後停在 Gate C。** Gate A、Gate B 已由使用者批准。
+**Phase 5 網頁渲染與智慧剖切已完成（2026-12-03），停在 Gate C，等待使用者驗收。** Gate A、Gate B 已由使用者批准。
 
-- Gate C 未獲使用者明確批准前，不得進入下一個 Phase。
+- Gate C 未獲使用者明確批准前，不得進入下一個 Phase（Phase 6）。
 - 使用者說「繼續」不等於批准 Gate。
 - 每個 Gate 只有使用者能批准，不得自行批准。
 
@@ -97,6 +97,11 @@ Phase 4（背景 Blender；`B="/c/Program Files/Blender Foundation/Blender 5.3/b
 14. `"$B" -b blender/master/ai_green_tower_v3_golden.blend --python scripts/build_modules.py` → `ai_green_tower_v3_modules.blend`、`exports/modules/*.glb`、`blueprints/ModuleManifest.json`
 15. `"$B" -b blender/master/ai_green_tower_v3_modules.blend --python scripts/assemble_tower.py -- render` → `ai_green_tower_v3_assembled.blend`、`blueprints/assembly/`、`validation/ASSEMBLY_TEST.md`、`renders/phase4/`
 16. （選用）`"$B" -b --factory-startup --python scripts/export_plant_preview.py` → `web/plants/`，用 launch 設定 `ai-tower` 開 `/plants/`
+
+Phase 5（網頁）：
+
+17. `"$B" -b blender/master/ai_green_tower_v3_modules.blend --python scripts/export_runtime.py` → `web/v3/assets/*.glb`（不進 Git）、`web/v3/data/runtime.json`
+18. 用 launch 設定 `ai-tower` 開 `http://localhost:8765/v3/index.html`；測試掛鉤 `window.app`（只改視角，不改 Agent 狀態），驗證 → `validation/WEB_VIEWER_TEST.md`
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 
