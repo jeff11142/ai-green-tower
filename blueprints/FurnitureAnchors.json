@@ -738,25 +738,38 @@
     "id": "ANC.A.BED",
     "type": "ANCHOR_BED",
     "pos": [
-     -7.75,
-     -5.05
+     -6.5,
+     -5.75
     ],
-    "rot": 0,
+    "rot": 90,
     "room": "A.BED",
     "interaction": "sleep",
     "required_clearance": 0.8,
     "capacity": 1
    },
    {
-    "id": "ANC.A.DINE",
-    "type": "ANCHOR_DINING_TABLE",
+    "id": "ANC.A.PIANO",
+    "type": "ANCHOR_CHAIR",
     "pos": [
-     1.1,
-     -3.6
+     -2.55,
+     -5.75
     ],
-    "rot": 90,
-    "room": "A.KITCHEN",
-    "interaction": "eat",
+    "rot": 270,
+    "room": "A.STUDY",
+    "interaction": "play",
+    "required_clearance": 0.6,
+    "capacity": 1
+   },
+   {
+    "id": "ANC.A.STUDY",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     -1.0,
+     -5.5
+    ],
+    "rot": 0,
+    "room": "A.STUDY",
+    "interaction": "work",
     "required_clearance": 0.6,
     "capacity": 2
    },
@@ -764,66 +777,53 @@
     "id": "ANC.A.SOFA",
     "type": "ANCHOR_SOFA",
     "pos": [
-     0.3,
-     -5.05
+     -2.3,
+     -1.0
     ],
-    "rot": 0,
+    "rot": 270,
     "room": "A.LIVING",
     "interaction": "sit",
     "required_clearance": 0.6,
-    "capacity": 2
+    "capacity": 3
    },
    {
-    "id": "ANC.A.TV",
-    "type": "ANCHOR_TV",
-    "pos": [
-     2.5,
-     -4.95
-    ],
-    "rot": 180,
-    "room": "A.LIVING",
-    "interaction": "watch_tv",
-    "required_clearance": 0.6,
-    "capacity": 1
-   },
-   {
-    "id": "ANC.B.DINE",
+    "id": "ANC.A.DINE",
     "type": "ANCHOR_DINING_TABLE",
     "pos": [
-     6.2,
-     -1.6
+     1.45,
+     -4.7
     ],
-    "rot": 270,
-    "room": "B.KITCHEN",
+    "rot": 180,
+    "room": "A.DINING",
     "interaction": "eat",
     "required_clearance": 0.6,
     "capacity": 2
    },
    {
-    "id": "ANC.B.SOFA",
-    "type": "ANCHOR_SOFA",
+    "id": "ANC.B.PIANO",
+    "type": "ANCHOR_CHAIR",
     "pos": [
-     5.75,
-     -5.85
+     6.7,
+     2.65
     ],
-    "rot": 90,
-    "room": "B.LIVING",
-    "interaction": "sit",
-    "required_clearance": 0.6,
-    "capacity": 2
-   },
-   {
-    "id": "ANC.B.TV",
-    "type": "ANCHOR_TV",
-    "pos": [
-     5.7,
-     -3.75
-    ],
-    "rot": 270,
-    "room": "B.LIVING",
-    "interaction": "watch_tv",
+    "rot": 180,
+    "room": "B.STUDY",
+    "interaction": "play",
     "required_clearance": 0.6,
     "capacity": 1
+   },
+   {
+    "id": "ANC.B.STUDY",
+    "type": "ANCHOR_DESK",
+    "pos": [
+     7.75,
+     2.2
+    ],
+    "rot": 0,
+    "room": "B.STUDY",
+    "interaction": "work",
+    "required_clearance": 0.6,
+    "capacity": 2
    },
    {
     "id": "ANC.B.BED",
@@ -839,10 +839,36 @@
     "capacity": 1
    },
    {
+    "id": "ANC.B.SOFA",
+    "type": "ANCHOR_SOFA",
+    "pos": [
+     3.75,
+     -2.1
+    ],
+    "rot": 0,
+    "room": "B.LIVING",
+    "interaction": "sit",
+    "required_clearance": 0.6,
+    "capacity": 3
+   },
+   {
+    "id": "ANC.B.DINE",
+    "type": "ANCHOR_DINING_TABLE",
+    "pos": [
+     7.4,
+     -5.25
+    ],
+    "rot": 270,
+    "room": "B.KITCHEN",
+    "interaction": "eat",
+    "required_clearance": 0.6,
+    "capacity": 2
+   },
+   {
     "id": "ANC.A.TERRACE",
     "type": "ANCHOR_SOFA",
     "pos": [
-     -6.6,
+     -3.4,
      -8.25
     ],
     "rot": 180,

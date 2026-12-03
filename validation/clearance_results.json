@@ -1028,12 +1028,12 @@
    "required": 1.0,
    "measured": 1.0,
    "at": [
-    -3.4,
+    -4.55,
     -0.5
    ],
    "extent": [
-    -3.9,
-    -2.9
+    -5.05,
+    -4.05
    ],
    "status": "PASS"
   },
@@ -1074,17 +1074,17 @@
   {
    "id": "5F.A.PATH",
    "floor": "5F",
-   "name": "A戶主要室內通道（玄關→客廳）",
+   "name": "A戶主要室內通道（玄關→客廳→廚房）",
    "kind": "res_main",
    "required": 1.2,
-   "measured": 5.2,
+   "measured": 1.25,
    "at": [
-    -3.4,
-    -3.0
+    -2.45,
+    -2.8
    ],
    "extent": [
-    -4.7,
-    0.5
+    -3.5,
+    -2.25
    ],
    "status": "PASS"
   },
@@ -1096,12 +1096,12 @@
    "required": 0.9,
    "measured": 0.9,
    "at": [
-    -4.8,
-    -2.15
+    -6.14,
+    -2.0
    ],
    "extent": [
-    -2.6,
-    -1.7
+    -2.45,
+    -1.55
    ],
    "status": "PASS"
   },
@@ -1111,65 +1111,65 @@
    "name": "A戶衛浴門前（玄關側）淨寬",
    "kind": "door_bath",
    "required": 0.9,
-   "measured": 1.7,
+   "measured": 2.4,
    "at": [
-    -4.6,
-    -2.15
+    -5.95,
+    -2.0
    ],
    "extent": [
-    -3.2,
-    -1.5
+    -3.5,
+    -1.1
    ],
    "status": "PASS"
   },
   {
    "id": "5F.A.BED_DOOR",
    "floor": "5F",
-   "name": "A戶臥室入口",
+   "name": "A戶臥室玻璃拉門",
    "kind": "door_bath",
    "required": 0.9,
-   "measured": 0.9,
+   "measured": 1.0,
    "at": [
-    -4.0,
-    -4.05
+    -3.0,
+    -3.56
    ],
    "extent": [
-    -4.5,
-    -3.6
+    -3.5,
+    -2.5
    ],
    "status": "PASS"
   },
   {
-   "id": "5F.A.BED_SIDE_S",
+   "id": "5F.A.BED_SIDE_W",
    "floor": "5F",
-   "name": "A戶床側通行（南）",
+   "name": "A戶床側通行（西，衣櫃前）",
    "kind": "bed_side",
    "required": 0.8,
-   "measured": 0.9,
+   "measured": 1.45,
    "at": [
-    -8.2,
-    -6.3
+    -7.75,
+    -6.6
    ],
    "extent": [
-    -6.75,
-    -5.85
+    -8.75,
+    -7.3
    ],
    "status": "PASS"
   },
   {
-   "id": "5F.A.BED_SIDE_N",
+   "id": "5F.A.BED_SIDE_E",
    "floor": "5F",
-   "name": "A戶床側通行（北）",
+   "name": "A戶床側通行（東）",
    "kind": "bed_side",
    "required": 0.8,
-   "measured": 0.85,
+   "measured": 2.4,
    "at": [
-    -8.2,
-    -3.8
+    -5.0,
+    -6.2
    ],
    "extent": [
-    -4.25,
-    -3.4
+    -5.7,
+    -3.3
    ],
    "status": "PASS"
   },
@@ -1179,65 +1179,65 @@
    "name": "A戶床尾通行",
    "kind": "bed_end",
    "required": 1.0,
-   "measured": 2.65,
+   "measured": 1.1,
    "at": [
-    -6.2,
-    -5.6
+    -7.2,
+    -4.2
    ],
    "extent": [
-    -6.75,
-    -4.1
-   ],
-   "status": "PASS"
-  },
-  {
-   "id": "5F.A.BED_ENTRY",
-   "floor": "5F",
-   "name": "A戶臥室門內通道（書桌與床尾區之間）",
-   "kind": "res_main",
-   "required": 1.2,
-   "measured": 2.75,
-   "at": [
-    -5.0,
-    -4.05
-   ],
-   "extent": [
-    -6.15,
-    -3.4
+    -4.75,
+    -3.65
    ],
    "status": "PASS"
   },
   {
    "id": "5F.A.KITCHEN",
    "floor": "5F",
-   "name": "A戶廚房操作通道",
+   "name": "A戶廚房操作通道（流理台與中島之間）",
    "kind": "kitchen",
    "required": 1.2,
-   "measured": 1.3,
+   "measured": 1.25,
    "at": [
-    0.5,
+    1.0,
     -1.8
    ],
    "extent": [
-    -2.5,
+    -2.45,
     -1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.A.DINING",
+   "floor": "5F",
+   "name": "A戶餐區→陽台通道",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 1.3,
+   "at": [
+    2.0,
+    -4.1
+   ],
+   "extent": [
+    1.1,
+    2.4
    ],
    "status": "PASS"
   },
   {
    "id": "5F.B.PATH",
    "floor": "5F",
-   "name": "B戶主要室內通道（玄關→臥室）",
+   "name": "B戶主要室內通道（玄關→客廳）",
    "kind": "res_main",
    "required": 1.2,
-   "measured": 1.7,
+   "measured": 3.85,
    "at": [
-    7.9,
-    1.0
+    4.6,
+    -0.2
    ],
    "extent": [
-    7.05,
-    8.75
+    -1.6,
+    2.25
    ],
    "status": "PASS"
   },
@@ -1249,29 +1249,46 @@
    "required": 0.9,
    "measured": 0.9,
    "at": [
-    6.96,
-    2.3
+    4.9,
+    0.91
    ],
    "extent": [
-    1.85,
-    2.75
+    4.45,
+    5.35
    ],
    "status": "PASS"
   },
   {
    "id": "5F.B.BED_DOOR",
    "floor": "5F",
-   "name": "B戶臥室入口",
+   "name": "B戶臥室玻璃拉門",
    "kind": "door_bath",
    "required": 0.9,
-   "measured": 0.9,
+   "measured": 1.0,
    "at": [
-    7.9,
-    3.59
+    7.0,
+    0.91
    ],
    "extent": [
-    7.45,
-    8.35
+    6.5,
+    7.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "5F.B.STUDY",
+   "floor": "5F",
+   "name": "B戶琴房通道（鋼琴與書桌之間）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 1.85,
+   "at": [
+    7.0,
+    1.9
+   ],
+   "extent": [
+    6.35,
+    8.2
    ],
    "status": "PASS"
   },
@@ -1298,14 +1315,14 @@
    "name": "B戶床側通行（東）",
    "kind": "bed_side",
    "required": 0.8,
-   "measured": 1.45,
+   "measured": 1.95,
    "at": [
     7.5,
     4.9
    ],
    "extent": [
     6.8,
-    8.25
+    8.75
    ],
    "status": "PASS"
   },
@@ -1329,17 +1346,17 @@
   {
    "id": "5F.B.KITCHEN",
    "floor": "5F",
-   "name": "B戶廚房操作通道",
+   "name": "B戶廚房操作通道（流理台與中島之間）",
    "kind": "kitchen",
    "required": 1.2,
-   "measured": 1.7,
+   "measured": 1.3,
    "at": [
     4.5,
-    -2.65
+    -6.0
    ],
    "extent": [
     3.9,
-    5.6
+    5.2
    ],
    "status": "PASS"
   },
@@ -1349,13 +1366,13 @@
    "name": "A戶露台通行",
    "kind": "terrace",
    "required": 1.2,
-   "measured": 1.55,
+   "measured": 1.7,
    "at": [
-    -0.8,
+    0.3,
     -8.2
    ],
    "extent": [
-    -8.55,
+    -8.7,
     -7.0
    ],
    "status": "PASS"
@@ -1366,13 +1383,13 @@
    "name": "B戶露台通行",
    "kind": "terrace",
    "required": 1.2,
-   "measured": 1.65,
+   "measured": 1.55,
    "at": [
     10.2,
-    -6.2
+    -3.5
    ],
    "extent": [
-    8.9,
+    9.0,
     10.55
    ],
    "status": "PASS"
@@ -1487,12 +1504,12 @@
    "required": 1.0,
    "measured": 1.0,
    "at": [
-    -3.4,
+    -4.55,
     -0.5
    ],
    "extent": [
-    -3.9,
-    -2.9
+    -5.05,
+    -4.05
    ],
    "status": "PASS"
   },
@@ -1533,17 +1550,17 @@
   {
    "id": "6F.A.PATH",
    "floor": "6F",
-   "name": "A戶主要室內通道（玄關→客廳）",
+   "name": "A戶主要室內通道（玄關→客廳→廚房）",
    "kind": "res_main",
    "required": 1.2,
-   "measured": 5.2,
+   "measured": 1.25,
    "at": [
-    -3.4,
-    -3.0
+    -2.45,
+    -2.8
    ],
    "extent": [
-    -4.7,
-    0.5
+    -3.5,
+    -2.25
    ],
    "status": "PASS"
   },
@@ -1555,12 +1572,12 @@
    "required": 0.9,
    "measured": 0.9,
    "at": [
-    -4.8,
-    -2.15
+    -6.14,
+    -2.0
    ],
    "extent": [
-    -2.6,
-    -1.7
+    -2.45,
+    -1.55
    ],
    "status": "PASS"
   },
@@ -1570,65 +1587,65 @@
    "name": "A戶衛浴門前（玄關側）淨寬",
    "kind": "door_bath",
    "required": 0.9,
-   "measured": 1.7,
+   "measured": 2.4,
    "at": [
-    -4.6,
-    -2.15
+    -5.95,
+    -2.0
    ],
    "extent": [
-    -3.2,
-    -1.5
+    -3.5,
+    -1.1
    ],
    "status": "PASS"
   },
   {
    "id": "6F.A.BED_DOOR",
    "floor": "6F",
-   "name": "A戶臥室入口",
+   "name": "A戶臥室玻璃拉門",
    "kind": "door_bath",
    "required": 0.9,
-   "measured": 0.9,
+   "measured": 1.0,
    "at": [
-    -4.0,
-    -4.05
+    -3.0,
+    -3.56
    ],
    "extent": [
-    -4.5,
-    -3.6
+    -3.5,
+    -2.5
    ],
    "status": "PASS"
   },
   {
-   "id": "6F.A.BED_SIDE_S",
+   "id": "6F.A.BED_SIDE_W",
    "floor": "6F",
-   "name": "A戶床側通行（南）",
+   "name": "A戶床側通行（西，衣櫃前）",
    "kind": "bed_side",
    "required": 0.8,
-   "measured": 0.9,
+   "measured": 1.45,
    "at": [
-    -8.2,
-    -6.3
+    -7.75,
+    -6.6
    ],
    "extent": [
-    -6.75,
-    -5.85
+    -8.75,
+    -7.3
    ],
    "status": "PASS"
   },
   {
-   "id": "6F.A.BED_SIDE_N",
+   "id": "6F.A.BED_SIDE_E",
    "floor": "6F",
-   "name": "A戶床側通行（北）",
+   "name": "A戶床側通行（東）",
    "kind": "bed_side",
    "required": 0.8,
-   "measured": 0.85,
+   "measured": 2.4,
    "at": [
-    -8.2,
-    -3.8
+    -5.0,
+    -6.2
    ],
    "extent": [
-    -4.25,
-    -3.4
+    -5.7,
+    -3.3
    ],
    "status": "PASS"
   },
@@ -1638,65 +1655,65 @@
    "name": "A戶床尾通行",
    "kind": "bed_end",
    "required": 1.0,
-   "measured": 2.65,
+   "measured": 1.1,
    "at": [
-    -6.2,
-    -5.6
+    -7.2,
+    -4.2
    ],
    "extent": [
-    -6.75,
-    -4.1
-   ],
-   "status": "PASS"
-  },
-  {
-   "id": "6F.A.BED_ENTRY",
-   "floor": "6F",
-   "name": "A戶臥室門內通道（書桌與床尾區之間）",
-   "kind": "res_main",
-   "required": 1.2,
-   "measured": 2.75,
-   "at": [
-    -5.0,
-    -4.05
-   ],
-   "extent": [
-    -6.15,
-    -3.4
+    -4.75,
+    -3.65
    ],
    "status": "PASS"
   },
   {
    "id": "6F.A.KITCHEN",
    "floor": "6F",
-   "name": "A戶廚房操作通道",
+   "name": "A戶廚房操作通道（流理台與中島之間）",
    "kind": "kitchen",
    "required": 1.2,
-   "measured": 1.3,
+   "measured": 1.25,
    "at": [
-    0.5,
+    1.0,
     -1.8
    ],
    "extent": [
-    -2.5,
+    -2.45,
     -1.2
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.DINING",
+   "floor": "6F",
+   "name": "A戶餐區→陽台通道",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 1.3,
+   "at": [
+    2.0,
+    -4.1
+   ],
+   "extent": [
+    1.1,
+    2.4
    ],
    "status": "PASS"
   },
   {
    "id": "6F.B.PATH",
    "floor": "6F",
-   "name": "B戶主要室內通道（玄關→臥室）",
+   "name": "B戶主要室內通道（玄關→客廳）",
    "kind": "res_main",
    "required": 1.2,
-   "measured": 1.7,
+   "measured": 3.85,
    "at": [
-    7.9,
-    1.0
+    4.6,
+    -0.2
    ],
    "extent": [
-    7.05,
-    8.75
+    -1.6,
+    2.25
    ],
    "status": "PASS"
   },
@@ -1708,29 +1725,46 @@
    "required": 0.9,
    "measured": 0.9,
    "at": [
-    6.96,
-    2.3
+    4.9,
+    0.91
    ],
    "extent": [
-    1.85,
-    2.75
+    4.45,
+    5.35
    ],
    "status": "PASS"
   },
   {
    "id": "6F.B.BED_DOOR",
    "floor": "6F",
-   "name": "B戶臥室入口",
+   "name": "B戶臥室玻璃拉門",
    "kind": "door_bath",
    "required": 0.9,
-   "measured": 0.9,
+   "measured": 1.0,
    "at": [
-    7.9,
-    3.59
+    7.0,
+    0.91
    ],
    "extent": [
-    7.45,
-    8.35
+    6.5,
+    7.5
+   ],
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.STUDY",
+   "floor": "6F",
+   "name": "B戶琴房通道（鋼琴與書桌之間）",
+   "kind": "res_main",
+   "required": 1.2,
+   "measured": 1.85,
+   "at": [
+    7.0,
+    1.9
+   ],
+   "extent": [
+    6.35,
+    8.2
    ],
    "status": "PASS"
   },
@@ -1757,14 +1791,14 @@
    "name": "B戶床側通行（東）",
    "kind": "bed_side",
    "required": 0.8,
-   "measured": 1.45,
+   "measured": 1.95,
    "at": [
     7.5,
     4.9
    ],
    "extent": [
     6.8,
-    8.25
+    8.75
    ],
    "status": "PASS"
   },
@@ -1788,17 +1822,17 @@
   {
    "id": "6F.B.KITCHEN",
    "floor": "6F",
-   "name": "B戶廚房操作通道",
+   "name": "B戶廚房操作通道（流理台與中島之間）",
    "kind": "kitchen",
    "required": 1.2,
-   "measured": 1.7,
+   "measured": 1.3,
    "at": [
     4.5,
-    -2.65
+    -6.0
    ],
    "extent": [
     3.9,
-    5.6
+    5.2
    ],
    "status": "PASS"
   },
@@ -1808,13 +1842,13 @@
    "name": "A戶露台通行",
    "kind": "terrace",
    "required": 1.2,
-   "measured": 1.55,
+   "measured": 1.7,
    "at": [
-    -0.8,
+    0.3,
     -8.2
    ],
    "extent": [
-    -8.55,
+    -8.7,
     -7.0
    ],
    "status": "PASS"
@@ -1825,13 +1859,13 @@
    "name": "B戶露台通行",
    "kind": "terrace",
    "required": 1.2,
-   "measured": 1.65,
+   "measured": 1.55,
    "at": [
     10.2,
-    -6.2
+    -3.5
    ],
    "extent": [
-    8.9,
+    9.0,
     10.55
    ],
    "status": "PASS"
@@ -2411,15 +2445,15 @@
    "status": "PASS"
   },
   {
-   "id": "5F.A.BED.BED.bed_side_S",
+   "id": "5F.A.BED.BED.bed_side_W",
    "floor": "5F",
    "item": "雙人床 1.6×2.0",
-   "zone": "bed_side_S",
+   "zone": "bed_side_W",
    "rect": [
-    -8.3,
+    -8.15,
     -6.75,
-    -6.75,
-    -5.85
+    -7.3,
+    -4.95
    ],
    "required": 0.8,
    "blocked_m2": 0.0,
@@ -2427,15 +2461,15 @@
    "status": "PASS"
   },
   {
-   "id": "5F.A.BED.BED.bed_side_N",
+   "id": "5F.A.BED.BED.bed_side_E",
    "floor": "5F",
    "item": "雙人床 1.6×2.0",
-   "zone": "bed_side_N",
+   "zone": "bed_side_E",
    "rect": [
-    -8.3,
-    -4.25,
-    -6.75,
-    -3.4
+    -5.7,
+    -6.3,
+    -4.8,
+    -4.75
    ],
    "required": 0.8,
    "blocked_m2": 0.0,
@@ -2448,10 +2482,10 @@
    "item": "雙人床 1.6×2.0",
    "zone": "bed_end",
    "rect": [
-    -6.75,
-    -5.85,
-    -5.75,
-    -4.25
+    -7.3,
+    -4.75,
+    -5.7,
+    -3.75
    ],
    "required": 1.0,
    "blocked_m2": 0.0,
@@ -2459,14 +2493,30 @@
    "status": "PASS"
   },
   {
+   "id": "5F.A.STU.DESK.chairs",
+   "floor": "5F",
+   "item": "雙人書桌（靠窗）",
+   "zone": "chairs",
+   "rect": [
+    -1.4,
+    -6.4,
+    -0.6,
+    -4.6
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
    "id": "5F.A.KIT.COUNTER.work_aisle",
    "floor": "5F",
-   "item": "流理台＋電磁爐",
+   "item": "流理台＋爐台",
    "zone": "work_aisle",
    "rect": [
-    -1.6,
-    -2.4,
-    2.2,
+    0.9,
+    -2.45,
+    2.5,
     -1.2
    ],
    "required": 1.2,
@@ -2475,17 +2525,17 @@
    "status": "PASS"
   },
   {
-   "id": "5F.B.KIT.COUNTER.work_aisle",
+   "id": "5F.B.STU.DESK.chairs",
    "floor": "5F",
-   "item": "流理台＋電磁爐",
-   "zone": "work_aisle",
+   "item": "雙人書桌（靠窗）",
+   "zone": "chairs",
    "rect": [
-    4.0,
-    -3.1,
-    5.2,
-    -1.05
+    7.65,
+    1.3,
+    8.2,
+    3.1
    ],
-   "required": 1.2,
+   "required": 0.55,
    "blocked_m2": 0.0,
    "at": null,
    "status": "PASS"
@@ -2539,15 +2589,31 @@
    "status": "PASS"
   },
   {
-   "id": "6F.A.BED.BED.bed_side_S",
+   "id": "5F.B.KIT.COUNTER.work_aisle",
+   "floor": "5F",
+   "item": "流理台＋爐台",
+   "zone": "work_aisle",
+   "rect": [
+    4.0,
+    -6.0,
+    5.2,
+    -4.4
+   ],
+   "required": 1.2,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.A.BED.BED.bed_side_W",
    "floor": "6F",
    "item": "雙人床 1.6×2.0",
-   "zone": "bed_side_S",
+   "zone": "bed_side_W",
    "rect": [
-    -8.3,
+    -8.15,
     -6.75,
-    -6.75,
-    -5.85
+    -7.3,
+    -4.95
    ],
    "required": 0.8,
    "blocked_m2": 0.0,
@@ -2555,15 +2621,15 @@
    "status": "PASS"
   },
   {
-   "id": "6F.A.BED.BED.bed_side_N",
+   "id": "6F.A.BED.BED.bed_side_E",
    "floor": "6F",
    "item": "雙人床 1.6×2.0",
-   "zone": "bed_side_N",
+   "zone": "bed_side_E",
    "rect": [
-    -8.3,
-    -4.25,
-    -6.75,
-    -3.4
+    -5.7,
+    -6.3,
+    -4.8,
+    -4.75
    ],
    "required": 0.8,
    "blocked_m2": 0.0,
@@ -2576,10 +2642,10 @@
    "item": "雙人床 1.6×2.0",
    "zone": "bed_end",
    "rect": [
-    -6.75,
-    -5.85,
-    -5.75,
-    -4.25
+    -7.3,
+    -4.75,
+    -5.7,
+    -3.75
    ],
    "required": 1.0,
    "blocked_m2": 0.0,
@@ -2587,14 +2653,30 @@
    "status": "PASS"
   },
   {
+   "id": "6F.A.STU.DESK.chairs",
+   "floor": "6F",
+   "item": "雙人書桌（靠窗）",
+   "zone": "chairs",
+   "rect": [
+    -1.4,
+    -6.4,
+    -0.6,
+    -4.6
+   ],
+   "required": 0.8,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
    "id": "6F.A.KIT.COUNTER.work_aisle",
    "floor": "6F",
-   "item": "流理台＋電磁爐",
+   "item": "流理台＋爐台",
    "zone": "work_aisle",
    "rect": [
-    -1.6,
-    -2.4,
-    2.2,
+    0.9,
+    -2.45,
+    2.5,
     -1.2
    ],
    "required": 1.2,
@@ -2603,17 +2685,17 @@
    "status": "PASS"
   },
   {
-   "id": "6F.B.KIT.COUNTER.work_aisle",
+   "id": "6F.B.STU.DESK.chairs",
    "floor": "6F",
-   "item": "流理台＋電磁爐",
-   "zone": "work_aisle",
+   "item": "雙人書桌（靠窗）",
+   "zone": "chairs",
    "rect": [
-    4.0,
-    -3.1,
-    5.2,
-    -1.05
+    7.65,
+    1.3,
+    8.2,
+    3.1
    ],
-   "required": 1.2,
+   "required": 0.55,
    "blocked_m2": 0.0,
    "at": null,
    "status": "PASS"
@@ -2662,6 +2744,22 @@
     4.75
    ],
    "required": 1.0,
+   "blocked_m2": 0.0,
+   "at": null,
+   "status": "PASS"
+  },
+  {
+   "id": "6F.B.KIT.COUNTER.work_aisle",
+   "floor": "6F",
+   "item": "流理台＋爐台",
+   "zone": "work_aisle",
+   "rect": [
+    4.0,
+    -6.0,
+    5.2,
+    -4.4
+   ],
+   "required": 1.2,
    "blocked_m2": 0.0,
    "at": null,
    "status": "PASS"
@@ -2809,13 +2907,6 @@
    "status": "PASS"
   },
   {
-   "id": "5F.D.A.BED.SWEEP",
-   "floor": "5F",
-   "radius": 0.9,
-   "blocked_m2": 0.0,
-   "status": "PASS"
-  },
-  {
    "id": "5F.D.A.ENTRY.SWEEP",
    "floor": "5F",
    "radius": 1.0,
@@ -2824,13 +2915,6 @@
   },
   {
    "id": "5F.D.B.BATH.SWEEP",
-   "floor": "5F",
-   "radius": 0.9,
-   "blocked_m2": 0.0,
-   "status": "PASS"
-  },
-  {
-   "id": "5F.D.B.BED.SWEEP",
    "floor": "5F",
    "radius": 0.9,
    "blocked_m2": 0.0,
@@ -2865,13 +2949,6 @@
    "status": "PASS"
   },
   {
-   "id": "6F.D.A.BED.SWEEP",
-   "floor": "6F",
-   "radius": 0.9,
-   "blocked_m2": 0.0,
-   "status": "PASS"
-  },
-  {
    "id": "6F.D.A.ENTRY.SWEEP",
    "floor": "6F",
    "radius": 1.0,
@@ -2880,13 +2957,6 @@
   },
   {
    "id": "6F.D.B.BATH.SWEEP",
-   "floor": "6F",
-   "radius": 0.9,
-   "blocked_m2": 0.0,
-   "status": "PASS"
-  },
-  {
-   "id": "6F.D.B.BED.SWEEP",
    "floor": "6F",
    "radius": 0.9,
    "blocked_m2": 0.0,
@@ -3132,14 +3202,14 @@
    "name": "D.A.ENTRY 不正對電梯車廂",
    "faces": [],
    "status": "PASS",
-   "note": "A戶門 x −3.9…−2.9 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"
+   "note": "A戶門 x −5.05…−4.05 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"
   },
   {
    "id": "RES.D.B.ENTRY.FACING_LIFT",
    "name": "D.B.ENTRY 不正對電梯車廂",
    "faces": [],
    "status": "PASS",
-   "note": "A戶門 x −3.9…−2.9 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"
+   "note": "A戶門 x −5.05…−4.05 與電梯A門 x −2.2…−1.0 不重疊；B戶門開向西側（y 向牆面），與面向南側的電梯門垂直"
   }
  ]
 }

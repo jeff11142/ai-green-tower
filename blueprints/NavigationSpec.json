@@ -600,7 +600,7 @@
     "kind": "door_res",
     "need": 1.0,
     "axis": "x",
-    "fixed": -3.4,
+    "fixed": -4.55,
     "span": [
      -0.5,
      -0.5
@@ -635,14 +635,14 @@
    },
    {
     "id": "A.PATH",
-    "name": "A戶主要室內通道（玄關→客廳）",
+    "name": "A戶主要室內通道（玄關→客廳→廚房）",
     "kind": "res_main",
     "need": 1.2,
-    "axis": "x",
-    "fixed": -3.4,
+    "axis": "y",
+    "fixed": -2.8,
     "span": [
-     -3.0,
-     -1.8
+     -3.4,
+     -1.2
     ],
     "note": ""
    },
@@ -652,10 +652,10 @@
     "kind": "door_bath",
     "need": 0.9,
     "axis": "y",
-    "fixed": -2.15,
+    "fixed": -2.0,
     "span": [
-     -4.8,
-     -4.8
+     -6.14,
+     -6.14
     ],
     "note": ""
    },
@@ -665,49 +665,49 @@
     "kind": "door_bath",
     "need": 0.9,
     "axis": "y",
-    "fixed": -2.15,
+    "fixed": -2.0,
     "span": [
-     -4.6,
-     -4.4
+     -5.95,
+     -5.75
     ],
     "note": ""
    },
    {
     "id": "A.BED_DOOR",
-    "name": "A戶臥室入口",
+    "name": "A戶臥室玻璃拉門",
     "kind": "door_bath",
     "need": 0.9,
-    "axis": "y",
-    "fixed": -4.05,
+    "axis": "x",
+    "fixed": -3.0,
     "span": [
-     -4.0,
-     -4.0
+     -3.56,
+     -3.56
     ],
     "note": ""
    },
    {
-    "id": "A.BED_SIDE_S",
-    "name": "A戶床側通行（南）",
+    "id": "A.BED_SIDE_W",
+    "name": "A戶床側通行（西，衣櫃前）",
     "kind": "bed_side",
     "need": 0.8,
-    "axis": "y",
-    "fixed": -6.3,
+    "axis": "x",
+    "fixed": -7.75,
     "span": [
-     -8.2,
-     -6.8
+     -6.6,
+     -5.0
     ],
     "note": ""
    },
    {
-    "id": "A.BED_SIDE_N",
-    "name": "A戶床側通行（北）",
+    "id": "A.BED_SIDE_E",
+    "name": "A戶床側通行（東）",
     "kind": "bed_side",
     "need": 0.8,
-    "axis": "y",
-    "fixed": -3.8,
+    "axis": "x",
+    "fixed": -5.0,
     "span": [
-     -8.2,
-     -6.8
+     -6.2,
+     -4.9
     ],
     "note": ""
    },
@@ -716,50 +716,50 @@
     "name": "A戶床尾通行",
     "kind": "bed_end",
     "need": 1.0,
-    "axis": "x",
-    "fixed": -6.2,
-    "span": [
-     -5.6,
-     -4.5
-    ],
-    "note": ""
-   },
-   {
-    "id": "A.BED_ENTRY",
-    "name": "A戶臥室門內通道（書桌與床尾區之間）",
-    "kind": "res_main",
-    "need": 1.2,
     "axis": "y",
-    "fixed": -4.05,
+    "fixed": -4.2,
     "span": [
-     -5.0,
-     -4.2
+     -7.2,
+     -5.8
     ],
     "note": ""
    },
    {
     "id": "A.KITCHEN",
-    "name": "A戶廚房操作通道",
+    "name": "A戶廚房操作通道（流理台與中島之間）",
     "kind": "kitchen",
     "need": 1.2,
     "axis": "y",
     "fixed": -1.8,
     "span": [
-     -1.5,
-     2.1
+     1.0,
+     2.4
+    ],
+    "note": ""
+   },
+   {
+    "id": "A.DINING",
+    "name": "A戶餐區→陽台通道",
+    "kind": "res_main",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 2.0,
+    "span": [
+     -6.0,
+     -4.0
     ],
     "note": ""
    },
    {
     "id": "B.PATH",
-    "name": "B戶主要室內通道（玄關→臥室）",
+    "name": "B戶主要室內通道（玄關→客廳）",
     "kind": "res_main",
     "need": 1.2,
-    "axis": "x",
-    "fixed": 7.9,
+    "axis": "y",
+    "fixed": -0.2,
     "span": [
-     1.0,
-     3.4
+     4.3,
+     5.0
     ],
     "note": ""
    },
@@ -768,24 +768,37 @@
     "name": "B戶衛浴入口",
     "kind": "door_bath",
     "need": 0.9,
-    "axis": "y",
-    "fixed": 2.3,
+    "axis": "x",
+    "fixed": 4.9,
     "span": [
-     6.96,
-     6.96
+     0.91,
+     0.91
     ],
     "note": ""
    },
    {
     "id": "B.BED_DOOR",
-    "name": "B戶臥室入口",
+    "name": "B戶臥室玻璃拉門",
     "kind": "door_bath",
     "need": 0.9,
     "axis": "x",
-    "fixed": 7.9,
+    "fixed": 7.0,
     "span": [
-     3.59,
-     3.59
+     0.91,
+     0.91
+    ],
+    "note": ""
+   },
+   {
+    "id": "B.STUDY",
+    "name": "B戶琴房通道（鋼琴與書桌之間）",
+    "kind": "res_main",
+    "need": 1.2,
+    "axis": "x",
+    "fixed": 7.0,
+    "span": [
+     1.9,
+     3.1
     ],
     "note": ""
    },
@@ -830,14 +843,14 @@
    },
    {
     "id": "B.KITCHEN",
-    "name": "B戶廚房操作通道",
+    "name": "B戶廚房操作通道（流理台與中島之間）",
     "kind": "kitchen",
     "need": 1.2,
     "axis": "x",
     "fixed": 4.5,
     "span": [
-     -3.0,
-     -1.9
+     -6.0,
+     -4.5
     ],
     "note": ""
    },
@@ -849,8 +862,8 @@
     "axis": "y",
     "fixed": -8.2,
     "span": [
-     -6.6,
-     -0.4
+     -3.4,
+     1.8
     ],
     "note": ""
    },
@@ -862,8 +875,8 @@
     "axis": "x",
     "fixed": 10.2,
     "span": [
-     -6.2,
-     -0.2
+     -5.6,
+     -0.6
     ],
     "note": ""
    }
@@ -1441,6 +1454,11 @@
     "B.ENTRY"
    ],
    [
+    "A 玄關→衛浴",
+    "A.ENTRY",
+    "A.BATH"
+   ],
+   [
     "A 玄關→客廳",
     "A.ENTRY",
     "A.LIVING"
@@ -1451,9 +1469,9 @@
     "A.BED"
    ],
    [
-    "A 客廳→衛浴",
-    "A.LIVING",
-    "A.BATH"
+    "A 臥室→琴房",
+    "A.BED",
+    "A.STUDY"
    ],
    [
     "A 臥室→衛浴",
@@ -1466,8 +1484,13 @@
     "A.KITCHEN"
    ],
    [
-    "A 客廳→露台",
-    "A.LIVING",
+    "A 廚房→餐區",
+    "A.KITCHEN",
+    "A.DINING"
+   ],
+   [
+    "A 餐區→陽台",
+    "A.DINING",
     "A.TERRACE"
    ],
    [
@@ -1476,13 +1499,28 @@
     "ANC.A.BED"
    ],
    [
-    "A 客廳→沙發",
+    "A 玄關→沙發",
     "A.ENTRY",
     "ANC.A.SOFA"
    ],
    [
-    "A 露台→戶外座椅",
+    "A 客廳→書桌",
     "A.LIVING",
+    "ANC.A.STUDY"
+   ],
+   [
+    "A 客廳→鋼琴",
+    "A.LIVING",
+    "ANC.A.PIANO"
+   ],
+   [
+    "A 廚房→餐桌",
+    "A.KITCHEN",
+    "ANC.A.DINE"
+   ],
+   [
+    "A 露台→戶外座椅",
+    "A.DINING",
     "ANC.A.TERRACE"
    ],
    [
@@ -1491,19 +1529,24 @@
     "HALL"
    ],
    [
+    "B 玄關→衛浴",
+    "B.ENTRY",
+    "B.BATH"
+   ],
+   [
     "B 玄關→客廳",
     "B.ENTRY",
     "B.LIVING"
    ],
    [
+    "B 客廳→琴房",
+    "B.LIVING",
+    "B.STUDY"
+   ],
+   [
     "B 客廳→臥室",
     "B.LIVING",
     "B.BED"
-   ],
-   [
-    "B 客廳→衛浴",
-    "B.LIVING",
-    "B.BATH"
    ],
    [
     "B 臥室→衛浴",
@@ -1516,8 +1559,8 @@
     "B.KITCHEN"
    ],
    [
-    "B 客廳→露台",
-    "B.LIVING",
+    "B 廚房→陽台",
+    "B.KITCHEN",
     "B.TERRACE"
    ],
    [
@@ -1531,8 +1574,23 @@
     "ANC.B.SOFA"
    ],
    [
-    "B 露台→戶外座椅",
+    "B 客廳→書桌",
     "B.LIVING",
+    "ANC.B.STUDY"
+   ],
+   [
+    "B 客廳→鋼琴",
+    "B.LIVING",
+    "ANC.B.PIANO"
+   ],
+   [
+    "B 廚房→餐桌",
+    "B.KITCHEN",
+    "ANC.B.DINE"
+   ],
+   [
+    "B 露台→戶外座椅",
+    "B.KITCHEN",
     "ANC.B.TERRACE"
    ],
    [

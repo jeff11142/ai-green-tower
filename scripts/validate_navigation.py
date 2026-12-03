@@ -81,7 +81,8 @@ def test_floor(fl, img=True):
         # polyline at r = 0.35 (BFS from the start cell nearest the start point)
         if rec["by_radius"].get("0.35") == "PASS":
             ma, pa = target_cells(t, a, 0.35); mb, pb = target_cells(t, b, 0.35)
-            cand = np.argwhere(ma & free35)
+            shared = (set(np.unique(lab35[ma & free35])) & set(np.unique(lab35[mb & free35]))) - {0}
+            cand = np.argwhere(ma & free35 & np.isin(lab35, list(shared)))   # start inside the component that reaches the goal
             si = tuple(cand[np.argmin(np.hypot(G.x0 + (cand[:, 0] + 0.5)*CELL - pa[0], G.y0 + (cand[:, 1] + 0.5)*CELL - pa[1]))])
             if si not in starts_done: starts_done[si] = bfs(free35, si, parents=True)
             dist, par = starts_done[si]

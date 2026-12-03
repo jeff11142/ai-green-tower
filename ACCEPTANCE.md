@@ -21,7 +21,7 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 | 2 | 建築尺寸計算 | `validation/BUILDING_SIZE_CALC.md` | 已提供 |
 | 3 | 交通核心剖面 | `drawings/core/A-005`、`A-006`、`drawings/building/A-003`；`renders/phase2/GB_section_stair.png`、`GB_section_core.png` | 已提供 |
 | 4 | Graybox | `blender/master/ai_green_tower_v3_graybox.blend`；`renders/phase2/GB_ext_*`、`GB_cut_*`、`GB_plan_FL-RES-001.png` | 已提供 |
-| 5 | 住宅面積報告 | `validation/RESIDENTIAL_AREA_REPORT.md`（A 21.56 坪、B 21.93 坪） | PASS |
+| 5 | 住宅面積報告 | `validation/RESIDENTIAL_AREA_REPORT.md`（A 21.41 坪、B 21.97 坪；房型依使用者參考圖，D-16） | PASS |
 | 6 | 核心對齊報告 | `validation/CORE_ALIGNMENT_REPORT.md`、`drawings/core/A-007` 疊合比對圖 | PASS |
 | 7 | 人員動線圖 | `drawings/analysis/*-C`（動線）、`*-F`（家具占位）、`*-D`（門扇）、`*-W`（淨寬）、`*-X`（碰撞）、`*-N`（導航除錯） | 已提供 |
 | 8 | 路徑可達性報告 | `validation/PATH_REACHABILITY_REPORT.md`、`renders/phase2/nav/*_nav_debug.png` | PASS |
@@ -43,7 +43,7 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 | 無獨立室內柱體 | PASS |
 | 所有必要靜態路徑可達 | PASS |
 
-總計 648 項靜態檢查，全部 PASS。明細見 `validation/PHASE2_VALIDATION_REPORT.md`。
+總計 665 項靜態檢查，全部 PASS。明細見 `validation/PHASE2_VALIDATION_REPORT.md`。
 
 ### C. 未通過項目
 

@@ -568,7 +568,7 @@ def overlay():
 def unit_detail():
     L = LAY["RES"]
     sh = Sheet("A-105", "單戶 20 坪住宅 詳細平面圖（A 戶，B 戶見 A-104）", (-9.4, -9.8, 3.6, 0.4), scale=60,
-               sub="一房一廳：獨立臥室、客廳、開放式廚房＋餐區、玄關收納、乾濕分離衛浴（不經臥室進入）、私人大露台")
+               sub="依使用者參考房型：玄關鞋櫃→緊鄰衛浴；主臥＋琴房書桌區以玻璃拉門與客廳分隔；中島開放式廚房；餐區出陽台（洗衣）")
     sh.rect([-9.0, -7.0, 3.3, -0.4], fill="#fafafa")
     draw_terraces(sh, {"terraces": [t for t in L["terraces"] if t["unit"] == "A"]})
     for r in L["rooms"]:
