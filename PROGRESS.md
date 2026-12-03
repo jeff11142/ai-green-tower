@@ -2,7 +2,7 @@
 
 ## 目前狀態
 
-- **Phase：** 5 網頁渲染與智慧剖切已完成，**Gate C 已由使用者批准**（2026-12-03，驗收版本 861500f）；可進入 Phase 6。Gate B 已批准（4517001），Gate A 已批准（883d89b）
+- **Phase：** 6 人物導航與交通系統已完成（2026-12-04，無 Gate）；下一步 Phase 7，之後為 Gate D。Gate C 已批准（861500f），Gate B 已批准（4517001），Gate A 已批准（883d89b）
 - **分支：** `v3-boutique-campus`（未推送）
 - **線上版：** `main` 與 GitHub Pages 仍是 v1（`fc70661`），未更動
 
@@ -131,10 +131,17 @@
 - `scripts/export_assets.py`（Phase 4）
 - 規格書 §47 列出的 `references/` 目錄（Phase 3 收集參考圖）
 
+## Phase 6：人物導航與交通系統已完成（2026-12-04）
+
+- `scripts/export_navgrid.py`（背景 Blender，graybox）：從實際幾何烘焙 0.05 m 淨距網格（與 Phase 2 導航驗證同解析度）、門、錨點、房間、樓梯踏階、電梯幾何 → `web/v3/data/nav.json`（約 1 MB）。
+- `web/v3/sim.js`：A*（8 鄰、不切角、靠牆加權、視線平滑）、門（開關、入戶門只給住戶、設備門禁止）、電梯狀態機（集選控制、容量 6、FIFO、先出後進、ETA 派梯、停用時重新指派、車廂內左右兩列＋中央走道）、樓梯（實際踏階的連續高度，上行內側／下行外側不交會）、避障（預測轉向＋硬性不重疊＋卡住重新規劃／讓路／請站著的人讓開）、家具互動（名額保留、多人家具分位置、坐／躺／站）、途中改任務、樓層增減（依 stable id 對應，被移除樓層的人經 Spawn Point 回 1F）。
+- `scripts/test_runtime.mjs`：靜態 117、動態 20、多人 7 組全 PASS，違規 0 → `validation/RUNTIME_NAV_TEST.md`。
+- 網頁：示範 Agent 換成 sim.js 驅動的測試角色（程序化人形、步行／站／坐／躺／爬樓梯動畫）、門扇鉸鏈動畫、車廂跟隨電梯高度、電梯 Runtime 面板、導航網格除錯層 → `validation/WEB_RUNTIME_PHASE6.md`。
+
 ## 已知問題
 
 見 `ACCEPTANCE.md` › E。
 
 ## 下一步
 
-**Gate C 已批准（2026-12-03，861500f）。** 下一步 Phase 6（NavMesh、Collision、電梯 Runtime、樓梯導航、避障、門扇與家具互動、多人行為，見 ROADMAP.md）；Phase 6 之後沒有 Gate，Gate D 在 Phase 7 完成後。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（Phase 8）；屋頂層網頁 1.8 M 面，植栽距離 LOD 留待 Phase 8。
+**Phase 6 完成（2026-12-04）。** 下一步 Phase 7（動態 Agent 生態：Agent Identity、跨專案、座位與住宅分配、真實事件、跨裝置同步，見 ROADMAP.md）；Phase 7 完成後為 Gate D。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建），尚未部署 GitHub Pages（Phase 8）；屋頂層網頁 1.8 M 面，植栽距離 LOD 留待 Phase 8。

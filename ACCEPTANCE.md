@@ -9,6 +9,16 @@
 
 AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 
+## Phase 6 驗收紀錄（無 Gate；2026-12-04）
+
+- Headless：`node scripts/test_runtime.mjs` → `validation/RUNTIME_NAV_TEST.md`
+  - 靜態路徑（Runtime 導航網格，r 0.28／0.35／0.40）：117 PASS／0 FAIL（含禁止路徑：入戶門上鎖時 A、B 戶陽台不連通）
+  - 動態行為：20 PASS／0 FAIL（電梯 A／B 到所有樓層、樓梯逐層、六條跨樓層路線、走廊雙向、集體下班、排隊與先出後進、樓梯雙向、娛樂中心、住宅門禁、座位不足、途中取消、電梯停用重新規劃、樓層增減）
+  - 多人 1／2／4／8／15／25／50 人各 600 s：7 PASS；每步違規（穿牆、重疊、瞬移、懸空、電梯規則、門）皆為 0
+- 網頁整合：`validation/WEB_RUNTIME_PHASE6.md`（測試角色、車廂、門扇、姿勢、導航除錯層）
+- 仍為 INCONCLUSIVE：實機 FPS（測試窗格背景時不渲染）
+- 已知限制：大量人物持續跨樓層時等電梯時間長（50 人／26 層 p95 約 7 分鐘，屬壓力情境）；人物為程序化簡化人形
+
 ---
 
 ## Gate A 驗收清單
@@ -51,7 +61,7 @@ AI 不得自行批准 Gate。使用者說「繼續」不等於批准。
 
 ### D. 尚未測試項目（NOT TESTED）
 
-- 多人動態行為、電梯 Runtime、排隊避讓、門扇互動（Phase 6）
+- ~~多人動態行為、電梯 Runtime、排隊避讓、門扇互動（Phase 6）~~ → 已於 Phase 6 測試，見下方「Phase 6 驗收紀錄」
 - 網頁端 Smart Cutaway 不影響碰撞（Phase 5／6）
 - 動態樓層 Runtime 增減（Phase 7）。藍圖層已能計算情境 S0–S10 的樓層組合。
 - 跨 Provider Agent、跨裝置（Phase 7）

@@ -12,7 +12,7 @@
 
 ## 目前階段
 
-**Phase 5 網頁渲染與智慧剖切已完成，Gate C 已由使用者批准（2026-12-03）。下一步：Phase 6 人物導航與交通系統。** Gate A、B、C 均已由使用者批准。
+**Phase 6 人物導航與交通系統已完成（2026-12-04）。下一步：Phase 7 動態 Agent 生態。** Gate A、B、C 均已由使用者批准。
 
 - 下一個 Gate 為 Gate D（Phase 7 完成後）；未獲使用者明確批准前不得視為完成。
 - 使用者說「繼續」不等於批准 Gate。
@@ -102,6 +102,12 @@ Phase 5（網頁）：
 
 17. `"$B" -b blender/master/ai_green_tower_v3_modules.blend --python scripts/export_runtime.py` → `web/v3/assets/*.glb`（不進 Git）、`web/v3/data/runtime.json`
 18. 用 launch 設定 `ai-tower` 開 `http://localhost:8765/v3/index.html`；測試掛鉤 `window.app`（只改視角，不改 Agent 狀態），驗證 → `validation/WEB_VIEWER_TEST.md`
+
+Phase 6（導航與交通）：
+
+19. `"$B" -b blender/master/ai_green_tower_v3_graybox.blend --python scripts/export_navgrid.py` → `web/v3/data/nav.json`（改格局後必跑）
+20. `node scripts/test_runtime.mjs` → `validation/RUNTIME_NAV_TEST.md`／`.json`（靜態路徑、動態行為、1–50 人多人測試）
+21. 網頁人物為 sim.js 驅動的「測試角色」；背景窗格用 `app.advance(秒)` 推進，截圖用 headless Chrome 開 `index.html?shot=1&t=60&pick=sit`（見 `validation/WEB_RUNTIME_PHASE6.md`）
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 

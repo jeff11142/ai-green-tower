@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* Phase 5 web viewer — local page. v1 (web/index.html) is untouched. */
+/* Phase 5 web viewer + Phase 6 runtime — local page. v1 (web/index.html) is untouched. */
 :root {
   --bg:#dfe8ee; --panel:rgba(250,252,250,.9); --line:rgba(23,41,30,.14); --fg:#16241b; --muted:#5a6b60;
   --accent:#2c7a4b; --accent-ink:#fff; --ai:#0f9fb0; --shadow:0 8px 28px rgba(20,40,28,.16);
@@ -55,6 +55,11 @@ button { cursor:pointer; }
 #card .acts button { border:1px solid var(--line); background:transparent; border-radius:8px; padding:4px 10px; font-size:12.5px; }
 #card .acts button.pri { background:var(--accent); color:var(--accent-ink); border-color:transparent; }
 .demo { display:inline-block; font-size:10.5px; padding:0 5px; border-radius:4px; background:rgba(15,159,176,.16); color:var(--ai); margin-left:4px; vertical-align:2px; }
+#lifts { right:12px; bottom:66px; padding:7px 10px; font-size:11.5px; min-width:250px; }
+#lifts b { font-size:11.5px; color:var(--muted); font-weight:500; letter-spacing:.04em; }
+#lifts .lr { display:grid; grid-template-columns:18px 56px 1fr 52px 40px; gap:4px; font-family:var(--f-mono); margin-top:2px; }
+#lifts .lid { font-weight:700; color:var(--accent); }
+#lifts .ls { margin-top:3px; color:var(--muted); font-size:11px; }
 #perf { right:12px; bottom:12px; padding:6px 10px; font:11.5px/1.5 var(--f-mono); color:var(--muted); white-space:pre; }
 #hint { left:50%; bottom:14px; transform:translateX(-50%); padding:5px 12px; font-size:12px; color:var(--muted); pointer-events:none; }
 #labels { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
@@ -78,7 +83,7 @@ button { cursor:pointer; }
   #tools { top:auto; bottom:12px; left:12px; right:12px; transform:none; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; }
   #floors { top:auto; bottom:70px; right:12px; transform:none; max-height:38vh; width:118px; }
   #card { bottom:70px; width:calc(100vw - 154px); }
-  #perf, #hint { display:none; }
+  #perf, #hint, #lifts { display:none; }
   #fpbar { top:auto; bottom:70px; }
   #pad { bottom:120px; }
 }
@@ -91,7 +96,7 @@ button { cursor:pointer; }
 
 <div id="head" class="panel">
   <h1>AI Green Tower V3.1</h1>
-  <div class="sub">Phase 5 網頁檢視（本機）· Blender 模組實際模型</div>
+  <div class="sub">Phase 6 導航與交通（本機）· 人物皆為測試角色</div>
   <select id="scenario" aria-label="樓層情境"></select>
 </div>
 
@@ -100,7 +105,8 @@ button { cursor:pointer; }
   <button data-mode="floor">樓層剖切</button>
   <button data-mode="top">俯視</button>
   <button data-mode="fp">第一人稱</button>
-  <button data-mode="follow">跟隨 Agent</button>
+  <button data-mode="follow">跟隨角色</button>
+  <button id="navdbg" title="導航網格除錯">導航網格</button>
   <div class="sep"></div>
   <button id="night" title="N">夜間</button>
   <button id="full">全螢幕</button>
@@ -117,6 +123,7 @@ button { cursor:pointer; }
   <span></span><button data-k="KeyW">▲</button><span></span>
   <button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button>
 </div>
+<div id="lifts" class="panel"></div>
 <div id="perf" class="panel"></div>
 <div id="hint" class="panel"></div>
 

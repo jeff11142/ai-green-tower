@@ -9,7 +9,7 @@
 | 3 | Golden Floor：一層標準辦公＋一戶 20 坪住宅精細建模（硬裝、PBR、家具、植栽、燈光、剖切） | Gate A | **Gate B：美術品質驗收** | ✅ 完成，**Gate B 已批准**（2026-12-03） |
 | 4 | 整棟精細建模、模組化 Blender／GLB、動態組裝 | Gate B | — | ✅ 完成（2026-12-03） |
 | 5 | 網頁渲染、Smart Cutaway、多視角、白天夜間 | Phase 4 | **Gate C：網頁視覺及互動驗收** | ✅ 完成，**Gate C 已批准**（2026-12-03） |
-| 6 | NavMesh、Collision、電梯 Runtime、樓梯導航、避障、門扇與家具互動、多人行為 | Gate C | — | ⏸ |
+| 6 | NavMesh、Collision、電梯 Runtime、樓梯導航、避障、門扇與家具互動、多人行為 | Gate C | — | ✅ 完成（2026-12-04） |
 | 7 | 動態 Agent 生態：動態樓層、Agent Identity、跨專案、座位、住宅分配、真實事件、跨裝置同步 | Phase 6 | **Gate D：完整功能驗收** | ⏸ |
 | 8 | 效能最佳化（LOD、貼圖壓縮、FPS／記憶體／載入）、回歸測試、GitHub Pages 正式部署 | Gate D | — | ⏸ |
 

@@ -2,7 +2,12 @@
 
 ## 現在在哪
 
-- **Phase 5 網頁完成，Gate C 已由使用者批准（2026-12-03，commit 861500f）。** 下一步 Phase 6。 網頁在 `web/v3/`；第一次需先跑 `scripts/export_runtime.py`（背景 Blender，約 2 分鐘）產生 `web/v3/assets/*.glb`。用 launch 設定 `ai-tower` 開 `/v3/`。內建瀏覽器窗格沒有焦點時會降頻到約 6 fps，自動測試要等 `app.busy()` 為 false 再讀值。Gate 狀態以 `ACCEPTANCE.md` 為準。
+- **Phase 6 人物導航與交通系統完成（2026-12-04，無 Gate）。** 下一步 Phase 7，完成後為 Gate D。
+  - 導航資料：`scripts/export_navgrid.py`（背景 Blender 開 graybox）→ `web/v3/data/nav.json`；改格局後要重跑。
+  - Runtime：`web/v3/sim.js`（純 ES module，Node 與網頁共用）。測試：`node scripts/test_runtime.mjs`（約 30 秒）→ `validation/RUNTIME_NAV_TEST.md`。
+  - 網頁人物全是「測試角色」，Phase 7 接真實事件時要替換 `lifeTask` 的隨機行程，不得把測試角色當真實員工顯示。
+  - 內建瀏覽器窗格在背景時完全不跑 rAF：用 `app.advance(秒)` 推進，或用 headless Chrome 開 `index.html?shot=1&...` 截圖（見 WEB_RUNTIME_PHASE6.md）。
+- **Phase 5 網頁完成，Gate C 已由使用者批准（2026-12-03，commit 861500f）。** 網頁在 `web/v3/`；第一次需先跑 `scripts/export_runtime.py`（背景 Blender，約 2 分鐘）產生 `web/v3/assets/*.glb`。用 launch 設定 `ai-tower` 開 `/v3/`。內建瀏覽器窗格沒有焦點時會降頻到約 6 fps，自動測試要等 `app.busy()` 為 false 再讀值。Gate 狀態以 `ACCEPTANCE.md` 為準。
 - **Phase 4 全棟精細建模完成（2026-12-03）。**
   - 精細範圍：五種樓層各一代表層（`GOLDEN` 清單在 `build_golden_floor.py`）；其餘樓層由 `build_modules.py` 的模組 + `assemble_tower.py` 組裝。
   - 背景 Blender 即可跑完整條：建置約 20 秒、驗證約 30 秒、模組約 3.5 分、組裝＋6 張外觀約 2 分。

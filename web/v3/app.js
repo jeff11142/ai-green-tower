@@ -1,4 +1,4 @@
-// AI Green Tower V3.1 — Phase 5 web viewer (spec §18 Smart Cutaway, §19 wall rules, §38 interaction, §40 performance).
+// AI Green Tower V3.1 — Phase 5 web viewer + Phase 6 navigation / traffic runtime (sim.js, TEST characters) (spec §18 Smart Cutaway, §19 wall rules, §38 interaction, §40 performance).
 // Assets: web/v3/assets/*.glb + data/runtime.json, built by scripts/export_runtime.py from the Blender module master.
 // Coordinates: blueprints are Blender (x, y, z); three.js is (x, z, -y).
 import * as THREE from "three";
@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Sim, lifeTask } from "./sim.js";
 
 const $ = (s) => document.querySelector(s);
 const FT_NAME = { LOBBY: "接待中心", REC: "娛樂中心", OFFICE: "專案辦公室", RES: "員工住宅", ROOF: "空中花園" };
@@ -69,7 +70,7 @@ function cutMat(m, side) {
 }
 
 // ---------------------------------------------------------------- data + templates
-let RT, templates = {}, perf = { load_ms: {}, glb_mb: {} };
+let RT, NAV, templates = {}, perf = { load_ms: {}, glb_mb: {} };
 const tower = new THREE.Group(); scene.add(tower);
 let floors = [];                 // [{rec, obj, y, h, type, ceil:[], ext:[], coll:[], idx}]
 let cabins = {};
@@ -111,7 +112,7 @@ function prepTemplate(root, ft) {
 }
 
 async function loadAll() {
-  RT = await (await fetch("data/runtime.json")).json();
+  [RT, NAV] = await Promise.all([fetch("data/runtime.json").then((r) => r.json()), fetch("data/nav.json").then((r) => r.json())]);
   const draco = new DRACOLoader().setDecoderPath("https://unpkg.com/three@0.170.0/examples/jsm/libs/draco/gltf/");
   const loader = new GLTFLoader().setDRACOLoader(draco);
   const names = Object.keys(RT.modules); let done = 0;
@@ -119,7 +120,7 @@ async function loadAll() {
   await Promise.all(names.map(async (n) => {
     const s = performance.now();
     const g = await loader.loadAsync(RT.modules[n].glb, (e) => { if (e.lengthComputable) { /* progress per file */ } });
-    prepTemplate(g.scene, RT.modules[n].floor_type);
+    prepTemplate(g.scene, RT.modules[n].floor_type); rigDoors(g.scene);
     templates[n] = g.scene; perf.load_ms[n] = Math.round(performance.now() - s); perf.glb_mb[n] = RT.modules[n].mb;
     got += RT.modules[n].mb; done++;
     $("#loadbar").style.width = (100 * got / total).toFixed(0) + "%";
@@ -130,15 +131,16 @@ async function loadAll() {
 
 // ---------------------------------------------------------------- tower assembly (FloorRegistry scenario)
 const b2t = (x, y, z = 0) => new THREE.Vector3(x, z, -y);
-function buildTower(scn) {
+function buildTower(scn, keepSim) {
   tower.clear(); floors = []; cabins = {};
   const S = RT.scenarios[scn];
   S.floors.forEach((rec, idx) => {
     const obj = templates[rec.module].clone(true);
     obj.position.y = rec.z; tower.add(obj);
-    const f = { rec, obj, y: rec.z, h: rec.height, type: RT.modules[rec.module].floor_type, idx, ceil: [], coll: [], detail: [], label: rec.label };
+    const f = { rec, obj, y: rec.z, h: rec.height, type: RT.modules[rec.module].floor_type, idx, ceil: [], coll: [], detail: [], label: rec.label, doorRig: {} };
     obj.traverse((o) => {
       const k = o.userData._k;
+      if (o.userData.rig) f.doorRig[o.userData.rig.id] = o;
       if (k === "ceil" && o.parent.userData._k !== "ceil") f.ceil.push(o);
       if (o.isMesh && (k === "wall" || k === "ext" || k === "furn")) f.coll.push(o);
       const g = o.userData.golden_part;                // interior detail: dropped on far floors in the exterior view (§40)
@@ -157,7 +159,7 @@ function buildTower(scn) {
   const H = S.roof_top_z;
   sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = H + 10; sun.shadow.camera.bottom = -20;
   sun.shadow.camera.far = 300; sun.shadow.camera.updateProjectionMatrix();
-  renderFloorList(); makeAgents();
+  renderFloorList(); makeAgents(keepSim); navDbg.group.clear();
 }
 
 // ---------------------------------------------------------------- UI: scenario, floors, modes
@@ -169,12 +171,13 @@ function initUI() {
     sel.appendChild(o);
   }
   sel.value = state.scenario;
-  sel.onchange = () => { state.scenario = sel.value; buildTower(sel.value); setMode("exterior"); };
+  sel.onchange = () => { state.scenario = sel.value; buildTower(sel.value, true); setMode("exterior"); };
   document.querySelectorAll("#tools [data-mode]").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
   $("#night").onclick = () => setNight(!state.night);
   $("#full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
   $("#quality").onchange = (e) => setQuality(e.target.value);
   $("#allbtn").onclick = () => setMode("exterior");
+  $("#navdbg").onclick = () => { navDbg.on = !navDbg.on; $("#navdbg").classList.toggle("on", navDbg.on); drawNavDebug(); };
   $("#fpup").onclick = () => fpClimb(1); $("#fpdown").onclick = () => fpClimb(-1);
   document.querySelectorAll("#pad [data-k]").forEach((b) => {
     b.onpointerdown = () => keys.add(b.dataset.k); b.onpointerup = b.onpointerleave = () => keys.delete(b.dataset.k);
@@ -200,7 +203,7 @@ function syncUI() {
   const H = { exterior: "拖曳旋轉 360° · 滾輪縮放 · 點建築任一層進入樓層",
     floor: "點房間查看 · 牆體依視角自動剖切 · Esc 返回", room: "拖曳 360° 旋轉 · Esc 回樓層",
     top: "俯視格局 · 點房間或 Agent", fp: "WASD／方向鍵移動 · 拖曳轉頭 · 在樓梯或電梯廳按 ▲▼ 換樓層 · Esc 離開",
-    follow: "跟隨示範 Agent（跨樓層）· 拖曳旋轉 · Esc 停止" };
+    follow: "跟隨測試角色（跨樓層、搭電梯、走樓梯）· 拖曳旋轉 · Esc 停止" };
   $("#hint").textContent = H[state.mode] || "";
 }
 
@@ -319,68 +322,190 @@ function showRoomCard(f, r) {
   $("#cb_back").onclick = () => setMode("floor");
 }
 function showAgentCard(a) {
-  const f = floors[a.floor];
-  card(`<h3>${a.name}<span class="demo">示範</span></h3><div class="k">${a.role}</div>
-    <dl><dt>位置</dt><dd id="ag_where">${f ? f.label + " " + FT_NAME[f.type] : "—"}</dd><dt>動作</dt><dd id="ag_act">${a.act}</dd>
-    <dt>資料來源</dt><dd>示範路線（真實 Agent 事件於 Phase 6–7 接入）</dd></dl>
+  const f = floors[a.floor], dest = a.task ? `${floors[a.task.floor]?.label || "—"} ${a.task.anchor || ""}` : "—";
+  card(`<h3>${a.name}<span class="demo">測試角色</span></h3><div class="k">${a.id} · 非真實員工／Agent</div>
+    <dl><dt>位置</dt><dd id="ag_where">${f ? f.label + " " + FT_NAME[f.type] : "—"}</dd><dt>行動</dt><dd id="ag_act">${a.act}</dd>
+    <dt>狀態</dt><dd id="ag_mode">${MODE_NAME[a.mode] || a.mode} · ${POSE_NAME[a.pose] || a.pose}</dd><dt>目的地</dt><dd id="ag_dest">${dest}</dd>
+    <dt>住處</dt><dd>${a.home ? floors[a.home.floor].label + " " + a.home.unit + " 戶" : "—"}</dd>
+    <dt>資料來源</dt><dd>sim.js 測試行為模擬（真實 Agent 事件於 Phase 7 接入）</dd></dl>
     <div class="acts"><button class="pri" id="cb_follow">${state.mode === "follow" && state.follow === a ? "停止跟隨" : "跟隨"}</button>
-    ${agents.filter((x) => x !== a).map((x) => `<button data-ag="${x.id}">${x.name}</button>`).join("")}</div>`);
+    <select id="cb_pick" aria-label="其他角色" style="border:1px solid var(--line);background:transparent;border-radius:8px;font-size:12.5px">
+    <option value="">切換角色…</option>${agents.filter((x) => x !== a).map((x) => `<option value="${x.id}">${x.name}</option>`).join("")}</select></div>`);
   $("#cb_follow").onclick = () => { if (state.mode === "follow" && state.follow === a) setMode("floor"); else { state.follow = a; setMode("follow"); } };
-  document.querySelectorAll("[data-ag]").forEach((b) => b.onclick = () => { state.follow = agents.find((x) => x.id === b.dataset.ag); setMode("follow"); });
+  $("#cb_pick").onchange = (e) => { const x = agents.find((y) => y.id === e.target.value); if (x) { state.follow = x; setMode("follow"); } };
 }
 
-// ---------------------------------------------------------------- demo agents (camera follow basics; real states in Phase 6–7)
-let agents = [];
+// ---------------------------------------------------------------- Phase 6: navigation & traffic runtime (sim.js) — TEST characters only (§43)
+// Every character below is a 測試角色 driven by the same sim.js the headless tests use; none represents a real employee or Agent.
+let sim = null, agents = [], simAcc = 0, simFrozen = false;
 const agentGroup = new THREE.Group(); scene.add(agentGroup);
-const PT = { LA: [-1.6, 2.2], LB: [1.6, 2.2], C: [0, 1.4], W: [-2.7, 1.2], E: [2.7, 1.2], CA: [-1.6, 5.3], CB: [1.6, 5.3] };
-function makeAgents() {
-  agentGroup.clear(); agents = [];
-  const idx = (t) => floors.findIndex((f) => f.type === t);
-  const lob = idx("LOBBY"), off = idx("OFFICE") >= 0 ? idx("OFFICE") : idx("REC"), rec = idx("REC"), res = idx("RES"), roof = idx("ROOF");
-  const walk = (f, p, act) => ({ k: "walk", f, p: PT[p], act }), wait = (s, act) => ({ k: "wait", s, act }), ride = (lift, to) => ({ k: "ride", lift, to });
-  const defs = [
-    { id: "ag1", name: "Agent Atlas", role: "專案 Agent · 程式撰寫", color: 0x0f9fb0, f: off,
-      route: [walk(off, "W", "走向工作區"), wait(3, "整理工作"), walk(off, "E", "前往茶水"), wait(2, "休息"), walk(off, "C", "回到電梯廳")] },
-    { id: "ag2", name: "Agent Beacon", role: "跨專案 Agent · 搭電梯", color: 0xe0864a, f: lob,
-      route: [walk(lob, "C", "大廳"), walk(lob, "LA", "等電梯 A"), walk(lob, "CA", "進入電梯 A"), ride("A", off), walk(off, "LA", "出電梯"),
-        walk(off, "W", "前往專案辦公室"), wait(4, "開會"), walk(off, "LA", "回電梯廳"), walk(off, "CA", "進入電梯 A"), ride("A", lob), walk(lob, "LA", "出電梯")] },
-    { id: "ag3", name: "Agent Cedar", role: "員工 · 下班回住宅／上屋頂", color: 0x8a6bd1, f: res >= 0 ? res : lob,
-      route: res >= 0 && roof >= 0 ? [walk(res, "C", "住宅樓電梯廳"), walk(res, "CB", "進入電梯 B"), ride("B", roof), walk(roof, "LB", "抵達屋頂"),
-        walk(roof, "E", "散步"), wait(4, "看風景"), walk(roof, "CB", "進入電梯 B"), ride("B", res), walk(res, "LB", "回住宅層")] : [wait(5, "待命")] },
-    { id: "ag4", name: "Agent Delta", role: "員工 · 娛樂層", color: 0x4c9a3c, f: rec >= 0 ? rec : lob,
-      route: [walk(rec >= 0 ? rec : lob, "W", "交誼廳"), wait(3, "喝咖啡"), walk(rec >= 0 ? rec : lob, "E", "前往閱讀區"), wait(3, "閱讀")] },
-  ];
-  defs.forEach((d, n) => {                         // small per-agent offset so two agents never share a waypoint
-    const off = [[0, 0], [0.55, -0.35], [-0.5, 0.3], [0.35, 0.5]][n];
-    d.route = d.route.map((s) => s.p ? { ...s, p: [s.p[0] + off[0], s.p[1] + off[1]] } : s);
-    const m = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 1.05, 4, 12), new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.5 }));
-    body.position.y = 0.75; const head = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshStandardMaterial({ color: 0xf1d6be, roughness: 0.6 }));
-    head.position.y = 1.58; const ring = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.4, 32), new THREE.MeshBasicMaterial({ color: d.color, side: THREE.DoubleSide }));
-    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; m.add(body, head, ring); body.castShadow = true;
-    m.traverse((o) => o.userData.agent = d.id);
-    const start = d.route.find((s) => s.p) || { p: PT.C };
-    const a = { ...d, mesh: m, floor: d.f, x: start.p[0], y: start.p[1], z: floors[d.f].y, step: 0, t: 0, act: d.route[0].act || "" };
-    agentGroup.add(m); agents.push(a);
-  });
+const AG_COLORS = [0x0f9fb0, 0xe0864a, 0x8a6bd1, 0x4c9a3c, 0xc0505a, 0x3f6fd8, 0xb08a2e, 0x2e9c80, 0x9a4fa8, 0x6a7f3a, 0xd2702e, 0x4a8fb8];
+const AG_COUNT = { S1_1p_1e: 6, S3_3p_5e: 12, S5_5p_10e: 16, S10_10p_25e: 24 };
+const POSE_NAME = { walk: "行走", stand: "站立", sit: "坐下", lie: "躺下", climb: "爬樓梯" };
+const MODE_NAME = { idle: "待命", wait: "等待", walk: "行走", toQueue: "前往電梯廳排隊", queue: "排隊等電梯", toCar: "走向電梯門", board: "進入電梯",
+  alight: "走出電梯", ride: "搭乘電梯", stair: "走樓梯", interact_go: "走向家具", seat_in: "就座", interact: "互動中", seat_out: "起身離開", yield: "讓路" };
+function makeHuman(color) {                          // procedural humanoid: hips → torso/head/arms, two legs (animated by pose)
+  const M = (c, r = 0.6) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  const skin = M(0xf1d6be), cloth = M(color, 0.55), pants = M(0x34404a, 0.7);
+  const root = new THREE.Group(), hips = new THREE.Group(); hips.position.y = 0.92; root.add(hips);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.4, 4, 10), cloth); torso.position.y = 0.3; hips.add(torso);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), skin); head.position.y = 0.73; hips.add(head);
+  const limb = (r, len, mat, x, y) => { const p = new THREE.Group(); p.position.set(x, y, 0); const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 3, 8), mat);
+    m.position.y = -(len / 2 + r); p.add(m); hips.add(p); return p; };
+  const legL = limb(0.075, 0.68, pants, -0.09, 0), legR = limb(0.075, 0.68, pants, 0.09, 0);
+  const armL = limb(0.05, 0.48, cloth, -0.23, 0.52), armR = limb(0.05, 0.48, cloth, 0.23, 0.52);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.37, 28), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; root.add(ring);
+  root.traverse((o) => { if (o.isMesh && o !== ring) o.castShadow = true; });
+  root.userData.rig = { hips, legL, legR, armL, armR, ring, phase: 0 };
+  return root;
 }
-function stepAgents(dt) {               // runs every frame regardless of which floor or camera mode is shown
+function poseHuman(a, dt) {
+  const R = a.mesh.userData.rig, p = a.pose;
+  R.phase += (a.speed || 0) * dt * (p === "climb" ? 7.5 : 5.2);
+  const sw = p === "walk" || p === "climb" ? Math.sin(R.phase) * (p === "climb" ? 0.65 : 0.5) : 0;
+  R.hips.rotation.set(0, 0, 0); R.hips.position.y = 0.92; R.ring.visible = true;
+  R.legL.rotation.x = sw; R.legR.rotation.x = -sw; R.armL.rotation.x = -sw * 0.8; R.armR.rotation.x = sw * 0.8;
+  if (p === "sit") { R.hips.position.y = 0.47; R.legL.rotation.x = R.legR.rotation.x = -Math.PI / 2; R.armL.rotation.x = R.armR.rotation.x = -0.55; }
+  if (p === "lie") { R.hips.position.y = 0.62; R.hips.rotation.x = -Math.PI / 2; R.legL.rotation.x = R.legR.rotation.x = 0; R.armL.rotation.x = R.armR.rotation.x = 0; R.ring.visible = false; }
+}
+function makeAgents(keepSim) {                       // (re)build the TEST population for the current scenario
+  const fl = RT.scenarios[state.scenario].floors.map((f) => ({ z: f.z, h: f.height, type: RT.modules[f.module].floor_type, label: f.label, id: f.stable_id, units: f.units }));
+  if (!sim || !keepSim) { sim = new Sim(NAV, RT.scenarios[state.scenario], { seed: 20261203 }); agents = []; agentGroup.clear(); }
+  else sim.setFloors(fl);                             // floors added / removed at runtime: agents on removed floors → safe spawn (SPAWN event)
+  const homes = sim.floors.map((f, i) => [f, i]).filter(([f]) => f.type === "RES").flatMap(([, i]) => [{ floor: i, unit: "A" }, { floor: i, unit: "B" }]);
+  const want = AG_COUNT[state.scenario] || 12;
+  while (sim.agents.length > want) { const a = sim.agents.pop(); sim.respawn(a, 0, "removed"); agentGroup.remove(a.mesh); }
+  for (let k = sim.agents.length; k < want; k++) {
+    const n = k + 1, a = sim.addAgent({ id: `TEST-${String(n).padStart(2, "0")}`, name: `測試角色 ${String(n).padStart(2, "0")}`, floor: [0, 0, 1, 2][k % 4] % sim.floors.length,
+      home: homes.length ? homes[k % homes.length] : null, color: AG_COLORS[k % AG_COLORS.length] });
+    a.mesh = makeHuman(a.color); a.mesh.traverse((o) => (o.userData.agent = a.id)); agentGroup.add(a.mesh);
+  }
+  for (const a of sim.agents) if (!a.home && homes.length) a.home = homes[sim.agents.indexOf(a) % homes.length];
+  agents = sim.agents;
+  if (state.follow && !agents.includes(state.follow)) state.follow = null;
+}
+function stepAgents(dt) {                             // runs every frame regardless of which floor or camera mode is shown
+  if (!sim) return;
+  simAcc = simFrozen ? 0 : simAcc + Math.min(dt, 0.25);
+  while (simAcc >= 0.05) { simAcc -= 0.05; sim.step(0.05); for (const a of agents) if (!a.task && a.mode === "idle" && sim.time > 1.5) lifeTask(sim, a); }
+  checkRuntime();
+  const one = ["floor", "room", "top", "follow"].includes(state.mode);
   for (const a of agents) {
-    const s = a.route[a.step % a.route.length];
-    if (s.k === "walk") {
-      a.floor = s.f; a.act = s.act; a.z = floors[s.f].y;
-      const dx = s.p[0] - a.x, dy = s.p[1] - a.y, d = Math.hypot(dx, dy), v = 1.2 * dt;
-      if (d <= v) { a.x = s.p[0]; a.y = s.p[1]; a.step++; } else { a.x += dx / d * v; a.y += dy / d * v; a.mesh.rotation.y = Math.atan2(dx, -dy) + Math.PI; }
-    } else if (s.k === "wait") { a.act = s.act; a.t += dt; if (a.t >= s.s) { a.t = 0; a.step++; } }
-    else if (s.k === "ride") {
-      const ty = floors[s.to].y; a.act = `搭電梯 ${s.lift} 往 ${floors[s.to].label}`;
-      const dz = ty - a.z, v = 2.0 * dt;
-      if (Math.abs(dz) <= v) { a.z = ty; a.floor = s.to; a.step++; } else { a.z += Math.sign(dz) * v; a.floor = floors.reduce((b, f) => (f.y <= a.z + 0.1 ? f.idx : b), 0); }
-      if (cabins[s.lift]) cabins[s.lift].position.y = a.z;
+    a.mesh.position.copy(b2t(a.x, a.y, a.z)); a.mesh.rotation.y = Math.PI - a.yaw + (a.pose === "lie" ? Math.PI : 0); poseHuman(a, dt);   // lying: head toward the pillow (anchor facing = foot end)
+    a.mesh.visible = state.mode !== "exterior" && (!one || a.floor === state.floor || (state.mode === "follow" && a === state.follow));
+  }
+  for (const l of sim.lifts) if (cabins[l.id]) cabins[l.id].position.y = l.z;
+  for (const f of floors) {                           // door leaves follow the runtime door state; landing doors follow their car
+    const D = sim.doors[f.idx]; if (!D) continue;
+    for (const d of D) { const r = f.doorRig[d.id]; if (r) setDoor(r, d.open); }
+    for (const l of sim.lifts) { const r = f.doorRig["D.LIFT." + l.id]; if (r) setDoor(r, l.floor === f.idx && Math.abs(l.z - f.y) < 0.02 ? l.door : 0); }
+  }
+  liftT += dt; if (liftT > 0.25) { liftT = 0; showLifts(); if (navDbg.on) drawNavDebug(); }
+}
+let liftT = 0;
+const LS = { IDLE: "待命", MOVING_UP: "上行", MOVING_DOWN: "下行", ARRIVING: "到站減速", DOOR_OPENING: "開門", ALIGHTING: "出電梯", BOARDING: "進電梯", DOOR_CLOSING: "關門", OUT_OF_SERVICE: "停用" };
+function showLifts() {
+  const el = $("#lifts"); if (!el || !sim) return;
+  el.innerHTML = `<b>電梯 Runtime</b>` + sim.lifts.map((l) => {
+    const q = [...sim.queues].filter(([k]) => k.startsWith(l.id + ":")).reduce((s, [, v]) => s + v.length, 0);
+    const arrow = l.state === "MOVING_UP" ? "▲" : l.state === "MOVING_DOWN" ? "▼" : "■";
+    return `<div class="lr"><span class="lid">${l.id}</span><span class="lf">${sim.floors[l.floor]?.label || "—"} ${arrow}</span><span>${LS[l.state] || l.state}</span><span>載 ${l.pass.length}/${l.cap}</span><span>候 ${q}</span></div>`;
+  }).join("") + `<div class="ls">測試角色 ${agents.length} 人 · 穿牆 ${rc.wall} · 重疊 ${rc.overlap}</div>`;
+}
+// runtime invariant counters (same rules as scripts/test_runtime.mjs, sampled in the browser)
+const rc = { frames: 0, wall: 0, overlap: 0, samples: [] };
+function checkRuntime() {
+  rc.frames++;
+  const body = (x) => x.onGrid || ["board", "alight", "ride", "stair"].includes(x.mode);
+  for (let i = 0; i < agents.length; i++) {
+    const a = agents[i];
+    if (a.onGrid && sim.grid(a.floor).clr(a.x, a.y) < a.r * 100 - 1) { rc.wall++; if (rc.samples.length < 10) rc.samples.push(`WALL ${a.id} ${a.mode}`); }
+    for (let j = i + 1; j < agents.length; j++) {
+      const b = agents[j];
+      if (!body(a) || !body(b) || Math.abs(a.z - b.z) > 0.9) continue;
+      if (Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r - 0.02) { rc.overlap++; if (rc.samples.length < 10) rc.samples.push(`OVERLAP ${a.id}/${b.id} ${a.mode}/${b.mode}`); }
     }
-    a.mesh.position.copy(b2t(a.x, a.y, a.z));
-    const one = ["floor", "room", "top", "follow"].includes(state.mode);
-    a.mesh.visible = state.mode !== "exterior" && (!one || a.floor === state.floor || (s.k === "ride" && state.mode === "follow" && a === state.follow));
+  }
+}
+// ---- door rigs: GLB doors are modelled OPEN (swing, 90°) or CLOSED (sliding glass); leaves are re-parented under a pivot
+function rigDoors(root) {
+  root.updateMatrixWorld(true);
+  const rigs = [];
+  root.traverse((o) => { const u = o.userData || {}; if ((u.golden_part === "door" || u.category === "ARCH_DOORS") && u.element_id && o.parent?.userData?.element_id !== u.element_id) rigs.push(o); });
+  for (const o of rigs) {
+    const u = o.userData, meshes = []; o.traverse((m) => m.isMesh && meshes.push(m));
+    const inv = new THREE.Matrix4().copy(o.matrixWorld).invert();
+    const boxOf = (list) => { const b = new THREE.Box3(); for (const m of list) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld))); } return b; };
+    const frame = meshes.filter((m) => /charcoal/i.test(m.material?.name || "")), leaf = meshes.filter((m) => !frame.includes(m));
+    if (!leaf.length) continue;
+    const L = boxOf(leaf), pivot = new THREE.Group(); pivot.name = "rig:" + u.element_id;
+    let rig;
+    if (u.door_type === "lift_landing_door") {        // landing door: telescopes toward one jamb
+      const ax = L.max.x - L.min.x > L.max.z - L.min.z ? "x" : "z";
+      pivot.position[ax] = L.min[ax]; rig = { kind: "lift", ax };
+    } else if (frame.length) {
+      const F = boxOf(frame), fax = F.max.x - F.min.x > F.max.z - F.min.z ? "x" : "z", lax = L.max.x - L.min.x > L.max.z - L.min.z ? "x" : "z";
+      if (fax !== lax) {                               // swing leaf modelled open: hinge = leaf end on the frame line
+        const fLine = fax === "x" ? (F.min.z + F.max.z) / 2 : (F.min.x + F.max.x) / 2;
+        const hinge = new THREE.Vector3((L.min.x + L.max.x) / 2, L.min.y, (L.min.z + L.max.z) / 2);
+        if (lax === "z") hinge.z = Math.abs(L.min.z - fLine) < Math.abs(L.max.z - fLine) ? L.min.z : L.max.z;
+        else hinge.x = Math.abs(L.min.x - fLine) < Math.abs(L.max.x - fLine) ? L.min.x : L.max.x;
+        pivot.position.copy(hinge);
+        const far = new THREE.Vector3((L.min.x + L.max.x) / 2 - hinge.x, 0, (L.min.z + L.max.z) / 2 - hinge.z);
+        const fc = new THREE.Vector3((F.min.x + F.max.x) / 2 - hinge.x, 0, (F.min.z + F.max.z) / 2 - hinge.z);
+        const rot = (v, t) => new THREE.Vector3(v.x * Math.cos(t) + v.z * Math.sin(t), 0, -v.x * Math.sin(t) + v.z * Math.cos(t));
+        rig = { kind: "swing", closed: rot(far, Math.PI / 2).dot(fc) > rot(far, -Math.PI / 2).dot(fc) ? Math.PI / 2 : -Math.PI / 2 };
+      } else {                                         // sliding glass modelled closed: slides along the wall
+        const fc = (F.min[fax] + F.max[fax]) / 2, lc = (L.min[lax] + L.max[lax]) / 2;
+        rig = { kind: "slide", ax: lax, dist: (lc <= fc ? 1 : -1) * Math.min(1.1, (F.max[fax] - F.min[fax]) * 0.8) };
+      }
+    } else continue;
+    if (o.isMesh) {                                   // single-mesh node (landing door): pivot becomes its sibling
+      pivot.position.applyMatrix4(o.matrix); o.parent.add(pivot);
+    } else o.add(pivot);
+    pivot.updateMatrixWorld(true);
+    const pInv = new THREE.Matrix4().copy(pivot.matrixWorld).invert();
+    for (const m of leaf) { const mw = m.matrixWorld.clone(); pivot.add(m); m.matrix.multiplyMatrices(pInv, mw); m.matrix.decompose(m.position, m.quaternion, m.scale); }
+    pivot.userData.rig = { id: u.element_id, ...rig, base: pivot.position.clone() };
+  }
+}
+function setDoor(p, open) {
+  const r = p.userData.rig; if (r.last === open) return; r.last = open;
+  if (r.kind === "swing") p.rotation.y = r.closed * (1 - open);
+  else if (r.kind === "slide") p.position[r.ax] = r.base[r.ax] + r.dist * open;
+  else if (r.kind === "lift") p.scale[r.ax] = 1 - 0.88 * open;
+}
+// ---- navigation debug overlay: walkable cells (r 0.28 m), doors, current paths and queue slots of the shown floor
+const navDbg = { on: false, group: new THREE.Group(), tex: {} };
+scene.add(navDbg.group);
+function navTexture(t) {
+  if (navDbg.tex[t]) return navDbg.tex[t];
+  const g = sim.grids[t], cv = document.createElement("canvas"); cv.width = g.nx; cv.height = g.ny;
+  const cx = cv.getContext("2d"), im = cx.createImageData(g.nx, g.ny);
+  for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+    const c = g.c[j * g.nx + i], k = ((g.ny - 1 - j) * g.nx + i) * 4, door = g.doorAt[j * g.nx + i];
+    if (door) { im.data.set([240, 170, 40, 170], k); continue; }
+    if (c >= 28) im.data.set(c >= 40 ? [40, 170, 90, 120] : [150, 200, 60, 120], k);
+  }
+  cx.putImageData(im, 0, 0);
+  const tx = new THREE.CanvasTexture(cv); tx.magFilter = THREE.NearestFilter; tx.colorSpace = THREE.SRGBColorSpace;
+  return (navDbg.tex[t] = tx);
+}
+function drawNavDebug() {
+  const G = navDbg.group; G.clear(); G.visible = navDbg.on && state.floor >= 0 && state.mode !== "exterior";
+  if (!G.visible) return;
+  const f = floors[state.floor], g = sim.grid(f.idx), w = g.nx * g.cell, h = g.ny * g.cell;
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: navTexture(f.type), transparent: true, depthWrite: false }));
+  pl.rotation.x = -Math.PI / 2; pl.position.copy(b2t(g.x0 + w / 2, g.y0 + h / 2, f.y + 0.04)); pl.renderOrder = 5; G.add(pl);
+  for (const a of agents) {
+    if (a.floor !== f.idx || !a.path || !a.onGrid) continue;
+    const pts = [[a.x, a.y], ...a.path.slice(a.pi)].map(([x, y]) => b2t(x, y, f.y + 0.08));
+    G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: a.color, depthTest: false })));
+  }
+  for (const l of sim.lifts) for (const [x, y] of sim.slotsFor(l, f.idx).slice(0, 8)) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.14, 12), new THREE.MeshBasicMaterial({ color: 0x3060ff, side: THREE.DoubleSide, depthTest: false }));
+    m.rotation.x = -Math.PI / 2; m.position.copy(b2t(x, y, f.y + 0.09)); G.add(m);
   }
 }
 
@@ -528,7 +653,7 @@ function onClick() {
 const labels = $("#labels"); let labelEls = [], labelKey = "";
 function updateLabels() {
   const one = ["floor", "room", "top", "follow"].includes(state.mode);
-  const key = one ? state.mode + state.floor + (state.room?.id || "") : "none";
+  const key = (one ? state.mode + state.floor + (state.room?.id || "") : "none") + ":" + agents.length + (agents[0]?.id || "");
   if (key !== labelKey) {
     labelKey = key; labels.innerHTML = ""; labelEls = [];
     if (one && floors[state.floor] && state.mode !== "follow") {
@@ -606,7 +731,8 @@ function loop() {
       const tgt = a.mesh.position.clone(); tgt.y += 1.0;
       const delta = tgt.sub(controls.target).multiplyScalar(Math.min(1, dt * 4));
       controls.target.add(delta); camera.position.add(delta);
-      const w = $("#ag_where"), ac = $("#ag_act"); if (w) w.textContent = `${floors[a.floor].label} ${FT_NAME[floors[a.floor].type]}`; if (ac) ac.textContent = a.act;
+      const w = $("#ag_where"), ac = $("#ag_act"), md = $("#ag_mode"), ds = $("#ag_dest"); if (w) w.textContent = `${floors[a.floor].label} ${FT_NAME[floors[a.floor].type]}`; if (ac) ac.textContent = a.act;
+      if (md) md.textContent = `${MODE_NAME[a.mode] || a.mode} · ${POSE_NAME[a.pose] || a.pose}`; if (ds) ds.textContent = a.task ? `${floors[a.task.floor]?.label || "—"} ${a.task.anchor || ""}` : "—";
     }
     controls.update();
   }
@@ -641,14 +767,37 @@ function showPerf() {
   resize(); camera.position.copy(sph(tg, fitDist(H * 0.6, 15, 35), D2R(76), D2R(32))); controls.target.copy(tg); camera.lookAt(tg);
   setMode("exterior");
   $("#load").style.opacity = 0; setTimeout(() => $("#load").remove(), 450);
+  shotFromURL();
   loop();
 })();
 
-// test / validation hooks (Gate C evidence is collected through these; they change only the view, never agent state)
+// scripted evidence views for headless screenshots: ?shot=1&t=<sim s>&pick=sit|lie|walk|climb|ride|<id>&d=<m>&az=<deg>&el=<deg>&nav=1
+function shotFromURL() {
+  const q = new URLSearchParams(location.search); if (!q.get("shot")) return;
+  document.querySelector("#load")?.remove();
+  for (let t = 0, T = +q.get("t") || 60; t < T; t += 0.05) stepAgents(0.05);
+  const pk = q.get("pick") || "sit", want = (a) => a.id === pk || a.pose === pk || a.mode === pk;
+  let a = agents.find(want); for (let k = 0; k < 6000 && !a; k++) { stepAgents(0.05); a = agents.find(want); }   // simulate only, no render
+  a = a || agents[0];
+  state.floor = a.floor; state.follow = a; state.mode = q.get("mode") || "floor"; visibility(); syncUI(); showAgentCard(a);
+  if (q.get("nav")) { navDbg.on = true; $("#navdbg").classList.add("on"); }
+  const tg = b2t(a.x, a.y, a.z + 0.9), d = +q.get("d") || 5, az = D2R(+q.get("az") || 40), el = D2R(+q.get("el") || 38);
+  controls.target.copy(tg); camera.position.set(tg.x + d * Math.cos(el) * Math.sin(az), tg.y + d * Math.sin(el), tg.z + d * Math.cos(el) * Math.cos(az));
+  camera.fov = 40; camera.updateProjectionMatrix(); camera.lookAt(tg); tween = null;
+  for (let k = 0; k < 40; k++) updateCutaway(0.1);
+  window.app.advance(0.05); simFrozen = true; window.__shot = { id: a.id, mode: a.mode, pose: a.pose, floor: a.floor, x: a.x, y: a.y };
+  document.title = "SHOT " + a.id + " " + a.mode + " " + a.pose;
+}
+// test / validation hooks (Gate C / Phase 6 evidence). They change only the view; the TEST characters are driven by sim.js alone.
 window.app = { state, camera, controls, busy: () => !!tween || !!fp.anim, setMode, gotoFloor, gotoRoom: (id) => gotoRoom(roomsOf(floors[state.floor]).find((r) => r.id === id)), setNight, setQuality,
   perf: perfNow, cut: () => Object.fromEntries(Object.entries(cutState).map(([s, c]) => [s, { on: c.on, plane: +c.c.toFixed(2) }])),
   floors: () => floors.map((f) => ({ idx: f.idx, label: f.label, type: f.type, visible: f.obj.visible, ceilVisible: f.ceil.every((c) => c.visible), ceil: f.ceil.length, coll: f.coll.length })),
-  agents: () => agents.map((a) => ({ id: a.id, floor: a.floor, step: a.step, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })),
+  agents: () => agents.map((a) => ({ id: a.id, name: a.name, kind: a.kind, floor: a.floor, mode: a.mode, pose: a.pose, act: a.act, x: +a.x.toFixed(2), y: +a.y.toFixed(2), z: +a.z.toFixed(2), arrivals: a.arrivals })),
+  lifts: () => sim.lifts.map((l) => ({ id: l.id, state: l.state, floor: l.floor, z: +l.z.toFixed(2), load: l.pass.length, door: +l.door.toFixed(2), cabinY: cabins[l.id] ? +cabins[l.id].position.y.toFixed(2) : null })),
+  runtime: () => ({ time: +sim.time.toFixed(1), frames: rc.frames, wall: rc.wall, overlap: rc.overlap, samples: rc.samples, events: sim.events.length, arrivals: agents.reduce((s, a) => s + a.arrivals, 0) }),
+  doors: (fi = state.floor) => Object.entries(floors[fi]?.doorRig || {}).map(([id, p]) => ({ id, kind: p.userData.rig.kind, open: sim.doors[fi].find((d) => d.id === id)?.open ?? null, rotY: +p.rotation.y.toFixed(2), scale: +p.scale.x.toFixed(2) })),
+  advance: (sec) => { for (let t = 0; t < sec; t += 0.05) stepAgents(0.05); updateCutaway(0.1); updateDetail(0.1); assignLights(); updateLabels(); controls.update(); renderer.render(scene, camera); return +sim.time.toFixed(1); },   // test harness: hidden panes get no rAF
+  follow: (id) => { state.follow = agents.find((a) => a.id === id) || agents[0]; setMode("follow"); }, navDebug: (on) => { navDbg.on = on; drawNavDebug(); },
   orbit: (azDeg, polDeg, dist) => { if (tween) { camera.position.copy(tween.p1); controls.target.copy(tween.q1); camera.fov = tween.f1; camera.updateProjectionMatrix(); tween = null; } const t = controls.target; camera.position.copy(sph(t, dist || camera.position.distanceTo(t), D2R(polDeg), D2R(azDeg))); camera.lookAt(t); },
   fpPose: (bx, by, yawDeg) => { camera.position.set(bx, floors[state.floor].y + EYE, -by); fp.yaw = D2R(yawDeg); fp.pitch = 0; },
   fpClimb, scenario: (k) => { $("#scenario").value = k; $("#scenario").onchange(); }, sides: () => {

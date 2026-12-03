@@ -1,0 +1,1092 @@
+{
+ "static": [
+  {
+   "id": "LOBBY 入口→接待櫃檯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 入口→電梯A",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 入口→電梯B",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 入口→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 接待區→授權處理區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 等候區→公共衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 等候區→公共衛浴2",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "LOBBY 電梯→臨時工作區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "LOBBY"
+  },
+  {
+   "id": "REC 電梯→咖啡吧",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→休憩區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→電玩區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→撞球區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→健身區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→跑步機",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→公共衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→更衣室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→閱讀區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 電梯→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "REC 樓梯→咖啡吧",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "REC"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.N1",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.N2",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.N3",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.S1",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.S2",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.S3",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.V1",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→DSK.V2",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N1→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N1→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N1→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N1→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N1→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N1→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N2→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N2→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N2→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N2→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N2→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N2→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N3→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N3→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N3→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N3→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N3→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.N3→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S1→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S1→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S1→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S1→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S1→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S1→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S2→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S2→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S2→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S2→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S2→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S2→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S3→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S3→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S3→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S3→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S3→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.S3→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V1→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V1→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V1→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V1→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V1→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V1→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V2→會議室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V2→專注室",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V2→茶水間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V2→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V2→露台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE DSK.V2→樓梯",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯B→協作區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "OFFICE 電梯→休憩區",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "OFFICE"
+  },
+  {
+   "id": "RES 電梯→A戶",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES 電梯→B戶",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES 樓梯→A戶",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES 樓梯→B戶",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 玄關→客廳",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 客廳→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 客廳→主臥",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 主臥→更衣間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 主臥→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 客廳→餐區廚房",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 餐區→陽台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 客廳→床邊",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 玄關→沙發",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 客廳→書桌",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 餐區→陽台定點",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES A 住宅→公共走廊",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES 公共區→A戶陽台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 玄關→客餐廳",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 玄關→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 客餐廳→主臥",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 主臥→更衣間",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 主臥→衛浴",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 客餐廳→廚房",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 客餐廳→陽台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 客餐廳→床邊",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 玄關→沙發",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 客餐廳→書桌",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 客餐廳→陽台定點",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES B 住宅→公共走廊",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES 公共區→B戶陽台",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "RES"
+  },
+  {
+   "id": "RES 禁止路徑 A 陽台↛B 陽台",
+   "status": "PASS",
+   "detail": "入戶門上鎖時 ANC.A.TERRACE ↛ ANC.B.TERRACE（正確不連通）",
+   "floor": "RES"
+  },
+  {
+   "id": "ROOF 電梯A→花園",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 電梯B→花園",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 樓梯→花園",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 步道→西側長椅",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 步道→東側長椅",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 電梯→涼亭",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 環狀步道 西南角",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 環狀步道 東南角",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  },
+  {
+   "id": "ROOF 環狀步道 西北角",
+   "status": "PASS",
+   "detail": "r0.28:PASS r0.35:PASS r0.4:PASS",
+   "floor": "ROOF"
+  }
+ ],
+ "runtime": [
+  {
+   "id": "透過電梯A抵達所有樓層",
+   "status": "PASS",
+   "detail": "抵達 2F 3F 4F 5F 6F 7F 8F RF（8/8）"
+  },
+  {
+   "id": "透過電梯B抵達所有樓層",
+   "status": "PASS",
+   "detail": "抵達 2F 3F 4F 5F 6F 7F 8F RF（8/8）"
+  },
+  {
+   "id": "透過樓梯逐層抵達所有樓層",
+   "status": "PASS",
+   "detail": "逐層 2F 3F 4F 5F 6F 7F 8F RF（8/8）；高度沿實際踏階連續變化"
+  },
+  {
+   "id": "1F至任一辦公樓層",
+   "status": "PASS",
+   "detail": "1F → 4F，52.8 s"
+  },
+  {
+   "id": "辦公室A至辦公室B",
+   "status": "PASS",
+   "detail": "3F → 5F，42.0 s"
+  },
+  {
+   "id": "辦公室至娛樂中心",
+   "status": "PASS",
+   "detail": "3F → 2F，36.0 s"
+  },
+  {
+   "id": "辦公室至私人住宅",
+   "status": "PASS",
+   "detail": "4F → 7F，37.0 s"
+  },
+  {
+   "id": "私人住宅至屋頂",
+   "status": "PASS",
+   "detail": "8F → RF，32.8 s"
+  },
+  {
+   "id": "屋頂至一樓出口",
+   "status": "PASS",
+   "detail": "RF → 1F，53.9 s"
+  },
+  {
+   "id": "跨樓層測試中的違規",
+   "status": "PASS",
+   "detail": "穿牆 0、重疊 0、瞬移 0、懸空 0、電梯狀態 0、先出後進 0",
+   "samples": []
+  },
+  {
+   "id": "公共走廊雙向通行",
+   "status": "PASS",
+   "detail": "10 人分兩群對向穿越 1F 大廳走廊，10/10 抵達，最長 19.4 s，讓路 0 次；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "多人同時離開辦公室（搭電梯）",
+   "status": "PASS",
+   "detail": "3F 8 人同時下班到 1F，8/8 抵達；兩部電梯運量 A 2 趟、B 1 趟；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "電梯排隊、先出後進、兩部電梯同時運作",
+   "status": "PASS",
+   "detail": "16 人，16 抵達；兩部電梯都運行（是）；出現狀態 DOOR_OPENING、ALIGHTING、BOARDING、DOOR_CLOSING、MOVING_UP、ARRIVING、MOVING_DOWN、IDLE；最大同時載客 6；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "樓梯雙向通行",
+   "status": "PASS",
+   "detail": "2F↔3F 各 4 人同時上下樓，8/8 抵達（上下行各走踏階右側）；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "多人進入娛樂中心",
+   "status": "PASS",
+   "detail": "10 人從 1F／3F／4F／5F 前往 2F 各設施，10/10 完成互動（咖啡機、沙發、撞球、健身器材、電玩…）；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "多人返回住宅（門禁）",
+   "status": "PASS",
+   "detail": "6 位住戶回到各自 A／B 戶臥室：6/6；非住戶前往 A 戶：被門禁擋下（無法規劃路徑 65 次，未進入）；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "座位不足",
+   "status": "PASS",
+   "detail": "16 人同時要求同一個座位（3F 共 10 個工作位置、13 個名額，協作高桌 4 人站立）：13 人入座／就位，名額不重複 13，彼此最近 0.53 m；其餘 3 人自動改為站立等候；違規 0（穿牆 0、重疊 0、瞬移 0、門 0、電梯 0）",
+   "violations": 0,
+   "samples": []
+  },
+  {
+   "id": "任務提前完成（途中取消並重新規劃）",
+   "status": "PASS",
+   "detail": "搭乘中改目的地 → 下一站下車後改搭往 2F（現在 2F）；走樓梯途中取消 → 走完該段後回 3F（3F）；工作中提前結束 → 起身離開座位；違規 0",
+   "samples": []
+  },
+  {
+   "id": "移動途中重新規劃（電梯 A 停用）",
+   "status": "PASS",
+   "detail": "6 人指定電梯 A 排隊時 A 改為 OUT_OF_SERVICE → 重新指派電梯 B：6/6 抵達，重新規劃 9 次；違規 0",
+   "samples": []
+  },
+  {
+   "id": "樓層新增與移除（電梯與人物）",
+   "status": "PASS",
+   "detail": "9 層 → 13 層 → 5 層；被移除樓層上（含 1 人搭乘中前往被移除樓層）的 4 人經安全 Spawn Point 回到 1F（記錄為 SPAWN，非正常移動）；全部重新抵達；電梯呼叫隨樓層更新；違規 0",
+   "samples": []
+  }
+ ],
+ "multi": [
+  {
+   "n": 1,
+   "scenario": "S3_3p_5e",
+   "sim_s": 600,
+   "wall_ms": 88,
+   "trips_started": 13,
+   "arrivals": 12,
+   "p95_trip_s": 55.4,
+   "max_no_progress_s": 0.8,
+   "max_no_progress_agent": "T109 stair F1 (-7.55,1.16) 前往工作座位 car=-: bt=0.0 lw=0.0",
+   "replans": 0,
+   "yields": 0,
+   "lift_stops": [
+    33,
+    0
+   ],
+   "lift_wait_p95_s": 11.5,
+   "lift_wait_max_s": 11.5,
+   "stair_trips": 1,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  },
+  {
+   "n": 2,
+   "scenario": "S3_3p_5e",
+   "sim_s": 600,
+   "wall_ms": 186,
+   "trips_started": 28,
+   "arrivals": 26,
+   "p95_trip_s": 63.9,
+   "max_no_progress_s": 0.8,
+   "max_no_progress_agent": "T110 stair F0 (-7.52,1.02) 前往娛樂中心 car=-: bt=0.0 lw=0.0",
+   "replans": 0,
+   "yields": 0,
+   "lift_stops": [
+    40,
+    30
+   ],
+   "lift_wait_p95_s": 15.8,
+   "lift_wait_max_s": 15.8,
+   "stair_trips": 2,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  },
+  {
+   "n": 4,
+   "scenario": "S3_3p_5e",
+   "sim_s": 600,
+   "wall_ms": 261,
+   "trips_started": 39,
+   "arrivals": 35,
+   "p95_trip_s": 94.9,
+   "max_no_progress_s": 0.9,
+   "max_no_progress_agent": "T115 seat_in F1 (0.71,-2.33) 前往娛樂中心 car=-: bt=0.0 lw=0.0",
+   "replans": 0,
+   "yields": 0,
+   "lift_stops": [
+    32,
+    38
+   ],
+   "lift_wait_p95_s": 47.4,
+   "lift_wait_max_s": 50.2,
+   "stair_trips": 4,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  },
+  {
+   "n": 8,
+   "scenario": "S3_3p_5e",
+   "sim_s": 600,
+   "wall_ms": 361,
+   "trips_started": 53,
+   "arrivals": 45,
+   "p95_trip_s": 166,
+   "max_no_progress_s": 1.1,
+   "max_no_progress_agent": "T123 interact_go F8 (2.29,1.62) 上屋頂花園 car=-: bt=0.6 lw=0.0",
+   "replans": 0,
+   "yields": 0,
+   "lift_stops": [
+    38,
+    32
+   ],
+   "lift_wait_p95_s": 105.3,
+   "lift_wait_max_s": 134.6,
+   "stair_trips": 8,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  },
+  {
+   "n": 15,
+   "scenario": "S3_3p_5e",
+   "sim_s": 600,
+   "wall_ms": 623,
+   "trips_started": 88,
+   "arrivals": 73,
+   "p95_trip_s": 227.9,
+   "max_no_progress_s": 1.8,
+   "max_no_progress_agent": "T138 interact_go F3 (0.65,-3.97) 前往工作座位 car=-: bt=1.0 lw=0.0",
+   "replans": 2,
+   "yields": 0,
+   "lift_stops": [
+    37,
+    33
+   ],
+   "lift_wait_p95_s": 160.2,
+   "lift_wait_max_s": 170.3,
+   "stair_trips": 15,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  },
+  {
+   "n": 25,
+   "scenario": "S3_3p_5e",
+   "sim_s": 600,
+   "wall_ms": 904,
+   "trips_started": 109,
+   "arrivals": 84,
+   "p95_trip_s": 319,
+   "max_no_progress_s": 1.3,
+   "max_no_progress_agent": "T154 interact_go F8 (2.42,1.46) 上屋頂花園 car=-: bt=0.0 lw=0.0",
+   "replans": 8,
+   "yields": 2,
+   "lift_stops": [
+    32,
+    34
+   ],
+   "lift_wait_p95_s": 284.2,
+   "lift_wait_max_s": 402.5,
+   "stair_trips": 25,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  },
+  {
+   "n": 50,
+   "scenario": "S10_10p_25e",
+   "sim_s": 600,
+   "wall_ms": 3894,
+   "trips_started": 114,
+   "arrivals": 64,
+   "p95_trip_s": 461.4,
+   "max_no_progress_s": 17.3,
+   "max_no_progress_agent": "T199 interact_go F0 (-3.14,0.93) 到一樓大廳 car=-: bt=0.0 lw=0.0",
+   "replans": 681,
+   "yields": 215,
+   "lift_stops": [
+    26,
+    30
+   ],
+   "lift_wait_p95_s": 446.3,
+   "lift_wait_max_s": 595.7,
+   "stair_trips": 50,
+   "violations": 0,
+   "breakdown": {
+    "WALL": 0,
+    "OVERLAP": 0,
+    "TELEPORT": 0,
+    "FLOAT": 0,
+    "LIFT_STATE": 0,
+    "LIFT_ORDER": 0,
+    "CAPACITY": 0,
+    "RIDE_Z": 0,
+    "DOOR_CLOSED": 0,
+    "DOOR_LOCKED": 0
+   },
+   "samples": [],
+   "status": "PASS"
+  }
+ ],
+ "generated": "2026-12-03T16:16",
+ "dt": 0.05,
+ "summary": {
+  "static": {
+   "PASS": 117,
+   "FAIL": 0,
+   "other": 0
+  },
+  "runtime": {
+   "PASS": 20,
+   "FAIL": 0,
+   "other": 0
+  },
+  "multi": {
+   "PASS": 7,
+   "FAIL": 0,
+   "other": 0
+  }
+ }
+}
