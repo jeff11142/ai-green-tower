@@ -40,8 +40,8 @@ jobs:
           cp web/v3/index.html web/v3/*.js _site/v3/
           cp -r web/v3/data _site/v3/
           mkdir -p _site/v3/assets
-          gh release download "$ASSET_TAG" --pattern "*.glb" --dir _site/v3/assets
-          gh release download "$ASSET_TAG" --pattern "MANIFEST.json" --dir /tmp
+          gh release download "$ASSET_TAG" -R "$GITHUB_REPOSITORY" --pattern "*.glb" --dir _site/v3/assets
+          gh release download "$ASSET_TAG" -R "$GITHUB_REPOSITORY" --pattern "MANIFEST.json" --dir /tmp
           cd _site && python3 - <<'EOF'
           import hashlib, json
           m = json.load(open("/tmp/MANIFEST.json"))
