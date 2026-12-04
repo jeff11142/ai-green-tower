@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ASSET_TAG: v3-assets-v3.1-20261205
+  ASSET_TAG: v3-assets-v3.1-20261205b
 
 jobs:
   deploy:
