@@ -8780,7 +8780,7 @@
        ],
        "swing": "slide",
        "hinge": "a",
-       "leaves": 1,
+       "leaves": 2,
        "head": 2.6,
        "frm": "HALL",
        "to": "EAST_GARDEN"

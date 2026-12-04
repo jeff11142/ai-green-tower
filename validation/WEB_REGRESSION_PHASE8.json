@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-03T18:16",
- "url": "http://localhost:8765/v3/index.html",
+ "generated": "2026-12-04T15:52",
+ "url": "http://127.0.0.1:8765/v3/index.html",
  "tally": {
-  "PASS": 35
+  "PASS": 40
  },
  "results": [
   {
@@ -174,6 +174,31 @@
    "id": "AGENTS.TEST_LABEL",
    "result": "PASS",
    "detail": "24 個測試角色，皆無真實狀態欄位"
+  },
+  {
+   "id": "EXT.AGENTS_VISIBLE",
+   "result": "PASS",
+   "detail": "整棟模式可見人物 24／24"
+  },
+  {
+   "id": "DOOR.D.LIFT.A.CENTRE_OPENING",
+   "result": "PASS",
+   "detail": "2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m"
+  },
+  {
+   "id": "DOOR.D.LIFT.B.CENTRE_OPENING",
+   "result": "PASS",
+   "detail": "2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m"
+  },
+  {
+   "id": "DOOR.D.MAIN.CENTRE_OPENING",
+   "result": "PASS",
+   "detail": "2 扇；關門位移 0；全開時兩扇往反方向各移 -1.51、1.51 m"
+  },
+  {
+   "id": "DOOR.ROOF_GARDEN.DOUBLE",
+   "result": "PASS",
+   "detail": "花園玻璃門 2 扇，全開時兩扇往反方向滑 0.61、-0.61 m"
   },
   {
    "id": "CONSOLE.NO_ERRORS",

@@ -110,6 +110,29 @@ try {
   { const p = await ev("window.app.perf()"); check("LOD.PLANTS", p.plant_lods > 0, `屋頂植栽距離 LOD 物件 ${p.plant_lods}`); }
   // ---- test characters remain labelled as test characters
   { const a = await ev("window.app.agents()"); check("AGENTS.TEST_LABEL", a.length > 0 && a.every((x) => !x.real), `${a.length} 個測試角色，皆無真實狀態欄位`); }
+  // ---- people are visible from outside (exterior mode), not only inside a floor
+  await ev(`window.app.setMode("exterior")`); await settle(); await ev("window.app.advance(0.1)");
+  { const n = await ev("window.app.agentsVisible()"), a = await ev("window.app.agents()");
+    check("EXT.AGENTS_VISIBLE", n > 0 && n === a.length, `整棟模式可見人物 ${n}／${a.length}`); }
+  { const a = await ev("window.app.agents()"), z = a.map((x) => x.z).sort((p, q) => p - q)[a.length >> 1] || 0;   // aim at the busiest floor
+    await ev(`window.app.controls.target.set(0, ${z + 1.2}, 0)`); await ev("window.app.orbit(20, 84, 24)"); await ev("window.app.advance(0.05)"); await shot("exterior_people"); }
+  // ---- doors: landing doors open from the centre, sliding glass doors are closed at rest and part to both sides
+  await ev("window.app.population(0)"); await ev(`window.app.gotoFloor(0)`); await settle();
+  for (const id of ["D.LIFT.A", "D.LIFT.B", "D.MAIN"]) {
+    await ev(`window.app.doorPose(0, "${id}", 0)`); const c = (await ev("window.app.doors(0)")).find((d) => d.id === id);
+    await ev(`window.app.doorPose(0, "${id}", 1)`); const o = (await ev("window.app.doors(0)")).find((d) => d.id === id);
+    const dx = o?.shift.map((s) => s[0]) || [];
+    check(`DOOR.${id}.CENTRE_OPENING`, c?.leaves === 2 && c.shift.every((s) => s[0] === 0 && s[1] === 0) && dx.length === 2 && Math.sign(dx[0]) === -Math.sign(dx[1]) && Math.min(...dx.map(Math.abs)) > 0.5,
+      `${c?.leaves} 扇；關門位移 0；全開時兩扇往反方向各移 ${dx.map((v) => v.toFixed(2)).join("、")} m`);
+  }
+  await ev(`window.app.controls.target.set(0, 1.3, -3.6)`); await ev("window.app.orbit(0, 82, 7)");
+  await ev(`window.app.doorPose(0, "D.LIFT.A", 0)`); await ev(`window.app.doorPose(0, "D.LIFT.B", 0.6)`); await shot("lift_doors");
+  { const ri = (await ev(FL)).length - 1; await ev(`window.app.gotoFloor(${ri})`); await settle();
+    await ev(`window.app.doorPose(${ri}, "D.PH.E", 0)`); const c = (await ev(`window.app.doors(${ri})`)).find((d) => d.id === "D.PH.E");
+    await ev(`window.app.doorPose(${ri}, "D.PH.E", 1)`); const o = (await ev(`window.app.doors(${ri})`)).find((d) => d.id === "D.PH.E");
+    const dz = o?.shift.map((s) => s[1]) || [];
+    check("DOOR.ROOF_GARDEN.DOUBLE", c?.leaves === 2 && dz.length === 2 && Math.sign(dz[0]) === -Math.sign(dz[1]) && Math.min(...dz.map(Math.abs)) > 0.4, `花園玻璃門 ${c?.leaves} 扇，全開時兩扇往反方向滑 ${dz.join("、")} m`);
+    await ev(`window.app.doorPose(${ri}, "D.PH.E", 0.7)`); await shot("roof_garden_door"); await ev(`window.app.doorPose(0, "", null)`); }
   check("CONSOLE.NO_ERRORS", consoleErr.length === 0, consoleErr.length ? consoleErr.slice(0, 3).join(" | ") : "無 console error／例外");
 } finally {
   try { ws?.close(); } catch {} chrome.kill(); await wait(500); fs.rmSync(prof, { recursive: true, force: true });

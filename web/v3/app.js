@@ -83,7 +83,7 @@ function kindOf(u, ft) {
   const c = u.category || "", g = u.golden_part || "", w = u.wall_kind || "";
   if (c === "ARCH_CEILINGS" || (ft !== "ROOF" && (g === "light_fixture" || g === "pendant")) || (ft === "ROOF" && c === "ARCH_STRUCTURE")) return "ceil";
   if (w === "ext" || /^(WALL_EXTERIOR|ARCH_EXTERIOR|ARCH_WINDOWS)/.test(c) || g === "window_frame") return "ext";
-  if (g === "door" || c === "ARCH_DOORS") return "door";
+  if (g === "door" || g === "door_leaf" || g === "door_frame" || c === "ARCH_DOORS") return "door";
   if (w || c.startsWith("WALL_") || c.startsWith("CORE_") || g === "glass_frame" || g === "terrace_rail" || c === "ARCH_BALCONIES") return "wall";
   if (g === "furniture" || g === "seat_at_anchor" || g === "decor") return "furn";
   if (g === "plant" || g === "bed_plant") return "plant";
@@ -215,7 +215,7 @@ function buildTowerFrom(S, keepSim) {                 // S = FloorRegistry scena
     const f = { rec, obj, y: rec.z, h: rec.height, type: RT.modules[rec.module].floor_type, idx, ceil: [], coll: [], detail: [], label: rec.label, doorRig: {} };
     obj.traverse((o) => {
       const k = o.userData._k;
-      if (o.userData.rig) f.doorRig[o.userData.rig.id] = o;
+      if (o.userData.rig) (f.doorRig[o.userData.rig.id] ||= []).push(o);
       if (o.isInstancedMesh) return;
       if (k === "ceil" && o.parent.userData._k !== "ceil") f.ceil.push(o);
       if (o.isMesh && (k === "wall" || k === "ext" || k === "furn")) f.coll.push(o);
@@ -421,7 +421,7 @@ function showAgentCard(a) {
 
 // ---------------------------------------------------------------- Phase 6: navigation & traffic runtime (sim.js) — TEST characters only (§43)
 // Every character below is a 測試角色 driven by the same sim.js the headless tests use; none represents a real employee or Agent.
-let sim = null, agents = [], simAcc = 0, simFrozen = false;
+let sim = null, agents = [], simAcc = 0, simFrozen = false, doorHold = false;   // doorHold: test hook doorPose() owns the leaves
 const agentGroup = new THREE.Group(); scene.add(agentGroup);
 const AG_COLORS = [0x0f9fb0, 0xe0864a, 0x8a6bd1, 0x4c9a3c, 0xc0505a, 0x3f6fd8, 0xb08a2e, 0x2e9c80, 0x9a4fa8, 0x6a7f3a, 0xd2702e, 0x4a8fb8];
 const AG_COUNT = { S1_1p_1e: 6, S3_3p_5e: 12, S5_5p_10e: 16, S10_10p_25e: 24 };
@@ -603,13 +603,13 @@ function stepAgents(dt) {                             // runs every frame regard
   const one = ["floor", "room", "top", "follow"].includes(state.mode);
   for (const a of agents) {
     a.mesh.position.copy(b2t(a.x, a.y, a.z)); a.mesh.rotation.y = Math.PI - a.yaw + (a.pose === "lie" ? Math.PI : 0); poseHuman(a, dt);   // lying: head toward the pillow (anchor facing = foot end)
-    a.mesh.visible = state.mode !== "exterior" && (!one || a.floor === state.floor || (state.mode === "follow" && a === state.follow));
+    a.mesh.visible = !one || a.floor === state.floor || (state.mode === "follow" && a === state.follow);   // exterior: people visible through the glass
   }
   for (const l of sim.lifts) if (cabins[l.id]) cabins[l.id].position.y = l.z;
-  for (const f of floors) {                           // door leaves follow the runtime door state; landing doors follow their car
+  if (!doorHold) for (const f of floors) {                           // door leaves follow the runtime door state; landing doors follow their car
     const D = sim.doors[f.idx]; if (!D) continue;
-    for (const d of D) { const r = f.doorRig[d.id]; if (r) setDoor(r, d.open); }
-    for (const l of sim.lifts) { const r = f.doorRig["D.LIFT." + l.id]; if (r) setDoor(r, l.floor === f.idx && Math.abs(l.z - f.y) < 0.02 ? l.door : 0); }
+    for (const d of D) for (const r of f.doorRig[d.id] || []) setDoor(r, d.open);
+    for (const l of sim.lifts) for (const r of f.doorRig["D.LIFT." + l.id] || []) setDoor(r, l.floor === f.idx && Math.abs(l.z - f.y) < 0.02 ? l.door : 0);
   }
   liftT += dt; if (liftT > 0.25) { liftT = 0; showLifts(); if (navDbg.on) drawNavDebug(); }
 }
@@ -643,7 +643,15 @@ function checkRuntime() {
 function rigDoors(root) {
   root.updateMatrixWorld(true);
   const rigs = [];
-  root.traverse((o) => { const u = o.userData || {}; if ((u.golden_part === "door" || u.category === "ARCH_DOORS") && u.element_id && o.parent?.userData?.element_id !== u.element_id) rigs.push(o); });
+  root.traverse((o) => { const u = o.userData || {};
+    if (u.golden_part === "door_leaf" && u.element_id && u.slide_axis) {   // leaf modelled closed; slides by slide_dist (Blender axis) when open
+      const d = +u.slide_dist, w = new THREE.Vector3(u.slide_axis === "x" ? d : 0, 0, u.slide_axis === "y" ? -d : 0);   // Blender (x, y) → three (x, −z)
+      const pInv = new THREE.Matrix4().copy(o.parent.matrixWorld).invert(), p0 = o.getWorldPosition(new THREE.Vector3());
+      const v = p0.clone().add(w).applyMatrix4(pInv).sub(o.position);
+      o.userData.rig = { id: u.element_id, kind: "slide", vec: { x: v.x, y: v.y, z: v.z }, base: { x: o.position.x, y: o.position.y, z: o.position.z } };
+      return;
+    }
+    if ((u.golden_part === "door" || u.category === "ARCH_DOORS") && u.element_id && o.parent?.userData?.element_id !== u.element_id) rigs.push(o); });
   for (const o of rigs) {
     const u = o.userData, meshes = []; o.traverse((m) => m.isMesh && meshes.push(m));
     const inv = new THREE.Matrix4().copy(o.matrixWorld).invert();
@@ -684,6 +692,7 @@ function rigDoors(root) {
 function setDoor(p, open) {
   const r = p.userData.rig; if (r.last === open) return; r.last = open;
   if (r.kind === "swing") p.rotation.y = r.closed * (1 - open);
+  else if (r.kind === "slide" && r.vec) p.position.set(r.base.x + r.vec.x * open, r.base.y + r.vec.y * open, r.base.z + r.vec.z * open);
   else if (r.kind === "slide") p.position[r.ax] = r.base[r.ax] + r.dist * open;
   else if (r.kind === "lift") p.scale[r.ax] = 1 - 0.88 * open;
 }
@@ -882,8 +891,8 @@ function updateLabels() {
     }
   }
   const W = innerWidth, H = innerHeight, v = new THREE.Vector3();
-  for (const L of labelEls) {
-    if (L.a) { if (!L.a.mesh.visible) { L.el.style.display = "none"; continue; } v.copy(L.a.mesh.position); v.y += 2.05; }
+  for (const L of labelEls) {                       // exterior: no name tags (they would float through solid walls)
+    if (L.a) { if (!L.a.mesh.visible || state.mode === "exterior") { L.el.style.display = "none"; continue; } v.copy(L.a.mesh.position); v.y += 2.05; }
     else v.copy(L.p);
     v.project(camera);
     const ok = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
@@ -1042,14 +1051,17 @@ async function shotLive(q) {                       // live evidence: wait for th
 window.app = { state, camera, controls, busy: () => !!tween || !!fp.anim, setMode, gotoFloor, gotoRoom: (id) => gotoRoom(roomsOf(floors[state.floor]).find((r) => r.id === id)), setNight, setQuality,
   perf: perfNow, batching: (on) => { if (on != null) { batchOK = on; detailT = 1e9; for (const f of floors) f._det = undefined; } return batchOK; }, cut: () => Object.fromEntries(Object.entries(cutState).map(([s, c]) => [s, { on: c.on, plane: +c.c.toFixed(2) }])),
   floors: () => floors.map((f) => ({ idx: f.idx, label: f.label, type: f.type, visible: f.obj.visible, ceilVisible: f.ceil.every((c) => c.visible), ceil: f.ceil.length, coll: f.coll.length, batched: !!f._bat })),
+  agentsVisible: () => agents.filter((a) => a.mesh.visible).length,
   batchVisible: () => tower.children.filter((o) => o.userData.batch && o.visible && o.count > 0).length,
   agents: () => agents.map((a) => ({ id: a.id, name: a.name, kind: a.kind, floor: a.floor, mode: a.mode, pose: a.pose, act: a.act, x: +a.x.toFixed(2), y: +a.y.toFixed(2), z: +a.z.toFixed(2), arrivals: a.arrivals, real: a.rec ? { status: a.rec.realStatus, desk: a.rec.temporaryDeskId || a.rec.assignedDeskId, dorm: a.rec.dormRoomId } : undefined })),
   population: (n) => { state.population = n; if (state.source === "test") makeAgents(true); return agents.length; },
   source: (s) => s ? setSource(s) : state.source, live: () => ({ conn: live.conn, version: live.view?.version ?? null, floors: live.view?.stack.floors.length ?? null, agents: live.view?.agents.length ?? null }),
   lifts: () => sim.lifts.map((l) => ({ id: l.id, state: l.state, floor: l.floor, z: +l.z.toFixed(2), load: l.pass.length, door: +l.door.toFixed(2), cabinY: cabins[l.id] ? +cabins[l.id].position.y.toFixed(2) : null })),
   runtime: () => ({ time: +sim.time.toFixed(1), frames: rc.frames, wall: rc.wall, overlap: rc.overlap, samples: rc.samples, events: sim.events.length, arrivals: agents.reduce((s, a) => s + a.arrivals, 0) }),
-  doors: (fi = state.floor) => Object.entries(floors[fi]?.doorRig || {}).map(([id, p]) => ({ id, kind: p.userData.rig.kind, open: sim.doors[fi].find((d) => d.id === id)?.open ?? null, rotY: +p.rotation.y.toFixed(2), scale: +p.scale.x.toFixed(2) })),
+  doors: (fi = state.floor) => Object.entries(floors[fi]?.doorRig || {}).map(([id, ps]) => ({ id, kind: ps[0].userData.rig.kind, leaves: ps.length, open: sim.doors[fi].find((d) => d.id === id)?.open ?? null,
+    rotY: +ps[0].rotation.y.toFixed(2), scale: +ps[0].scale.x.toFixed(2), shift: ps.map((p) => { const r = p.userData.rig; return r.vec ? [+(p.position.x - r.base.x).toFixed(2), +(p.position.z - r.base.z).toFixed(2)] : [0, 0]; }) })),
   advance: (sec) => { for (let t = 0; t < sec; t += 0.05) stepAgents(0.05); updateCutaway(0.1); updateDetail(0.1); assignLights(); updateLabels(); controls.update(); renderer.render(scene, camera); return +sim.time.toFixed(1); },   // test harness: hidden panes get no rAF
+  doorPose: (fi, id, open) => { doorHold = open !== null; if (open === null) return 0; for (const r of floors[fi]?.doorRig[id] || []) setDoor(r, open); renderer.render(scene, camera); return (floors[fi]?.doorRig[id] || []).length; },   // view only; doorPose(…, null) hands the leaves back to the runtime
   follow: (id) => { state.follow = agents.find((a) => a.id === id) || agents[0]; setMode("follow"); }, navDebug: (on) => { navDbg.on = on; drawNavDebug(); },
   orbit: (azDeg, polDeg, dist) => { if (tween) { camera.position.copy(tween.p1); controls.target.copy(tween.q1); camera.fov = tween.f1; camera.updateProjectionMatrix(); tween = null; } const t = controls.target; camera.position.copy(sph(t, dist || camera.position.distanceTo(t), D2R(polDeg), D2R(azDeg))); camera.lookAt(t); },
   fpPose: (bx, by, yawDeg) => { camera.position.set(bx, floors[state.floor].y + EYE, -by); fp.yaw = D2R(yawDeg); fp.pitch = 0; },

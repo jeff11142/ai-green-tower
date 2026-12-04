@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T17:59",
+ "generated": "2026-12-04T15:53",
  "sections": {
   "A 樓層堆疊規則（與 blueprint_v3.floor_stack 一致）": [
    {
@@ -361,7 +361,7 @@
    {
     "id": "I.realtime",
     "status": "PASS",
-    "detail": "SSE 即時推播 4 ms 後收到新狀態"
+    "detail": "SSE 即時推播 6 ms 後收到新狀態"
    },
    {
     "id": "I.binding",

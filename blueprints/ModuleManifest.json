@@ -23,7 +23,7 @@
     7.0,
     7.0
    ],
-   "objects": 109,
+   "objects": 112,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -385,7 +385,7 @@
      "IND_MoneyTree_L",
      "IND_MoneyTree_M"
     ],
-    "triangles_own_meshes": 86464,
+    "triangles_own_meshes": 86848,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -428,18 +428,6 @@
       7.0
      ]
     },
-    "ElevatorDoorModule": {
-     "collection": "ElevatorDoorModule.LOBBY",
-     "objects": 2,
-     "bbox": [
-      -2.2,
-      3.69,
-      0.0,
-      2.2,
-      3.73,
-      2.3
-     ]
-    },
     "WindowModule": {
      "collection": "WindowModule.LOBBY",
      "objects": 10,
@@ -476,12 +464,24 @@
       5.38
      ]
     },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.LOBBY",
+     "objects": 4,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
     "DoorModule": {
      "collection": "DoorModule.LOBBY",
-     "objects": 5,
+     "objects": 6,
      "bbox": [
       -5.364,
-      -6.895,
+      -6.835,
       0.0,
       8.012,
       4.024,
@@ -514,7 +514,7 @@
     }
    },
    "glb": "exports/modules/LobbyModule.glb",
-   "glb_mb": 36.6
+   "glb_mb": 36.7
   },
   "RecreationModule": {
    "stable_id": "MOD.REC",
@@ -536,7 +536,7 @@
     7.0,
     5.8
    ],
-   "objects": 125,
+   "objects": 129,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -910,7 +910,7 @@
      "IND_Fern_Bowl",
      "IND_MoneyTree_S"
     ],
-    "triangles_own_meshes": 107126,
+    "triangles_own_meshes": 107510,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -939,18 +939,6 @@
       -5.15,
       6.75,
       5.8
-     ]
-    },
-    "ElevatorDoorModule": {
-     "collection": "ElevatorDoorModule.REC",
-     "objects": 2,
-     "bbox": [
-      -2.2,
-      3.69,
-      0.0,
-      2.2,
-      3.73,
-      2.3
      ]
     },
     "FacadeModule": {
@@ -1003,7 +991,7 @@
     },
     "DoorModule": {
      "collection": "DoorModule.REC",
-     "objects": 6,
+     "objects": 8,
      "bbox": [
       -5.364,
       -7.014,
@@ -1011,6 +999,18 @@
       7.712,
       4.024,
       2.653
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.REC",
+     "objects": 4,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
      ]
     },
     "VegetationModule": {
@@ -1069,11 +1069,11 @@
     -9.0,
     -9.4,
     -0.32,
-    9.62,
+    9.0,
     7.0,
     5.5
    ],
-   "objects": 144,
+   "objects": 147,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -1439,7 +1439,7 @@
      "IND_Trough_2m",
      "IND_Variegated_Terracotta"
     ],
-    "triangles_own_meshes": 225454,
+    "triangles_own_meshes": 225838,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -1468,18 +1468,6 @@
       -5.15,
       6.75,
       5.5
-     ]
-    },
-    "ElevatorDoorModule": {
-     "collection": "ElevatorDoorModule.OFFICE",
-     "objects": 2,
-     "bbox": [
-      -2.2,
-      3.69,
-      0.0,
-      2.2,
-      3.73,
-      2.3
      ]
     },
     "FacadeModule": {
@@ -1532,14 +1520,26 @@
     },
     "DoorModule": {
      "collection": "DoorModule.OFFICE",
-     "objects": 6,
+     "objects": 7,
      "bbox": [
       -5.364,
       -7.014,
       0.0,
-      9.62,
+      8.462,
       4.024,
       2.653
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.OFFICE",
+     "objects": 4,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
      ]
     },
     "VegetationModule": {
@@ -1602,7 +1602,7 @@
     7.0,
     5.2
    ],
-   "objects": 208,
+   "objects": 214,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -1968,7 +1968,7 @@
      "IND_MoneyTree_S",
      "IND_Trough_2m"
     ],
-    "triangles_own_meshes": 129736,
+    "triangles_own_meshes": 130120,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -2047,18 +2047,6 @@
       5.2
      ]
     },
-    "ElevatorDoorModule": {
-     "collection": "ElevatorDoorModule.RES",
-     "objects": 2,
-     "bbox": [
-      -2.2,
-      3.69,
-      0.0,
-      2.2,
-      3.73,
-      2.3
-     ]
-    },
     "VegetationModule": {
      "collection": "VegetationModule.RES",
      "objects": 7,
@@ -2085,7 +2073,7 @@
     },
     "DoorModule": {
      "collection": "DoorModule.RES",
-     "objects": 12,
+     "objects": 16,
      "bbox": [
       -7.712,
       -5.914,
@@ -2093,6 +2081,18 @@
       7.964,
       5.962,
       2.653
+     ]
+    },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.RES",
+     "objects": 4,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
      ]
     },
     "ElevatorShaftModule": {
@@ -2109,7 +2109,7 @@
     },
     "ResidentialUnitA": {
      "collection": "ResidentialUnitA.RES",
-     "objects": 77,
+     "objects": 79,
      "bbox": [
       -9.0,
       -9.4,
@@ -2121,7 +2121,7 @@
     },
     "ResidentialUnitB": {
      "collection": "ResidentialUnitB.RES",
-     "objects": 72,
+     "objects": 74,
      "bbox": [
       -3.9,
       -9.4,
@@ -2155,7 +2155,7 @@
     7.0,
     4.392
    ],
-   "objects": 189,
+   "objects": 195,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -2494,7 +2494,7 @@
      "OUT_Shrub_Searsia_e",
      "OUT_Tree_Burkea"
     ],
-    "triangles_own_meshes": 5365190,
+    "triangles_own_meshes": 5366018,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -2525,18 +2525,6 @@
       3.28
      ]
     },
-    "ElevatorDoorModule": {
-     "collection": "ElevatorDoorModule.ROOF",
-     "objects": 2,
-     "bbox": [
-      -2.2,
-      3.69,
-      0.0,
-      2.2,
-      3.73,
-      2.3
-     ]
-    },
     "FacadeModule": {
      "collection": "FacadeModule.ROOF",
      "objects": 2,
@@ -2549,9 +2537,21 @@
       3.28
      ]
     },
+    "ElevatorDoorModule": {
+     "collection": "ElevatorDoorModule.ROOF",
+     "objects": 4,
+     "bbox": [
+      -2.2,
+      3.69,
+      0.0,
+      2.2,
+      3.73,
+      2.3
+     ]
+    },
     "DoorModule": {
      "collection": "DoorModule.ROOF",
-     "objects": 4,
+     "objects": 8,
      "bbox": [
       -5.364,
       -0.614,

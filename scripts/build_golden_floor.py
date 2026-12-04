@@ -227,33 +227,57 @@ def baseboards(fid, L, Z, P, col):
                     else: K.box(e, s0, Z + 0.012, e + inward * t, s1, Z + 0.012 + h, P["paint_white"], bev=0.002)
     K.finish()
 
+def slide_leaves(fid, w, o, Z, P, col):
+    """Sliding glass door, leaves CLOSED over the rough opening. One object per leaf (golden_part door_leaf) carrying
+    slide_axis / slide_dist (Blender metres, signed): the web viewer moves the leaf by slide_dist × open.
+    Double doors part in the middle; a single leaf slides towards the longer stretch of its wall."""
+    oid, n = o["id"], o.get("leaves", 1)
+    x0, y0, x1, y1 = w["rect"]; ax = w["axis"]
+    w0, w1, t0, t1 = (x0, x1, y0, y1) if ax == "x" else (y0, y1, x0, x1)
+    r0, r1 = o["rough"]; z0, z1 = Z + 0.012, Z + o.get("head", 2.25)
+    tc = (t0 + t1) / 2 + max(0.0, min(0.06, (t1 - t0) / 2 - 0.03))      # off the wall centre line: no z-fight with fixed glass
+    if n == 2:
+        c = (r0 + r1) / 2; spans = [(r0, c - 0.004, -1), (c + 0.004, r1, 1)]
+    else:
+        spans = [(r0, r1, 1 if (w1 - r1) >= (r0 - w0) else -1)]
+    f = 0.045
+    for i, (a, b, d) in enumerate(spans):
+        K = world_kit(f"{fid}.GF.{oid}.L{i}", col, dict(floor_id=fid, element_id=oid, golden_part="door_leaf", door_type=o["type"],
+                                                         slide_axis=ax, slide_dist=round(d * (b - a - 0.04), 3)))
+        def bx(u0, u1, v0, v1, za, zb, m, bev=0.002):
+            if ax == "x": K.box(u0, v0, za, u1, v1, zb, m, bev=bev)
+            else: K.box(v0, u0, za, v1, u1, zb, m, bev=bev)
+        bx(a, b, tc - 0.02, tc + 0.02, z0, z0 + f, P["frame"]); bx(a, b, tc - 0.02, tc + 0.02, z1 - f, z1, P["frame"])
+        bx(a, a + f, tc - 0.02, tc + 0.02, z0, z1, P["frame"]); bx(b - f, b, tc - 0.02, tc + 0.02, z0, z1, P["frame"])
+        bx(a + f, b - f, tc - 0.006, tc + 0.006, z0 + f, z1 - f, P["glass"], bev=0)
+        K.finish()
+
 def door_details(fid, L, Z, P, col):
     ops = {o["id"]: (w, o) for w in L["walls"] for o in w["openings"]}
     for ob in [o for o in bpy.data.objects if o.name.startswith(fid + ".D.") and o.get("category") == "ARCH_DOORS"]:
         oid = ob.name[len(fid) + 1:]
         if oid not in ops: continue
         w, o = ops[oid]
-        if o["type"] == "lift_door":
-            ob.data.materials.clear(); ob.data.materials.append(P["steel"]); GL.metre_uv(ob.data); continue
-        K = world_kit(f"{fid}.GF.{oid}", col, dict(floor_id=fid, element_id=oid, golden_part="door", door_type=o["type"]))
+        if o["type"] == "lift_door":                    # centre-opening landing door: two steel leaves, each slides into the wall
+            bx = sorted(boxes_of(ob), key=lambda b: b[0] + b[1])
+            ax = "x" if (bx[0][3] - bx[0][0]) > (bx[0][4] - bx[0][1]) else "y"
+            for i, b in enumerate(bx):
+                wd = (b[3] - b[0]) if ax == "x" else (b[4] - b[1])
+                KL = world_kit(f"{fid}.GF.{oid}.L{i}", col, dict(floor_id=fid, element_id=oid, golden_part="door_leaf", door_type="lift_landing_door",
+                                                                  slide_axis=ax, slide_dist=round((-1 if i == 0 else 1) * (wd - 0.02), 3)))
+                KL.box(*b, P["steel"], bev=0.002)
+                KL.finish()
+            hide(ob, "replaced by centre-opening golden leaves"); continue
+        if o.get("swing") == "slide":                   # sliding glass: leaves modelled CLOSED over the opening (runtime slides them open)
+            slide_leaves(fid, w, o, Z, P, col)
+        K = world_kit(f"{fid}.GF.{oid}", col, dict(floor_id=fid, element_id=oid, golden_part="door_frame" if o.get("swing") == "slide" else "door",
+                                                    door_type=o["type"]))
         res = L_type(fid) == "RES"
         leaf_m = P["oak"] if res else P["walnut"]
-        for b in boxes_of(ob):
+        for b in ([] if o.get("swing") == "slide" else boxes_of(ob)):
             x0, y0, z0, x1, y1, z1 = b
             thin = "x" if (x1 - x0) < (y1 - y0) else "y"
-            if o.get("swing") == "slide":                   # glass sliding leaf with slim frame
-                f = 0.045
-                if thin == "x":
-                    c = (x0 + x1) / 2
-                    K.box(c - 0.02, y0, z0, c + 0.02, y1, z0 + f, P["frame"]); K.box(c - 0.02, y0, z1 - f, c + 0.02, y1, z1, P["frame"])
-                    K.box(c - 0.02, y0, z0, c + 0.02, y0 + f, z1, P["frame"]); K.box(c - 0.02, y1 - f, z0, c + 0.02, y1, z1, P["frame"])
-                    K.box(c - 0.006, y0 + f, z0 + f, c + 0.006, y1 - f, z1 - f, P["glass"], bev=0)
-                else:
-                    c = (y0 + y1) / 2
-                    K.box(x0, c - 0.02, z0, x1, c + 0.02, z0 + f, P["frame"]); K.box(x0, c - 0.02, z1 - f, x1, c + 0.02, z1, P["frame"])
-                    K.box(x0, c - 0.02, z0, x0 + f, c + 0.02, z1, P["frame"]); K.box(x1 - f, c - 0.02, z0, x1, c + 0.02, z1, P["frame"])
-                    K.box(x0 + f, c - 0.006, z0 + f, x1 - f, c + 0.006, z1 - f, P["glass"], bev=0)
-            else:                                           # hinged leaf, drawn open 90° exactly where the graybox leaf is
+            if True:                                        # hinged leaf, drawn open 90° exactly where the graybox leaf is
                 K.box(x0, y0, z0, x1, y1, z1, leaf_m, bev=0.003)
                 # lever handles near the free edge (far from the wall), both faces
                 if thin == "x":

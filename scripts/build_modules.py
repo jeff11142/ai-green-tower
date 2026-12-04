@@ -50,9 +50,9 @@ def classify(o):
     gp, cat, wk = o.get("golden_part"), o.get("category", ""), o.get("wall_kind")
     if o.type == "LIGHT" or gp in ("light_fixture", "pendant"): return "LightingModule"
     if gp in ("plant", "bed_plant"): return "VegetationModule"
-    if gp == "door" and o.get("door_type") == "lift_door": return "ElevatorDoorModule"
+    if gp in ("door", "door_leaf") and o.get("door_type") in ("lift_door", "lift_landing_door"): return "ElevatorDoorModule"
     if cat == "ARCH_DOORS" and ".D.LIFT" in o.name: return "ElevatorDoorModule"
-    if gp == "door" or cat == "ARCH_DOORS": return "DoorModule"
+    if gp in ("door", "door_leaf", "door_frame") or cat == "ARCH_DOORS": return "DoorModule"
     if cat == "ARCH_WINDOWS" or gp == "window_frame": return "WindowModule"
     if cat == "ARCH_BALCONIES" or gp == "terrace_rail": return "BalconyModule"
     if wk == "ext" or cat.startswith(("WALL_EXTERIOR", "ARCH_EXTERIOR")): return "FacadeModule"

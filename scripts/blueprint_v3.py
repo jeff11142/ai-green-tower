@@ -620,7 +620,7 @@ def layout_roof():
         wall("EXT.BACK", "ext", [OUTER[0], OUTER[3] - EXT_T, 3.2, OUTER[3]], group="WALL_EXTERIOR_BACK"),
         wall("PH.S", "glass", [STAIR_WALL_E[2], -0.6, 3.1, -0.4], [door("D.PH.S", 0.0, 1.6, swing="slide", leaves=2, head=2.6,
                                                                          room_from="HALL", room_to="RING")]),
-        wall("PH.E", "glass", [3.1, -0.6, 3.3, 3.55], [door("D.PH.E", 1.4, 1.2, swing="slide", head=2.6, room_from="HALL", room_to="EAST_GARDEN")])]
+        wall("PH.E", "glass", [3.1, -0.6, 3.3, 3.55], [door("D.PH.E", 1.4, 1.2, swing="slide", leaves=2, head=2.6, room_from="HALL", room_to="EAST_GARDEN")])]
     # perimeter guard: 0.3 m parapet + glass to 1.2 m (open roof outside the penthouse)
     for (i, r) in enumerate(([OUTER[0], OUTER[1], OUTER[2], OUTER[1] + 0.15], [OUTER[2] - 0.15, OUTER[1], OUTER[2], OUTER[3]],
                              [3.2, OUTER[3] - 0.15, OUTER[2], OUTER[3]], [OUTER[0], OUTER[1], OUTER[0] + 0.15, STAIR_WALL_S[1]])):

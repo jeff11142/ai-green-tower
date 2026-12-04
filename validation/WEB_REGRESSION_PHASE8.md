@@ -2,9 +2,9 @@
 
 產生：`node scripts/test_web.mjs`（真 GPU headless Chrome，遠距樓層合批開啟）。
 
-網址：http://localhost:8765/v3/index.html
+網址：http://127.0.0.1:8765/v3/index.html
 
-合計：35 PASS。
+合計：40 PASS。
 
 | 項目 | 結果 | 說明 |
 |---|---|---|
@@ -42,4 +42,9 @@
 | NIGHT.ON | PASS | 夜間模式開啟 |
 | LOD.PLANTS | PASS | 屋頂植栽距離 LOD 物件 3 |
 | AGENTS.TEST_LABEL | PASS | 24 個測試角色，皆無真實狀態欄位 |
+| EXT.AGENTS_VISIBLE | PASS | 整棟模式可見人物 24／24 |
+| DOOR.D.LIFT.A.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m |
+| DOOR.D.LIFT.B.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m |
+| DOOR.D.MAIN.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -1.51、1.51 m |
+| DOOR.ROOF_GARDEN.DOUBLE | PASS | 花園玻璃門 2 扇，全開時兩扇往反方向滑 0.61、-0.61 m |
 | CONSOLE.NO_ERRORS | PASS | 無 console error／例外 |

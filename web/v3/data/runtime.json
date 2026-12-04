@@ -1,6 +1,6 @@
 {
  "version": "v3.1-phase8",
- "generated": "2026-12-04 01:49",
+ "generated": "2026-12-04 23:21",
  "coords": "Blender Z-up metres; glTF/three.js: (x, z, -y)",
  "body": {
   "outer": [
@@ -48,8 +48,8 @@
    "floor_type": "LOBBY",
    "glb": "assets/LobbyModule.glb",
    "mb": 7.74,
-   "source_glb_mb": 36.6,
-   "source_tris": 86464,
+   "source_glb_mb": 36.7,
+   "source_tris": 86848,
    "lod": [],
    "lod1": {
     "count": 0,
@@ -926,9 +926,9 @@
    "stable_id": "MOD.REC",
    "floor_type": "REC",
    "glb": "assets/RecreationModule.glb",
-   "mb": 8.5,
+   "mb": 8.51,
    "source_glb_mb": 32.8,
-   "source_tris": 107126,
+   "source_tris": 107510,
    "lod": [],
    "lod1": {
     "count": 0,
@@ -2038,7 +2038,7 @@
    "glb": "assets/OfficeModule.glb",
    "mb": 10.68,
    "source_glb_mb": 47.0,
-   "source_tris": 225454,
+   "source_tris": 225838,
    "lod": [],
    "lod1": {
     "count": 0,
@@ -3146,9 +3146,9 @@
    "stable_id": "MOD.RES",
    "floor_type": "RES",
    "glb": "assets/ResidentialModule.glb",
-   "mb": 10.81,
+   "mb": 10.82,
    "source_glb_mb": 44.7,
-   "source_tris": 129736,
+   "source_tris": 130120,
    "lod": [],
    "lod1": {
     "count": 0,
@@ -4760,9 +4760,9 @@
    "stable_id": "MOD.ROOF",
    "floor_type": "ROOF",
    "glb": "assets/RooftopModule.glb",
-   "mb": 14.19,
+   "mb": 14.2,
    "source_glb_mb": 251.5,
-   "source_tris": 5365190,
+   "source_tris": 5366018,
    "lod": [
     {
      "object": "FL-ROOF.GF.RF.TREE1.001",
