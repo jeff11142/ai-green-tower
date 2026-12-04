@@ -160,6 +160,8 @@
 
 ## 下一步
 
+**座位補椅子（2026-12-05，本機，尚未重新部署）：** 權限櫃台、專注桌補椅子，住宅書桌座位點移到椅子上（D-32）；座位測試涵蓋全部 5 種樓層共 41 人全 PASS；`test_runtime.mjs` 靜態 117、動態 25、多人 7 全 PASS；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS；灰模 110／244／317、Golden 305 PASS。
+
 **2026-12-05 已重新部署**（D-30、D-31；Release `v3-assets-v3.1-20261205`，正式網址 40 PASS，見 `deploy/DEPLOY_V3.md` §0）。**屋頂座位修正：** 多人座位坐到椅面上、屋頂長椅與涼亭沙發重新配置（D-31）；`test_runtime.mjs` 新增「坐在椅面上」兩項，全 PASS（靜態 117、動態 22、多人 7）；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS；灰模 110／244／317、Golden 301 PASS。
 
 **Phase 8 後修正（2026-12-04）：** 整棟模式顯示人物、電梯門中分雙開、屋頂花園玻璃門雙扇、推拉門以關閉位置建模（D-30）。驗證：灰模 110／244／317、Golden 301 全 PASS；`test_web.mjs` 40 PASS（新增 `EXT.AGENTS_VISIBLE`、`DOOR.*`）；`test_runtime.mjs` 全 PASS；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED。正式網址仍是先前的版本，重新部署須使用者要求（新 Release 標籤與 workflow `ASSET_TAG`）。

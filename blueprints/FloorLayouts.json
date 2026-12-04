@@ -893,16 +893,33 @@
       8.75,
       -2.6
      ],
-     "h": 1.05,
+     "h": 0.75,
      "room": "PERMISSION",
-     "label": "授權處理櫃台",
+     "label": "授權處理櫃台（坐式）",
+     "clearance": [],
+     "anchors": [],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "PRM.COUNTER.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      6.75,
+      -4.4,
+      7.4,
+      -3.8
+     ],
+     "h": 0.9,
+     "room": "PERMISSION",
+     "label": "授權處理座椅",
      "clearance": [],
      "anchors": [
       {
        "id": "ANC.PRM.DESK",
        "type": "ANCHOR_DESK",
        "pos": [
-        6.95,
+        7.05,
         -4.1
        ],
        "rot": 0,
@@ -4232,7 +4249,7 @@
        "id": "ANC.FOCUS",
        "type": "ANCHOR_DESK",
        "pos": [
-        -7.0,
+        -7.05,
         -2.05
        ],
        "rot": 180,
@@ -4242,6 +4259,23 @@
        "capacity": 1
       }
      ],
+     "rot": 0.0,
+     "collide": true
+    },
+    {
+     "id": "FOCUS.DESK.CHAIR",
+     "type": "CHAIR",
+     "rect": [
+      -7.35,
+      -2.35,
+      -6.75,
+      -1.75
+     ],
+     "h": 0.95,
+     "room": "FOCUS",
+     "label": "辦公椅",
+     "clearance": [],
+     "anchors": [],
      "rot": 0.0,
      "collide": true
     },
@@ -6684,7 +6718,7 @@
        "id": "ANC.A.DESK",
        "type": "ANCHOR_DESK",
        "pos": [
-        -2.85,
+        -3.39,
         -5.25
        ],
        "rot": 180,
@@ -7129,7 +7163,7 @@
        "type": "ANCHOR_DESK",
        "pos": [
         7.6,
-        1.15
+        1.69
        ],
        "rot": 90,
        "room": "B.LIVING",
@@ -8506,8 +8540,8 @@
     },
     {
      "pos": [
-      -2.5,
-      -5.2
+      -2.0,
+      -6.05
      ],
      "radius": 0.28,
      "height": 1.75

@@ -227,13 +227,15 @@ scenarioTest("任務提前完成（途中取消）", (sim) => {
 }
 
 // ------------------------------------------------------------------ 3b. seats: a seated person sits ON the seat (never in the air in front of it)
-// Every shared sofa / bench (capacity > 1) and every roof seat is filled to capacity; each seated person must be on a
-// cell inside the furniture (grid clearance 0), on its own spot, facing the anchor direction.
+// Every anchor where people sit or lie (sofa, bench, desk chair, bed …) on every floor type is filled to capacity; each
+// person must be on a cell inside the furniture (grid clearance 0 = chair / cushion / mattress), on their own spot,
+// in the right pose, facing the anchor direction.
 {
-  const SIT = ["ANCHOR_SOFA", "ANCHOR_BENCH", "ANCHOR_LOUNGE"];
-  for (const t of ["ROOF", "RES"]) {
+  const POSE = { ANCHOR_DESK: "sit", ANCHOR_SOFA: "sit", ANCHOR_BED: "lie", ANCHOR_DINING: "sit", ANCHOR_BENCH: "sit", ANCHOR_LOUNGE: "sit", ANCHOR_ARMCHAIR: "sit" };
+  const NAME = { LOBBY: "1F 大廳", REC: "娛樂中心", OFFICE: "辦公層", RES: "住宅", ROOF: "屋頂" };
+  for (const t of ["LOBBY", "REC", "OFFICE", "RES", "ROOF"]) {
     const sim = newSim("S3_3p_5e", 41), fi = fIdx(sim, t), ck = checker(sim), g = sim.grid(fi);
-    const an = NAV.floors[t].anchors.filter((x) => SIT.includes(x.type) && (t === "ROOF" || (x.capacity || 1) > 1));
+    const an = NAV.floors[t].anchors.filter((x) => POSE[x.type] && x.interaction !== "collaborate");
     const A = [];
     for (const x of an) for (let k = 0; k < (x.capacity || 1); k++) {
       const a = sim.addAgent({ floor: fi, home: t === "RES" ? { floor: fi, unit: x.id.split(".")[1] } : undefined }); const p = g.nearestFree(0, t === "ROOF" ? -1.7 : -0.2, 30, 6, null, (px, py) => sim.bodyHit(a, px, py)) || [0, -1.7];
@@ -242,11 +244,11 @@ scenarioTest("任務提前完成（途中取消）", (sim) => {
     const bad = [], seated = A.filter(([a]) => a.mode === "interact");
     for (const [a, x] of seated) {
       const on = g.clr(a.x, a.y) < 10, face = Math.abs(((a.yaw - (Math.PI / 2 - x.rot * Math.PI / 180)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI) < 0.1;
-      if (!on || a.pose !== "sit" || !face) bad.push(`${a.id}@${x.id} (${a.x.toFixed(2)},${a.y.toFixed(2)}) 椅面上=${on} 姿勢=${a.pose} 朝向=${face}`);
+      if (!on || a.pose !== POSE[x.type] || !face) bad.push(`${a.id}@${x.id} (${a.x.toFixed(2)},${a.y.toFixed(2)}) 椅面上=${on} 姿勢=${a.pose} 朝向=${face}`);
     }
     const spots = new Set(seated.map(([a]) => a.x.toFixed(2) + "," + a.y.toFixed(2)));
-    rec(results.runtime, `座位：${t === "ROOF" ? "屋頂長椅與涼亭沙發" : "住宅共用沙發"}坐在椅面上`, seated.length === A.length && !bad.length && spots.size === seated.length && sumC(ck.C) === 0,
-      `${an.map((x) => `${x.id}×${x.capacity || 1}`).join("、")}：${seated.length}/${A.length} 人坐下，皆在家具上、姿勢 sit、朝向符合錨點、各自不同位置${bad.length ? "；問題：" + bad.slice(0, 4).join("；") : ""}；違規 ${sumC(ck.C)}`);
+    rec(results.runtime, `座位：${NAME[t]}所有座位／床，人都在家具上`, seated.length === A.length && !bad.length && spots.size === seated.length && sumC(ck.C) === 0,
+      `${an.map((x) => `${x.id}×${x.capacity || 1}`).join("、")}：${seated.length}/${A.length} 人就位，皆在家具上（椅面／坐墊／床）、姿勢正確、朝向符合錨點、各自不同位置${bad.length ? "；問題：" + bad.slice(0, 4).join("；") : ""}；違規 ${sumC(ck.C)}`);
   }
 }
 

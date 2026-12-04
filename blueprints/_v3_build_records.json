@@ -45,7 +45,7 @@
    28.2
   ]
  ],
- "objects": 898,
+ "objects": 901,
  "by_category": {
   "CORE_ELEVATOR_CENTER_A": 15,
   "CORE_ELEVATOR_CENTER_B": 15,
@@ -69,7 +69,7 @@
   "NAV_CLEARANCE": 6,
   "NAV_OBSTACLES": 7,
   "CORE_FLOOR_OPENINGS": 26,
-  "PROXY_FURNITURE": 229,
+  "PROXY_FURNITURE": 232,
   "ARCH_FLOORS": 7,
   "CORE_STAIRCASE_LEFT": 24,
   "ARCH_BALCONIES": 18,
@@ -721,5 +721,5 @@
    }
   ]
  },
- "seconds": 0.3
+ "seconds": 0.2
 }

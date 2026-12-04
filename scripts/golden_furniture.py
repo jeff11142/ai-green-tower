@@ -197,7 +197,7 @@ def desk_set(K, P, f):
     K.hexa([(lap - 0.17, 0.24, 0.765), (lap + 0.17, 0.24, 0.765), (lap + 0.17, 0.25, 0.765), (lap - 0.17, 0.25, 0.765),
             (lap - 0.17, 0.2, 0.98), (lap + 0.17, 0.2, 0.98), (lap + 0.17, 0.21, 0.98), (lap - 0.17, 0.21, 0.98)], P["screen_on"], bev=0.002)
     books(K, P, W - 0.4, 0.05, 0.75, n=4, w=0.24)
-    for cu in (W * 0.3, W * 0.72): side_chair(K, P, cu, D - 0.24, face_v=-1)
+    for cu in (W / 2 - 0.31, W / 2 + 0.31): side_chair(K, P, cu, D - 0.24, face_v=-1)   # = the two seat spots of the anchor (0.62 m apart)
 
 def fridge(K, P, f):
     W, D, h = K.W, K.D, f["h"]

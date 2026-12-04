@@ -1,6 +1,6 @@
 {
  "version": "v3.1-phase8",
- "generated": "2026-12-05 00:16",
+ "generated": "2026-12-05 01:02",
  "coords": "Blender Z-up metres; glTF/three.js: (x, z, -y)",
  "body": {
   "outer": [
@@ -47,9 +47,9 @@
    "stable_id": "MOD.LOBBY",
    "floor_type": "LOBBY",
    "glb": "assets/LobbyModule.glb",
-   "mb": 7.74,
+   "mb": 7.76,
    "source_glb_mb": 36.7,
-   "source_tris": 86848,
+   "source_tris": 88980,
    "lod": [],
    "lod1": {
     "count": 0,
@@ -2036,9 +2036,9 @@
    "stable_id": "MOD.OFFICE",
    "floor_type": "OFFICE",
    "glb": "assets/OfficeModule.glb",
-   "mb": 10.68,
-   "source_glb_mb": 47.0,
-   "source_tris": 225838,
+   "mb": 10.7,
+   "source_glb_mb": 47.1,
+   "source_tris": 227970,
    "lod": [],
    "lod1": {
     "count": 0,

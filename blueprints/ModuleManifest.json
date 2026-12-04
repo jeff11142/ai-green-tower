@@ -23,7 +23,7 @@
     7.0,
     7.0
    ],
-   "objects": 112,
+   "objects": 113,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -261,7 +261,7 @@
     "mesh_objects": [
      "FL-LOBBY.COLLISION.001"
     ],
-    "furniture_colliders": 18,
+    "furniture_colliders": 19,
     "walls": 14,
     "source": "FloorLayouts.json walls + furniture(collide)"
    },
@@ -385,7 +385,7 @@
      "IND_MoneyTree_L",
      "IND_MoneyTree_M"
     ],
-    "triangles_own_meshes": 86848,
+    "triangles_own_meshes": 88980,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -1073,7 +1073,7 @@
     7.0,
     5.5
    ],
-   "objects": 147,
+   "objects": 148,
    "connection_anchors": [
     {
      "id": "ANCHOR.FLOOR_BELOW",
@@ -1311,7 +1311,7 @@
     "mesh_objects": [
      "FL-OFF-P001.COLLISION.001"
     ],
-    "furniture_colliders": 31,
+    "furniture_colliders": 32,
     "walls": 16,
     "source": "FloorLayouts.json walls + furniture(collide)"
    },
@@ -1439,7 +1439,7 @@
      "IND_Trough_2m",
      "IND_Variegated_Terracotta"
     ],
-    "triangles_own_meshes": 225838,
+    "triangles_own_meshes": 227970,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],
@@ -1580,7 +1580,7 @@
     }
    },
    "glb": "exports/modules/OfficeModule.glb",
-   "glb_mb": 47.0
+   "glb_mb": 47.1
   },
   "ResidentialModule": {
    "stable_id": "MOD.RES",

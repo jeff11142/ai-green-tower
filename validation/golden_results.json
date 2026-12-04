@@ -1,7 +1,7 @@
 {
  "summary": {
-  "total": 301,
-  "passed": 301,
+  "total": 305,
+  "passed": 305,
   "fails": 0,
   "other": 0
  },
@@ -116,15 +116,27 @@
   },
   {
    "id": "GF.FL-LOBBY.PRM.COUNTER.BOUNDS",
-   "name": "授權處理櫃台 位於藍圖範圍內",
+   "name": "授權處理櫃台（坐式） 位於藍圖範圍內",
    "status": "PASS",
    "detail": "bbox [7.4, -5.6, 8.75, -2.6] ／ rect [7.4, -5.6, 8.75, -2.6]"
   },
   {
    "id": "GF.FL-LOBBY.PRM.COUNTER.HEIGHT",
-   "name": "授權處理櫃台 介於樓板與天花之間",
+   "name": "授權處理櫃台（坐式） 介於樓板與天花之間",
    "status": "PASS",
-   "detail": "z 0.012…1.292 m／上限 5.37 m"
+   "detail": "z 0.012…0.992 m／上限 5.37 m"
+  },
+  {
+   "id": "GF.FL-LOBBY.PRM.COUNTER.CHAIR.BOUNDS",
+   "name": "授權處理座椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [6.776, -4.405, 7.39, -3.795] ／ rect [6.75, -4.4, 7.4, -3.8]"
+  },
+  {
+   "id": "GF.FL-LOBBY.PRM.COUNTER.CHAIR.HEIGHT",
+   "name": "授權處理座椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／上限 5.37 m"
   },
   {
    "id": "GF.FL-LOBBY.PRM.BENCH1.BOUNDS",
@@ -731,6 +743,18 @@
    "name": "專注工作桌 介於樓板與天花之間",
    "status": "PASS",
    "detail": "z 0.012…1.302 m／上限 3.67 m"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FOCUS.DESK.CHAIR.BOUNDS",
+   "name": "辦公椅 位於藍圖範圍內",
+   "status": "PASS",
+   "detail": "bbox [-7.365, -2.355, -6.751, -1.745] ／ rect [-7.35, -2.35, -6.75, -1.75]"
+  },
+  {
+   "id": "GF.FL-OFF-P001.FOCUS.DESK.CHAIR.HEIGHT",
+   "name": "辦公椅 介於樓板與天花之間",
+   "status": "PASS",
+   "detail": "z 0.012…1.062 m／上限 3.67 m"
   },
   {
    "id": "GF.FL-OFF-P001.LNG.SOFA.BOUNDS",

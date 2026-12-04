@@ -1247,13 +1247,13 @@
    "name": "A戶廚房側→陽台通道",
    "kind": "res_main",
    "required": 1.2,
-   "measured": 4.7,
+   "measured": 5.65,
    "at": [
     1.4,
-    -5.35
+    -5.45
    ],
    "extent": [
-    -2.2,
+    -3.15,
     2.5
    ],
    "status": "PASS"
@@ -1825,13 +1825,13 @@
    "name": "A戶廚房側→陽台通道",
    "kind": "res_main",
    "required": 1.2,
-   "measured": 4.7,
+   "measured": 5.65,
    "at": [
     1.4,
-    -5.35
+    -5.45
    ],
    "extent": [
-    -2.2,
+    -3.15,
     2.5
    ],
    "status": "PASS"

@@ -147,7 +147,7 @@
     "id": "ANC.PRM.DESK",
     "type": "ANCHOR_DESK",
     "pos": [
-     6.95,
+     7.05,
      -4.1
     ],
     "rot": 0,
@@ -671,7 +671,7 @@
     "id": "ANC.FOCUS",
     "type": "ANCHOR_DESK",
     "pos": [
-     -7.0,
+     -7.05,
      -2.05
     ],
     "rot": 180,
@@ -777,7 +777,7 @@
     "id": "ANC.A.DESK",
     "type": "ANCHOR_DESK",
     "pos": [
-     -2.85,
+     -3.39,
      -5.25
     ],
     "rot": 180,
@@ -804,7 +804,7 @@
     "type": "ANCHOR_DESK",
     "pos": [
      7.6,
-     1.15
+     1.69
     ],
     "rot": 90,
     "room": "B.LIVING",
