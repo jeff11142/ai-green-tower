@@ -1,0 +1,26 @@
+{
+ "label": "pages_live",
+ "generated": "2026-12-04T03:12",
+ "url": "https://jeff11142.github.io/ai-green-tower/v3/index.html",
+ "runs": [],
+ "load": {
+  "wall_ms": 9460,
+  "app": 3306,
+  "timeline": {
+   "assets": 3308,
+   "build": 3508,
+   "compiled": 7572,
+   "textures": 6210,
+   "first_frame": 7592
+  },
+  "detail": {
+   "textures": 372,
+   "warm_render_ms": 1355,
+   "first_render_ms": 18,
+   "first_loop_ms": 19
+  },
+  "bytes": 49003941,
+  "first_view_ms": null
+ },
+ "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

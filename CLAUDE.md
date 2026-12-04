@@ -12,9 +12,9 @@
 
 ## 目前階段
 
-**Phase 8 最佳化、回歸、部署包已完成（2026-12-04）；正式部署等使用者批准 Gate D（尚未批准）。** Gate A、B、C 均已由使用者批准。
+**Phase 1–8 全部完成；V3.1 已部署到 GitHub Pages（2026-12-04）：https://jeff11142.github.io/ai-green-tower/v3/。** Gate A、B、C、D 均已由使用者批准。
 
-- Gate D 未獲使用者明確批准前不得視為完成；批准前不得覆蓋 `main`／GitHub Pages 正式版。
+- 再次部署（推送 `main`、建 Release、執行 Pages workflow）須使用者要求；程序見 `deploy/DEPLOY_V3.md`。
 - 使用者說「繼續」不等於批准 Gate。
 - 每個 Gate 只有使用者能批准，不得自行批准。
 
@@ -31,7 +31,7 @@
 6. 測試結果只能是 PASS、FAIL、BLOCKED、NOT TESTED、INCONCLUSIVE。不得把未測說成通過。
 7. 不得用 AI 生圖冒充 Blender 成果。付費資產或服務須先取得使用者同意。
 8. Git 規則：
-   - 不得覆蓋 GitHub Pages 正式版（`main`）。
+   - 未經使用者要求不得推送 `main` 或重新部署 GitHub Pages。
    - 不推送，除非使用者要求。
    - commit 使用 noreply 身分。
    - 不得放入使用者 email 或真實 Session 資料。
@@ -120,7 +120,7 @@ Phase 8（效能與部署，見 `validation/PERF_PHASE8.md`、`deploy/DEPLOY_V3.
 25. 第 17 步 `export_runtime.py` 會同時產生屋頂植栽 `__LOD1`（減面 15%）
 26. `node scripts/bench_web.mjs --label <名稱> [--quick]` → `validation/PERF_<名稱>.json`（真 GPU headless Chrome）
 27. `node scripts/test_web.mjs [--url … --report …]` → `validation/WEB_REGRESSION_PHASE8.md`（網頁回歸，含合批）
-28. `node scripts/build_pages.mjs [--serve]` → `dist/pages/`（不進 Git；`--serve` 在 `http://localhost:8790/ai-green-tower/` 模擬 Pages）。正式部署須使用者批准
+28. `node scripts/build_pages.mjs [--serve]` → `dist/pages/`（不進 Git；`--serve` 在 `http://localhost:8790/ai-green-tower/` 模擬 Pages）。正式部署須使用者要求
 
 輸出中文時，系統 Python 需要 `PYTHONIOENCODING=utf-8`，因為主控台是 GBK 編碼。
 

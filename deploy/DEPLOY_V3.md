@@ -1,30 +1,41 @@
 # V3.1 GitHub Pages 部署程序（Phase 8）
 
-狀態：**部署包已準備並在本機驗證；尚未部署。**
+狀態：**已部署（2026-12-04）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後執行。
 
-- Gate D 尚未由使用者正式批准。
-- 依專案規則，驗收完成前不覆蓋 `main` 與 GitHub Pages 正式版（目前正式版是 v1，`main` = `fc70661`）。
-- 本階段沒有推送任何分支，也沒有建立 Release。
+## 0. 部署紀錄（2026-12-04）
 
-## 1. 目前正式版（還原點）
+| 步驟 | 結果 |
+|---|---|
+| Gate D | 使用者批准（「批准並部署」） |
+| Release `v3-assets-v3.1-phase8` | 9 個 GLB＋`MANIFEST.json` |
+| workflow 本機乾跑 | 產出 22 個檔案，與 `dist/pages` 完全相同；9 個 GLB sha256 相符 |
+| `main` | 從 `fc70661` 快轉到 `d5f5370`（V3 分支；v1 檔案內容不變）；遠端 tag `deployed/v3.1-phase8` |
+| Actions run 47256979727 | 成功（25 s）；log 有「assets verified」 |
+| 正式網址檔案比對 | 22／22 個檔案與部署包 sha256 相同 |
+| 部署後回歸 | `test_web.mjs` 對正式網址 35 PASS（`validation/WEB_REGRESSION_PAGES.md`） |
+| 正式網址冷載入 | 9.5 s，傳輸 49 MB（這台電腦的網路；`validation/PERF_pages_live.json`） |
+
+注意：Actions 提示 Node.js 20 的 actions 將淘汰（目前自動改用 Node 24 執行，仍成功）；日後可升級 actions 版本。
+
+## 1. 還原點
 
 | 項目 | 值 |
 |---|---|
-| 正式網址 | `https://jeff11142.github.io/ai-green-tower/`（v1） |
-| 部署方式 | `main` 上的 `.github/workflows/pages.yml`，push 到 `main` 時自動部署 |
-| 正式版 commit | `fc70661`（`origin/main`） |
-| 還原用 tag | 遠端 `checkpoint/pre-vegetation-column-free`、本機 `legacy-v1-deployed`，都指向 `fc70661` |
+| 網址 | `https://jeff11142.github.io/ai-green-tower/`（v1 根目錄）、`…/v3/`（V3.1） |
+| 部署方式 | `.github/workflows/pages.yml`，只能手動執行 |
+| 目前部署 | `d5f5370`，遠端 tag `deployed/v3.1-phase8` |
+| 部署前的 v1 正式版 | `fc70661`：遠端 tag `checkpoint/pre-vegetation-column-free`、本機 `legacy-v1-deployed` |
 
-還原方式：
+還原成部署前的 v1（需使用者同意，會改寫 `main`）：
 
-1. 在 GitHub 的 Actions 頁面，對 `main`（`fc70661`）重新執行「Deploy to GitHub Pages」。
-2. 如果 `main` 已被改動，改用：
+```
+git push origin legacy-v1-deployed:main --force-with-lease
+```
 
-   ```
-   git push origin legacy-v1-deployed:main --force-with-lease
-   ```
+- 舊 workflow 在 push 到 `main` 時會自動部署 v1。
+- 若只想撤掉 V3 而保留 `main` 歷史：在 `main` 上 revert 到 v1 的 workflow 後手動執行。
 
-   這需要使用者同意，因為會改寫 `main`。
+還原到本次 V3 部署：對 `deployed/v3.1-phase8` 手動執行 Pages workflow（若 `github-pages` 環境只允許 `main`，先讓 `main` 回到該 tag）。
 
 ## 2. 部署包
 
@@ -58,12 +69,9 @@ node scripts/build_pages.mjs
 | v1 根目錄 `/ai-green-tower/` | HTTP 200 |
 | 冷載入（關閉快取，本機） | 5.7 s，下載 53.6 MB（`validation/PERF_pages_local.json`） |
 
-尚未驗證：
+正式網址的驗證見第 0 節。其他網路速度未實測：以 10 Mbps 估算約 40 s。
 
-- 真正的 GitHub Pages 網址（NOT TESTED，因為尚未部署）。
-- 經網際網路的實際下載時間：53.6 MB 以 50 Mbps 估算約 9 s，以 10 Mbps 約 43 s。這是估算，未實測。
-
-## 4. 正式部署步驟（等使用者批准 Gate D 與部署後才執行）
+## 4. 部署步驟（2026-12-04 已依此執行；日後更新模型時照做，須使用者要求）
 
 GLB 不進 Git 歷史（專案規則：不得擅自把大型二進位資產全部加入 Git），因此正式部署需要另一個來源提供 GLB。建議做法：
 

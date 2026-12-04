@@ -89,6 +89,7 @@ p95 frame time：之前 30.1 ms（Ultra 75.1 ms），之後全部 15.1 ms。
 | `node scripts/test_ecosystem.mjs` | 85 PASS／0 FAIL／1 NOT TESTED（真實跨裝置，使用者指示暫不做） |
 | `node scripts/test_web.mjs`（新） | 35 PASS／0 FAIL（`WEB_REGRESSION_PHASE8.md`） |
 | 同一測試跑在部署包（Pages 子路徑） | 35 PASS／0 FAIL（`WEB_REGRESSION_PAGES_LOCAL.md`） |
+| 同一測試跑在正式網址 https://jeff11142.github.io/ai-green-tower/v3/（2026-12-04 部署後） | 35 PASS／0 FAIL（`WEB_REGRESSION_PAGES.md`）；正式網址冷載入 9.5 s、傳輸 49 MB（gzip），只代表這台電腦的網路（`PERF_pages_live.json`） |
 | Blender `validate_geometry` 110／`validate_clearance` 244／`validate_navigation` 317 | PASS（2026-12-04 重跑）。Phase 8 沒有改藍圖或建模幾何，只改 GLB 匯出（加 LOD1） |
 
 `test_web.mjs` 檢查以下項目：
@@ -108,6 +109,4 @@ p95 frame time：之前 30.1 ms（Ultra 75.1 ms），之後全部 15.1 ms。
 |---|---|---|
 | GPU 記憶體 | 不可測量 | WebGL 未提供 |
 | 行動裝置與低階 GPU 的 FPS | NOT TESTED | 只有 RTX 4070 這台電腦。行動裝置預設 Medium |
-| 真正的 GitHub Pages 網址 | NOT TESTED | 尚未部署（等 Gate D），見 `deploy/DEPLOY_V3.md` |
-| 經網際網路的載入時間 | NOT TESTED | 只能估算：53.6 MB 在 50 Mbps 約 9 s |
 | 超過 67 fps 的真實上限 | INCONCLUSIVE | rAF 被限制在顯示更新率 |
