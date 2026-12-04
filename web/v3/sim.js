@@ -361,6 +361,7 @@ export class Agent {
     this.anchor = { floor: this.floor, id: a.id, slot }; this.anchorDef = a;
     const g = this.grid(), rc = Math.ceil(this.r * 100);
     this.seatPos = S.seatPos(this.floor, a, slot);              // shared furniture (capacity > 1): one spot per person
+    this.onSeat = g.clr(this.seatPos[0], this.seatPos[1]) < 10;   // the spot is on the furniture itself (sofa / bench cushion)
     const ap = g.nearestFree(this.seatPos[0], this.seatPos[1], rc, a.base + this.r + 0.25, this.blockedDoor()) || this.seatPos;
     this.mode = "interact_go"; this.anchorDur = L.dur; this.plan(ap);
   }
@@ -487,7 +488,7 @@ export class Agent {
     if (this.mode === "toCar") { this.enterCar(); return; }
     if (this.mode === "interact_go") {
       const a = this.anchorDef; this.approach = [this.x, this.y];
-      this.mode = "seat_in"; this.link = a.type === "ANCHOR_CHAIR" || (a.capacity || 1) > 1 ? [] : [this.seatPos]; this.li = 0; return;
+      this.mode = "seat_in"; this.link = a.type === "ANCHOR_CHAIR" || ((a.capacity || 1) > 1 && !this.onSeat) ? [] : [this.seatPos]; this.li = 0; return;   // shared seat: step onto the own cushion, never sit at the approach spot
     }
     this.nextLeg();
   }
@@ -554,6 +555,12 @@ export class Sim {
     const map = old.map((f) => fl.findIndex((g) => g.id === f.id && g.type === f.type));   // old index → new index (−1 = removed)
     const mf = (i) => (i == null ? i : map[i] ?? -1);
     for (const l of this.lifts) {                               // car keeps its height; calls follow their floors
+      const top = fl.length - 1;
+      if (l.z > fl[top].z + 1e-6) {                             // the shaft got shorter than the car's height: car (and riders) come down to the new top floor
+        l.z = fl[top].z; l.v = 0; l.dir = -1; l.floor = map.indexOf(top) >= 0 ? map.indexOf(top) : l.floor; l.target = null;
+        for (const a of l.pass) a.z = l.z;
+        this.events.push([this.time, "LIFT_RESTACK", l.id, top, "shaft shortened above the car"]);
+      }
       const hall = new Map(); for (const [f, c] of l.hall) if (mf(f) >= 0) hall.set(mf(f), c); l.hall = hall;
       l.carCalls = new Set([...l.carCalls].map(mf).filter((f) => f >= 0));
       if (l.target != null) l.target = mf(l.target) >= 0 ? mf(l.target) : null;
@@ -617,9 +624,10 @@ export class Sim {
   freeAnchor(f, type, ag) { return this.anchors(f).find((a) => a.type === type && (this.reserved.get(f + ":" + a.id)?.size || 0) < (a.capacity || 1)); }
   seatPos(f, a, slot) {                                        // capacity > 1: spots 0.62 m apart along the furniture edge
     const n = a.capacity || 1; if (n <= 1) return a.pos;
-    const g = this.grid(f), [x, y] = a.pos;
+    const g = this.grid(f), [x, y] = a.pos, o = (slot - (n - 1) / 2) * 0.62;
+    if (g.clr(x, y) < 10) { const t = (a.rot || 0) * Math.PI / 180; return [x - Math.sin(t) * o, y + Math.cos(t) * o]; }   // anchor ON the seat: spots side by side, across the facing direction
     const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dx, dy]) => [dx, dy, g.clr(x + dx * 0.45, y + dy * 0.45)]).sort((p, q) => p[2] - q[2]);
-    const [fx, fy] = dirs[0], lx = -fy, ly = fx, o = (slot - (n - 1) / 2) * 0.62;   // the furniture is where clearance drops fastest
+    const [fx, fy] = dirs[0], lx = -fy, ly = fx;   // the furniture is where clearance drops fastest
     return [x + lx * o, y + ly * o];
   }
   // ---- doors

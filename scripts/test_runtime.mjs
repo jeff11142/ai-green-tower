@@ -226,6 +226,30 @@ scenarioTest("任務提前完成（途中取消）", (sim) => {
     `9 層 → ${n5} 層 → ${n1} 層；被移除樓層上（含 1 人搭乘中前往被移除樓層）的 ${spawned} 人經安全 Spawn Point 回到 1F（記錄為 SPAWN，非正常移動）；全部重新抵達；電梯呼叫隨樓層更新；違規 ${vv}`, { samples: C.samples });
 }
 
+// ------------------------------------------------------------------ 3b. seats: a seated person sits ON the seat (never in the air in front of it)
+// Every shared sofa / bench (capacity > 1) and every roof seat is filled to capacity; each seated person must be on a
+// cell inside the furniture (grid clearance 0), on its own spot, facing the anchor direction.
+{
+  const SIT = ["ANCHOR_SOFA", "ANCHOR_BENCH", "ANCHOR_LOUNGE"];
+  for (const t of ["ROOF", "RES"]) {
+    const sim = newSim("S3_3p_5e", 41), fi = fIdx(sim, t), ck = checker(sim), g = sim.grid(fi);
+    const an = NAV.floors[t].anchors.filter((x) => SIT.includes(x.type) && (t === "ROOF" || (x.capacity || 1) > 1));
+    const A = [];
+    for (const x of an) for (let k = 0; k < (x.capacity || 1); k++) {
+      const a = sim.addAgent({ floor: fi, home: t === "RES" ? { floor: fi, unit: x.id.split(".")[1] } : undefined }); const p = g.nearestFree(0, t === "ROOF" ? -1.7 : -0.2, 30, 6, null, (px, py) => sim.bodyHit(a, px, py)) || [0, -1.7];
+      a.x = p[0]; a.y = p[1]; a.goTo({ floor: fi, anchor: x.id, dur: 400 }); A.push([a, x]); }
+    run(sim, 150, ck, () => A.every(([a]) => a.mode === "interact"));
+    const bad = [], seated = A.filter(([a]) => a.mode === "interact");
+    for (const [a, x] of seated) {
+      const on = g.clr(a.x, a.y) < 10, face = Math.abs(((a.yaw - (Math.PI / 2 - x.rot * Math.PI / 180)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI) < 0.1;
+      if (!on || a.pose !== "sit" || !face) bad.push(`${a.id}@${x.id} (${a.x.toFixed(2)},${a.y.toFixed(2)}) 椅面上=${on} 姿勢=${a.pose} 朝向=${face}`);
+    }
+    const spots = new Set(seated.map(([a]) => a.x.toFixed(2) + "," + a.y.toFixed(2)));
+    rec(results.runtime, `座位：${t === "ROOF" ? "屋頂長椅與涼亭沙發" : "住宅共用沙發"}坐在椅面上`, seated.length === A.length && !bad.length && spots.size === seated.length && sumC(ck.C) === 0,
+      `${an.map((x) => `${x.id}×${x.capacity || 1}`).join("、")}：${seated.length}/${A.length} 人坐下，皆在家具上、姿勢 sit、朝向符合錨點、各自不同位置${bad.length ? "；問題：" + bad.slice(0, 4).join("；") : ""}；違規 ${sumC(ck.C)}`);
+  }
+}
+
 // ------------------------------------------------------------------ 4. multi-person behaviour: 1 … 50 people (§43)
 const life = lifeTask;                                           // the same routine the web viewer uses
 for (const N of [1, 2, 4, 8, 15, 25, 50]) {

@@ -9116,7 +9116,7 @@
        "type": "ANCHOR_SOFA",
        "pos": [
         -5.3,
-        -2.35
+        -2.85
        ],
        "rot": 90,
        "room": "RING",
@@ -9147,7 +9147,7 @@
        "type": "ANCHOR_SOFA",
        "pos": [
         5.3,
-        -2.35
+        -2.85
        ],
        "rot": 90,
        "room": "RING",
@@ -9181,13 +9181,13 @@
      "type": "OUTDOOR_SET",
      "rect": [
       5.4,
-      4.8,
+      5.05,
       7.6,
       5.8
      ],
      "h": 0.75,
      "room": "EAST_GARDEN",
-     "label": "涼亭座位",
+     "label": "涼亭座位（三人戶外沙發，背靠北側、面向花園）",
      "clearance": [],
      "anchors": [
       {
@@ -9195,17 +9195,19 @@
        "type": "ANCHOR_SOFA",
        "pos": [
         6.5,
-        4.4
+        5.4
        ],
-       "rot": 90,
+       "rot": 270,
        "room": "EAST_GARDEN",
        "interaction": "rest",
        "required_clearance": 0.8,
-       "capacity": 4
+       "capacity": 3
       }
      ],
      "rot": 0.0,
-     "collide": true
+     "collide": true,
+     "back": "N",
+     "table": false
     },
     {
      "id": "RF.BED.E1",

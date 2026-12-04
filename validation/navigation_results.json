@@ -46386,7 +46386,7 @@
      },
      "route_clear_width_m": 1.5,
      "status": "PASS",
-     "length_m": 8.5
+     "length_m": 8.8
     },
     {
      "name": "環狀步道 西南角",
@@ -47247,7 +47247,11 @@
      ],
      [
       6.48,
-      4.38
+      4.57
+     ],
+     [
+      6.48,
+      4.68
      ]
     ],
     "環狀步道 西南角": [
@@ -47938,7 +47942,7 @@
     "STAIR_EXIT": true,
     "STAIR_LANDING": true
    },
-   "walkable_m2_r035": 110.3
+   "walkable_m2_r035": 111.0
   }
  ],
  "cross_floor": [

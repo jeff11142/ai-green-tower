@@ -737,7 +737,7 @@
   {
    "id": "辦公室至私人住宅",
    "status": "PASS",
-   "detail": "4F → 7F，37.0 s"
+   "detail": "4F → 7F，39.2 s"
   },
   {
    "id": "私人住宅至屋頂",
@@ -821,6 +821,16 @@
    "status": "PASS",
    "detail": "9 層 → 13 層 → 5 層；被移除樓層上（含 1 人搭乘中前往被移除樓層）的 4 人經安全 Spawn Point 回到 1F（記錄為 SPAWN，非正常移動）；全部重新抵達；電梯呼叫隨樓層更新；違規 0",
    "samples": []
+  },
+  {
+   "id": "座位：屋頂長椅與涼亭沙發坐在椅面上",
+   "status": "PASS",
+   "detail": "ANC.RF.BENCH1×2、ANC.RF.BENCH2×2、ANC.RF.PAVILION×3：7/7 人坐下，皆在家具上、姿勢 sit、朝向符合錨點、各自不同位置；違規 0"
+  },
+  {
+   "id": "座位：住宅共用沙發坐在椅面上",
+   "status": "PASS",
+   "detail": "ANC.A.SOFA×3、ANC.B.SOFA×3：6/6 人坐下，皆在家具上、姿勢 sit、朝向符合錨點、各自不同位置；違規 0"
   }
  ],
  "multi": [
@@ -828,12 +838,12 @@
    "n": 1,
    "scenario": "S3_3p_5e",
    "sim_s": 600,
-   "wall_ms": 138,
+   "wall_ms": 162,
    "trips_started": 13,
    "arrivals": 12,
    "p95_trip_s": 55.4,
    "max_no_progress_s": 0.8,
-   "max_no_progress_agent": "T109 stair F1 (-7.55,1.16) 前往工作座位 car=-: bt=0.0 lw=0.0",
+   "max_no_progress_agent": "T122 stair F1 (-7.55,1.16) 前往工作座位 car=-: bt=0.0 lw=0.0",
    "replans": 0,
    "yields": 0,
    "lift_stops": [
@@ -863,12 +873,12 @@
    "n": 2,
    "scenario": "S3_3p_5e",
    "sim_s": 600,
-   "wall_ms": 280,
-   "trips_started": 28,
-   "arrivals": 26,
+   "wall_ms": 243,
+   "trips_started": 27,
+   "arrivals": 25,
    "p95_trip_s": 63.9,
-   "max_no_progress_s": 0.8,
-   "max_no_progress_agent": "T110 stair F0 (-7.52,1.02) 前往娛樂中心 car=-: bt=0.0 lw=0.0",
+   "max_no_progress_s": 1.3,
+   "max_no_progress_agent": "T124 seat_in F8 (5.60,-2.80) 上屋頂花園 car=-: bt=0.0 lw=0.0",
    "replans": 0,
    "yields": 0,
    "lift_stops": [
@@ -898,17 +908,17 @@
    "n": 4,
    "scenario": "S3_3p_5e",
    "sim_s": 600,
-   "wall_ms": 382,
-   "trips_started": 39,
-   "arrivals": 35,
-   "p95_trip_s": 94.9,
+   "wall_ms": 373,
+   "trips_started": 41,
+   "arrivals": 37,
+   "p95_trip_s": 94.6,
    "max_no_progress_s": 0.9,
-   "max_no_progress_agent": "T115 seat_in F1 (0.71,-2.33) 前往娛樂中心 car=-: bt=0.0 lw=0.0",
+   "max_no_progress_agent": "T128 seat_in F1 (0.71,-2.33) 前往娛樂中心 car=-: bt=0.0 lw=0.0",
    "replans": 0,
    "yields": 0,
    "lift_stops": [
-    32,
-    38
+    31,
+    36
    ],
    "lift_wait_p95_s": 47.4,
    "lift_wait_max_s": 50.2,
@@ -933,12 +943,12 @@
    "n": 8,
    "scenario": "S3_3p_5e",
    "sim_s": 600,
-   "wall_ms": 737,
-   "trips_started": 53,
-   "arrivals": 45,
+   "wall_ms": 654,
+   "trips_started": 51,
+   "arrivals": 43,
    "p95_trip_s": 166,
-   "max_no_progress_s": 1.1,
-   "max_no_progress_agent": "T123 interact_go F8 (2.29,1.62) 上屋頂花園 car=-: bt=0.6 lw=0.0",
+   "max_no_progress_s": 1,
+   "max_no_progress_agent": "T136 interact_go F8 (2.30,1.61) 上屋頂花園 car=-: bt=0.0 lw=0.0",
    "replans": 0,
    "yields": 0,
    "lift_stops": [
@@ -968,20 +978,20 @@
    "n": 15,
    "scenario": "S3_3p_5e",
    "sim_s": 600,
-   "wall_ms": 1390,
-   "trips_started": 88,
-   "arrivals": 73,
-   "p95_trip_s": 227.9,
+   "wall_ms": 1238,
+   "trips_started": 97,
+   "arrivals": 82,
+   "p95_trip_s": 206.9,
    "max_no_progress_s": 1.8,
-   "max_no_progress_agent": "T138 interact_go F3 (0.65,-3.97) 前往工作座位 car=-: bt=1.0 lw=0.0",
+   "max_no_progress_agent": "T151 interact_go F3 (0.65,-3.97) 前往工作座位 car=-: bt=1.0 lw=0.0",
    "replans": 2,
    "yields": 0,
    "lift_stops": [
-    37,
-    33
+    34,
+    34
    ],
-   "lift_wait_p95_s": 160.2,
-   "lift_wait_max_s": 170.3,
+   "lift_wait_p95_s": 174.8,
+   "lift_wait_max_s": 181.1,
    "stair_trips": 15,
    "violations": 0,
    "breakdown": {
@@ -1003,20 +1013,20 @@
    "n": 25,
    "scenario": "S3_3p_5e",
    "sim_s": 600,
-   "wall_ms": 1961,
-   "trips_started": 109,
-   "arrivals": 84,
-   "p95_trip_s": 319,
+   "wall_ms": 1816,
+   "trips_started": 110,
+   "arrivals": 85,
+   "p95_trip_s": 319.7,
    "max_no_progress_s": 1.3,
-   "max_no_progress_agent": "T154 interact_go F8 (2.42,1.46) 上屋頂花園 car=-: bt=0.0 lw=0.0",
-   "replans": 8,
-   "yields": 2,
+   "max_no_progress_agent": "T161 interact_go F8 (2.44,1.45) 上屋頂花園 car=-: bt=0.1 lw=0.0",
+   "replans": 14,
+   "yields": 4,
    "lift_stops": [
     32,
     34
    ],
-   "lift_wait_p95_s": 284.2,
-   "lift_wait_max_s": 402.5,
+   "lift_wait_p95_s": 284.1,
+   "lift_wait_max_s": 412.1,
    "stair_trips": 25,
    "violations": 0,
    "breakdown": {
@@ -1038,20 +1048,20 @@
    "n": 50,
    "scenario": "S10_10p_25e",
    "sim_s": 600,
-   "wall_ms": 7188,
-   "trips_started": 114,
-   "arrivals": 64,
-   "p95_trip_s": 461.4,
-   "max_no_progress_s": 17.3,
-   "max_no_progress_agent": "T199 interact_go F0 (-3.14,0.93) 到一樓大廳 car=-: bt=0.0 lw=0.0",
-   "replans": 681,
-   "yields": 215,
+   "wall_ms": 7001,
+   "trips_started": 108,
+   "arrivals": 58,
+   "p95_trip_s": 525.1,
+   "max_no_progress_s": 14.3,
+   "max_no_progress_agent": "T220 toCar F2 (-3.01,1.88) 前往娛樂中心 car=A:BOARDING bt=0.2 lw=0.0",
+   "replans": 770,
+   "yields": 247,
    "lift_stops": [
-    26,
-    30
+    25,
+    27
    ],
-   "lift_wait_p95_s": 446.3,
-   "lift_wait_max_s": 595.7,
+   "lift_wait_p95_s": 506.1,
+   "lift_wait_max_s": 517.6,
    "stair_trips": 50,
    "violations": 0,
    "breakdown": {
@@ -1070,7 +1080,7 @@
    "status": "PASS"
   }
  ],
- "generated": "2026-12-04T15:52",
+ "generated": "2026-12-04T16:27",
  "dt": 0.05,
  "summary": {
   "static": {
@@ -1079,7 +1089,7 @@
    "other": 0
   },
   "runtime": {
-   "PASS": 20,
+   "PASS": 22,
    "FAIL": 0,
    "other": 0
   },

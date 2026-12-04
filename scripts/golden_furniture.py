@@ -682,9 +682,9 @@ def pavilion_post(K, P, f):
     K.box(0, 0, 0, W, D, 0.06, P["concrete"], bev=0.004)
 
 def outdoor_set(K, P, f):
-    """Outdoor sofa (teak frame, linen cushions) along the back + low table in front."""
+    """Outdoor sofa (teak frame, linen cushions) along the back + low table in front (table=False: sofa only, full depth)."""
     W, D, h = K.W, K.D, f["h"]
-    sd = min(0.75, D * 0.62)
+    sd = min(0.75, D) if f.get("table") is False else min(0.75, D * 0.62)
     K.box(0, 0, 0, W, sd, 0.1, P["deck"], bev=0.006)
     K.box(0, 0, 0.1, 0.08, sd, 0.6, P["deck"], bev=0.006); K.box(W - 0.08, 0, 0.1, W, sd, 0.6, P["deck"], bev=0.006)
     K.box(0.08, 0, 0.1, W - 0.08, 0.1, h, P["deck"], bev=0.006)
@@ -695,7 +695,7 @@ def outdoor_set(K, P, f):
         K.hexa([(u0, 0.1, 0.26), (u1, 0.1, 0.26), (u1, 0.28, 0.26), (u0, 0.28, 0.26),
                 (u0, 0.1, h - 0.04), (u1, 0.1, h - 0.04), (u1, 0.22, h - 0.04), (u0, 0.22, h - 0.04)], P["linen"], bev=0.05, seg=4)
     tv0 = sd + 0.06
-    if D - tv0 > 0.2:
+    if D - tv0 > 0.2 and f.get("table") is not False:
         K.box(W * 0.3, tv0, 0.0, W * 0.7, D, 0.38, P["deck"], bev=0.006)
         K.box(W * 0.3, tv0, 0.38, W * 0.7, D, 0.4, P["stone"], bev=0.004)
         vase(K, P, W * 0.6, (tv0 + D) / 2, 0.4, h=0.2, r=0.06, mat="terracotta")

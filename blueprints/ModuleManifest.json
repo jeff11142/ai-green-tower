@@ -2437,7 +2437,6 @@
      "GF_soil",
      "GF_steel",
      "GF_stone_grey",
-     "GF_terracotta",
      "GF_walnut",
      "GF_water",
      "tree_small_02_branches",
@@ -2494,7 +2493,7 @@
      "OUT_Shrub_Searsia_e",
      "OUT_Tree_Burkea"
     ],
-    "triangles_own_meshes": 5366018,
+    "triangles_own_meshes": 5365478,
     "licenses": [
      "CC0 1.0 (Poly Haven)"
     ],

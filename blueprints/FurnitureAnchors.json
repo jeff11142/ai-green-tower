@@ -871,7 +871,7 @@
     "type": "ANCHOR_SOFA",
     "pos": [
      -5.3,
-     -2.35
+     -2.85
     ],
     "rot": 90,
     "room": "RING",
@@ -884,7 +884,7 @@
     "type": "ANCHOR_SOFA",
     "pos": [
      5.3,
-     -2.35
+     -2.85
     ],
     "rot": 90,
     "room": "RING",
@@ -897,13 +897,13 @@
     "type": "ANCHOR_SOFA",
     "pos": [
      6.5,
-     4.4
+     5.4
     ],
-    "rot": 90,
+    "rot": 270,
     "room": "EAST_GARDEN",
     "interaction": "rest",
     "required_clearance": 0.8,
-    "capacity": 4
+    "capacity": 3
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "version": "v3.1-phase8",
- "generated": "2026-12-04 23:21",
+ "generated": "2026-12-05 00:16",
  "coords": "Blender Z-up metres; glTF/three.js: (x, z, -y)",
  "body": {
   "outer": [
@@ -4762,7 +4762,7 @@
    "glb": "assets/RooftopModule.glb",
    "mb": 14.2,
    "source_glb_mb": 251.5,
-   "source_tris": 5366018,
+   "source_tris": 5365478,
    "lod": [
     {
      "object": "FL-ROOF.GF.RF.TREE1.001",
