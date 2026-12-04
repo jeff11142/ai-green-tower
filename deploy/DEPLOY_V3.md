@@ -1,8 +1,21 @@
 # V3.1 GitHub Pages 部署程序（Phase 8）
 
-狀態：**已部署（2026-12-04；2026-12-05 重新部署）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後首次部署；2026-12-05 使用者要求「重新部署」。
+狀態：**已部署（2026-12-04；2026-12-05 兩次重新部署）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後首次部署；2026-12-05 使用者要求「重新部署」。
 
 ## 0. 部署紀錄
+
+### 2026-12-05 第二次重新部署（使用者：「以上這兩個需求做完不用問我，直接推送上去」）
+
+內容：櫃台與專注桌椅子、住宅書桌座位（D-32）；一人一戶、閒暇多在自己家、剖切固定前右隱藏、電梯門上載客人數（D-33）。
+
+| 步驟 | 結果 |
+|---|---|
+| Release `v3-assets-v3.1-20261205b` | 9 個 GLB＋`MANIFEST.json` |
+| workflow | `ASSET_TAG` 改為 `v3-assets-v3.1-20261205b` |
+| `main` | 從 `208c115` 快轉到 `206723f`；遠端 tag `deployed/v3.1-20261205b` |
+| Actions run 47389814747 | 成功；log 有「assets verified」 |
+| 正式網址檔案比對 | 22／22 個檔案與部署包 sha256 相同 |
+| 部署後回歸 | `test_web.mjs` 對正式網址 40 PASS（`validation/WEB_REGRESSION_PAGES.md`） |
 
 ### 2026-12-05 重新部署（使用者：「重新部署」）
 
@@ -38,7 +51,7 @@
 |---|---|
 | 網址 | `https://jeff11142.github.io/ai-green-tower/`（v1 根目錄）、`…/v3/`（V3.1） |
 | 部署方式 | `.github/workflows/pages.yml`，只能手動執行 |
-| 目前部署 | `72734d0`，遠端 tag `deployed/v3.1-20261205`（前一版：`d5f5370`，tag `deployed/v3.1-phase8`，Release `v3-assets-v3.1-phase8`） |
+| 目前部署 | `206723f`，遠端 tag `deployed/v3.1-20261205b`（前一版：`72734d0`，tag `deployed/v3.1-20261205`，Release `v3-assets-v3.1-20261205`） |
 | 部署前的 v1 正式版 | `fc70661`：遠端 tag `checkpoint/pre-vegetation-column-free`、本機 `legacy-v1-deployed` |
 
 還原成部署前的 v1（需使用者同意，會改寫 `main`）：

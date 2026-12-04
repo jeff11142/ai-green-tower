@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T16:35",
+ "generated": "2026-12-04T17:44",
  "url": "https://jeff11142.github.io/ai-green-tower/v3/index.html",
  "tally": {
   "PASS": 40
@@ -123,22 +123,22 @@
   {
    "id": "CUT.AZ0",
    "result": "PASS",
-   "detail": "剖切 F（1–2 面）"
+   "detail": "鏡頭方位 0°：隱藏 R、F（應固定為前 F、右 R；左、後全高）"
   },
   {
    "id": "CUT.AZ90",
    "result": "PASS",
-   "detail": "剖切 R（1–2 面）"
+   "detail": "鏡頭方位 90°：隱藏 R、F（應固定為前 F、右 R；左、後全高）"
   },
   {
    "id": "CUT.AZ180",
    "result": "PASS",
-   "detail": "剖切 B（1–2 面）"
+   "detail": "鏡頭方位 180°：隱藏 R、F（應固定為前 F、右 R；左、後全高）"
   },
   {
    "id": "CUT.AZ270",
    "result": "PASS",
-   "detail": "剖切 L（1–2 面）"
+   "detail": "鏡頭方位 270°：隱藏 R、F（應固定為前 F、右 R；左、後全高）"
   },
   {
    "id": "TOP.ISOLATED",
@@ -173,12 +173,12 @@
   {
    "id": "AGENTS.TEST_LABEL",
    "result": "PASS",
-   "detail": "24 個測試角色，皆無真實狀態欄位"
+   "detail": "25 個測試角色，皆無真實狀態欄位"
   },
   {
    "id": "EXT.AGENTS_VISIBLE",
    "result": "PASS",
-   "detail": "整棟模式可見人物 24／24"
+   "detail": "整棟模式可見人物 25／25"
   },
   {
    "id": "DOOR.D.LIFT.A.CENTRE_OPENING",
