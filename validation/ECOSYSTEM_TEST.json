@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T17:09",
+ "generated": "2026-12-04T17:35",
  "sections": {
   "A 樓層堆疊規則（與 blueprint_v3.floor_stack 一致）": [
    {
@@ -82,7 +82,7 @@
    {
     "id": "B.people",
     "status": "PASS",
-    "detail": "切換樓層當下有 13 人在電梯／樓梯上；全程每步違規 0"
+    "detail": "切換樓層當下有 6 人在電梯／樓梯上；全程每步違規 0"
    },
    {
     "id": "B.core",
@@ -324,7 +324,7 @@
    {
     "id": "H.immediate",
     "status": "PASS",
-    "detail": "移動中（walk）收到工作事件：真實狀態同一刻變為 working，行為立即重新規劃到 FL-OFF-P001/ANC.DSK.N1"
+    "detail": "移動中（—）收到工作事件：真實狀態同一刻變為 working，行為立即重新規劃到 FL-OFF-P001/ANC.DSK.N1"
    },
    {
     "id": "H.desk",
@@ -361,7 +361,7 @@
    {
     "id": "I.realtime",
     "status": "PASS",
-    "detail": "SSE 即時推播 7 ms 後收到新狀態"
+    "detail": "SSE 即時推播 9 ms 後收到新狀態"
    },
    {
     "id": "I.binding",

@@ -1,6 +1,6 @@
 # Phase 7 動態 Agent 生態測試
 
-產生：2026-12-04T17:09（`node scripts/test_ecosystem.mjs`）
+產生：2026-12-04T17:35（`node scripts/test_ecosystem.mjs`）
 
 結果：**85 PASS／0 FAIL／0 BLOCKED**
 
@@ -30,7 +30,7 @@
 | B.3p5e | PASS | 8 層（辦公 2、住宅 3）；Agent 5、已分配住宅 5 |
 | B.1p1e | PASS | 5 層（辦公 1、住宅 1）；Agent 1、已分配住宅 1 |
 | B.0p0e | PASS | 5 層（辦公 1、住宅 1）；Agent 0、已分配住宅 0 |
-| B.people | PASS | 切換樓層當下有 13 人在電梯／樓梯上；全程每步違規 0 |
+| B.people | PASS | 切換樓層當下有 6 人在電梯／樓梯上；全程每步違規 0 |
 | B.core | PASS | 各樓層類型的電梯 A／B 入口座標相同（[-1.6,3.3] [1.6,3.3]）；樓梯平面位置由 Phase 2／4 驗證固定 |
 
 ## C 跨專案工作（§30）
@@ -106,7 +106,7 @@
 | ID | 結果 | 說明 |
 |---|---|---|
 | H.life | PASS | 6/6 位閒置 Agent 的行為標示「生活模擬：」 |
-| H.immediate | PASS | 移動中（walk）收到工作事件：真實狀態同一刻變為 working，行為立即重新規劃到 FL-OFF-P001/ANC.DSK.N1 |
+| H.immediate | PASS | 移動中（—）收到工作事件：真實狀態同一刻變為 working，行為立即重新規劃到 FL-OFF-P001/ANC.DSK.N1 |
 | H.desk | PASS | 人物抵達自己的座位並坐下（interact，ANC.DSK.N1） |
 | H.ended | PASS | 結束後行為：「已結束工作，離開大樓」 |
 | H.violations | PASS | 全程每步違規 0 |
@@ -118,7 +118,7 @@
 | I.tokenHash | PASS | Token 只以 SHA-256 雜湊保存；資料夾在 repo 之外 |
 | I.auth | PASS | 無 Token 401、檢視者 Token 寫入 401、未授權讀取 401 |
 | I.ingest | PASS | 裝置 Token 寫入：2 筆接受 |
-| I.realtime | PASS | SSE 即時推播 7 ms 後收到新狀態 |
+| I.realtime | PASS | SSE 即時推播 9 ms 後收到新狀態 |
 | I.binding | PASS | A 裝置的 Token 不能冒充 B 裝置送事件 |
 | I.dedup | PASS | 重送同一事件 → 計為重複，不重複套用 |
 | I.order | PASS | 序號 9 在 10 之後才到 → 不覆蓋（status 維持 waiting） |

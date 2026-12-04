@@ -90,7 +90,7 @@ try {
   for (const az of [0, 90, 180, 270]) {
     await ev(`window.app.orbit(${az}, 50)`); for (let k = 0; k < 20; k++) await ev("window.app.advance(0.05)");
     const c = await ev("window.app.cut()"), on = Object.entries(c).filter(([, v]) => v.on).map(([s]) => s);
-    check(`CUT.AZ${az}`, on.length >= 1 && on.length <= 2, `剖切 ${on.join("、") || "無"}（1–2 面）`);
+    check(`CUT.AZ${az}`, on.join() === "R,F" || on.sort().join() === "F,R", `鏡頭方位 ${az}°：隱藏 ${on.join("、") || "無"}（應固定為前 F、右 R；左、後全高）`);
   }
   // ---- top, room, follow, first person
   await ev(`window.app.setMode("top")`); await settle();

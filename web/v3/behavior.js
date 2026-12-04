@@ -46,7 +46,7 @@ export function lifeReal(sim, a, r) {
   const save = a.home; a.home = h; const before = a.task;
   for (let k = 0; k < 4; k++) { lifeTask(sim, a); if (!(a.task && a.task.anchor && /^ANC\.DSK|^ANC\.FOCUS|^ANC\.COL/.test(a.task.anchor))) break; }
   a.home = save || h;
-  if (a.task && a.task !== before) a.act = ACT_PREFIX + a.act;
+  if (a.task && a.task !== before) { a.act = ACT_PREFIX + a.act; a.actPrefix = ACT_PREFIX; }
 }
 // keep one character per live Agent identity (§30: never two instances); spawn at the lobby, remove when archived
 export function syncAgents(sim, view, chars, hooks = {}) {

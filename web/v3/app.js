@@ -15,8 +15,6 @@ const $ = (s) => document.querySelector(s);
 const FT_NAME = { LOBBY: "接待中心", REC: "娛樂中心", OFFICE: "專案辦公室", RES: "員工住宅", ROOF: "空中花園" };
 const USE_NAME = { core: "垂直核心", public: "公共空間", wc: "衛浴", service: "服務", recreation: "娛樂", terrace: "露台",
   office: "辦公", meeting: "會議", residential: "住宅", garden: "花園" };
-const CUT_H = 1.15;              // exterior walls facing the camera are cut to this height (m above the slab)
-const HYST_ON = 0.3, HYST_OFF = 0.12;
 const EYE = 1.6, RADIUS = 0.3;
 const t0 = performance.now();
 
@@ -50,7 +48,7 @@ const pool = [...Array(POOL)].map(() => { const l = new THREE.PointLight(0xffd2a
 // Four side planes (world space). Each exterior element gets a per-side clone of its material that clips at the plane;
 // back faces exposed by the cut are drawn as a solid section colour (poché) so the wall keeps its thickness.
 const SIDES = { L: [-1, 0], R: [1, 0], F: [0, -1], B: [0, 1] };                  // outward normals, Blender xy
-const planes = {}, capU = {}, cutState = {};
+const planes = {}, capU = {}, cutState = {}, CUT_SIDES = ["F", "R"];
 for (const s in SIDES) {
   planes[s] = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e5);
   capU[s] = { value: 0 }; cutState[s] = { on: false, c: 1e5 };
@@ -278,7 +276,7 @@ function syncUI() {
   $("#fpbar").style.display = state.mode === "fp" ? "flex" : "none";
   $("#pad").style.display = state.mode === "fp" && matchMedia("(pointer:coarse)").matches ? "grid" : "none";
   const H = { exterior: "拖曳旋轉 360° · 滾輪縮放 · 點建築任一層進入樓層",
-    floor: "點房間查看 · 牆體依視角自動剖切 · Esc 返回", room: "拖曳 360° 旋轉 · Esc 回樓層",
+    floor: "點房間查看 · 前、右外牆隱藏 · Esc 返回", room: "拖曳 360° 旋轉 · Esc 回樓層",
     top: "俯視格局 · 點房間或 Agent", fp: "WASD／方向鍵移動 · 拖曳轉頭 · 在樓梯或電梯廳按 ▲▼ 換樓層 · Esc 離開",
     follow: "跟隨測試角色（跨樓層、搭電梯、走樓梯）· 拖曳旋轉 · Esc 停止" };
   $("#hint").textContent = H[state.mode] || "";
@@ -424,7 +422,7 @@ function showAgentCard(a) {
 let sim = null, agents = [], simAcc = 0, simFrozen = false, doorHold = false;   // doorHold: test hook doorPose() owns the leaves
 const agentGroup = new THREE.Group(); scene.add(agentGroup);
 const AG_COLORS = [0x0f9fb0, 0xe0864a, 0x8a6bd1, 0x4c9a3c, 0xc0505a, 0x3f6fd8, 0xb08a2e, 0x2e9c80, 0x9a4fa8, 0x6a7f3a, 0xd2702e, 0x4a8fb8];
-const AG_COUNT = { S1_1p_1e: 6, S3_3p_5e: 12, S5_5p_10e: 16, S10_10p_25e: 24 };
+// default TEST population = the scenario's employees: one person per home unit, never shared (§14, §31)
 const POSE_NAME = { walk: "行走", stand: "站立", sit: "坐下", lie: "躺下", climb: "爬樓梯" };
 const MODE_NAME = { idle: "待命", wait: "等待", walk: "行走", toQueue: "前往電梯廳排隊", queue: "排隊等電梯", toCar: "走向電梯門", board: "進入電梯",
   alight: "走出電梯", ride: "搭乘電梯", stair: "走樓梯", interact_go: "走向家具", seat_in: "就座", interact: "互動中", seat_out: "起身離開", yield: "讓路" };
@@ -470,14 +468,17 @@ function makeAgents(keepSim, S = RT.scenarios[state.scenario]) {   // (re)build 
   if (!sim || !keepSim || sim.kind === "live") { sim = new Sim(NAV, S, { seed: 20261203 }); agents = []; agentGroup.clear(); }
   else sim.setFloors(fl);                             // floors added / removed at runtime: agents on removed floors → safe spawn (SPAWN event)
   const homes = sim.floors.map((f, i) => [f, i]).filter(([f]) => f.type === "RES").flatMap(([, i]) => [{ floor: i, unit: "A" }, { floor: i, unit: "B" }]);
-  const want = state.population ?? AG_COUNT[state.scenario] ?? 12;
+  const want = state.population ?? S.input?.employees ?? 0;
   while (sim.agents.length > want) { const a = sim.agents.pop(); sim.respawn(a, 0, "removed"); agentGroup.remove(a.mesh); }
-  for (let k = sim.agents.length; k < want; k++) {
+  // one unit per person: keep a still-valid home, otherwise take the first free unit; more people than units → no home
+  const key = (h) => h.floor + ":" + h.unit, taken = new Set(), free = () => { const h = homes.find((x) => !taken.has(key(x))); if (h) taken.add(key(h)); return h || null; };
+  for (const a of sim.agents) { if (a.home && sim.floors[a.home.floor]?.type === "RES" && !taken.has(key(a.home))) taken.add(key(a.home)); else a.home = null; }
+  for (const a of sim.agents) if (!a.home) a.home = free();
+  for (let k = sim.agents.length; k < want; k++) {   // new people start at home (free time is mostly spent there); no home → lobby / lower floors
     const n = k + 1, a = sim.addAgent({ id: `TEST-${String(n).padStart(2, "0")}`, name: `測試角色 ${String(n).padStart(2, "0")}`, floor: [0, 0, 1, 2][k % 4] % sim.floors.length,
-      home: homes.length ? homes[k % homes.length] : null, color: AG_COLORS[k % AG_COLORS.length] });
+      home: free(), atHome: true, color: AG_COLORS[k % AG_COLORS.length] });
     a.mesh = makeHuman(a.color); a.mesh.traverse((o) => (o.userData.agent = a.id)); agentGroup.add(a.mesh);
   }
-  for (const a of sim.agents) if (!a.home && homes.length) a.home = homes[sim.agents.indexOf(a) % homes.length];
   agents = sim.agents;
   if (state.follow && !agents.includes(state.follow)) state.follow = null;
 }
@@ -620,7 +621,7 @@ function showLifts() {
   el.innerHTML = `<b>電梯 Runtime</b>` + sim.lifts.map((l) => {
     const q = [...sim.queues].filter(([k]) => k.startsWith(l.id + ":")).reduce((s, [, v]) => s + v.length, 0);
     const arrow = l.state === "MOVING_UP" ? "▲" : l.state === "MOVING_DOWN" ? "▼" : "■";
-    return `<div class="lr"><span class="lid">${l.id}</span><span class="lf">${sim.floors[l.floor]?.label || "—"} ${arrow}</span><span>${LS[l.state] || l.state}</span><span>載 ${l.pass.length}/${l.cap}</span><span>候 ${q}</span></div>`;
+    return `<div class="lr"><span class="lid">${l.id}</span><span class="lf">${sim.floors[l.floor]?.label || "—"} ${arrow}</span><span>${LS[l.state] || l.state}</span><span${l.pass.length >= l.cap ? ' style="color:#d33;font-weight:600"' : ""}>載 ${l.pass.length}/${l.cap}${l.pass.length >= l.cap ? " 滿" : ""}</span><span>候 ${q}</span></div>`;
   }).join("") + `<div class="ls">${sim.kind === "live" ? "真實 Agent" : "測試角色"} ${agents.length} 人 · 穿牆 ${rc.wall} · 重疊 ${rc.overlap}</div>`;
   if (live.cardAgent) refreshRealCard();
 }
@@ -889,10 +890,21 @@ function updateLabels() {
       const el = document.createElement("div"); el.className = "lab agent"; el.textContent = a.name; labels.appendChild(el);
       labelEls.push({ el, a });
     }
+    for (const l of sim?.lifts || []) {              // lift load tag above each car: "A 3/6", red + 滿載 at capacity
+      const el = document.createElement("div"); el.className = "lab lift"; labels.appendChild(el); labelEls.push({ el, l });
+    }
   }
   const W = innerWidth, H = innerHeight, v = new THREE.Vector3();
   for (const L of labelEls) {                       // exterior: no name tags (they would float through solid walls)
     if (L.a) { if (!L.a.mesh.visible || state.mode === "exterior") { L.el.style.display = "none"; continue; } v.copy(L.a.mesh.position); v.y += 2.05; }
+    else if (L.l) {
+      const l = L.l, full = l.pass.length >= l.cap; if (!sim.lifts.includes(l)) { L.el.style.display = "none"; continue; }
+      if (state.mode === "exterior") { L.el.style.display = "none"; continue; }
+      const here = !one || l.floor === state.floor, arrow = l.state === "MOVING_UP" ? "▲" : l.state === "MOVING_DOWN" ? "▼" : "";
+      const t = `${l.id}${here ? "" : " " + (sim.floors[l.floor]?.label || "") + arrow} ${l.pass.length}/${l.cap}${full ? " 滿載" : ""}`; if (L.el.textContent !== t) L.el.textContent = t;
+      L.el.classList.toggle("full", full); L.el.classList.toggle("away", !here);
+      v.copy(b2t(l.doorPt[0], l.doorPt[1] - 0.3, (here ? l.z : sim.floors[state.floor].z) + 2.75));   // single floor: always above this floor's landing door
+    }
     else v.copy(L.p);
     v.project(camera);
     const ok = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05;
@@ -905,18 +917,14 @@ function updateLabels() {
 function updateCutaway(dt) {
   if (!["floor", "room", "follow"].includes(state.mode)) return;
   const f = floors[state.floor]; if (!f) return;
-  const off = camera.position.clone().sub(controls.target).normalize();
-  const info = [];
-  for (const [s, [nx, ny]] of Object.entries(SIDES)) {
-    const n = new THREE.Vector3(nx, 0, -ny), d = off.dot(n), cs = cutState[s];
-    if (!cs.on && d > HYST_ON) cs.on = true; else if (cs.on && d < HYST_OFF) cs.on = false;
-    const want = cs.on ? f.y + CUT_H : f.y + f.h + 0.6;
-    if (cs.c > 1e4) cs.c = f.y + f.h + 0.6;
-    cs.c += (want - cs.c) * Math.min(1, dt * 7);
-    planes[s].constant = cs.c; capU[s].value = cs.c < f.y + f.h ? 1 : 0;
-    if (cs.on) info.push({ L: "左", R: "右", F: "前", B: "後" }[s]);
+  // fixed dollhouse cut (user decision 2026-12-05): the front and right exterior walls of the shown floor are removed
+  // completely whatever the camera angle; the left and back exterior walls always stay at full height
+  for (const s of Object.keys(SIDES)) {
+    const cs = cutState[s]; cs.on = CUT_SIDES.includes(s);
+    cs.c = cs.on ? f.y + 0.005 : f.y + f.h + 0.6;
+    planes[s].constant = cs.c; capU[s].value = 0;
   }
-  const ci = $("#cutinfo"); if (ci) ci.textContent = info.length ? `${info.join("、")}側降至 ${CUT_H} m` : "無（完整高度）";
+  const ci = $("#cutinfo"); if (ci) ci.textContent = "前側、右側外牆隱藏（左、後保持全高）";
 }
 
 // ---------------------------------------------------------------- loop

@@ -160,6 +160,8 @@
 
 ## 下一步
 
+**住宅、剖切、電梯人數（2026-12-05）：** 一人一戶、閒暇多在自己家；樓層剖切固定前右隱藏；電梯門上顯示載客「A 3/6」（D-33）。`test_runtime.mjs` 新增住宅測試（S10 25 人 30 分鐘：住宅不重複 25/25、在自己家平均 80%、闖入別戶 0）；修正電梯口讓路卡住後，靜態 117、動態 26、多人 7 全 PASS（50 人最長停滯 8 s）；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS（剖切四個方向都只隱藏前、右）。
+
 **座位補椅子（2026-12-05，本機，尚未重新部署）：** 權限櫃台、專注桌補椅子，住宅書桌座位點移到椅子上（D-32）；座位測試涵蓋全部 5 種樓層共 41 人全 PASS；`test_runtime.mjs` 靜態 117、動態 25、多人 7 全 PASS；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS；灰模 110／244／317、Golden 305 PASS。
 
 **2026-12-05 已重新部署**（D-30、D-31；Release `v3-assets-v3.1-20261205`，正式網址 40 PASS，見 `deploy/DEPLOY_V3.md` §0）。**屋頂座位修正：** 多人座位坐到椅面上、屋頂長椅與涼亭沙發重新配置（D-31）；`test_runtime.mjs` 新增「坐在椅面上」兩項，全 PASS（靜態 117、動態 22、多人 7）；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS；灰模 110／244／317、Golden 301 PASS。

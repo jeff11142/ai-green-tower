@@ -127,7 +127,8 @@ scenarioTest("電梯排隊、先出後進、兩部電梯同時運作", (sim) => 
 }, 600, (sim, { A }) => {
   const both = sim.lifts.every((l) => l.log.some((x) => x[1] === "MOVING_UP"));
   const states = new Set(sim.lifts.flatMap((l) => l.log.map((x) => x[1])));
-  return [done(A) === A.length && both, `${A.length} 人，${done(A)} 抵達；兩部電梯都運行（${both ? "是" : "否"}）；出現狀態 ${[...states].join("、")}；最大同時載客 ${Math.max(...sim.lifts.map((l) => l.maxLoad || 0))}`];
+  const capOk = sim.lifts.every((l) => (l.maxLoad || 0) <= l.cap);
+  return [done(A) === A.length && both && capOk, `${A.length} 人，${done(A)} 抵達；兩部電梯都運行（${both ? "是" : "否"}）；出現狀態 ${[...states].join("、")}；最大同時載客 ${Math.max(...sim.lifts.map((l) => l.maxLoad || 0))}（上限 ${sim.lifts[0].cap}，${capOk ? "未超載" : "超載"}）`];
 });
 
 scenarioTest("樓梯雙向通行", (sim) => {
@@ -252,12 +253,39 @@ scenarioTest("任務提前完成（途中取消）", (sim) => {
   }
 }
 
+// ------------------------------------------------------------------ 3c. homes: one unit per person, free time mostly spent at home
+// S10 (25 employees, 13 residential floors = 26 units): every person gets their own unit; 30 simulated minutes of the
+// same life routine the viewer uses. Sampled every second: share of time inside the OWN unit (all its rooms incl. terrace)
+// and any sample inside SOMEONE ELSE's unit (must be 0).
+{
+  const sim = newSim("S10_10p_25e", 77), ck = checker(sim), A = [];
+  const res = sim.floors.map((f, i) => [f, i]).filter(([f]) => f.type === "RES").flatMap(([, i]) => [{ floor: i, unit: "A" }, { floor: i, unit: "B" }]);
+  for (let k = 0; k < 25; k++) A.push(sim.addAgent({ floor: [0, 0, 1, 2][k % 4], home: res[k], atHome: true }));   // same start as the viewer
+  const rooms = NAV.floors.RES.rooms.filter((r) => /^[AB]\./.test(r.id)), unitAt = (x, y) => rooms.find((r) => r.rects.some((q) => x > q[0] && x < q[2] && y > q[1] && y < q[3]))?.id[0];
+  const own = new Map(A.map((a) => [a, 0])), samples = new Map(A.map((a) => [a, 0])); let intrude = 0, intrudeWho = "";
+  for (let t = 0; t < 1800; t += DT) {
+    sim.step(DT); ck.check();
+    for (const a of A) if (!a.task && a.mode === "idle") lifeTask(sim, a);
+    if (Math.abs(sim.time % 1) < DT / 2) for (const a of A) {
+      samples.set(a, samples.get(a) + 1);
+      const u = sim.floors[a.floor]?.type === "RES" ? unitAt(a.x, a.y) : null;
+      if (!u) continue;
+      if (a.floor === a.home.floor && u === a.home.unit) own.set(a, own.get(a) + 1);
+      else { intrude++; intrudeWho = `${a.id} 在 F${a.floor} ${u} 戶（自己是 F${a.home.floor} ${a.home.unit} 戶）`; }
+    }
+  }
+  const unique = new Set(A.map((a) => a.home.floor + a.home.unit)).size, share = A.map((a) => own.get(a) / samples.get(a)), avg = share.reduce((p, q) => p + q, 0) / share.length;
+  const v = sumC(ck.C);
+  rec(results.runtime, "住宅：一人一戶、閒暇多在自己家", unique === A.length && intrude === 0 && avg >= 0.5 && v === 0,
+    `S10 25 人、${res.length} 戶：住宅互不重複 ${unique}/${A.length}；30 分鐘模擬中待在自己家的時間平均 ${(avg * 100).toFixed(0)}%（最少 ${(Math.min(...share) * 100).toFixed(0)}%、最多 ${(Math.max(...share) * 100).toFixed(0)}%）；進入別人住宅 ${intrude} 次${intrude ? "（" + intrudeWho + "）" : ""}；違規 ${v}`);
+}
+
 // ------------------------------------------------------------------ 4. multi-person behaviour: 1 … 50 people (§43)
 const life = lifeTask;                                           // the same routine the web viewer uses
 for (const N of [1, 2, 4, 8, 15, 25, 50]) {
   const sim = newSim(N > 25 ? "S10_10p_25e" : "S3_3p_5e", 100 + N), ck = checker(sim), A = [];
   const res = sim.floors.map((f, i) => [f, i]).filter(([f]) => f.type === "RES").flatMap(([, i]) => [{ floor: i, unit: "A" }, { floor: i, unit: "B" }]);
-  for (let k = 0; k < N; k++) A.push(sim.addAgent({ floor: [0, 0, 1, 2][k % 4] % sim.floors.length, home: res[k % res.length] }));
+  for (let k = 0; k < N; k++) A.push(sim.addAgent({ floor: [0, 0, 1, 2][k % 4] % sim.floors.length, home: res[k] || null, atHome: true }));   // one unit per person, starting at home (as in the viewer); the rest have no home
   const T = 600; const t0 = Date.now(); let started = 0, stuckMax = 0, stuckWho = ""; const lastMove = new Map();
   for (let t = 0; t < T; t += DT) {
     sim.step(DT); ck.check();

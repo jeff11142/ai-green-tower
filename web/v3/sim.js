@@ -168,7 +168,11 @@ export class Elevator {
   }
   setState(s) { if (s !== this.state) { this.state = s; this.t = 0; this.log.push([this.sim.time, s, this.floor]); if (this.log.length > 400) this.log.shift(); } }
   zOf(f) { return this.sim.floors[f].z; }
-  stops() { const s = new Set(this.carCalls); for (const [f, c] of this.hall) if (c.up || c.down) s.add(f); return s; }
+  stops() {                                                   // car calls + hall calls + any floor where people still queue for this car
+    const s = new Set(this.carCalls); for (const [f, c] of this.hall) if (c.up || c.down) s.add(f);
+    for (const [k, q] of this.sim.queues) if (k.startsWith(this.id + ":") && q2(q)) s.add(+k.slice(this.id.length + 1));
+    return s;
+  }
   callHall(f, dir) { const c = this.hall.get(f) || { up: 0, down: 0 }; if (dir > 0) c.up++; else c.down++; this.hall.set(f, c); }
   cancelHall(f, dir) { const c = this.hall.get(f); if (!c) return; if (dir > 0) c.up = Math.max(0, c.up - 1); else c.down = Math.max(0, c.down - 1); }
   eta(f, dir) {                                               // dispatcher estimate (s)
@@ -184,7 +188,7 @@ export class Elevator {
       if (ahead.length) return ahead.sort((a, b) => Math.abs(this.zOf(a) - this.z) - Math.abs(this.zOf(b) - this.z))[0]; }
     return st.sort((a, b) => Math.abs(this.zOf(a) - this.z) - Math.abs(this.zOf(b) - this.z))[0];
   }
-  wantsHere() { const c = this.hall.get(this.floor); return this.carCalls.has(this.floor) || (c && (c.up || c.down)); }
+  wantsHere() { const c = this.hall.get(this.floor); return this.carCalls.has(this.floor) || (c && (c.up || c.down)) || q2(this.sim.queueAt(this, this.floor)); }
   step(dt) {
     this.t += dt;
     switch (this.state) {
@@ -219,7 +223,7 @@ export class Elevator {
       case "BOARDING": {
         const c = this.hall.get(this.floor);
         const b = this.boarding;
-        if (b && b.mode === "toCar" && this.sim.time - b.boardT > 15) { b.abortBoard(); this.boarding = null; }
+        if (b && (b.mode === "toCar" || (b.mode === "yield" && b.yieldBack?.mode === "toCar")) && this.sim.time - b.boardT > 15) { b.abortBoard(); this.boarding = null; }
         if (b && b.mode !== "board" && b.mode !== "toCar" && !(b.mode === "yield" && b.yieldBack?.mode === "toCar")) this.boarding = null;
         if (!this.boarding) {
           const q = this.sim.queueAt(this, this.floor);
@@ -266,7 +270,7 @@ export class Agent {
   // ---- planning: target = {floor, x, y} or {floor, anchor}
   goTo(target, why) {
     if (COMMITTED.includes(this.mode)) { this.pendingTask = [target, why]; this.interrupt(); return; }
-    this.cancel(); this.task = target; this.act = why || this.act; this.tripStart = this.sim.time; this.legs = [];
+    this.cancel(); this.task = target; this.act = why || this.act; this.actPrefix = ""; this.tripStart = this.sim.time; this.legs = [];
     const S = this.sim;
     if (target.floor !== this.floor) {
       const d = target.floor - this.floor, useStair = target.via === "stair" || (target.via !== "lift" && Math.abs(d) === 1 && S.rand() < 0.5);
@@ -356,7 +360,7 @@ export class Agent {
       // no free seat → stand and wait nearby, but away from every seat approach so the seated people can get in / out
       const g = this.grid(), rc = Math.ceil(this.r * 100), an = S.anchors(this.floor), c = a ? a.pos : [this.x, this.y];
       const p = g.nearestFree(c[0], c[1], rc, 3.5, this.blockedDoor(), (x, y) => an.some((q) => hyp(x - q.pos[0], y - q.pos[1]) < q.base + 0.95) || S.bodyHit(this, x, y, this.floor, 0.1));
-      this.legs.unshift({ k: "walk", to: p || c, tol: 0.3, final: true }); this.act = "座位不足，改為站立等候"; return this.nextLeg();
+      this.legs.unshift({ k: "walk", to: p || c, tol: 0.3, final: true }); this.act = (this.actPrefix || "") + "座位不足，改為站立等候"; return this.nextLeg();
     }
     this.anchor = { floor: this.floor, id: a.id, slot }; this.anchorDef = a;
     const g = this.grid(), rc = Math.ceil(this.r * 100);
@@ -371,7 +375,8 @@ export class Agent {
     switch (this.mode) {
       case "idle": this.speed = 0; return;
       case "wait": this.speed = 0; this.wait -= dt; if (this.wait <= 0) { if (this.legs.length || this.leg) { const L = this.leg; this.legs.unshift(L); this.nextLeg(); } else this.mode = "idle"; } return;
-      case "walk": case "toQueue": case "toCar": case "interact_go": case "yield": this.walk(dt); return;
+      case "yield": this.yieldT += dt; if (this.yieldT > 3) { this.endYield(); return; } this.walk(dt); return;   // a side-step never lasts more than 3 s
+      case "walk": case "toQueue": case "toCar": case "interact_go": this.walk(dt); return;
       case "queue": this.speed = 0; if (hyp(this.x - this.qx, this.y - this.qy) > 0.25) { this.mode = "toQueue"; this.plan([this.qx, this.qy]); } return;
       case "board": case "alight": this.followLink(dt); return;
       case "ride": { const [sx, sy] = this.car.slots[this.slotI]; this.x = sx; this.y = sy; this.z = this.car.z; this.floor = this.car.floor; this.speed = 0; this.yaw = Math.PI; this.pose = "stand"; return; }
@@ -380,7 +385,7 @@ export class Agent {
         const tgt = this.link[this.li];
         if (!tgt) {
           if (this.mode === "seat_in") { const a = this.anchorDef; this.mode = "interact"; this.wait = this.anchorDur;
-            this.yaw = Math.PI / 2 - (a.rot || 0) * Math.PI / 180;  /* anchor rot = facing angle from +x (CCW) */ this.pose = a.interaction === "collaborate" ? "stand" : (S_POSE[a.type] || "stand"); this.act = A_NAME[a.interaction] || a.interaction || "互動"; }
+            this.yaw = Math.PI / 2 - (a.rot || 0) * Math.PI / 180;  /* anchor rot = facing angle from +x (CCW) */ this.pose = a.interaction === "collaborate" ? "stand" : (S_POSE[a.type] || "stand"); this.act = (this.actPrefix || "") + (A_NAME[a.interaction] || a.interaction || "互動"); }   // live mode: life-simulation acts keep their label
           else { this.mode = "idle"; if (this.pendingTask) return this.runPending(); this.nextLeg(); }
           return;
         }
@@ -498,7 +503,12 @@ export class Agent {
     const [tx, ty] = this.link[this.li]; const dx = tx - this.x, dy = ty - this.y, d = hyp(dx, dy);
     let v = 0.9 * dt;
     if (d > 1e-6 && S.closer(this, this.x + dx / d * v, this.y + dy / d * v)) v = 0;   // someone in the way: wait
-    if (v === 0) { this.speed = 0; this.pose = "stand"; this.linkWait = (this.linkWait || 0) + dt; return; }
+    if (v === 0) { this.speed = 0; this.pose = "stand"; this.linkWait = (this.linkWait || 0) + dt;
+      if (this.mode === "alight" && this.li >= 2 && this.linkWait > 3) {   // already out of the car but the way to the exit is blocked → leave the link here and walk normally
+        car.pass = car.pass.filter((a) => a !== this); this.car = null; car.lastActivity = S.time; this.mode = "idle"; this.linkWait = 0;
+        if (this.pendingTask) return this.runPending(); this.nextLeg();
+      }
+      return; }
     this.linkWait = 0;
     if (d <= v) { this.x = tx; this.y = ty; this.li++;
       if (this.li >= this.link.length) {
@@ -608,8 +618,19 @@ export class Sim {
       if (p && !this.bodyHit(a, p[0], p[1], floor, 0.15)) return p; }
     return g.nearestFree(base[0], base[1], 30, 6, null, (x, y) => this.bodyHit(a, x, y, floor, 0.05));
   }
-  addAgent(o) { const a = new Agent(this, o); if (o.x == null) { const p = this.spawnPoint(o.floor, a); a.x = p[0]; a.y = p[1]; }
-    this.agents.push(a); this.events.push([this.time, "SPAWN", a.id, o.floor, "init"]); return a; }
+  addAgent(o) {                                               // atHome: a resident starts the day inside their own unit (living room)
+    const home = o.atHome && o.home && this.floors[o.home.floor]?.type === "RES"; if (home) o = { ...o, floor: o.home.floor };
+    const a = new Agent(this, o); if (o.x == null) { const p = (home && this.homePoint(a)) || this.spawnPoint(o.floor, a); a.x = p[0]; a.y = p[1]; }
+    if (home) a.wasHome = true;
+    this.agents.push(a); this.events.push([this.time, "SPAWN", a.id, o.floor, home ? "home" : "init"]); return a; }
+  homePoint(a) {
+    const g = this.grid(a.floor), R = this.nav.floors.RES.rooms.find((r) => r.id === a.home.unit + ".LIVING"); if (!R) return null;
+    const inR = (x, y) => R.rects.some((q) => x > q[0] + 0.3 && x < q[2] - 0.3 && y > q[1] + 0.3 && y < q[3] - 0.3);
+    for (let k = 0; k < 200; k++) { const q = R.rects[k % R.rects.length];
+      const p = g.nearestFree(q[0] + this.rand() * (q[2] - q[0]), q[1] + this.rand() * (q[3] - q[1]), 40, 0.6);
+      if (p && inR(p[0], p[1]) && !this.bodyHit(a, p[0], p[1], a.floor, 0.15)) return p; }
+    return null;
+  }
   grid(f) { return this.grids[this.floors[f].type]; }
   core(name) { return this.nav.core[name]; }
   floorAt(z) { let b = 0; this.floors.forEach((f, i) => { if (f.z <= z + 0.01) b = i; }); return b; }
@@ -724,17 +745,26 @@ export class Sim {
 }
 
 // ------------------------------------------------------------------ test-character life routine (visual test behaviour only, §43)
-// Picks the next destination for an idle TEST character: work desk, recreation floor, own home unit, roof garden or lobby.
+// Picks the next destination for an idle character. Someone with a home spends most free time in their OWN unit
+// (sofa, TV, bed, desk, terrace; long stays) and only sometimes goes to work, the recreation floor, the roof or the lobby.
+// Nobody is ever sent into another person's unit (the unit entry door is locked for non-residents as well).
+export const HOME_SHARE = 0.8;
 export function lifeTask(sim, a) {
   const r = sim.rand(), F = sim.floors, pick = (arr) => arr[Math.floor(sim.rand() * arr.length)];
   const of = (t) => F.map((f, i) => [f, i]).filter(([f]) => f.type === t).map(([, i]) => i);
-  const anc = (fi, types, unit) => sim.anchors(fi).filter((x) => types.includes(x.type) && (!x.room || !/^[AB]\./.test(x.room) || x.room.startsWith(unit + ".")));
-  let fi, an, why;
-  if (r < 0.35 && of("OFFICE").length) { fi = pick(of("OFFICE")); an = anc(fi, ["ANCHOR_DESK"]); why = "前往工作座位"; }
-  else if (r < 0.55 && of("REC").length) { fi = of("REC")[0]; an = anc(fi, ["ANCHOR_COFFEE_MACHINE", "ANCHOR_SOFA", "ANCHOR_GYM_EQUIPMENT", "ANCHOR_BILLIARD_TABLE", "ANCHOR_GAME_CONSOLE", "ANCHOR_TV"]); why = "前往娛樂中心"; }
-  else if (r < 0.7 && a.home) { fi = a.home.floor; an = anc(fi, ["ANCHOR_SOFA", "ANCHOR_BED", "ANCHOR_DINING_TABLE"], a.home.unit); why = `回家（${F[fi].label} ${a.home.unit} 戶）`; }
-  else if (r < 0.85 && of("ROOF").length) { fi = of("ROOF")[0]; an = anc(fi, ["ANCHOR_SOFA", "ANCHOR_CHAIR", "ANCHOR_DINING_TABLE"]); why = "上屋頂花園"; }
+  const anc = (fi, types, unit) => sim.anchors(fi).filter((x) => types.includes(x.type) && (!x.room || !/^[AB]\./.test(x.room) || (unit && x.room.startsWith(unit + "."))));
+  let fi, an, why, dur = 4 + sim.rand() * 10;
+  const home = a.home && F[a.home.floor]?.type === "RES" ? a.home : null;
+  // someone who is out goes back home most of the time (trips between 26 floors take minutes); at home they may stay on
+  const hs = a.wasHome ? HOME_SHARE : 0.85;
+  const q = home ? (r < hs ? 0 : HOME_SHARE + (r - hs) / (1 - hs) * (1 - HOME_SHARE)) : HOME_SHARE + r * (1 - HOME_SHARE);   // no home: skip the home share
+  a.wasHome = !!home && q < HOME_SHARE; if (!a.wasHome) dur = 20 + sim.rand() * 40;
+  if (q < HOME_SHARE) { fi = home.floor; an = anc(fi, ["ANCHOR_SOFA", "ANCHOR_TV", "ANCHOR_BED", "ANCHOR_DESK", "ANCHOR_CHAIR", "ANCHOR_DINING_TABLE"], home.unit);
+    why = `在自己家（${F[fi].label} ${home.unit} 戶）`; dur = 120 + sim.rand() * 180; }
+  else if (q < HOME_SHARE + 0.17 && of("OFFICE").length) { fi = pick(of("OFFICE")); an = anc(fi, ["ANCHOR_DESK"]); why = "前往工作座位"; }
+  else if (q < HOME_SHARE + 0.25 && of("REC").length) { fi = of("REC")[0]; an = anc(fi, ["ANCHOR_COFFEE_MACHINE", "ANCHOR_SOFA", "ANCHOR_GYM_EQUIPMENT", "ANCHOR_BILLIARD_TABLE", "ANCHOR_GAME_CONSOLE", "ANCHOR_TV"]); why = "前往娛樂中心"; }
+  else if (q < HOME_SHARE + 0.31 && of("ROOF").length) { fi = of("ROOF")[0]; an = anc(fi, ["ANCHOR_SOFA", "ANCHOR_CHAIR", "ANCHOR_DINING_TABLE"]); why = "上屋頂花園"; }
   else { fi = 0; an = anc(0, ["ANCHOR_SOFA", "ANCHOR_CHAIR"]); why = "到一樓大廳"; }
   if (!an || !an.length) { a.goTo({ floor: fi, x: 0, y: 1.2 }, why); return; }
-  a.goTo({ floor: fi, anchor: pick(an).id, dur: 4 + sim.rand() * 10 }, why);
+  a.goTo({ floor: fi, anchor: pick(an).id, dur }, why);
 }

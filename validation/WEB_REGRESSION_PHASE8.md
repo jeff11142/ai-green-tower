@@ -31,18 +31,18 @@
 | FLOOR.6F.ISOLATED | PASS | 可見樓層 [6F]，合批 0，天花板隱藏 true |
 | FLOOR.13F.ISOLATED | PASS | 可見樓層 [13F]，合批 0，天花板隱藏 true |
 | FLOOR.RF.ISOLATED | PASS | 可見樓層 [RF]，合批 0，天花板隱藏 true |
-| CUT.AZ0 | PASS | 剖切 F（1–2 面） |
-| CUT.AZ90 | PASS | 剖切 R（1–2 面） |
-| CUT.AZ180 | PASS | 剖切 B（1–2 面） |
-| CUT.AZ270 | PASS | 剖切 L（1–2 面） |
+| CUT.AZ0 | PASS | 鏡頭方位 0°：隱藏 R、F（應固定為前 F、右 R；左、後全高） |
+| CUT.AZ90 | PASS | 鏡頭方位 90°：隱藏 R、F（應固定為前 F、右 R；左、後全高） |
+| CUT.AZ180 | PASS | 鏡頭方位 180°：隱藏 R、F（應固定為前 F、右 R；左、後全高） |
+| CUT.AZ270 | PASS | 鏡頭方位 270°：隱藏 R、F（應固定為前 F、右 R；左、後全高） |
 | TOP.ISOLATED | PASS | 俯視只顯示單層、無合批 |
 | FOLLOW.ISOLATED | PASS | 跟隨模式只顯示 Agent 所在樓層、無合批 |
 | FP.WALLS_RESTORED | PASS | 第一人稱：26／26 層完整可見、天花板可見、無合批 |
 | EXT.RETURN | PASS | 回到整棟模式後合批重新啟用，每層只出現一次 |
 | NIGHT.ON | PASS | 夜間模式開啟 |
 | LOD.PLANTS | PASS | 屋頂植栽距離 LOD 物件 3 |
-| AGENTS.TEST_LABEL | PASS | 24 個測試角色，皆無真實狀態欄位 |
-| EXT.AGENTS_VISIBLE | PASS | 整棟模式可見人物 24／24 |
+| AGENTS.TEST_LABEL | PASS | 25 個測試角色，皆無真實狀態欄位 |
+| EXT.AGENTS_VISIBLE | PASS | 整棟模式可見人物 25／25 |
 | DOOR.D.LIFT.A.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m |
 | DOOR.D.LIFT.B.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m |
 | DOOR.D.MAIN.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -1.51、1.51 m |
