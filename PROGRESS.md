@@ -160,8 +160,8 @@
 
 ## 下一步
 
-**屋頂座位修正（2026-12-05，本機，尚未重新部署）：** 多人座位坐到椅面上、屋頂長椅與涼亭沙發重新配置（D-31）；`test_runtime.mjs` 新增「坐在椅面上」兩項，全 PASS（靜態 117、動態 22、多人 7）；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS；灰模 110／244／317、Golden 301 PASS。
+**2026-12-05 已重新部署**（D-30、D-31；Release `v3-assets-v3.1-20261205`，正式網址 40 PASS，見 `deploy/DEPLOY_V3.md` §0）。**屋頂座位修正：** 多人座位坐到椅面上、屋頂長椅與涼亭沙發重新配置（D-31）；`test_runtime.mjs` 新增「坐在椅面上」兩項，全 PASS（靜態 117、動態 22、多人 7）；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED；`test_web.mjs` 40 PASS；灰模 110／244／317、Golden 301 PASS。
 
-**Phase 8 後修正（2026-12-04，本機，尚未重新部署）：** 整棟模式顯示人物、電梯門中分雙開、屋頂花園玻璃門雙扇、推拉門以關閉位置建模（D-30）。驗證：灰模 110／244／317、Golden 301 全 PASS；`test_web.mjs` 40 PASS（新增 `EXT.AGENTS_VISIBLE`、`DOOR.*`）；`test_runtime.mjs` 全 PASS；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED。正式網址仍是先前的版本，重新部署須使用者要求（新 Release 標籤與 workflow `ASSET_TAG`）。
+**Phase 8 後修正（2026-12-04）：** 整棟模式顯示人物、電梯門中分雙開、屋頂花園玻璃門雙扇、推拉門以關閉位置建模（D-30）。驗證：灰模 110／244／317、Golden 301 全 PASS；`test_web.mjs` 40 PASS（新增 `EXT.AGENTS_VISIBLE`、`DOOR.*`）；`test_runtime.mjs` 全 PASS；`test_ecosystem.mjs` 85 PASS／1 NOT TESTED。正式網址仍是先前的版本，重新部署須使用者要求（新 Release 標籤與 workflow `ASSET_TAG`）。
 
 **Phase 8 完成，V3.1 已部署（2026-12-04）：https://jeff11142.github.io/ai-green-tower/v3/。** 主規格的 Phase 1–8 全部完成。後續候選（需使用者決定）：真實跨裝置需要雲端後端，須先取得使用者同意。仍待確認：D-21 付費植栽、D-24 請過目、D-02 等待確認決策。已知限制：網頁 Runtime 資產 50 MB 不進 Git（`export_runtime.py` 重建；更新模型時要建新的 Release 並改 workflow 的 `ASSET_TAG`）；行動裝置效能未實測。

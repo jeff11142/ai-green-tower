@@ -1,8 +1,23 @@
 # V3.1 GitHub Pages 部署程序（Phase 8）
 
-狀態：**已部署（2026-12-04）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後執行。
+狀態：**已部署（2026-12-04；2026-12-05 重新部署）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後首次部署；2026-12-05 使用者要求「重新部署」。
 
-## 0. 部署紀錄（2026-12-04）
+## 0. 部署紀錄
+
+### 2026-12-05 重新部署（使用者：「重新部署」）
+
+內容：整棟模式顯示人物、電梯門中分雙開、推拉門以關閉位置建模、屋頂花園門雙扇（D-30）；屋頂與共用沙發坐在椅面上、涼亭沙發重新配置（D-31）。
+
+| 步驟 | 結果 |
+|---|---|
+| Release `v3-assets-v3.1-20261205` | 9 個 GLB＋`MANIFEST.json`（來源 commit `9845fe8`） |
+| workflow | `ASSET_TAG` 改為 `v3-assets-v3.1-20261205` |
+| `main` | 從 `395e8c5` 快轉到 `72734d0`；遠端 tag `deployed/v3.1-20261205` |
+| Actions run 47377116335 | 成功；log 有「assets verified」 |
+| 正式網址檔案比對 | 22／22 個檔案與部署包 sha256 相同（v1 根目錄不變） |
+| 部署後回歸 | `test_web.mjs` 對正式網址 40 PASS（`validation/WEB_REGRESSION_PAGES.md`） |
+
+### 2026-12-04 首次部署
 
 | 步驟 | 結果 |
 |---|---|
@@ -23,7 +38,7 @@
 |---|---|
 | 網址 | `https://jeff11142.github.io/ai-green-tower/`（v1 根目錄）、`…/v3/`（V3.1） |
 | 部署方式 | `.github/workflows/pages.yml`，只能手動執行 |
-| 目前部署 | `d5f5370`，遠端 tag `deployed/v3.1-phase8` |
+| 目前部署 | `72734d0`，遠端 tag `deployed/v3.1-20261205`（前一版：`d5f5370`，tag `deployed/v3.1-phase8`，Release `v3-assets-v3.1-phase8`） |
 | 部署前的 v1 正式版 | `fc70661`：遠端 tag `checkpoint/pre-vegetation-column-free`、本機 `legacy-v1-deployed` |
 
 還原成部署前的 v1（需使用者同意，會改寫 `main`）：
@@ -35,7 +50,7 @@ git push origin legacy-v1-deployed:main --force-with-lease
 - 舊 workflow 在 push 到 `main` 時會自動部署 v1。
 - 若只想撤掉 V3 而保留 `main` 歷史：在 `main` 上 revert 到 v1 的 workflow 後手動執行。
 
-還原到本次 V3 部署：對 `deployed/v3.1-phase8` 手動執行 Pages workflow（若 `github-pages` 環境只允許 `main`，先讓 `main` 回到該 tag）。
+還原到某次 V3 部署：對該次的 `deployed/…` tag 手動執行 Pages workflow；該 tag 的 workflow 會下載它自己的 `ASSET_TAG` Release（若 `github-pages` 環境只允許 `main`，先讓 `main` 回到該 tag）。
 
 ## 2. 部署包
 
