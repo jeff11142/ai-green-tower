@@ -4,7 +4,7 @@
 
 網址：https://jeff11142.github.io/ai-green-tower/v3/index.html
 
-合計：40 PASS。
+合計：42 PASS。
 
 | 項目 | 結果 | 說明 |
 |---|---|---|
@@ -47,4 +47,6 @@
 | DOOR.D.LIFT.B.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -0.58、0.58 m |
 | DOOR.D.MAIN.CENTRE_OPENING | PASS | 2 扇；關門位移 0；全開時兩扇往反方向各移 -1.51、1.51 m |
 | DOOR.ROOF_GARDEN.DOUBLE | PASS | 花園玻璃門 2 扇，全開時兩扇往反方向滑 0.61、-0.61 m |
+| TEX.SHARED | PASS | 不重複貼圖 109 張，估計顯示記憶體 819 MB（共用前 372 張、約 3,060 MB） |
+| MOBILE.PROFILE | PASS | 手機模擬載入 3.9 s；貼圖 109 張、最大 1K、估計 185 MB；畫質 medium；9 層 |
 | CONSOLE.NO_ERRORS | PASS | 無 console error／例外 |

@@ -1,8 +1,21 @@
 # V3.1 GitHub Pages 部署程序（Phase 8）
 
-狀態：**已部署（2026-12-04；2026-12-05 兩次重新部署）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後首次部署；2026-12-05 使用者要求「重新部署」。
+狀態：**已部署（2026-12-04；2026-12-05 三次重新部署）**：https://jeff11142.github.io/ai-green-tower/v3/。使用者在 Gate D 回覆「批准並部署」後首次部署；2026-12-05 使用者要求「重新部署」。
 
 ## 0. 部署紀錄
+
+### 2026-12-05 第三次重新部署（使用者：「部署」）
+
+內容：手機版修正（D-34：貼圖共用、手機縮圖、WebGL 環境遺失提示、手機版面）。只改網頁程式，GLB 與前一版相同。
+
+| 步驟 | 結果 |
+|---|---|
+| Release | 沿用 `v3-assets-v3.1-20261205b`（9 個 GLB sha256 與新部署包相同） |
+| `main` | 從 `5908492` 快轉到 `da45ad5`；遠端 tag `deployed/v3.1-20261205c` |
+| Actions run 47469854198 | 成功；log 有「assets verified」 |
+| 正式網址檔案比對 | 22／22 個檔案與部署包 sha256 相同 |
+| 部署後回歸 | `test_web.mjs` 對正式網址 42 PASS（含 TEX.SHARED、MOBILE.PROFILE：手機模擬 3.9 s 載入） |
+| 真實手機 | NOT TESTED（待使用者實測） |
 
 ### 2026-12-05 第二次重新部署（使用者：「以上這兩個需求做完不用問我，直接推送上去」）
 
@@ -51,7 +64,7 @@
 |---|---|
 | 網址 | `https://jeff11142.github.io/ai-green-tower/`（v1 根目錄）、`…/v3/`（V3.1） |
 | 部署方式 | `.github/workflows/pages.yml`，只能手動執行 |
-| 目前部署 | `206723f`，遠端 tag `deployed/v3.1-20261205b`（前一版：`72734d0`，tag `deployed/v3.1-20261205`，Release `v3-assets-v3.1-20261205`） |
+| 目前部署 | `da45ad5`，遠端 tag `deployed/v3.1-20261205c`，Release `v3-assets-v3.1-20261205b`（前一版：`206723f`，tag `deployed/v3.1-20261205b`，同一 Release） |
 | 部署前的 v1 正式版 | `fc70661`：遠端 tag `checkpoint/pre-vegetation-column-free`、本機 `legacy-v1-deployed` |
 
 還原成部署前的 v1（需使用者同意，會改寫 `main`）：
