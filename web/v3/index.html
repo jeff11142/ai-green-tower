@@ -78,6 +78,9 @@ button { cursor:pointer; }
   background:rgba(255,255,255,.78); color:#203028; border:1px solid rgba(0,0,0,.08); }
 .lab.core { opacity:.62; font-size:10px; }
 .lab.sel { background:var(--accent); color:#fff; }
+#fatal { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; background:rgba(15,20,28,.55); }
+#fatal .box { background:#fff; border-radius:12px; padding:18px 22px; max-width:320px; text-align:center; line-height:1.6; }
+#fatal button { margin-top:10px; padding:6px 16px; border-radius:8px; border:0; background:var(--accent); color:#fff; font-size:14px; }
 .lab.lift { background:rgba(40,48,60,.9); color:#fff; font-size:10.5px; font-weight:600; }
 .lab.lift.full { background:#d33; }
 .lab.lift.away { opacity:.75; }
@@ -101,6 +104,14 @@ button { cursor:pointer; }
   #eco { top:auto; bottom:70px; width:calc(100vw - 154px); max-height:22vh; }
   #fpbar { top:auto; bottom:70px; }
   #pad { bottom:120px; }
+  /* phones: keep the 3-D view visible — compact header, floor codes only, short scrollable info card, smaller tags */
+  #head .sub { display:none; } #head select { font-size:12px; padding:2px 4px; max-width:46vw; }
+  #floors { width:62px; padding:6px 4px; max-height:44vh; } #floors h2, #floors button span { display:none; }
+  #floors .all { font-size:0; padding:6px 0; } #floors .all::after { content:"整棟"; font-size:12px; }
+  #floors button { padding:5px 0; justify-content:center; } #floors button b { min-width:0; }
+  #card { width:calc(100vw - 98px); max-height:24vh; overflow:auto; padding:8px 10px; }
+  #card h3 { font-size:13.5px; } #card dl { grid-template-columns:64px 1fr; font-size:11.5px; }
+  .lab { font-size:9.5px; padding:0 4px; } .lab.core { display:none; } .lab.agent, .lab.lift { font-size:9.5px; }
 }
 </style>
 </head>

@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04T17:40",
+ "generated": "2026-12-05T02:48",
  "url": "http://127.0.0.1:8765/v3/index.html",
  "tally": {
-  "PASS": 40
+  "PASS": 42
  },
  "results": [
   {
@@ -199,6 +199,16 @@
    "id": "DOOR.ROOF_GARDEN.DOUBLE",
    "result": "PASS",
    "detail": "花園玻璃門 2 扇，全開時兩扇往反方向滑 0.61、-0.61 m"
+  },
+  {
+   "id": "TEX.SHARED",
+   "result": "PASS",
+   "detail": "不重複貼圖 109 張，估計顯示記憶體 819 MB（共用前 372 張、約 3,060 MB）"
+  },
+  {
+   "id": "MOBILE.PROFILE",
+   "result": "PASS",
+   "detail": "手機模擬載入 3.4 s；貼圖 109 張、最大 1K、估計 185 MB；畫質 medium；9 層"
   },
   {
    "id": "CONSOLE.NO_ERRORS",

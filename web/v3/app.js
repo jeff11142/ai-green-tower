@@ -19,7 +19,11 @@ const EYE = 1.6, RADIUS = 0.3;
 const t0 = performance.now();
 
 // ---------------------------------------------------------------- renderer / scene
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+// phones / tablets: smaller textures, no MSAA (GPU memory per tab is ~1 GB on iOS Safari); ?mobile=1 / ?desktop=1 force a profile
+const QS = new URLSearchParams(location.search);
+const MOBILE = QS.has("mobile") || (!QS.has("desktop") && (matchMedia("(pointer:coarse)").matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))));
+const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE, powerPreference: MOBILE ? "default" : "high-performance" });
 renderer.localClippingEnabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -140,7 +144,25 @@ async function loadAll() {
     $("#loadbar").style.width = (100 * got / total).toFixed(0) + "%";
     $("#loadmsg").textContent = `載入模組 ${done}/${names.length}（${got.toFixed(1)} / ${total.toFixed(1)} MB）`;
   }));
+  shareTextures();
   perf.total_load_ms = Math.round(performance.now() - t0);
+}
+// Every GLB carries its own copy of the same Poly Haven maps (372 textures, only 109 distinct images ≈ 3 GB of GPU memory).
+// Textures with the same image name and size share ONE Source → one decoded image and one GPU upload per sampler setup
+// (three.js caches GPU textures per Source). Texture objects stay separate, so per-material repeat / offset are unchanged.
+// MOBILE: distinct images are also reduced (2K → 1K, others → 512 px) before upload.
+function shareTextures() {
+  const canon = new Map(), seen = new Set(); let shared = 0, scaled = 0;
+  for (const r of Object.values(templates)) r.traverse((o) => { for (const m of [].concat(o.material || [])) for (const k in m) {
+    const t = m[k]; if (!t?.isTexture || !t.image || seen.has(t)) continue; seen.add(t);
+    const w = t.image.width || 0, h = t.image.height || 0, key = t.name && t.name.length > 3 ? t.name + "@" + w + "x" + h : null;
+    if (key && canon.has(key)) { if (t.source !== canon.get(key)) { t.source = canon.get(key); shared++; } continue; }
+    if (MOBILE && w && h) { const cap = Math.max(w, h) >= 2048 ? 1024 : 512;
+      if (Math.max(w, h) > cap) { const f = cap / Math.max(w, h), c = document.createElement("canvas"); c.width = Math.round(w * f); c.height = Math.round(h * f);
+        c.getContext("2d").drawImage(t.image, 0, 0, c.width, c.height); const old = t.image; t.image = c; t.needsUpdate = true; old.close?.(); scaled++; } }
+    if (key) canon.set(key, t.source);
+  } });
+  perf.tex_shared = shared; perf.tex_scaled = scaled; perf.mobile = MOBILE;
 }
 
 // ---------------------------------------------------------------- tower assembly (FloorRegistry scenario)
@@ -824,7 +846,7 @@ function assignLights() {
 function setQuality(q) {
   state.quality = q; for (const f of floors) f._det = undefined; detailT = 1e9;
   const dpr = devicePixelRatio || 1;
-  renderer.setPixelRatio({ low: 1, medium: Math.min(dpr, 1.5), high: Math.min(dpr, 2), ultra: dpr }[q]);
+  renderer.setPixelRatio({ low: 1, medium: Math.min(dpr, MOBILE ? 1.25 : 1.5), high: Math.min(dpr, 2), ultra: dpr }[q]);
   const sh = q === "high" || q === "ultra";
   if (renderer.shadowMap.enabled !== sh) {
     renderer.shadowMap.enabled = sh; sun.castShadow = sh;
@@ -979,7 +1001,7 @@ function perfNow() {
   return { fps: +fpsEMA.toFixed(1), cpu_frame_ms: +frameEMA.toFixed(2), draw_calls: i.calls, triangles: i.triangles,
     geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures,
     js_heap_mb: mem ? +(mem.usedJSHeapSize / 1e6).toFixed(1) : "不可測量（瀏覽器未提供 performance.memory）",
-    gpu_memory: "不可測量（WebGL 未提供）", load_ms: perf.total_load_ms, timeline_ms: { assets: perf.t_assets_ms, build: perf.t_build_ms, compiled: perf.t_compiled_ms, textures: perf.t_textures_ms, first_frame: perf.t_first_frame_ms }, textures: perf.textures, warm_render_ms: perf.warm_render_ms, first_render_ms: perf.first_render_ms, first_loop_ms: perf.first_loop_ms, batches: perf.batches, plant_lods: perf.plant_lods, quality: state.quality, floors: floors.length };
+    gpu_memory: "不可測量（WebGL 未提供）", load_ms: perf.total_load_ms, timeline_ms: { assets: perf.t_assets_ms, build: perf.t_build_ms, compiled: perf.t_compiled_ms, textures: perf.t_textures_ms, first_frame: perf.t_first_frame_ms }, textures: perf.textures, warm_render_ms: perf.warm_render_ms, first_render_ms: perf.first_render_ms, first_loop_ms: perf.first_loop_ms, batches: perf.batches, plant_lods: perf.plant_lods, quality: state.quality, floors: floors.length, mobile: MOBILE, tex_shared: perf.tex_shared, tex_scaled: perf.tex_scaled, context_lost: perf.context_lost || 0 };
 }
 function showPerf() {
   const p = perfNow();
@@ -987,11 +1009,22 @@ function showPerf() {
     `heap ${typeof p.js_heap_mb === "number" ? p.js_heap_mb + " MB" : "n/a"} · 載入 ${(p.load_ms / 1000).toFixed(1)} s`;
 }
 
+// ---------------------------------------------------------------- GPU context lost (phones under memory pressure) / fatal errors: say so instead of a blank page
+function fatal(msg) {
+  let el = $("#fatal"); if (!el) { el = document.createElement("div"); el.id = "fatal"; document.body.appendChild(el); }
+  el.innerHTML = `<div class="box"><b>畫面無法繼續顯示</b><br><small></small><br><button id="fatalre">重新載入</button></div>`;
+  el.querySelector("small").textContent = msg; el.querySelector("#fatalre").onclick = () => location.reload();
+}
+renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); perf.context_lost = (perf.context_lost || 0) + 1;
+  fatal(MOBILE ? "這台裝置的顯示記憶體不足，3D 畫面被瀏覽器關閉。請關閉其他分頁後重新載入。" : "顯示卡重設，3D 畫面被瀏覽器關閉。"); });
+renderer.domElement.addEventListener("webglcontextrestored", () => location.reload());
+addEventListener("unhandledrejection", (e) => { if ($("#load")) $("#loadmsg").textContent = "載入失敗：" + (e.reason?.message || e.reason); });
+
 // ---------------------------------------------------------------- boot
 (async () => {
   try { await loadAll(); }
-  catch (e) { $("#loadmsg").textContent = "載入失敗：" + e.message + "（請先執行 scripts/export_runtime.py）"; throw e; }
-  initUI(); setQuality(matchMedia("(pointer:coarse)").matches ? "medium" : "high"); $("#quality").value = state.quality;
+  catch (e) { $("#loadmsg").textContent = "載入失敗：" + e.message + (MOBILE ? "（手機網路或記憶體不足，請重新整理再試）" : "（請先執行 scripts/export_runtime.py）"); throw e; }
+  initUI(); setQuality(MOBILE ? "medium" : "high"); $("#quality").value = state.quality;
   perf.t_assets_ms = Math.round(performance.now() - t0);
   buildTower(state.scenario); setNight(false);
   perf.t_build_ms = Math.round(performance.now() - t0);
@@ -1057,6 +1090,8 @@ async function shotLive(q) {                       // live evidence: wait for th
 }
 // test / validation hooks (Gate C / Phase 6 / Phase 7 evidence). They change only the view; the TEST characters are driven by sim.js alone.
 window.app = { state, camera, controls, busy: () => !!tween || !!fp.anim, setMode, gotoFloor, gotoRoom: (id) => gotoRoom(roomsOf(floors[state.floor]).find((r) => r.id === id)), setNight, setQuality,
+  templatesEach: (fn) => { for (const r of Object.values(templates)) r.traverse((o) => { for (const m of [].concat(o.material || [])) for (const k in m) if (m[k]?.isTexture) fn(m[k], m, k); }); },
+  texStats: () => { const seen = new Set(); let mb = 0, n = 0, big = 0; for (const r of Object.values(templates)) r.traverse((o) => { for (const m of [].concat(o.material || [])) for (const k in m) { const t = m[k]; if (t?.isTexture && !seen.has(t.source) && t.image) { seen.add(t.source); n++; const w = t.image.width || 0, h = t.image.height || 0; if (Math.max(w, h) > 1024) big++; mb += w * h * 4 * 1.33 / 1048576; } } }); return { textures: n, over1k: big, gpu_mb: Math.round(mb) }; },
   perf: perfNow, batching: (on) => { if (on != null) { batchOK = on; detailT = 1e9; for (const f of floors) f._det = undefined; } return batchOK; }, cut: () => Object.fromEntries(Object.entries(cutState).map(([s, c]) => [s, { on: c.on, plane: +c.c.toFixed(2) }])),
   floors: () => floors.map((f) => ({ idx: f.idx, label: f.label, type: f.type, visible: f.obj.visible, ceilVisible: f.ceil.every((c) => c.visible), ceil: f.ceil.length, coll: f.coll.length, batched: !!f._bat })),
   agentsVisible: () => agents.filter((a) => a.mesh.visible).length,

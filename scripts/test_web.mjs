@@ -133,6 +133,19 @@ try {
     const dz = o?.shift.map((s) => s[1]) || [];
     check("DOOR.ROOF_GARDEN.DOUBLE", c?.leaves === 2 && dz.length === 2 && Math.sign(dz[0]) === -Math.sign(dz[1]) && Math.min(...dz.map(Math.abs)) > 0.4, `花園玻璃門 ${c?.leaves} 扇，全開時兩扇往反方向滑 ${dz.join("、")} m`);
     await ev(`window.app.doorPose(${ri}, "D.PH.E", 0.7)`); await shot("roof_garden_door"); await ev(`window.app.doorPose(0, "", null)`); }
+  { const d = await ev("window.app.texStats()");                // texture sharing: every distinct image decoded / uploaded once
+    check("TEX.SHARED", d.textures <= 120 && d.gpu_mb < 1000, `不重複貼圖 ${d.textures} 張，估計顯示記憶體 ${d.gpu_mb} MB（共用前 372 張、約 3,060 MB）`); }
+  { const e0 = consoleErr.length;                                // phone profile: 390×844 touch screen, Android UA → reduced textures, no MSAA
+    await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
+    await cdp("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+    await cdp("Emulation.setUserAgentOverride", { userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36" });
+    const m0 = Date.now(); await cdp("Page.navigate", { url: URL0 });
+    let ok = false; for (let k = 0; k < 450; k++) { if (await ev("!!(window.app && !document.querySelector('#load') && window.app.perf().floors)").catch(() => false)) { ok = true; break; } await wait(200); }
+    const p = ok ? await ev("window.app.perf()") : {}, d = ok ? await ev("window.app.texStats()") : {};
+    check("MOBILE.PROFILE", ok && p.mobile === true && p.quality === "medium" && d.over1k === 0 && d.gpu_mb < 400 && consoleErr.length === e0,
+      ok ? `手機模擬載入 ${((Date.now() - m0) / 1000).toFixed(1)} s；貼圖 ${d.textures} 張、最大 1K、估計 ${d.gpu_mb} MB；畫質 ${p.quality}；${p.floors} 層` : "手機模擬 90 s 內未載入完成");
+    if (ok) { await ev("window.app.gotoFloor(2)"); await settle(); await shot("mobile_floor"); }
+    await cdp("Emulation.clearDeviceMetricsOverride"); await cdp("Emulation.setTouchEmulationEnabled", { enabled: false }); }
   check("CONSOLE.NO_ERRORS", consoleErr.length === 0, consoleErr.length ? consoleErr.slice(0, 3).join(" | ") : "無 console error／例外");
 } finally {
   try { ws?.close(); } catch {} chrome.kill(); await wait(500); fs.rmSync(prof, { recursive: true, force: true });
